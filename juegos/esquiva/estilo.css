@@ -1,0 +1,24 @@
+/* Estilos solo de Esquiva */
+
+body {
+  --color-juego: var(--morado);
+}
+
+.marcador {
+  max-width: 380px;
+  margin-bottom: 14px;
+}
+
+.dato {
+  border-bottom: 3px solid var(--ambiente);
+  transition: border-color 0.8s;
+}
+
+.zona-lienzo {
+  /* Vertical: cabe entero en el móvil sin hacer scroll */
+  --ancho-lienzo: min(400px, 46vh);
+}
+
+.lienzo-juego {
+  cursor: none; /* en ordenador, el ratón es la nave */
+}

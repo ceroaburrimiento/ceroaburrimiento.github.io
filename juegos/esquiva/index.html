@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esquiva · Cero Aburrimiento</title>
+  <meta name="description" content="Esquiva: pilota una nave de neón entre una lluvia de meteoros. Una sola vida. Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Esquiva</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Puntos<strong id="puntos">0</strong></div>
+      <div class="dato">Segundos<strong id="tiempo">0</strong></div>
+      <div class="dato">Récord<strong id="record">0</strong></div>
+    </div>
+
+    <div class="zona-lienzo">
+      <canvas id="lienzo" class="lienzo-juego" aria-label="Zona de juego de Esquiva"></canvas>
+      <div id="cartel" class="cartel">
+        <p id="cartel-texto">Toca para empezar</p>
+        <small>Móvil: arrastra el dedo · Ordenador: ratón, flechas o A/D</small>
+      </div>
+    </div>
+
+    <p class="ayuda-controles">Recoge las ⭐ para sumar puntos. Pasa rozando un meteoro para ganar más.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

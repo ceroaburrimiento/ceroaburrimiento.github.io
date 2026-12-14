@@ -1,0 +1,148 @@
+/* Estilos solo de Reflejos */
+
+.marcador {
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+
+/* ---------- La zona que se toca ---------- */
+
+.zona {
+  --color-zona: var(--cian);
+  width: min(92vw, 440px);
+  aspect-ratio: 4 / 5;
+  max-height: 58vh;
+  margin: 0 auto;
+  border-radius: 24px;
+  border: 2px solid var(--color-zona);
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--color-zona) 22%, #0b0b1d), #0b0b1d 75%);
+  box-shadow: 0 0 30px -6px var(--color-zona), inset 0 0 40px -10px var(--color-zona);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: border-color 0.12s, box-shadow 0.12s;
+  outline: none;
+}
+
+.zona-titulo {
+  margin: 0;
+  font-family: var(--fuente-juego);
+  font-size: clamp(1.8rem, 9vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--color-zona);
+  text-shadow: 0 0 12px var(--color-zona), 0 0 32px var(--color-zona);
+}
+
+.zona-detalle {
+  margin: 0;
+  color: var(--texto-suave);
+  font-weight: 700;
+  max-width: 300px;
+}
+
+.zona-detalle b {
+  color: var(--verde);
+}
+
+/* Esperando: rojo y latiendo (la tensión) */
+.zona.esperando {
+  --color-zona: var(--rojo);
+  animation: latido-zona 1s ease-in-out infinite;
+}
+
+@keyframes latido-zona {
+  0%, 45%, 100% { transform: scale(1); }
+  12% { transform: scale(1.015); }
+  25% { transform: scale(0.995); }
+}
+
+/* ¡YA!: verde brillante, sin transición para que se vea al instante */
+.zona.ya {
+  --color-zona: var(--verde);
+  transition: none;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--verde) 45%, #0b0b1d), #0b3a24 85%);
+}
+
+.zona.ya .zona-titulo {
+  font-size: clamp(3rem, 16vw, 5rem);
+  color: #fff;
+}
+
+/* Trampa (solo en Difícil): color falso para engañarte */
+.zona.trampa-amarilla {
+  --color-zona: #ffe14d;
+  transition: none;
+}
+
+.zona.trampa-azul {
+  --color-zona: var(--azul);
+  transition: none;
+}
+
+.zona.pronto {
+  --color-zona: var(--ambar);
+}
+
+.zona.resultado {
+  --color-zona: var(--cian);
+}
+
+.zona.final {
+  --color-zona: var(--morado);
+}
+
+.etiqueta {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+/* ---------- Lista de los 5 intentos ---------- */
+
+.intentos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  width: min(92vw, 440px);
+  margin: 16px auto 0;
+  padding: 0;
+}
+
+.intentos li {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 8px 2px;
+  text-align: center;
+  font-family: var(--fuente-juego);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  min-height: 2.6em;
+}
+
+.intentos li.hecho {
+  color: var(--texto);
+  border-color: var(--verde);
+  box-shadow: inset 0 0 10px -4px var(--verde);
+}
+
+.intentos li.actual {
+  border-color: var(--rojo);
+  box-shadow: inset 0 0 10px -4px var(--rojo);
+}
+
+.intentos li.mejor {
+  color: var(--ambar);
+  border-color: var(--ambar);
+  text-shadow: 0 0 6px var(--ambar);
+}

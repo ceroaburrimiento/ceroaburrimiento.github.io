@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reflejos · Cero Aburrimiento</title>
+  <meta name="description" content="Mide tu tiempo de reacción: toca en cuanto la pantalla se ponga verde. ¿Eres tortuga o rayo? Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Reflejos</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Intento<strong id="intento">1/5</strong></div>
+      <div class="dato">Mejor media<strong id="record-media">—</strong></div>
+      <div class="dato">Mejor toque<strong id="record-mejor">—</strong></div>
+    </div>
+
+    <!-- Toda la zona es el botón: se toca aquí -->
+    <div id="zona" class="zona" role="button" tabindex="0" aria-live="polite">
+      <p id="titulo" class="zona-titulo">Toca para empezar</p>
+      <p id="detalle" class="zona-detalle">Cuando la pantalla se ponga <b>verde</b>, toca lo más rápido que puedas.<br>Si tocas antes, no vale.</p>
+    </div>
+
+    <!-- Los 5 intentos de la ronda -->
+    <ol id="intentos" class="intentos" aria-label="Tiempos de esta ronda"></ol>
+
+    <div class="controles">
+      <label class="nivel">
+        Nivel:
+        <select id="nivel">
+          <option value="normal">Normal</option>
+          <option value="dificil">Difícil · con trampas</option>
+        </select>
+      </label>
+    </div>
+    <p class="ayuda-controles">Ordenador: también vale la barra espaciadora.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

@@ -82,6 +82,19 @@ const Efectos = (function () {
       tono(base, 0.09, { tipo: "square", volumen: 0.05, hasta: base * 1.8 });
     },
     peligro: function () { tono(950, 0.05, { tipo: "sawtooth", volumen: 0.03 }); },
+    salto: function () { tono(380, 0.12, { tipo: "square", volumen: 0.04, hasta: 760 }); },
+    agachar: function () { tono(320, 0.08, { tipo: "triangle", volumen: 0.05, hasta: 170 }); },
+    rozar: function () {
+      tono(1400, 0.1, { tipo: "sine", volumen: 0.06, hasta: 700 });
+      tono(1800, 0.12, { tipo: "triangle", volumen: 0.05, retraso: 0.06 });
+    },
+    estrella: function () { arpegio([988, 1319, 1760], 0.045, { volumen: 0.07 }); },
+    ya: function () { tono(880, 0.1, { tipo: "square", volumen: 0.06 }); },
+    carril: function () { tono(500, 0.06, { tipo: "triangle", volumen: 0.04, hasta: 620 }); },
+    choque: function () {
+      tono(180, 0.55, { tipo: "sawtooth", volumen: 0.09, hasta: 35 });
+      tono(95, 0.45, { tipo: "square", volumen: 0.06, hasta: 40, retraso: 0.03 });
+    },
   };
 
   function sonido(nombre, valor) {

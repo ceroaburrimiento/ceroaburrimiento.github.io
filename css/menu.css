@@ -214,3 +214,102 @@ a.tarjeta:active {
   opacity: 0.5;
   filter: grayscale(0.6);
 }
+
+/* ---------- Filtro por categoría ---------- */
+
+.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.filtro-boton {
+  font-family: var(--fuente);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--texto-suave);
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.filtro-boton:hover {
+  color: var(--texto);
+}
+
+.filtro-boton[aria-pressed="true"] {
+  color: var(--cian);
+  border-color: var(--cian);
+  box-shadow: 0 0 14px -3px var(--cian), inset 0 0 10px -6px var(--cian);
+  text-shadow: 0 0 8px var(--cian);
+}
+
+.filtro-numero {
+  font-family: var(--fuente-juego);
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-left: 2px;
+}
+
+.tarjeta[hidden] {
+  display: none;
+}
+
+.rejilla {
+  margin-top: 22px;
+}
+
+/* ---------- Ordenador: tarjetas más pequeñas para ver varias a la vez ---------- */
+
+@media (min-width: 900px) {
+  .contenedor-menu {
+    max-width: 1180px;
+  }
+
+  .rejilla {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .tarjeta {
+    padding: 16px 16px 18px;
+  }
+
+  .tarjeta::before {
+    width: 170px;
+    height: 170px;
+    top: -85px;
+    right: -70px;
+  }
+
+  .tarjeta-icono svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tarjeta h2 {
+    font-size: 0.95rem;
+    margin: 12px 0 4px;
+  }
+
+  .tarjeta p {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .tarjeta-record {
+    font-size: 0.76rem;
+    margin-bottom: 12px;
+  }
+
+  .tarjeta-boton {
+    font-size: 0.7rem;
+    padding: 6px 12px;
+  }
+}

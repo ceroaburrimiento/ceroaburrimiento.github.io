@@ -1,0 +1,24 @@
+/* Estilos solo de Corredor */
+
+body {
+  --color-juego: #ff8a3d;
+}
+
+.marcador {
+  max-width: 380px;
+  margin-bottom: 14px;
+}
+
+.dato {
+  border-bottom: 3px solid var(--ambiente);
+  transition: border-color 0.8s;
+}
+
+.zona-lienzo {
+  /* Apaisado: en ordenador más grande */
+  --ancho-lienzo: 680px;
+}
+
+.botones-tactiles .boton-tactil {
+  height: 72px;
+}
