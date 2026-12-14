@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake · Cero Aburrimiento</title>
+  <meta name="description" content="Juega a Snake gratis en el navegador, con teclado o con el dedo en el móvil. Come, crece y acelera.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Snake</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Puntos<strong id="puntos">0</strong></div>
+      <div class="dato">Velocidad<strong id="velocidad">1</strong></div>
+      <div class="dato">Récord<strong id="record">0</strong></div>
+    </div>
+
+    <!-- El tablero se dibuja en este "lienzo" (canvas) -->
+    <div class="zona-juego">
+      <canvas id="lienzo" width="480" height="480" aria-label="Tablero de Snake"></canvas>
+      <div id="aviso" class="aviso">
+        <p id="aviso-texto">Pulsa para empezar</p>
+        <small>Ordenador: flechas o WASD · Móvil: desliza el dedo</small>
+      </div>
+    </div>
+
+    <!-- Botones de dirección para el móvil -->
+    <div class="cruceta" aria-label="Controles">
+      <button class="flecha arriba" data-dir="arriba" aria-label="Arriba"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+      <button class="flecha izquierda" data-dir="izquierda" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="flecha pausa" id="pausa" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+      <button class="flecha derecha" data-dir="derecha" aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="flecha abajo" data-dir="abajo" aria-label="Abajo"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+    </div>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

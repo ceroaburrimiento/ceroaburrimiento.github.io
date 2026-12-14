@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memoria · Cero Aburrimiento</title>
+  <meta name="description" content="Juego de memoria: encuentra todas las parejas antes de que se acabe el tiempo. Gratis y en el navegador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Memoria</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Movimientos<strong id="movimientos">0</strong></div>
+      <div class="dato" id="caja-tiempo"><span id="etiqueta-tiempo">Tiempo</span><strong id="tiempo">0:00</strong></div>
+      <div class="dato">Récord<strong id="record">—</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Da la vuelta a dos cartas</p>
+
+    <!-- Las cartas las crea juego.js -->
+    <div class="zona-tablero">
+      <div id="tablero" class="tablero"></div>
+      <div id="combo" class="combo" aria-live="polite"></div>
+    </div>
+
+    <div class="controles">
+      <label class="nivel">
+        Nivel:
+        <select id="nivel">
+          <option value="facil">Fácil · sin reloj</option>
+          <option value="normal" selected>Normal · contrarreloj</option>
+          <option value="dificil">Difícil · contrarreloj</option>
+        </select>
+      </label>
+      <button id="reiniciar" class="boton">Nueva partida</button>
+    </div>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

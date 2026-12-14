@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tres en raya · Cero Aburrimiento</title>
+  <meta name="description" content="Juega al tres en raya contra la máquina, gratis y en el navegador. Cuatro niveles, del fácil al imposible.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Tres en raya</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato tu">Tú <b class="fx">X</b><strong id="puntos-tu">0</strong></div>
+      <div class="dato empate">Empates<strong id="puntos-empate">0</strong></div>
+      <div class="dato maquina">Máquina <b class="fo">O</b><strong id="puntos-maquina">0</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Te toca: pon tu X</p>
+    <p id="pique" class="pique"></p>
+
+    <!-- Las 9 casillas las crea juego.js -->
+    <div id="tablero" class="tablero"></div>
+
+    <!-- Solo se ve en modo Imposible -->
+    <p id="racha" class="racha panel" hidden></p>
+
+    <div class="controles">
+      <label class="nivel">
+        Nivel:
+        <select id="nivel">
+          <option value="facil">Fácil</option>
+          <option value="medio">Medio</option>
+          <option value="dificil">Difícil</option>
+          <option value="imposible">Imposible 💀</option>
+        </select>
+      </label>
+      <button id="reiniciar" class="boton">Nueva partida</button>
+    </div>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

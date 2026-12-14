@@ -1,0 +1,4 @@
+# Archivos que NO se suben a GitHub
+.claude/
+.DS_Store
+PLAN-MEJORA-VISUAL.md

@@ -1,0 +1,324 @@
+/* =========================================================
+   CERO ABURRIMIENTO · Estilos comunes (menú y todos los juegos)
+   Tema oscuro con luces de neón.
+   ========================================================= */
+
+:root {
+  /* Fondo y texto */
+  --fondo: #0a0a18;
+  --panel: rgba(255, 255, 255, 0.05);
+  --borde: rgba(255, 255, 255, 0.10);
+  --texto: #eef0ff;
+  --texto-suave: #9aa0c8;
+
+  /* Colores neón */
+  --rosa: #ff3d8b;
+  --azul: #3da9ff;
+  --cian: #33f0ff;
+  --verde: #2dfc9b;
+  --ambar: #ffb020;
+  --morado: #a35cff;
+  --rojo: #ff3b4e;
+
+  /* Ambiente: lo cambia cada juego desde JavaScript (efectos.js)
+     --ambiente = color de la luz, --tension = de 0 (calma) a 1 (máxima) */
+  --ambiente: var(--azul);
+  --tension: 0;
+
+  /* Letras */
+  --fuente-titulo: "Orbitron", "Trebuchet MS", sans-serif;
+  --fuente-juego: "Exo 2", "Trebuchet MS", sans-serif; /* números y mensajes */
+  --fuente: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radio: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente);
+  color: var(--texto);
+  background:
+    radial-gradient(ellipse 120% 70% at 50% -10%, #241c52 0%, transparent 60%),
+    var(--fondo);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+  touch-action: manipulation; /* sin zoom por doble toque */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Suelo de cuadrícula en perspectiva (estilo arcade), se tiñe con el ambiente */
+body::before {
+  content: "";
+  position: fixed;
+  left: -50%;
+  right: -50%;
+  bottom: -5vh;
+  height: 50vh;
+  background-image:
+    linear-gradient(var(--ambiente) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ambiente) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(280px) rotateX(62deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+  opacity: calc(0.10 + var(--tension) * 0.22);
+  animation: avanzar-rejilla 6s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 1s;
+}
+
+@keyframes avanzar-rejilla {
+  to { background-position: 0 48px, 0 0; }
+}
+
+/* Viñeta: los bordes de la pantalla se iluminan con la tensión */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, var(--ambiente) 135%);
+  opacity: calc(var(--tension) * 0.55);
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.8s;
+}
+
+/* Alarma: la viñeta late (poco tiempo, peligro…) */
+body.alarma::after {
+  animation: alarma 0.9s ease-in-out infinite;
+}
+
+@keyframes alarma {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.75; }
+}
+
+.contenedor {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+/* ---------- Botones ---------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cian);
+  background: rgba(51, 240, 255, 0.06);
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  padding: 11px 18px;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(51, 240, 255, 0.25), inset 0 0 10px rgba(51, 240, 255, 0.12);
+  text-shadow: 0 0 8px currentColor;
+  transition: transform 0.1s, box-shadow 0.2s, background 0.2s;
+}
+
+.boton:hover {
+  background: rgba(51, 240, 255, 0.14);
+  box-shadow: 0 0 22px rgba(51, 240, 255, 0.45), inset 0 0 14px rgba(51, 240, 255, 0.2);
+}
+
+.boton:active {
+  transform: scale(0.95);
+}
+
+.boton.secundario {
+  color: var(--texto-suave);
+  background: var(--panel);
+  border-color: var(--borde);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.boton.secundario:hover {
+  color: var(--texto);
+}
+
+/* Botón redondo de sonido (lo crea efectos.js) */
+.boton-sonido {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto-suave);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.boton-sonido:hover {
+  color: var(--texto);
+}
+
+.boton-sonido svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Paneles y textos ---------- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Barra superior de cada juego: [← Menú]  Título  [🔊] */
+.barra-juego {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.barra-juego h1 {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.1rem, 5vw, 1.6rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  flex: 1;
+  color: var(--ambiente);
+  text-shadow: 0 0 12px var(--ambiente);
+  transition: color 0.8s, text-shadow 0.8s;
+}
+
+/* Recuadros del marcador (puntos, tiempo…) */
+.marcador {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.dato {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 8px 6px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.dato strong {
+  display: block;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  color: var(--texto);
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+/* Mensaje grande debajo del marcador */
+.mensaje {
+  text-align: center;
+  font-family: var(--fuente-juego);
+  font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  min-height: 1.8em;
+  margin: 18px 0 12px;
+}
+
+/* Desplegable de nivel */
+.nivel {
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.nivel select {
+  font-family: var(--fuente);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--texto);
+  background: #15142c;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.pie {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  margin-top: 40px;
+  opacity: 0.7;
+}
+
+/* Sacudida de pantalla (al perder) */
+.sacudir {
+  animation: sacudir 0.45s;
+}
+
+@keyframes sacudir {
+  15% { transform: translate(-7px, 2px); }
+  30% { transform: translate(6px, -3px); }
+  45% { transform: translate(-5px, 3px); }
+  60% { transform: translate(4px, -1px); }
+  80% { transform: translate(-2px, 1px); }
+}
+
+/* Si el dispositivo pide "reducir movimiento", quitamos animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,130 @@
+/* Estilos solo de Snake */
+
+.marcador {
+  max-width: 360px;
+  margin-bottom: 16px;
+}
+
+.dato {
+  border-bottom: 3px solid var(--ambiente);
+  transition: border-color 0.8s;
+}
+
+.zona-juego {
+  position: relative;
+  width: min(92vw, 440px);
+  margin: 0 auto;
+}
+
+#lienzo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background: #0b0b1d;
+  border: 2px solid var(--ambiente);
+  box-shadow: 0 0 calc(14px + var(--tension) * 40px) -2px var(--ambiente);
+  transition: border-color 0.8s, box-shadow 0.8s;
+  /* Que deslizar el dedo no mueva la página */
+  touch-action: none;
+}
+
+/* Cartel encima del tablero (empezar / pausa / fin) */
+.aviso {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(8, 8, 22, 0.78);
+  border-radius: 16px;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.aviso p {
+  margin: 0;
+  font-family: var(--fuente-juego);
+  font-size: clamp(1.3rem, 6vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  white-space: pre-line;
+  color: var(--verde);
+  text-shadow: 0 0 10px var(--verde), 0 0 26px var(--verde);
+  animation: pulso-texto 1.8s ease-in-out infinite;
+}
+
+@keyframes pulso-texto {
+  50% { opacity: 0.7; }
+}
+
+.aviso small {
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.aviso.oculto {
+  display: none;
+}
+
+/* Cruceta: 3x3 con las flechas en cruz */
+.cruceta {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(3, 64px);
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.flecha {
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--verde);
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.flecha svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.flecha:active {
+  transform: scale(0.92);
+  background: rgba(45, 252, 155, 0.15);
+  box-shadow: 0 0 16px -2px var(--verde);
+}
+
+.flecha.arriba { grid-column: 2; grid-row: 1; }
+.flecha.izquierda { grid-column: 1; grid-row: 2; }
+.flecha.pausa { grid-column: 2; grid-row: 2; color: var(--texto-suave); }
+.flecha.derecha { grid-column: 3; grid-row: 2; }
+.flecha.abajo { grid-column: 2; grid-row: 3; }
+
+/* En ordenador (con ratón) la cruceta es más pequeña */
+@media (hover: hover) and (pointer: fine) {
+  .cruceta {
+    grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(3, 48px);
+  }
+}
