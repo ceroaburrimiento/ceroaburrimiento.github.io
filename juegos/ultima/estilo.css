@@ -1,0 +1,572 @@
+/* Estilos solo de ¡Última! */
+
+.contenedor-ultima {
+  max-width: 720px;
+  --c-cian: #33f0ff;
+  --c-rosa: #ff3d8b;
+  --c-verde: #2dfc9b;
+  --c-amarillo: #ffd23f;
+  --carta-w: clamp(52px, 14.5vw, 74px);
+  --carta-h: calc(var(--carta-w) * 1.48);
+}
+
+.oculto {
+  display: none !important;
+}
+
+.marcador {
+  max-width: 420px;
+}
+
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0 0;
+}
+
+.herramientas .nivel select {
+  padding: 6px 8px;
+  font-size: 0.9rem;
+}
+
+.herramientas .boton {
+  padding: 8px 14px;
+  font-size: 0.75rem;
+}
+
+.mensaje {
+  min-height: 2.6em;
+  font-size: clamp(0.92rem, 3.9vw, 1.1rem);
+  margin: 12px 0 6px;
+}
+
+/* ---------- Mesa ---------- */
+
+.mesa {
+  position: relative;
+  border-radius: 22px;
+  padding: 12px 8px 14px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.06), transparent 70%), rgba(10, 10, 30, 0.6);
+  border: 1px solid var(--borde);
+  box-shadow: 0 0 30px -10px var(--ambiente), inset 0 0 40px rgba(0, 0, 0, 0.5);
+  -webkit-user-select: none;
+  user-select: none;
+  transition: box-shadow 0.6s;
+}
+
+/* ---------- Rivales ---------- */
+
+.rivales-zona {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rival {
+  flex: 1;
+  max-width: 190px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  position: relative;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.rival.turno {
+  border-color: var(--ambiente);
+  box-shadow: 0 0 16px -2px var(--ambiente);
+  transform: translateY(2px) scale(1.03);
+}
+
+.rival .avatar {
+  grid-row: span 2;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.rival .nombre {
+  font-family: var(--fuente-juego);
+  font-weight: 800;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rival .cuantas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 1.15rem;
+}
+
+.mini-dorsos {
+  position: relative;
+  height: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mini-dorsos i {
+  position: absolute;
+  top: 0;
+  width: 13px;
+  height: 19px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #2a1f5c, #15132e);
+  border: 1px solid rgba(163, 92, 255, 0.8);
+  box-shadow: 0 0 4px rgba(163, 92, 255, 0.6);
+}
+
+.rival.una .cuantas {
+  color: var(--c-rosa);
+  text-shadow: 0 0 8px var(--c-rosa);
+}
+
+/* Bocadillo "¡Última!" o "Paso" */
+.bocadillo {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 6px);
+  z-index: 5;
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 0.95rem;
+  background: var(--c-rosa);
+  color: #fff;
+  box-shadow: 0 0 16px var(--c-rosa);
+  animation: bocadillo 1.6s ease-out forwards;
+  pointer-events: none;
+}
+
+.bocadillo.suave {
+  background: #2a2850;
+  box-shadow: none;
+  color: var(--texto-suave);
+}
+
+@keyframes bocadillo {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+  12% { opacity: 1; transform: translate(-50%, 6px) scale(1.12); }
+  22% { transform: translate(-50%, 6px) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 0) scale(1); }
+}
+
+/* ---------- Centro: mazo y descarte ---------- */
+
+.centro {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(22px, 8vw, 46px);
+  height: calc(var(--carta-h) * 1.25 + 34px);
+  margin: 8px 0 4px;
+}
+
+.sentido {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--carta-h) * 1.95);
+  height: calc(var(--carta-h) * 1.95);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.sentido svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ambiente);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px var(--ambiente));
+  animation: girar 9s linear infinite;
+}
+
+.sentido.inverso svg {
+  transform: scaleX(-1);
+  animation-direction: reverse;
+}
+
+@keyframes girar {
+  to { rotate: 360deg; }
+}
+
+.pila {
+  position: relative;
+  width: calc(var(--carta-w) * 1.25);
+  height: calc(var(--carta-h) * 1.25);
+  padding: 0;
+  border: 0;
+  background: none;
+  z-index: 1;
+}
+
+.pila .carta-ult {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mazo {
+  cursor: pointer;
+}
+
+.mazo::before,
+.mazo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12%/8%;
+  background: #15132e;
+  border: 2px solid rgba(163, 92, 255, 0.5);
+  transform: translate(4px, 4px);
+}
+
+.mazo::after {
+  transform: translate(2px, 2px);
+}
+
+.mazo .carta-ult {
+  z-index: 1;
+}
+
+.mazo.puedes .carta-ult {
+  animation: latir 1s ease-in-out infinite;
+}
+
+@keyframes latir {
+  50% { box-shadow: 0 0 26px 4px rgba(163, 92, 255, 0.9); transform: scale(1.04); }
+}
+
+.mazo-num {
+  position: absolute;
+  z-index: 2;
+  right: -10px;
+  top: -10px;
+  min-width: 28px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #1c1a3a;
+  border: 1px solid var(--borde);
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.descarte .carta-ult {
+  transform: rotate(var(--giro, 0deg));
+}
+
+/* Anillo con el color que manda ahora */
+.color-actual {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0a0a18;
+  background: var(--ambiente);
+  box-shadow: 0 0 14px var(--ambiente);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+/* ---------- Cartas ---------- */
+
+.carta-ult {
+  --col: #8a8fb8;
+  position: relative;
+  display: block;
+  width: var(--carta-w);
+  height: var(--carta-h);
+  border-radius: 12%/8%;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 50%, color-mix(in srgb, var(--col) 22%, transparent), transparent 75%),
+    linear-gradient(160deg, #1b1a3c, #0e0d22);
+  border: 2px solid var(--col);
+  box-shadow: 0 0 10px -1px var(--col), inset 0 0 12px color-mix(in srgb, var(--col) 25%, transparent);
+  color: var(--col);
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.carta-ult.cian { --col: var(--c-cian); }
+.carta-ult.rosa { --col: var(--c-rosa); }
+.carta-ult.verde { --col: var(--c-verde); }
+.carta-ult.amarillo { --col: var(--c-amarillo); }
+
+/* Comodines: borde de los cuatro colores */
+.carta-ult.comodin {
+  --col: #ffffff;
+  border-color: transparent;
+  background:
+    linear-gradient(160deg, #1b1a3c, #0e0d22) padding-box,
+    conic-gradient(from 45deg, var(--c-cian), var(--c-rosa), var(--c-amarillo), var(--c-verde), var(--c-cian)) border-box;
+  box-shadow: 0 0 12px -2px rgba(255, 255, 255, 0.6);
+}
+
+.carta-ult .centro-carta {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 46cqw;
+  line-height: 1;
+  text-shadow: 0 0 6px currentColor, 0 0 16px currentColor;
+}
+
+.carta-ult .centro-carta.texto {
+  font-size: 36cqw;
+}
+
+.carta-ult .esquina {
+  position: absolute;
+  font-size: 19cqw;
+  line-height: 1;
+  text-shadow: 0 0 4px currentColor;
+}
+
+.carta-ult .esquina.arriba { left: 9%; top: 6%; }
+.carta-ult .esquina.abajo { right: 9%; bottom: 6%; transform: rotate(180deg); }
+
+/* Rombo del comodín, con los cuatro colores */
+.carta-ult .rombo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52cqw;
+  height: 52cqw;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 14%;
+  background: conic-gradient(var(--c-cian) 0 25%, var(--c-rosa) 0 50%, var(--c-amarillo) 0 75%, var(--c-verde) 0);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
+}
+
+.carta-ult .rombo + .centro-carta {
+  color: #fff;
+  font-size: 30cqw;
+  text-shadow: 0 0 4px #000, 0 0 10px #000;
+}
+
+/* Dorso: nuestro logo de "play" */
+.carta-ult.dorso {
+  --col: #a35cff;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(163, 92, 255, 0.35), transparent 55%),
+    repeating-linear-gradient(45deg, rgba(163, 92, 255, 0.08) 0 6px, transparent 6px 12px),
+    linear-gradient(160deg, #241a52, #120f2a);
+}
+
+.carta-ult.dorso::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46cqw;
+  height: 46cqw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3cqw solid var(--c-cian);
+  box-shadow: 0 0 10px var(--c-cian);
+}
+
+.carta-ult.dorso::after {
+  content: "";
+  position: absolute;
+  left: 53%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-left: 15cqw solid var(--c-rosa);
+  border-top: 9cqw solid transparent;
+  border-bottom: 9cqw solid transparent;
+  filter: drop-shadow(0 0 4px var(--c-rosa));
+}
+
+/* ---------- Tu mano ---------- */
+
+.zona-tuya {
+  position: relative;
+  margin-top: 8px;
+}
+
+.acciones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  margin-bottom: 6px;
+}
+
+.acciones .boton {
+  padding: 9px 14px;
+}
+
+.boton-ultima {
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 2px solid var(--c-rosa);
+  color: #fff;
+  background: rgba(255, 61, 139, 0.15);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.boton-ultima:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.boton-ultima.urgente {
+  background: var(--c-rosa);
+  box-shadow: 0 0 22px var(--c-rosa), 0 0 50px rgba(255, 61, 139, 0.5);
+  animation: urgente 0.5s ease-in-out infinite alternate;
+}
+
+.boton-ultima.dicha {
+  background: var(--c-verde);
+  border-color: var(--c-verde);
+  color: #0a0a18;
+  box-shadow: 0 0 18px var(--c-verde);
+  opacity: 1;
+}
+
+@keyframes urgente {
+  to { transform: scale(1.08); }
+}
+
+.mano {
+  position: relative;
+  height: calc(var(--carta-h) + 18px);
+  margin: 0 auto;
+}
+
+.mano .carta-ult {
+  position: absolute;
+  top: 14px;
+  transition: transform 0.18s, opacity 0.2s, filter 0.2s, left 0.25s;
+  cursor: pointer;
+}
+
+.mano.tu-turno .carta-ult.jugable {
+  transform: translateY(-12px);
+}
+
+.mano.tu-turno .carta-ult.jugable:hover {
+  transform: translateY(-18px) scale(1.04);
+}
+
+.mano.tu-turno .carta-ult:not(.jugable) {
+  filter: brightness(0.45) saturate(0.6);
+  cursor: default;
+}
+
+.mano.nueva-mano .carta-ult {
+  animation: repartir 0.35s ease-out backwards;
+}
+
+@keyframes repartir {
+  from { opacity: 0; transform: translateY(-60px) scale(0.7); }
+}
+
+/* Carta que vuela de un sitio a otro */
+.volando {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  margin: 0;
+}
+
+/* ---------- Elegir color ---------- */
+
+.elegir-color {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 22px;
+  background: rgba(8, 8, 22, 0.82);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.elegir-color p {
+  margin: 0;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 1.5rem;
+}
+
+.elegir-color .colores {
+  display: grid;
+  grid-template-columns: repeat(2, 84px);
+  gap: 14px;
+}
+
+.elegir-color button {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  border: 3px solid #fff;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.elegir-color button:active { transform: scale(0.92); }
+.elegir-color [data-color="cian"] { background: var(--c-cian); box-shadow: 0 0 22px var(--c-cian); }
+.elegir-color [data-color="rosa"] { background: var(--c-rosa); box-shadow: 0 0 22px var(--c-rosa); }
+.elegir-color [data-color="verde"] { background: var(--c-verde); box-shadow: 0 0 22px var(--c-verde); }
+.elegir-color [data-color="amarillo"] { background: var(--c-amarillo); box-shadow: 0 0 22px var(--c-amarillo); }
+
+.mesa .cartel {
+  z-index: 30;
+  border-radius: 22px;
+}
+
+.ayuda-controles b {
+  color: var(--texto);
+}
+
+@media (max-width: 420px) {
+  .rival { padding: 6px 7px; gap: 0 6px; }
+  .rival .avatar { font-size: 1.35rem; }
+  .rival .nombre { font-size: 0.75rem; }
+  .rival .cuantas { font-size: 1rem; }
+}

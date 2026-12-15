@@ -311,4 +311,65 @@ const JUEGOS = [
       return r ? r + (r === 1 ? " victoria" : " victorias") : null;
     },
   },
+  {
+    nombre: "¡Última!",
+    descripcion: "Cartas de colores: empareja color o número y quédate sin cartas. Y no olvides gritar ¡Última!",
+    categoria: "mesa",
+    color: "var(--morado)",
+    enlace: "juegos/ultima/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="7" y="14" width="24" height="36" rx="5" transform="rotate(-14 19 32)" opacity=".45"/>' +
+      '<rect x="21" y="10" width="24" height="36" rx="5" opacity=".7"/><rect x="33" y="16" width="24" height="36" rx="5" transform="rotate(12 45 34)"/>' +
+      '<path d="M46 25v10M46 41v1" transform="rotate(12 45 34)"/></svg>',
+    record: function () {
+      const r = leerRecord("ultima-victorias");
+      return r ? r + (r === 1 ? " victoria" : " victorias") : null;
+    },
+  },
+  {
+    nombre: "Dominó",
+    descripcion: "Fichas del doble 6: a 2 con pozo o a 4 por parejas. ¡Cierra la partida y gana!",
+    categoria: "mesa",
+    color: "var(--verde)",
+    enlace: "juegos/domino/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="10" y="20" width="44" height="24" rx="5"/><path d="M32 20v24"/>' +
+      '<circle cx="19" cy="27" r="2.2"/><circle cx="25" cy="37" r="2.2"/><circle cx="40" cy="27" r="2.2"/><circle cx="43" cy="32" r="2.2"/><circle cx="46" cy="37" r="2.2"/></svg>',
+    record: function () {
+      const r = leerRecord("domino-victorias");
+      return r ? r + (r === 1 ? " victoria" : " victorias") : null;
+    },
+  },
+  {
+    nombre: "Palabra del día",
+    descripcion: "Adivina la palabra de 5 letras en 6 intentos. Una nueva cada día, la misma para todos.",
+    categoria: "pensar",
+    color: "var(--verde)",
+    enlace: "juegos/palabra/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="6" y="22" width="15" height="15" rx="3"/><rect x="24.5" y="22" width="15" height="15" rx="3" opacity=".55"/>' +
+      '<rect x="43" y="22" width="15" height="15" rx="3"/><path d="M10 47h44" opacity=".4"/><path d="M11 33l3-7 3 7M48 26h5l-5 7h5"/></svg>',
+    record: function () {
+      const r = leerRecord("palabra-record");
+      return r ? "Mejor racha: " + r + (r === 1 ? " día" : " días") : null;
+    },
+  },
+  {
+    nombre: "Encaja",
+    descripcion: "Bloques que caen: gíralos, completa filas y aguanta cuando todo va más rápido.",
+    categoria: "arcade",
+    color: "var(--cian)",
+    enlace: "juegos/encaja/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="24" y="6" width="10" height="10" rx="2"/><rect x="24" y="16" width="10" height="10" rx="2"/><rect x="34" y="16" width="10" height="10" rx="2"/>' +
+      '<path d="M8 58V38h10v-8h10v8h10v-8h10v8h8v20z" opacity=".55"/></svg>',
+    record: function () {
+      const r = leerRecord("encaja-record");
+      return r ? r + " puntos" : null;
+    },
+  },
 ];

@@ -1,0 +1,316 @@
+/* Estilos solo del Dominó */
+
+.contenedor-domino {
+  max-width: 760px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.marcador {
+  max-width: 420px;
+}
+
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0 0;
+}
+
+.herramientas .nivel select {
+  padding: 6px 8px;
+  font-size: 0.9rem;
+}
+
+.herramientas .boton {
+  padding: 8px 14px;
+  font-size: 0.75rem;
+}
+
+.mensaje {
+  min-height: 2.6em;
+  font-size: clamp(0.92rem, 3.9vw, 1.1rem);
+  margin: 12px 0 6px;
+}
+
+/* ---------- Mesa ---------- */
+
+.mesa {
+  position: relative;
+  border-radius: 22px;
+  padding: 12px 8px 14px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(45, 252, 155, 0.07), transparent 70%),
+    rgba(10, 10, 30, 0.6);
+  border: 1px solid var(--borde);
+  box-shadow: 0 0 30px -10px var(--ambiente), inset 0 0 40px rgba(0, 0, 0, 0.5);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.jugadores {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.jugador {
+  flex: 1;
+  max-width: 190px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 8px;
+  padding: 7px 10px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  position: relative;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.jugador.pareja {
+  border-color: rgba(45, 252, 155, 0.45);
+}
+
+.jugador.turno {
+  border-color: var(--ambiente);
+  box-shadow: 0 0 16px -2px var(--ambiente);
+  transform: translateY(2px) scale(1.03);
+}
+
+.jugador .avatar {
+  grid-row: span 2;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.jugador .nombre {
+  font-family: var(--fuente-juego);
+  font-weight: 800;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jugador .nombre small {
+  color: var(--verde);
+  font-size: 0.7rem;
+}
+
+.jugador .cuantas {
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 1.05rem;
+}
+
+.jugador .cuantas i {
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.bocadillo {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 6px);
+  z-index: 5;
+  white-space: nowrap;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 0.9rem;
+  background: #2a2850;
+  color: var(--texto);
+  animation: bocadillo 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes bocadillo {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+  14% { opacity: 1; transform: translate(-50%, 6px) scale(1.1); }
+  24% { transform: translate(-50%, 6px) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Cadena de fichas en la mesa ---------- */
+
+.cadena {
+  position: relative;
+  margin: 12px auto 6px;
+  min-height: 150px;
+  transition: height 0.3s;
+}
+
+.cadena .ficha {
+  position: absolute;
+  transition: left 0.3s, top 0.3s;
+}
+
+.cadena .ficha.punta {
+  box-shadow: 0 0 14px 1px var(--ambiente);
+  border-color: var(--ambiente);
+}
+
+.cadena .ficha.nueva {
+  animation: caer 0.35s ease-out;
+}
+
+@keyframes caer {
+  from { transform: scale(1.6); opacity: 0; }
+}
+
+.cadena .vacia {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--texto-suave);
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+/* ---------- Fichas ---------- */
+
+.ficha {
+  --u: 26px;
+  display: flex;
+  width: calc(var(--u) * 2);
+  height: var(--u);
+  border-radius: calc(var(--u) * 0.18);
+  background: linear-gradient(160deg, #23214a, #12112a);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 8px -2px rgba(255, 255, 255, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.06);
+}
+
+.ficha.vertical {
+  flex-direction: column;
+  width: var(--u);
+  height: calc(var(--u) * 2);
+}
+
+.ficha .mitad {
+  position: relative;
+  flex: 1;
+}
+
+.ficha .mitad + .mitad {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ficha.vertical .mitad + .mitad {
+  border-left: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ficha .punto {
+  position: absolute;
+  width: 18%;
+  height: 18%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--col);
+  box-shadow: 0 0 calc(var(--u) * 0.15) var(--col);
+}
+
+/* Cada número tiene su color neón */
+.mitad.n1 { --col: #33f0ff; }
+.mitad.n2 { --col: #2dfc9b; }
+.mitad.n3 { --col: #ff3d8b; }
+.mitad.n4 { --col: #ffd23f; }
+.mitad.n5 { --col: #a35cff; }
+.mitad.n6 { --col: #ff8a3d; }
+
+/* ---------- Tu mano ---------- */
+
+.zona-tuya {
+  margin-top: 6px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-bottom: 8px;
+}
+
+.acciones .boton {
+  padding: 9px 14px;
+  font-size: 0.72rem;
+}
+
+.acciones .boton.lado {
+  color: var(--verde);
+  animation: latido 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes latido {
+  to { box-shadow: 0 0 22px rgba(45, 252, 155, 0.6); }
+}
+
+.mano {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 8px;
+  min-height: 70px;
+}
+
+.mano .ficha {
+  --u: clamp(24px, 7.2vw, 32px);
+  flex-direction: column;
+  width: var(--u);
+  height: calc(var(--u) * 2);
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.2s, box-shadow 0.2s;
+}
+
+.mano .ficha .mitad + .mitad {
+  border-left: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.mano.tu-turno .ficha.jugable {
+  transform: translateY(-8px);
+  border-color: var(--verde);
+  box-shadow: 0 0 14px -1px var(--verde);
+}
+
+.mano.tu-turno .ficha:not(.jugable) {
+  filter: brightness(0.45) saturate(0.6);
+  cursor: default;
+}
+
+.mano .ficha.elegida {
+  transform: translateY(-14px) scale(1.08) !important;
+  border-color: #fff !important;
+  box-shadow: 0 0 18px #fff !important;
+}
+
+.mesa .cartel {
+  z-index: 30;
+  border-radius: 22px;
+}
+
+.ayuda-controles b {
+  color: var(--texto);
+}
+
+@media (max-width: 420px) {
+  .jugador { padding: 6px 7px; gap: 0 6px; }
+  .jugador .avatar { font-size: 1.3rem; }
+  .jugador .nombre { font-size: 0.72rem; }
+  .jugador .cuantas { font-size: 0.95rem; }
+}

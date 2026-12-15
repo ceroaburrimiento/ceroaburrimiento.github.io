@@ -1,0 +1,45 @@
+/* Estilos solo de Encaja */
+
+.contenedor-encaja {
+  max-width: 520px;
+  --ancho-lienzo: 380px;
+  --color-juego: var(--cian);
+}
+
+.marcador {
+  max-width: 420px;
+}
+
+.zona-lienzo {
+  margin-top: 12px;
+  width: min(92vw, var(--ancho-lienzo), 52vh);
+}
+
+.botones-encaja {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px auto 0;
+  max-width: 420px;
+}
+
+.botones-encaja .boton-tactil {
+  height: 54px;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.botones-encaja .boton-tactil[data-accion="guardar"] {
+  color: var(--morado);
+}
+
+.botones-encaja .boton-tactil[data-accion="soltar"] {
+  color: var(--rosa);
+}
+
+/* En ordenador con teclado no hacen falta tan grandes */
+@media (hover: hover) and (pointer: fine) {
+  .botones-encaja .boton-tactil {
+    height: 44px;
+  }
+}

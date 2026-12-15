@@ -1,0 +1,234 @@
+/* Estilos solo de Palabra del día */
+
+.contenedor-palabra {
+  max-width: 520px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.marcador {
+  max-width: 420px;
+}
+
+.pestanas {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.pestana {
+  font: 800 0.9rem var(--fuente);
+  color: var(--texto-suave);
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+
+.pestana.activa {
+  color: var(--texto);
+  border-color: var(--verde);
+  box-shadow: 0 0 12px -2px var(--verde);
+}
+
+.mensaje {
+  min-height: 1.6em;
+  margin: 10px 0 8px;
+  font-size: clamp(0.92rem, 3.9vw, 1.05rem);
+}
+
+/* ---------- Rejilla ---------- */
+
+.rejilla {
+  --casilla: min(15vw, 58px, 6.4vh);
+  display: grid;
+  grid-template-rows: repeat(6, var(--casilla));
+  gap: 6px;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: repeat(5, var(--casilla));
+  gap: 6px;
+}
+
+.fila.temblar {
+  animation: temblar 0.4s;
+}
+
+@keyframes temblar {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+.casilla {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  font: 900 calc(var(--casilla) * 0.5) var(--fuente-juego);
+  color: var(--texto);
+  text-transform: uppercase;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.casilla.llena {
+  border-color: rgba(255, 255, 255, 0.45);
+  animation: pop 0.12s ease-out;
+}
+
+@keyframes pop {
+  50% { transform: scale(1.12); }
+}
+
+.casilla.girar {
+  animation: girar 0.5s ease-in-out both;
+}
+
+@keyframes girar {
+  0% { transform: rotateX(0); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0); }
+}
+
+.casilla.verde,
+.tecla.verde {
+  background: rgba(45, 252, 155, 0.22);
+  border-color: var(--verde);
+  color: #eafff4;
+  box-shadow: 0 0 14px -3px var(--verde), inset 0 0 12px rgba(45, 252, 155, 0.25);
+}
+
+.casilla.amarilla,
+.tecla.amarilla {
+  background: rgba(255, 210, 63, 0.2);
+  border-color: #ffd23f;
+  color: #fff8de;
+  box-shadow: 0 0 14px -3px #ffd23f, inset 0 0 12px rgba(255, 210, 63, 0.22);
+}
+
+.casilla.gris {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #8a8fb5;
+}
+
+.casilla.saltar {
+  animation: saltito 0.45s ease-out both;
+}
+
+@keyframes saltito {
+  40% { transform: translateY(-14px); }
+}
+
+/* ---------- Teclado ---------- */
+
+.teclado {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 auto;
+  max-width: 500px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.teclado .fila-teclas {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tecla {
+  flex: 1;
+  max-width: 44px;
+  height: 52px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--texto);
+  font: 800 1.05rem var(--fuente-juego);
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.tecla:active {
+  transform: scale(0.94);
+}
+
+.tecla.ancha {
+  flex: 1.6;
+  max-width: 70px;
+  font-size: 0.78rem;
+}
+
+.tecla.gris {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: transparent;
+  color: #5d6188;
+}
+
+/* ---------- Final ---------- */
+
+.final {
+  margin: 16px auto 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  animation: pop 0.3s;
+}
+
+.final p {
+  margin: 0 0 10px;
+  font-weight: 800;
+  white-space: pre-line;
+}
+
+.final-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.final .boton {
+  font-size: 0.75rem;
+  padding: 10px 14px;
+}
+
+.final .proxima {
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.muestra {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 5px;
+  border: 1.5px solid;
+  font: 900 0.85em var(--fuente-juego);
+}
+
+.muestra.verde { border-color: var(--verde); background: rgba(45, 252, 155, 0.22); }
+.muestra.amarilla { border-color: #ffd23f; background: rgba(255, 210, 63, 0.2); }
+.muestra.gris { border-color: rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.06); color: #8a8fb5; }
+
+@media (max-width: 420px) {
+  .tecla { height: 48px; font-size: 0.95rem; }
+  .teclado .fila-teclas { gap: 4px; }
+}

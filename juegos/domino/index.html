@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dominó · Cero Aburrimiento</title>
+  <meta name="description" content="Dominó online gratis: a 2 jugadores con pozo o a 4 por parejas contra la máquina. Fichas del doble 6, cierres y tres niveles. En móvil y ordenador, sin descargar.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor contenedor-domino">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Dominó</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Victorias<strong id="victorias">0</strong></div>
+      <div class="dato">Racha<strong id="racha">0</strong></div>
+      <div class="dato">Mejor racha<strong id="record">0</strong></div>
+    </div>
+
+    <div class="herramientas">
+      <label class="nivel">
+        Modo:
+        <select id="modo">
+          <option value="2">2 jugadores · con pozo</option>
+          <option value="4" selected>4 por parejas</option>
+        </select>
+      </label>
+      <label class="nivel">
+        Nivel:
+        <select id="nivel">
+          <option value="facil">Fácil</option>
+          <option value="normal" selected>Normal</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton secundario">Nueva partida</button>
+    </div>
+
+    <p id="mensaje" class="mensaje">Pon una ficha que tenga el mismo número que una punta</p>
+
+    <div id="mesa" class="mesa">
+      <div id="jugadores" class="jugadores"></div>
+
+      <div id="cadena" class="cadena" aria-label="Fichas en la mesa"></div>
+
+      <div class="zona-tuya">
+        <div class="acciones">
+          <button id="lado-izq" class="boton lado oculto"></button>
+          <button id="robar" class="boton oculto">Robar del pozo</button>
+          <button id="pasar" class="boton secundario oculto">Paso ▸</button>
+          <button id="lado-der" class="boton lado oculto"></button>
+        </div>
+        <div id="mano" class="mano" aria-label="Tus fichas"></div>
+      </div>
+
+      <div id="cartel" class="cartel oculto">
+        <p id="cartel-texto"></p>
+        <small>Toca para jugar otra vez</small>
+      </div>
+    </div>
+
+    <p class="ayuda-controles">Toca una ficha que brille para ponerla. Tiene que tener el mismo número que una de las <b>puntas</b>.<br>
+      Gana quien se queda sin fichas. Si nadie puede poner (<b>cierre</b>), gana quien suma menos puntos.<br>
+      A 4: juegas en pareja con 🦊 Nova, sentada enfrente.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="juego.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

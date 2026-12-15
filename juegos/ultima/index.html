@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Última! · Cero Aburrimiento</title>
+  <meta name="description" content="¡Última!: juego de cartas de colores online. Empareja color o número, usa +2, Salto, Giro y Comodines, y quédate sin cartas antes que la máquina. ¡No olvides gritar ¡Última! Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor contenedor-ultima">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>¡Última!</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Victorias<strong id="victorias">0</strong></div>
+      <div class="dato">Racha<strong id="racha">0</strong></div>
+      <div class="dato">Mejor racha<strong id="record">0</strong></div>
+    </div>
+
+    <div class="herramientas">
+      <label class="nivel">
+        Rivales:
+        <select id="rivales">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+        </select>
+      </label>
+      <label class="nivel">
+        Nivel:
+        <select id="nivel">
+          <option value="facil">Fácil</option>
+          <option value="normal" selected>Normal</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton secundario">Nueva partida</button>
+    </div>
+
+    <p id="mensaje" class="mensaje">Empareja el color o el número. ¡Quédate sin cartas!</p>
+
+    <div id="mesa" class="mesa">
+      <div id="rivales-zona" class="rivales-zona"></div>
+
+      <div class="centro">
+        <div id="sentido" class="sentido" aria-label="Sentido del juego">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8a42 42 0 1 1-36 20"/><path d="M6 18l8 10 12-4"/></svg>
+        </div>
+        <button id="mazo" class="pila mazo" aria-label="Robar una carta">
+          <span class="carta-ult dorso"></span>
+          <span id="mazo-num" class="mazo-num">0</span>
+        </button>
+        <div id="descarte" class="pila descarte" aria-label="Carta de arriba"></div>
+        <div id="color-actual" class="color-actual" aria-hidden="true"></div>
+      </div>
+
+      <div class="zona-tuya">
+        <div class="acciones">
+          <button id="pasar" class="boton secundario oculto">Pasar ▸</button>
+          <button id="boton-ultima" class="boton-ultima" disabled>¡Última!</button>
+        </div>
+        <div id="mano" class="mano" aria-label="Tus cartas"></div>
+      </div>
+
+      <div id="elegir-color" class="elegir-color oculto" role="dialog" aria-label="Elige color">
+        <p>Elige color</p>
+        <div class="colores">
+          <button data-color="cian" aria-label="Cian"></button>
+          <button data-color="rosa" aria-label="Rosa"></button>
+          <button data-color="verde" aria-label="Verde"></button>
+          <button data-color="amarillo" aria-label="Amarillo"></button>
+        </div>
+      </div>
+
+      <div id="cartel" class="cartel oculto">
+        <p id="cartel-texto"></p>
+        <small id="cartel-ayuda">Toca para jugar otra vez</small>
+      </div>
+    </div>
+
+    <p class="ayuda-controles">Juega una carta del mismo <b>color</b> o el mismo <b>número</b>. Si no puedes, toca el mazo para robar.<br>
+      Cuando te quede <b>una carta</b>, pulsa <b>¡Última!</b> o robarás 2.<br>
+      ⊘ Salto: el siguiente no juega · ⇄ Giro: cambia el sentido · +2: el siguiente roba 2 · ✦ Comodín: eliges color · ✦+4: eliges color y el siguiente roba 4</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="juego.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

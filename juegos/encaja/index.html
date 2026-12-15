@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Encaja · Bloques que caen · Cero Aburrimiento</title>
+  <meta name="description" content="Encaja: juego de bloques que caen. Gira y coloca las piezas, completa líneas para borrarlas y aguanta cuando todo va más rápido. Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor contenedor-encaja">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Encaja</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Puntos<strong id="puntos">0</strong></div>
+      <div class="dato">Líneas<strong id="lineas">0</strong></div>
+      <div class="dato">Récord<strong id="record">0</strong></div>
+    </div>
+
+    <div class="zona-lienzo">
+      <canvas id="lienzo" class="lienzo-juego" aria-label="Zona de juego de Encaja"></canvas>
+      <div id="cartel" class="cartel">
+        <p id="cartel-texto">Toca para empezar</p>
+        <small id="cartel-ayuda">Móvil: desliza para mover, toca para girar, desliza abajo para soltar<br>Ordenador: flechas, ↑ gira, espacio suelta, C guarda</small>
+      </div>
+    </div>
+
+    <div class="botones-encaja">
+      <button class="boton-tactil" data-accion="guardar" aria-label="Guardar pieza">Guardar</button>
+      <button class="boton-tactil" data-accion="izquierda" aria-label="Mover a la izquierda">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="boton-tactil" data-accion="girar" aria-label="Girar">
+        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg>
+      </button>
+      <button class="boton-tactil" data-accion="derecha" aria-label="Mover a la derecha">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button class="boton-tactil" data-accion="soltar" aria-label="Soltar pieza">
+        <svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+      </button>
+    </div>
+
+    <p class="ayuda-controles">Completa una fila entera para borrarla. Varias a la vez dan muchos más puntos.<br>
+      Cada 10 líneas sube el nivel y las piezas caen más rápido. «Guardar» aparta una pieza para luego.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="juego.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
