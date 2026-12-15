@@ -7,7 +7,7 @@
      gana quien suma menos puntos (a 4, la pareja que suma menos).
    ========================================================= */
 
-const PAUSA_RIVAL = 850;
+const PAUSA_RIVAL = 500; // antes de que el rival empiece a pensar
 const CLAVE_VICTORIAS = "domino-victorias";
 const CLAVE_RACHA = "domino-racha";
 const CLAVE_RECORD = "domino-record-racha";
@@ -178,6 +178,8 @@ function empezarTurno() {
   pintar();
   if (turno !== 0) {
     esperar(PAUSA_RIVAL, jugarRival);
+    if (!mensajeEl.dataset.fijo) decir("Turno de " + nombreDe(turno));
+    delete mensajeEl.dataset.fijo;
     return;
   }
   if (manos[0].some(puedePoner)) {
@@ -236,7 +238,9 @@ function ponerFicha(j, f, lado) {
     return;
   }
   turno = (turno + 1) % jugadores;
-  empezarTurno();
+  estado = "espera"; // para ver la jugada antes del siguiente turno
+  esperar(j === 0 ? 300 : 1300, empezarTurno);
+  pintar();
 }
 
 function robarTu() {
@@ -264,7 +268,9 @@ function pasar(j) {
     return;
   }
   turno = (turno + 1) % jugadores;
-  empezarTurno();
+  estado = "espera"; // para ver la jugada antes del siguiente turno
+  esperar(1300, empezarTurno);
+  pintar();
 }
 
 function bocadillo(j, t) {
@@ -284,25 +290,39 @@ function bocadillo(j, t) {
 function jugarRival() {
   if (estado !== "jugando" || turno === 0) return;
   const j = turno;
-  let robadas = 0;
-  while (!manos[j].some(puedePoner) && pozo.length) {
+  // 1) Piensa: como una persona, tarda más cuantas más opciones tiene
+  if (chips[j]) chips[j].classList.add("pensando");
+  decir(nombreDe(j) + " está pensando…");
+  const opciones = manos[j].filter(puedePoner).length;
+  const piensa = opciones === 0 ? 900 + Math.random() * 600
+    : opciones === 1 ? 1000 + Math.random() * 700
+    : 1500 + Math.random() * 1500 + opciones * 150;
+  esperar(piensa, function () { robarRival(j, 0); });
+}
+
+// 2) Si no puede poner, roba del pozo de una en una
+function robarRival(j, robadas) {
+  if (!manos[j].some(puedePoner) && pozo.length) {
     manos[j].push(pozo.pop());
     robadas++;
-  }
-  if (robadas) {
     Efectos.sonido("carta");
-    bocadillo(j, "Roba " + robadas);
+    decir(nombreDe(j) + " roba del pozo (" + robadas + ")");
+    pintar();
+    if (chips[j]) chips[j].classList.add("pensando");
+    esperar(750, function () { robarRival(j, robadas); });
+    return;
   }
+  if (chips[j]) chips[j].classList.remove("pensando");
   const jugadas = [];
   manos[j].forEach(function (f) {
     if (!puedePoner(f)) return;
     ladosPosibles(f).forEach(function (lado) { jugadas.push({ f: f, lado: lado }); });
   });
   if (!jugadas.length) {
-    pintar();
-    esperar(robadas ? 500 : 0, function () { pasar(j); });
+    pasar(j);
     return;
   }
+  // 3) Pone la ficha
   const elegidaIA = elegirJugada(j, jugadas);
   esperar(robadas ? 500 : 0, function () { ponerFicha(j, elegidaIA.f, elegidaIA.lado); });
 }

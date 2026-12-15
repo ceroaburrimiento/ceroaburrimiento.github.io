@@ -364,14 +364,14 @@ document.addEventListener("keydown", function (e) {
 async function tirarDado(jugador) {
   dadoEl.style.setProperty("--color-dado", COLORES[jugador.color].hex);
   if (!jugador.maquina) await esperarDado();
-  else await esperar(550);
+  else await esperar(1000);
   dadoEl.disabled = true;
   dadoEl.classList.remove("listo");
   dadoEl.classList.add("rodando");
   Efectos.sonido("dado");
-  for (let k = 0; k < 6; k++) {
+  for (let k = 0; k < 9; k++) {
     pintarDado(1 + Math.floor(Math.random() * 6));
-    await esperar(70);
+    await esperar(80);
   }
   dadoEl.classList.remove("rodando");
   const n = 1 + Math.floor(Math.random() * 6);
@@ -409,7 +409,7 @@ async function moverFicha(m) {
     fichas[m.color][m.i] = 0;
     colocarFichas();
     Efectos.sonido("pieza");
-    await esperar(200);
+    await esperar(500);
   } else {
     // Casilla a casilla
     for (let a = m.desde + 1; a <= m.hasta; a++) {
@@ -417,10 +417,11 @@ async function moverFicha(m) {
       const p = coordenadas(m.color, m.i);
       g.style.transform = "translate(" + p[0] + "px," + p[1] + "px)";
       Efectos.sonido("tic");
-      await esperar(m.hasta - m.desde > 12 ? 55 : 110);
+      await esperar(m.hasta - m.desde > 12 ? 140 : 230);
     }
     if (m.come) fichas[m.come.color][m.come.i] = -1;
     colocarFichas();
+    await esperar(250);
   }
   if (m.come) {
     const r = svg.getBoundingClientRect();
@@ -481,7 +482,7 @@ async function jugarTurno() {
       } else {
         mensaje("¡Tres seises! Se acaba el turno de " + COLORES[j.color].nombre);
       }
-      await esperar(1300);
+      await esperar(2000);
       return;
     }
 
@@ -490,7 +491,7 @@ async function jugarTurno() {
     const lista = jugadasPosibles(j.color, valor, true);
     if (!lista.length) {
       mensaje(nombre(j) + " no puede mover con un " + valor);
-      await esperar(j.maquina ? 900 : 1200);
+      await esperar(1700);
     } else {
       const m = await elegir(j, lista, valor);
       await moverFicha(m);
@@ -498,21 +499,24 @@ async function jugarTurno() {
       await premios(j, m);
       if (comprobarGanador(j)) return;
     }
-    if (dado !== 6) return;
+    if (dado !== 6) {
+      if (j.maquina) await esperar(600);
+      return;
+    }
     mensaje("¡Un 6! " + nombre(j) + " vuelve a tirar");
-    await esperar(700);
+    await esperar(1300);
   }
 }
 
 async function elegir(j, lista, valor) {
   if (j.maquina) {
-    await esperar(350);
+    await esperar(900);
     return eligeMaquina(lista);
   }
   if (lista.length === 1) {
     mensaje("Solo puedes mover esa ficha");
     fichasEl[lista[0].color][lista[0].i].classList.add("movible");
-    await esperar(550);
+    await esperar(800);
     fichasEl[lista[0].color][lista[0].i].classList.remove("movible");
     return lista[0];
   }
@@ -529,11 +533,11 @@ async function premios(j, m) {
     const n = cola.shift();
     if (comprobarGanador(j)) return;
     mensaje((n === 20 ? "🍴 ¡" + COLORES[j.color].nombre + " come! " : "🏠 ¡Ficha en casa! ") + "Cuenta " + n);
-    await esperar(800);
+    await esperar(1400);
     const lista = jugadasPosibles(j.color, n, false);
     if (!lista.length) {
       mensaje("No hay ninguna ficha que pueda contar " + n + ". Se pierde el premio");
-      await esperar(1100);
+      await esperar(1800);
       continue;
     }
     const otra = await elegir(j, lista, n);

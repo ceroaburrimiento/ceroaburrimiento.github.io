@@ -20,7 +20,7 @@ const BARCOS = [
   { nombre: "Destructor", largo: 2 },
 ];
 const CLAVE_RECORD = "flota-record";
-const PAUSA_MAQUINA = 650; // ms entre disparos de la máquina
+const PAUSA_MAQUINA = 1100; // ms entre disparos de la máquina
 
 // Elementos de la página
 const tablerosEl = document.getElementById("tableros");

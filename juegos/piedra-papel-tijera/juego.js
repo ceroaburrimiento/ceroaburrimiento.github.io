@@ -207,7 +207,7 @@ function mostrar(tuya) {
 
   pintarMarcador();
   actualizarAmbiente();
-  setTimeout(prepararRondaSinBorrar, 1100);
+  setTimeout(prepararRondaSinBorrar, 1700);
 }
 
 // Deja ver el resultado y desbloquea los botones para la siguiente

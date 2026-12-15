@@ -15,7 +15,7 @@ const RIVALES = [
   { nombre: "Nova", avatar: "🦊" },
 ];
 const CARTAS_INICIO = 7;
-const PAUSA_RIVAL = 950;      // lo que "piensa" la máquina (ms)
+const PAUSA_RIVAL = 1600;     // lo que "piensa" la máquina (ms)
 const TIEMPO_ULTIMA = 2200;   // tiempo para pulsar ¡Última! (ms)
 const OLVIDO = { facil: 0.35, normal: 0.12, dificil: 0 }; // la máquina también se despista
 const CLAVE_VICTORIAS = "ultima-victorias";
@@ -415,7 +415,7 @@ function robar(j, n) {
     a = rectCarta(r.left + r.width / 2, r.top + r.height / 2, 26);
   }
   robadas.forEach(function (c, k) {
-    esperar(k * 110, function () {
+    esperar(k * 220, function () {
       volar(crearCartaEl(c, j !== 0), de, a, 300, k === robadas.length - 1 ? function () { pintar(); } : null);
       if (k) Efectos.sonido("carta");
     });
@@ -438,7 +438,7 @@ function tocarMazo() {
   if (!c) {
     decir("No quedan cartas para robar. Pasas");
     estado = "animando";
-    esperar(700, function () { turno = siguiente(0); empezarTurno(); });
+    esperar(1200, function () { turno = siguiente(0); empezarTurno(); });
     return;
   }
   ultimaRobada = c;
@@ -450,7 +450,7 @@ function tocarMazo() {
     decir("Has robado " + nombreCarta(c) + ". Pasas");
     estado = "animando";
     pintar();
-    esperar(800, function () { turno = siguiente(0); empezarTurno(); });
+    esperar(1300, function () { turno = siguiente(0); empezarTurno(); });
   }
 }
 
@@ -525,14 +525,14 @@ function jugarRival() {
     Efectos.sonido("carta");
     estado = "animando";
     if (c && puedeJugar(c) && (nivelSel.value !== "facil" || Math.random() < 0.7)) {
-      esperar(650, function () {
+      esperar(1000, function () {
         estado = "jugando";
         jugar(j, manos[j].indexOf(c), c.color ? null : colorFavorito(j));
       });
     } else {
       bocadillo(j, "Roba y pasa", true);
       decir(nombreDe(j) + " roba y pasa");
-      esperar(650, function () {
+      esperar(1000, function () {
         turno = siguiente(j);
         empezarTurno();
       });

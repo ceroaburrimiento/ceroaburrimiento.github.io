@@ -137,7 +137,7 @@ function jugadaHumana(i) {
   const id = partidaId;
   setTimeout(function () {
     if (id === partidaId) jugadaMaquina(); // por si empezaste otra partida
-  }, 450);
+  }, 800);
 }
 
 function jugadaMaquina() {
@@ -447,7 +447,7 @@ function nuevaPartida() {
       poner(alAzar([0, 2, 6, 8]), MAQUINA);
       turnoMaquina = false;
       mensajeEl.textContent = "Te toca: pon tu " + TU;
-    }, 600);
+    }, 1000);
   } else {
     mensajeEl.textContent = "Te toca: pon tu " + TU;
   }

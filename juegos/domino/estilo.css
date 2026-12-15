@@ -314,3 +314,22 @@
   .jugador .nombre { font-size: 0.72rem; }
   .jugador .cuantas { font-size: 0.95rem; }
 }
+
+/* El rival que está pensando: puntos suspensivos que laten */
+.jugador.pensando .nombre::after {
+  content: " …";
+  animation: pensar 0.9s ease-in-out infinite;
+}
+
+@keyframes pensar {
+  50% { opacity: 0.2; }
+}
+
+/* La última ficha puesta se queda marcada un rato */
+.cadena .ficha.nueva {
+  animation: caer 0.45s ease-out, marcar 2.2s ease-out;
+}
+
+@keyframes marcar {
+  0%, 60% { box-shadow: 0 0 0 3px var(--ambar), 0 0 18px var(--ambar); }
+}

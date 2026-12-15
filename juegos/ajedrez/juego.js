@@ -287,7 +287,7 @@ function pedirJugadaMaquina() {
     esperaMaquina = null;
     tableroEl.classList.remove("pensando");
     if (m && !terminado) hacerJugada(m);
-  }, 450);
+  }, 900);
 }
 
 function deshacer() {
