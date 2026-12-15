@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahorcado · Cero Aburrimiento</title>
+  <meta name="description" content="El ahorcado de siempre, en neón: adivina palabras en español de animales, comida, países, deportes y objetos. Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Ahorcado</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Fallos<strong id="fallos">0/6</strong></div>
+      <div class="dato">Racha<strong id="racha">0</strong></div>
+      <div class="dato">Récord<strong id="record">0</strong></div>
+    </div>
+
+    <div class="escena">
+      <!-- El dibujo del ahorcado: cada parte aparece con un fallo -->
+      <svg id="dibujo" class="dibujo" viewBox="0 0 200 220" aria-hidden="true">
+        <g class="horca">
+          <path d="M20 205h120" pathLength="1"/>
+          <path d="M50 205V18" pathLength="1"/>
+          <path d="M50 18h90" pathLength="1"/>
+          <path d="M50 52l34-34" pathLength="1"/>
+          <path d="M140 18v26" pathLength="1"/>
+        </g>
+        <circle class="parte" cx="140" cy="62" r="18" pathLength="1"/>
+        <path class="parte" d="M140 80v58" pathLength="1"/>
+        <path class="parte" d="M140 94l-26 24" pathLength="1"/>
+        <path class="parte" d="M140 94l26 24" pathLength="1"/>
+        <path class="parte" d="M140 138l-22 36" pathLength="1"/>
+        <path class="parte" d="M140 138l22 36" pathLength="1"/>
+      </svg>
+      <div class="pista">
+        <span class="etiqueta">Categoría</span>
+        <strong id="categoria">—</strong>
+      </div>
+    </div>
+
+    <p id="palabra" class="palabra" aria-live="polite"></p>
+    <p id="mensaje" class="mensaje">¡Adivina la palabra!</p>
+
+    <div id="teclado" class="teclado" aria-label="Teclado"></div>
+
+    <div class="controles">
+      <label class="nivel">
+        Categoría:
+        <select id="eleccion">
+          <option value="todas">Todas</option>
+          <option value="animales">Animales</option>
+          <option value="comida">Comida</option>
+          <option value="paises">Países</option>
+          <option value="deportes">Deportes</option>
+          <option value="objetos">Objetos</option>
+        </select>
+      </label>
+      <button id="siguiente" class="boton">Otra palabra</button>
+    </div>
+    <p class="ayuda-controles">Puedes usar el teclado del ordenador. Las tildes no importan: con la A vale la Á.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="palabras.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscaminas · Cero Aburrimiento</title>
+  <meta name="description" content="Buscaminas de neón: destapa el campo sin pisar ninguna mina. Tres tamaños, primer toque siempre seguro. Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Buscaminas</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Minas<strong id="minas">10</strong></div>
+      <div class="dato">Tiempo<strong id="tiempo">0</strong></div>
+      <div class="dato">Récord<strong id="record">—</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">El primer toque siempre es seguro</p>
+
+    <div id="tablero" class="tablero" role="grid" aria-label="Campo de minas"></div>
+
+    <div class="controles">
+      <button id="modo-bandera" class="boton secundario modo-bandera" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-3 4 3 4H6"/></svg>
+        <span>Bandera: no</span>
+      </button>
+      <label class="nivel">
+        Nivel:
+        <select id="nivel">
+          <option value="facil">Fácil · 9×9</option>
+          <option value="medio">Medio · 10×14</option>
+          <option value="dificil">Difícil · 12×18</option>
+        </select>
+      </label>
+      <button id="nuevo" class="boton">Nueva partida</button>
+    </div>
+    <p class="ayuda-controles">Ordenador: clic para destapar, clic derecho para poner bandera.<br>Móvil: toca para destapar, mantén pulsado (o usa el botón Bandera) para marcar.<br>Toca un número con todas sus banderas puestas para destapar lo de alrededor.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

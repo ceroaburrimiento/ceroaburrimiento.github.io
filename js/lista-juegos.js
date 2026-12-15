@@ -191,4 +191,79 @@ const JUEGOS = [
       return r ? r + (r === 1 ? " victoria" : " victorias") + " seguidas" : null;
     },
   },
+  {
+    nombre: "Buscaminas",
+    descripcion: "Destapa todo el campo sin pisar ninguna mina.",
+    categoria: "pensar",
+    color: "var(--rojo)",
+    enlace: "juegos/buscaminas/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><circle cx="30" cy="36" r="14"/><path d="M30 14v8M30 50v8M8 36h8M44 36h8M15 21l5 5M40 46l5 5M45 21l-5 5M20 46l-5 5"/>' +
+      '<path d="M44 8v20" opacity=".6"/><path d="M44 8l12 5-12 5" opacity=".6"/></svg>',
+    record: function () {
+      const r = leerRecord("buscaminas-record-facil");
+      return r ? r + " s en Fácil" : null;
+    },
+  },
+  {
+    nombre: "Ahorcado",
+    descripcion: "Adivina la palabra letra a letra antes de que sea tarde.",
+    categoria: "pensar",
+    color: "var(--morado)",
+    enlace: "juegos/ahorcado/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><path d="M10 58h26M18 58V8h26v8"/><circle cx="44" cy="22" r="6"/><path d="M44 28v14M44 32l-7 6M44 32l7 6M44 42l-6 9M44 42l6 9" opacity=".7"/></svg>',
+    record: function () {
+      const r = leerRecord("ahorcado-record");
+      return r ? r + (r === 1 ? " palabra" : " palabras") + " seguidas" : null;
+    },
+  },
+  {
+    nombre: "Sudoku",
+    descripcion: "Del 1 al 9 sin repetir. Con notas, pistas y tres niveles.",
+    categoria: "pensar",
+    color: "var(--azul)",
+    enlace: "juegos/sudoku/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="4"/><path d="M24 8v48M40 8v48M8 24h48M8 40h48" opacity=".5"/>' +
+      '<path d="M14 13l3-2v10M45 29h6l-6 8h4a3 3 0 1 1-3 4M29 45a3 3 0 1 1 5 2l-5 6h6" stroke-width="2.5"/></svg>',
+    record: function () {
+      const r = leerRecord("sudoku-record-facil");
+      return r ? Math.floor(r / 60) + ":" + String(r % 60).padStart(2, "0") + " en Fácil" : null;
+    },
+  },
+  {
+    nombre: "Puzle deslizante",
+    descripcion: "Ordena los números deslizando las fichas por el hueco.",
+    categoria: "pensar",
+    color: "var(--verde)",
+    enlace: "juegos/puzle-deslizante/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="8" y="8" width="22" height="22" rx="4"/><rect x="34" y="8" width="22" height="22" rx="4"/>' +
+      '<rect x="8" y="34" width="22" height="22" rx="4"/><rect x="34" y="34" width="22" height="22" rx="4" stroke-dasharray="4 4" opacity=".4"/>' +
+      '<path d="M41 45h9M46 41l4 4-4 4" opacity=".7"/></svg>',
+    record: function () {
+      const r = leerRecord("puzle-record-movs-3");
+      return r ? r + " movimientos (3×3)" : null;
+    },
+  },
+  {
+    nombre: "Hundir la flota",
+    descripcion: "Coloca tus barcos y hunde los de la máquina antes que ella.",
+    categoria: "mesa",
+    color: "var(--cian)",
+    enlace: "juegos/hundir-la-flota/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><path d="M8 38h48l-7 12H15z"/><path d="M20 38V28h18v10M28 28V18h6v10"/><path d="M6 56c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2" opacity=".5"/>' +
+      '<circle cx="50" cy="16" r="5" opacity=".7"/><path d="M50 8v3M50 21v3M42 16h3M55 16h3" opacity=".7"/></svg>',
+    record: function () {
+      const r = leerRecord("flota-record");
+      return r ? "ganaste en " + r + " disparos" : null;
+    },
+  },
 ];

@@ -1,0 +1,336 @@
+/* Estilos solo de Hundir la flota */
+
+.contenedor-flota {
+  max-width: 900px;
+}
+
+.barra-juego h1 {
+  font-size: clamp(0.9rem, 4.4vw, 1.5rem);
+}
+
+.marcador {
+  max-width: 420px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* ---------- Tableros ---------- */
+
+.tableros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  margin: 10px 0 14px;
+}
+
+.panel-tablero h2 {
+  margin: 0 0 6px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* Cada mar: letras arriba, números a la izquierda, como el juego de mesa */
+.mar {
+  --lado: min(82vw, 380px, 52vh);
+  --relleno: 4px;
+  --separa: 2px;
+  --margen: 20px;
+  display: grid;
+  grid-template-columns: var(--margen) var(--lado);
+  grid-template-rows: var(--margen) var(--lado);
+  grid-template-areas: ". letras" "numeros tablero";
+}
+
+.letras,
+.numeros {
+  display: grid;
+  gap: var(--separa);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: calc(var(--lado) / 10 * 0.34);
+  color: var(--texto-suave);
+}
+
+.letras {
+  grid-area: letras;
+  grid-template-columns: repeat(10, 1fr);
+  padding: 0 calc(var(--relleno) + 2px);
+  align-items: end;
+  padding-bottom: 3px;
+}
+
+.numeros {
+  grid-area: numeros;
+  grid-template-rows: repeat(10, 1fr);
+  padding: calc(var(--relleno) + 2px) 3px calc(var(--relleno) + 2px) 0;
+  justify-items: end;
+}
+
+.letras span,
+.numeros span {
+  display: grid;
+  place-items: center;
+}
+
+.panel-enemigo .letras,
+.panel-enemigo .numeros {
+  color: var(--rosa);
+  text-shadow: 0 0 6px var(--rosa);
+}
+
+.panel-mio .letras,
+.panel-mio .numeros {
+  color: var(--cian);
+  opacity: 0.8;
+}
+
+.tablero {
+  grid-area: tablero;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  gap: var(--separa);
+  width: var(--lado);
+  height: var(--lado);
+  padding: var(--relleno);
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 2px solid var(--cian);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(51, 240, 255, 0.08), transparent 60%),
+    #07142a;
+  box-shadow: 0 0 20px -6px var(--cian);
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.panel-enemigo .tablero {
+  border-color: var(--rosa);
+  box-shadow: 0 0 20px -6px var(--rosa);
+}
+
+/* Mientras colocas, no se ve el mar enemigo */
+.tableros.colocando .panel-enemigo {
+  display: none;
+}
+
+/* En la batalla en el móvil: el mar enemigo grande arriba y,
+   debajo, tu mar pequeño al lado de la lista de barcos enemigos,
+   para ver todo sin bajar */
+@media (max-width: 899px) {
+  .tableros.batalla {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "titulo titulo"
+      "enemigo enemigo"
+      "lista mio";
+    gap: 8px 10px;
+    justify-items: center;
+    align-items: start;
+  }
+  .tableros.batalla .panel-enemigo {
+    display: contents;
+  }
+  .tableros.batalla .panel-enemigo h2 {
+    grid-area: titulo;
+    margin: 0;
+  }
+  .tableros.batalla .panel-enemigo .mar {
+    grid-area: enemigo;
+    --lado: min(82vw, 400px, 36vh);
+  }
+  .tableros.batalla .lista-flota {
+    grid-area: lista;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-self: end;
+    margin: 4px 0 0;
+    gap: 4px;
+  }
+  .tableros.batalla .lista-flota li {
+    padding: 2px 8px;
+    font-size: 0.72rem;
+  }
+  .tableros.batalla .panel-mio {
+    grid-area: mio;
+    justify-self: start;
+  }
+  .tableros.batalla .panel-mio h2 {
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+  }
+  .tableros.batalla .panel-mio .mar {
+    --lado: min(42vw, 190px, 21vh);
+    --relleno: 2px;
+    --separa: 1px;
+    --margen: 12px;
+  }
+  .tableros.batalla .panel-mio .tablero {
+    border-radius: 8px;
+  }
+}
+
+.casilla {
+  position: relative;
+  border: none;
+  padding: 0;
+  border-radius: 3px;
+  background: rgba(51, 240, 255, 0.05);
+  cursor: default;
+  display: grid;
+  place-items: center;
+}
+
+.panel-enemigo .casilla:not(.agua):not(.tocado) {
+  cursor: crosshair;
+}
+
+.tableros.batalla:not(.tu-turno) .panel-enemigo .casilla {
+  cursor: wait;
+}
+
+.panel-enemigo .casilla:not(.agua):not(.tocado):hover {
+  background: rgba(255, 79, 216, 0.25);
+}
+
+/* Tu barco */
+.casilla.barco {
+  background: linear-gradient(145deg, rgba(160, 190, 220, 0.55), rgba(51, 240, 255, 0.25));
+  box-shadow: inset 0 0 0 1px var(--cian), 0 0 8px -2px var(--cian);
+}
+
+/* Vista previa al colocar */
+.casilla.previa {
+  background: rgba(45, 252, 155, 0.45);
+  box-shadow: inset 0 0 0 1px var(--verde);
+}
+
+.casilla.previa-mal {
+  background: rgba(255, 59, 78, 0.4);
+}
+
+/* Agua: ficha blanca, como en el juego de mesa */
+.casilla.agua::after {
+  content: "";
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #b9c3dd 70%);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  opacity: 0.75;
+}
+
+.casilla.agua.ultimo::after {
+  animation: onda 0.6s ease-out;
+}
+
+@keyframes onda {
+  from {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Tocado: ficha roja que brilla */
+.casilla.tocado {
+  background: rgba(255, 59, 78, 0.2);
+}
+
+.casilla.tocado::after {
+  content: "";
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffb3ba, var(--rojo) 60%, #a3101f);
+  box-shadow: 0 0 10px var(--rojo);
+}
+
+.casilla.tocado.ultimo {
+  animation: explosion 0.5s ease-out;
+}
+
+@keyframes explosion {
+  0% {
+    background: #fff;
+    transform: scale(1.4);
+  }
+}
+
+/* Hundido: el barco entero se marca */
+.casilla.hundido {
+  background: rgba(255, 59, 78, 0.55);
+  box-shadow: inset 0 0 0 1px var(--rojo);
+}
+
+.casilla.hundido::after {
+  box-shadow: 0 0 12px #fff;
+}
+
+.casilla.ultimo {
+  outline: 2px solid var(--ambar);
+  outline-offset: -1px;
+  z-index: 1;
+}
+
+/* Lista de barcos enemigos */
+.lista-flota {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px auto 0;
+  padding: 0;
+  max-width: 400px;
+}
+
+.lista-flota li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.lista-flota .piezas {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.lista-flota .piezas i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--rosa);
+}
+
+.lista-flota li.hundido {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.lista-flota li.hundido .piezas i {
+  background: var(--texto-suave);
+}
+
+.controles {
+  flex-wrap: wrap;
+}
+
+#girar b {
+  font-weight: 800;
+}

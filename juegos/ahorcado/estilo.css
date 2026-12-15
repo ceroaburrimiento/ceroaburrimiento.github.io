@@ -1,0 +1,181 @@
+/* Estilos solo del Ahorcado */
+
+.marcador {
+  max-width: 400px;
+}
+
+.escena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.dibujo {
+  width: min(46vw, 190px);
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.horca path {
+  stroke: var(--morado);
+  stroke-width: 5;
+  filter: drop-shadow(0 0 5px var(--morado));
+}
+
+.parte {
+  stroke: var(--ambiente);
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 6px var(--ambiente));
+  transition: stroke 0.6s;
+}
+
+.parte.visible {
+  animation: trazar 0.45s ease-out forwards;
+}
+
+@keyframes trazar {
+  to { stroke-dashoffset: 0; }
+}
+
+.dibujo.colgado .parte {
+  stroke: var(--rojo);
+  filter: drop-shadow(0 0 8px var(--rojo));
+}
+
+.dibujo.colgado {
+  animation: balanceo 1.6s ease-in-out infinite;
+  transform-origin: 70% 8%;
+}
+
+@keyframes balanceo {
+  25% { transform: rotate(1.5deg); }
+  75% { transform: rotate(-1.5deg); }
+}
+
+.pista {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  max-width: 140px;
+}
+
+.pista .etiqueta {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pista strong {
+  font-family: var(--fuente-titulo);
+  font-size: 1rem;
+  color: var(--morado);
+  text-shadow: 0 0 10px var(--morado);
+}
+
+/* ---------- La palabra ---------- */
+
+.palabra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 18px auto 4px;
+  max-width: 560px;
+  min-height: 3rem;
+}
+
+.hueco {
+  width: clamp(24px, 7vw, 38px);
+  height: clamp(36px, 10vw, 50px);
+  border-bottom: 3px solid var(--texto-suave);
+  display: grid;
+  place-items: center;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: clamp(1.3rem, 6vw, 1.9rem);
+  color: var(--texto);
+}
+
+.hueco.espacio {
+  border: none;
+  width: 14px;
+}
+
+.hueco.acertada {
+  border-color: var(--verde);
+  color: var(--verde);
+  text-shadow: 0 0 10px var(--verde);
+  animation: aparecer 0.3s ease-out;
+}
+
+.hueco.revelada {
+  color: var(--rojo);
+  border-color: var(--rojo);
+  text-shadow: 0 0 10px var(--rojo);
+}
+
+@keyframes aparecer {
+  from { transform: translateY(-10px) scale(1.4); opacity: 0; }
+}
+
+/* ---------- Teclado ---------- */
+
+.teclado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 12px auto 4px;
+}
+
+.fila-teclas {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.tecla {
+  width: clamp(28px, 8.4vw, 44px);
+  height: clamp(42px, 11vw, 50px);
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto);
+  font-family: var(--fuente-juego);
+  font-size: clamp(0.95rem, 4vw, 1.15rem);
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  transition: transform 0.1s, background 0.2s;
+}
+
+.tecla:hover:not(:disabled) {
+  border-color: var(--morado);
+  transform: translateY(-2px);
+}
+
+.tecla.bien {
+  background: rgba(45, 252, 155, 0.18);
+  border-color: var(--verde);
+  color: var(--verde);
+}
+
+.tecla.mal {
+  background: rgba(255, 59, 78, 0.12);
+  border-color: rgba(255, 59, 78, 0.5);
+  color: rgba(255, 59, 78, 0.7);
+}
+
+.tecla:disabled {
+  cursor: default;
+}

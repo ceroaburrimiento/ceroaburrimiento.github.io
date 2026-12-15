@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puzle deslizante · Cero Aburrimiento</title>
+  <meta name="description" content="Puzle deslizante de números en neón: ordena las fichas deslizándolas por el hueco. Tableros de 3×3, 4×4 y 5×5. Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Puzle deslizante</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Movimientos<strong id="movimientos">0</strong></div>
+      <div class="dato">Tiempo<strong id="tiempo">0:00</strong></div>
+      <div class="dato">Récord<strong id="record">—</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Ordena los números del 1 al final</p>
+
+    <div id="tablero" class="tablero" aria-label="Tablero del puzle"></div>
+
+    <div class="controles">
+      <label class="nivel">
+        Tamaño:
+        <select id="tamano">
+          <option value="3">3×3 · Fácil</option>
+          <option value="4">4×4 · Normal</option>
+          <option value="5">5×5 · Difícil</option>
+        </select>
+      </label>
+      <button id="nuevo" class="boton">Mezclar</button>
+    </div>
+    <p class="ayuda-controles">Toca una ficha de la misma fila o columna que el hueco y se deslizan todas de golpe.<br>También puedes deslizar el dedo o usar las flechas del teclado.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

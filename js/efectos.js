@@ -117,6 +117,20 @@ const Efectos = (function () {
       arpegio([392, 523, 659, 784, 1047], 0.08, { tipo: "square", volumen: 0.06 });
       tono(180, 0.8, { tipo: "sawtooth", volumen: 0.03, hasta: 260, retraso: 0.1 });
     },
+    // Tanda 3
+    bandera: function () { tono(660, 0.07, { tipo: "triangle", volumen: 0.06, hasta: 990 }); },
+    destapar: function (n) { tono(500 + (n || 0) * 40, 0.04, { tipo: "triangle", volumen: 0.04 }); },
+    letra: function () { tono(760, 0.04, { tipo: "triangle", volumen: 0.05 }); },
+    deslizar: function () { tono(240, 0.05, { tipo: "sine", volumen: 0.08, hasta: 330 }); },
+    nota: function () { tono(1050, 0.03, { tipo: "sine", volumen: 0.04 }); },
+    agua: function () {
+      tono(900, 0.25, { tipo: "sine", volumen: 0.05, hasta: 200 });
+      tono(300, 0.3, { tipo: "triangle", volumen: 0.04, hasta: 120, retraso: 0.05 });
+    },
+    tocado: function () {
+      tono(150, 0.3, { tipo: "sawtooth", volumen: 0.08, hasta: 50 });
+      tono(600, 0.08, { tipo: "square", volumen: 0.04, hasta: 200 });
+    },
     // Piedra, papel o tijera: golpe de tambor
     tambor: function () {
       tono(140, 0.16, { volumen: 0.3, hasta: 55 });
