@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="/js/idioma.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · Cero Aburrimiento</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/comun.css">
+  <style>
+    .perdido { text-align: center; padding-top: 12vh; }
+    .perdido .numero { font: 900 clamp(5rem, 28vw, 9rem) var(--fuente-titulo); color: var(--rosa); text-shadow: 0 0 24px var(--rosa); margin: 0; line-height: 1; }
+    .perdido h1 { font-family: var(--fuente-juego); margin: 18px 0 8px; }
+    .perdido p { color: var(--texto-suave); font-weight: 700; margin: 0 0 26px; }
+  </style>
+</head>
+<body>
+  <main class="contenedor perdido">
+    <p class="numero">404</p>
+    <h1>¡Ups! Esta página no existe</h1>
+    <p>Puede que el enlace esté mal escrito o que el juego haya cambiado de sitio.</p>
+    <a class="boton" href="/">Ver todos los juegos ▸</a>
+  </main>
+  <script>
+    Idioma.agregar({
+      "Página no encontrada": "Page not found",
+      "¡Ups! Esta página no existe": "Oops! This page doesn't exist",
+      "Puede que el enlace esté mal escrito o que el juego haya cambiado de sitio.": "The link may be mistyped, or the game may have moved.",
+      "Ver todos los juegos ▸": "See all games ▸",
+    });
+  </script>
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+.contenedor-logros { max-width: 760px; }
+.marcador { max-width: 520px; }
+
+.barra-progreso {
+  height: 10px;
+  max-width: 520px;
+  margin: 16px auto 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.barra-progreso span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cian), var(--morado), var(--rosa));
+  box-shadow: 0 0 14px var(--morado);
+  transition: width 1.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.favorito { text-align: center; color: var(--texto-suave); font-weight: 800; min-height: 1.5em; margin: 12px 0 0; }
+
+.seccion {
+  font-family: var(--fuente-titulo);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 34px 0 14px;
+  text-align: center;
+}
+
+.medallas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.medalla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 16px 10px 14px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  opacity: 0.6;
+  animation: entrar-medalla 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(min(var(--i), 16) * 35ms);
+}
+.medalla.ok {
+  opacity: 1;
+  border-color: rgba(255, 176, 32, 0.6);
+  background: radial-gradient(circle at 50% 0%, rgba(255, 176, 32, 0.16), transparent 70%), var(--panel);
+  box-shadow: 0 0 18px -6px var(--ambar);
+}
+@keyframes entrar-medalla { from { opacity: 0; transform: translateY(12px) scale(0.95); } }
+
+.medalla-icono { font-size: 2rem; line-height: 1.2; filter: grayscale(1); }
+.medalla.ok .medalla-icono { filter: drop-shadow(0 0 8px rgba(255, 176, 32, 0.7)); }
+.medalla-nombre { font: 900 0.95rem var(--fuente-juego); }
+.medalla-como { font-size: 0.78rem; color: var(--texto-suave); font-weight: 700; line-height: 1.3; }
+.medalla-estado { margin-top: 4px; font: 800 0.7rem var(--fuente-juego); color: var(--ambar); letter-spacing: 0.08em; text-transform: uppercase; }
+.medalla-barra { width: 80%; height: 5px; margin-top: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.medalla-barra span { display: block; height: 100%; background: var(--cian); border-radius: inherit; }
+.medalla-num { font: 800 0.72rem var(--fuente-juego); color: var(--texto-suave); }
+
+.records { display: flex; flex-direction: column; gap: 8px; }
+
+.record-fila {
+  --color: var(--cian);
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.record-fila:hover { border-color: var(--color); transform: translateX(3px); }
+.record-icono svg { width: 36px; height: 36px; fill: none; stroke: var(--color); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.record-nombre { font-weight: 800; display: flex; flex-direction: column; line-height: 1.25; }
+.record-nombre small { color: var(--texto-suave); font-weight: 700; font-size: 0.78rem; }
+.record-valor { font: 800 0.88rem var(--fuente-juego); color: var(--ambar); text-align: right; }
+.record-fila.vacio .record-valor { color: var(--texto-suave); opacity: 0.7; }
+.record-fila.vacio .record-icono { opacity: 0.5; }

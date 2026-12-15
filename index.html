@@ -2,14 +2,27 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <script src="js/idioma.js"></script>
+  <script src="js/en-menu.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cero Aburrimiento · Minijuegos gratis</title>
-  <meta name="description" content="Cero Aburrimiento: minijuegos gratis para matar el aburrimiento. Tres en raya, memoria y snake. Funciona en móvil y ordenador.">
+  <meta name="description" content="Cero Aburrimiento: 23 minijuegos gratis para matar el aburrimiento. Snake, ajedrez, parchís, dominó, sudoku, solitario, buscaminas y más. Sin anuncios ni registro, en móvil y ordenador.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Cero Aburrimiento · Minijuegos gratis">
+  <meta property="og:description" content="23 minijuegos gratis de neón: snake, ajedrez, parchís, dominó, sudoku y más. Sin anuncios ni registro.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icono-180.png">
   <meta name="theme-color" content="#0a0a18">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="css/comun.css">
   <link rel="stylesheet" href="css/menu.css">
 </head>
@@ -38,11 +51,15 @@
 
     <section id="rejilla" class="rejilla"></section>
 
-    <footer class="pie">Hecho con HTML, CSS y JavaScript · Sin anuncios, sin registro</footer>
+    <footer class="pie">
+      <button id="compartir-web" class="boton secundario boton-compartir">📤 Pásale la web a un amigo</button>
+      <p>Hecho con HTML, CSS y JavaScript · Sin anuncios, sin registro</p>
+    </footer>
   </main>
 
   <script src="js/efectos.js"></script>
   <script src="js/lista-juegos.js"></script>
+  <script src="js/logros.js"></script>
   <script src="js/menu.js"></script>
   <!-- Contador de visitas (GoatCounter): sin cookies -->
   <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

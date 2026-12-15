@@ -1,0 +1,272 @@
+/* =========================================================
+   IDIOMA: español / inglés
+   - La web está escrita en español. Si se elige inglés, este archivo
+     traduce los textos de la página según van apareciendo
+     (también los que se dibujan en los <canvas>).
+   - Cada juego añade sus frases con Idioma.agregar(exactas, reglas):
+       exactas: { "Texto en español": "English text" }
+       reglas:  [[/^Te quedan (\d+) intentos$/, "$1 tries left"], ...]
+   - Botón ES/EN en la barra de arriba. La elección se guarda.
+   Se carga en el <head>, antes que nada.
+   ========================================================= */
+
+const Idioma = (function () {
+  const guardado = localStorage.getItem("idioma");
+  const delNavegador = (navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+  const idioma = guardado === "es" || guardado === "en" ? guardado : delNavegador;
+  const ingles = idioma === "en";
+
+  const exactas = Object.create(null);
+  // Para revisar traducciones: en la consola, Idioma.faltan muestra lo que quedó sin traducir
+  const faltan = ingles ? new Set() : null;
+  const reglas = [];
+
+  let trozos = null; // frases ordenadas de más larga a más corta (se calcula al usarlas)
+
+  const cambios = []; // [/expresión/g, "sustituto"] que se aplican dentro de cualquier texto
+
+  function agregar(nuevas, nuevasReglas, nuevosCambios) {
+    trozos = null;
+    if (nuevosCambios) nuevosCambios.forEach(function (c) { cambios.push(c); });
+    if (nuevas) Object.keys(nuevas).forEach(function (k) { exactas[k] = nuevas[k]; });
+    if (nuevasReglas) nuevasReglas.forEach(function (r) { reglas.push(r); });
+  }
+
+  // Traduce un texto (si no hay traducción, lo deja igual)
+  function t(texto) {
+    if (!ingles || typeof texto !== "string") return texto;
+    const limpio = texto.trim();
+    if (!limpio || !/[A-Za-zÁÉÍÓÚÑáéíóúñ¡¿]/.test(limpio)) return texto;
+    let fuera = traducirLimpio(limpio);
+    if (fuera === limpio) {
+      if (faltan && /[áéíóúñ¿¡]|\b(de|la|el|los|las|para|con|que|tu|una|un|en|por|del|al|y)\b/i.test(limpio)) faltan.add(limpio);
+      return texto;
+    }
+    return texto.replace(limpio, function () { return fuera; });
+  }
+
+  function traducirLimpio(s) {
+    if (exactas[s] !== undefined) return exactas[s];
+    // Texto en varias líneas: traduce cada línea por separado
+    if (s.indexOf("\n") >= 0) {
+      return s.split("\n").map(function (l) { return traducirLimpio(l.trim()) || l; }).join("\n");
+    }
+    for (let i = 0; i < reglas.length; i++) {
+      const r = reglas[i];
+      const m = s.match(r[0]);
+      if (!m) continue;
+      // Los huecos ($1, $2…) también se traducen si son palabras conocidas (nombres, colores…)
+      const huecos = m.slice(1).map(function (x) { return x === undefined ? "" : traducirTrozo(x); });
+      if (typeof r[1] === "function") return r[1].apply(null, huecos);
+      return r[1].replace(/\$(\d)/g, function (_, n) { return huecos[n - 1]; });
+    }
+    return porTrozos(s);
+  }
+
+  // Si el texto está hecho de varias frases unidas (por ejemplo "Te toca: pon tu " + "X"),
+  // traduce cada frase conocida que aparezca dentro, sin partir palabras.
+  const LETRA = /[A-Za-zÁÉÍÓÚÑÜáéíóúñü0-9]/;
+  function porTrozos(s) {
+    if (!trozos) {
+      trozos = Object.keys(exactas).filter(function (k) { return k.length >= 3; })
+        .sort(function (a, b) { return b.length - a.length; });
+    }
+    let hecho = false;
+    const marcas = [];
+    let texto = s;
+    cambios.forEach(function (c) {
+      texto = texto.replace(c[0], function () {
+        hecho = true;
+        const marca = "\u0001" + marcas.length + "\u0002";
+        const grupos = Array.prototype.slice.call(arguments, 1, -2).map(function (x) { return x === undefined ? "" : traducirTrozo(x); });
+        marcas.push(typeof c[1] === "function" ? c[1].apply(null, grupos) : c[1].replace(/\$(\d)/g, function (_, n) { return grupos[n - 1]; }));
+        return marca;
+      });
+    });
+    for (let i = 0; i < trozos.length; i++) {
+      const k = trozos[i];
+      let desde = 0;
+      let pos;
+      while ((pos = texto.indexOf(k, desde)) >= 0) {
+        const antes = texto.charAt(pos - 1);
+        const despues = texto.charAt(pos + k.length);
+        const bordeIni = !LETRA.test(k.charAt(0)) || !antes || !LETRA.test(antes);
+        const bordeFin = !LETRA.test(k.charAt(k.length - 1)) || !despues || !LETRA.test(despues);
+        if (bordeIni && bordeFin) {
+          // Se guarda aparte para que una traducción no se vuelva a traducir
+          const marca = "\u0001" + marcas.length + "\u0002";
+          marcas.push(exactas[k]);
+          texto = texto.slice(0, pos) + marca + texto.slice(pos + k.length);
+          desde = pos + marca.length;
+          hecho = true;
+        } else {
+          desde = pos + 1;
+        }
+      }
+    }
+    if (!hecho) return s;
+    // En inglés no se usan ¡ ni ¿ al principio
+    return texto.replace(/[¡¿]/g, "").replace(/\u0001(\d+)\u0002/g, function (_, n) { return marcas[n]; });
+  }
+
+  // Para los huecos de una regla (por ejemplo un nombre o un color)
+  function traducirTrozo(x) {
+    const k = x.trim();
+    return exactas[k] !== undefined ? x.replace(k, exactas[k]) : x;
+  }
+
+  /* ---------- Traducir la página según cambia ---------- */
+
+  const ATRIBUTOS = ["aria-label", "title", "placeholder", "alt"];
+  let traduciendo = false;
+
+  function traducirNodo(nodo) {
+    if (nodo.nodeType === 3) {
+      const p = nodo.parentNode;
+      if (p && (p.nodeName === "SCRIPT" || p.nodeName === "STYLE")) return;
+      const nuevo = t(nodo.data);
+      if (nuevo !== nodo.data) nodo.data = nuevo;
+      return;
+    }
+    if (nodo.nodeType !== 1 || nodo.nodeName === "SCRIPT" || nodo.nodeName === "STYLE") return;
+    ATRIBUTOS.forEach(function (a) {
+      const v = nodo.getAttribute(a);
+      if (v) {
+        const nuevo = t(v);
+        if (nuevo !== v) nodo.setAttribute(a, nuevo);
+      }
+    });
+    if (nodo.nodeName === "INPUT" && (nodo.type === "button" || nodo.type === "submit") && nodo.value) {
+      nodo.value = t(nodo.value);
+    }
+    for (let h = nodo.firstChild; h; h = h.nextSibling) traducirNodo(h);
+  }
+
+  if (ingles) {
+    document.documentElement.lang = "en";
+    const observador = new MutationObserver(function (cambios) {
+      if (traduciendo) return;
+      traduciendo = true;
+      cambios.forEach(function (c) {
+        if (c.type === "characterData") traducirNodo(c.target);
+        else if (c.type === "attributes") traducirNodo(c.target.nodeType === 1 ? soloAtributos(c.target) : c.target);
+        else c.addedNodes.forEach(traducirNodo);
+      });
+      traduciendo = false;
+    });
+    observador.observe(document.documentElement, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ATRIBUTOS,
+    });
+
+    // Textos dibujados en los lienzos
+    const C2D = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+    if (C2D) {
+      ["fillText", "strokeText", "measureText"].forEach(function (nombre) {
+        const original = C2D[nombre];
+        C2D[nombre] = function (texto) {
+          const args = Array.prototype.slice.call(arguments);
+          args[0] = t(String(texto));
+          return original.apply(this, args);
+        };
+      });
+    }
+
+    // Avisos del navegador (confirm/alert) que usan algunos juegos
+    ["alert", "confirm"].forEach(function (nombre) {
+      const original = window[nombre];
+      if (original) window[nombre] = function (m) { return original.call(window, t(String(m))); };
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      traduciendo = true;
+      traducirNodo(document.body);
+      document.title = document.title.split(" · ").map(function (p) { return t(p); }).join(" · ");
+      traduciendo = false;
+    });
+  }
+
+  function soloAtributos(el) {
+    // Copia ligera: solo hace falta revisar los atributos del propio elemento
+    return { nodeType: 1, nodeName: el.nodeName, getAttribute: el.getAttribute.bind(el), setAttribute: el.setAttribute.bind(el), firstChild: null };
+  }
+
+  /* ---------- Botón ES / EN ---------- */
+
+  function crearBoton() {
+    const sitio = document.querySelector(".barra-juego, .barra-menu");
+    if (!sitio) return;
+    const boton = document.createElement("button");
+    boton.className = "boton-idioma";
+    boton.type = "button";
+    boton.innerHTML = '<span class="' + (ingles ? "" : "activo") + '">ES</span><span class="' + (ingles ? "activo" : "") + '">EN</span>';
+    boton.setAttribute("aria-label", ingles ? "Cambiar a español" : "Switch to English");
+    boton.title = ingles ? "Español" : "English";
+    boton.addEventListener("click", function () {
+      localStorage.setItem("idioma", ingles ? "es" : "en");
+      location.reload();
+    });
+    const sonido = sitio.querySelector(".boton-sonido");
+    if (sonido) sitio.insertBefore(boton, sonido);
+    else sitio.appendChild(boton);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", crearBoton);
+  else crearBoton();
+
+  return { idioma: idioma, ingles: ingles, t: t, agregar: agregar, faltan: faltan };
+})();
+
+/* ---------- Frases comunes a toda la web ---------- */
+Idioma.agregar({
+  "← Menú": "← Menu",
+  "Minijuegos gratis": "Free mini games",
+  "Bloques que caen": "Falling blocks",
+  "Menú": "Menu",
+  "Silenciar": "Mute",
+  "Activar sonido": "Unmute",
+  "Victorias": "Wins",
+  "Racha": "Streak",
+  "Mejor racha": "Best streak",
+  "Récord": "Best",
+  "Puntos": "Score",
+  "Segundos": "Seconds",
+  "Nivel:": "Level:",
+  "Nivel": "Level",
+  "Modo:": "Mode:",
+  "Fácil": "Easy",
+  "Normal": "Normal",
+  "Difícil": "Hard",
+  "Imposible": "Impossible",
+  "Medio": "Medium",
+  "Nueva partida": "New game",
+  "Otra partida": "Play again",
+  "Jugar otra vez": "Play again",
+  "Toca para empezar": "Tap to start",
+  "Toca para jugar otra vez": "Tap to play again",
+  "Toca para seguir": "Tap to continue",
+  "Pausa": "Paused",
+  "Pausa\nToca para seguir": "Paused\nTap to continue",
+  "¡Nuevo récord!": "New best!",
+  "¡Nuevo récord! 🏆": "New best! 🏆",
+  "Tú": "You",
+  "Empate": "Draw",
+  "¡Has ganado!": "You win!",
+  "Has ganado": "You win",
+  "Has perdido": "You lose",
+  "Rivales:": "Opponents:",
+  "Contra:": "Against:",
+  "La máquina": "Computer",
+  "Máquina": "Computer",
+  "Un amigo": "A friend",
+  "Amigo": "Friend",
+  "Jugadores:": "Players:",
+  "Tiempo": "Time",
+  "Movimientos": "Moves",
+  "Partidas": "Games",
+  "Aciertos": "Correct",
+}, [
+  [/^(\d+) puntos$/, "$1 points"],
+  [/^(\d+) punto$/, "$1 point"],
+  [/^Racha de (\d+)$/, "Streak of $1"],
+]);

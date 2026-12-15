@@ -1,0 +1,16 @@
+{
+  "name": "Cero Aburrimiento · Minijuegos gratis",
+  "short_name": "Cero Aburrimiento",
+  "description": "23 minijuegos gratis de neón. Sin anuncios ni registro.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a18",
+  "theme_color": "#0a0a18",
+  "lang": "es",
+  "icons": [
+    { "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

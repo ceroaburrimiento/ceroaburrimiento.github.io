@@ -1,0 +1,18 @@
+Idioma.agregar({
+  "Solitario": "Solitaire",
+  "↶ Deshacer": "↶ Undo", "⚡ Autocompletar": "⚡ Auto-finish",
+  "Robar:": "Draw:",
+  "1 carta · Fácil": "1 card · Easy", "3 cartas · Difícil": "3 cards · Hard",
+  "Lleva todas las cartas arriba a la derecha, de As a Rey": "Move every card to the top right, from Ace to King",
+  "Mesa del solitario": "Solitaire table",
+  "Toca una carta y se va sola al mejor sitio, o arrástrala. En las columnas: alterna rojo y negro, de mayor a menor.": "Tap a card and it moves to the best spot by itself, or drag it. In the columns: alternate red and black, high to low.",
+  "Solo un Rey puede ir a una columna vacía.": "Only a King can go to an empty column.",
+  "carta": "card",
+  "Mejor tiempo": "Best time",
+  "· menos movimientos": "· fewest moves",
+  "¡Ya lo tienes! Pulsa «Autocompletar»": "You've got it! Press «Auto-finish»",
+  "movimientos": "moves",
+  "🏆 ¡Ganaste en": "🏆 You won in",
+  "! Nuevo récord": "! New best",
+  "✨ ¡Ganaste en": "✨ You won in",
+});

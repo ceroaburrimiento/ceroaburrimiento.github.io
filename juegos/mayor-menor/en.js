@@ -1,0 +1,22 @@
+Idioma.agregar({
+  "Mayor o menor": "Higher or Lower",
+  "Mazo": "Deck",
+  "¿La siguiente será mayor o menor?": "Will the next one be higher or lower?",
+  "Mayor": "Higher", "Menor": "Lower",
+  "Últimas cartas": "Last cards",
+  "El As es la carta más alta. Si sale igual, te salvas pero no sumas.": "The Ace is the highest card. If it's the same, you're safe but don't score.",
+  "Teclado: ↑ mayor · ↓ menor": "Keyboard: ↑ higher · ↓ lower",
+  "🔀 Baraja nueva": "🔀 New deck",
+  "¡Igual! Te salvas 😅": "Same! You're safe 😅",
+  "¡Bien!": "Nice!", "¡Acertaste!": "Correct!", "¡Sigue así!": "Keep going!", "¡Eso es!": "That's it!",
+  "… no la pierdas": "… don't lose it",
+  "¡A la próxima!": "Better luck next time!",
+  "corazones": "hearts", "diamantes": "diamonds", "picas": "spades", "treboles": "clubs",
+}, [
+  [/^🔥 ¡Racha de (\d+)!$/, "🔥 Streak of $1!"],
+  [/^Racha de (\d+)(.*)$/, "Streak of $1$2"],
+  [/^Era un As\. (.*)$/, function (resto) { return "It was an Ace. " + Idioma.t(resto); }],
+  [/^Era un (\S+)\. (.*)$/, function (c, resto) { return "It was a " + c + ". " + Idioma.t(resto); }],
+  [/^¡Pero has hecho récord: (\d+)! 🏆$/, "But it's a new best: $1! 🏆"],
+  [/^(\S+) de (\w+)$/, "$1 of $2"],
+]);

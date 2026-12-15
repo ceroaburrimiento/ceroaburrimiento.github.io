@@ -49,7 +49,6 @@ body {
   background:
     radial-gradient(ellipse 120% 70% at 50% -10%, #241c52 0%, transparent 60%),
     var(--fondo);
-  background-attachment: fixed;
   min-height: 100vh;
   line-height: 1.5;
   overflow-x: hidden;
@@ -64,13 +63,14 @@ body::before {
   left: -50%;
   right: -50%;
   bottom: -5vh;
-  height: 50vh;
+  height: calc(50vh + 48px);
   background-image:
     linear-gradient(var(--ambiente) 1px, transparent 1px),
     linear-gradient(90deg, var(--ambiente) 1px, transparent 1px);
   background-size: 48px 48px;
   transform: perspective(280px) rotateX(62deg);
   transform-origin: bottom;
+  will-change: transform;
   -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
   mask-image: linear-gradient(to top, #000 10%, transparent 90%);
   opacity: calc(0.10 + var(--tension) * 0.22);
@@ -81,7 +81,8 @@ body::before {
 }
 
 @keyframes avanzar-rejilla {
-  to { background-position: 0 48px, 0 0; }
+  from { transform: perspective(280px) rotateX(62deg) translateY(-48px); }
+  to { transform: perspective(280px) rotateX(62deg) translateY(0); }
 }
 
 /* Viñeta: los bordes de la pantalla se iluminan con la tensión */
@@ -460,4 +461,140 @@ body.alarma::after {
 /* El botón "← Menú" nunca se parte en dos líneas */
 .barra-juego .boton {
   white-space: nowrap;
+}
+
+/* ---------- Botón de idioma (ES / EN) ---------- */
+.boton-idioma {
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto-suave);
+  font: 800 0.72rem var(--fuente-juego);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.boton-idioma span {
+  padding: 5px 6px;
+  border-radius: 999px;
+}
+
+.boton-idioma span.activo {
+  color: #0a0a18;
+  background: var(--cian);
+  box-shadow: 0 0 10px -1px var(--cian);
+}
+
+.boton-idioma:hover {
+  color: var(--texto);
+}
+
+.barra-menu {
+  gap: 8px;
+}
+
+/* En la barra de un juego, los dos botones van juntos a la derecha */
+.barra-juego .boton-idioma + .boton-sonido {
+  margin-left: -6px;
+}
+
+@media (max-width: 400px) {
+  .boton-idioma { height: 38px; font-size: 0.66rem; padding: 0 4px; }
+  .boton-idioma span { padding: 4px 5px; }
+}
+
+/* ---------- Transición suave al cambiar de página (navegadores que la soportan) ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
+/* ---------- Detalles ---------- */
+::selection {
+  background: rgba(51, 240, 255, 0.35);
+  color: #fff;
+}
+
+/* Barra de desplazamiento a juego (ordenador) */
+html {
+  scrollbar-color: #3a3670 var(--fondo);
+}
+
+/* Se ve dónde estás al moverte con el teclado (Tab) */
+:focus-visible {
+  outline: 2px solid var(--cian);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.contenedor {
+  animation: aparecer 0.35s ease-out backwards;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* ---------- Aviso de logro ---------- */
+.aviso-logro {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px 10px 12px;
+  border-radius: 16px;
+  background: rgba(20, 18, 48, 0.95);
+  border: 1.5px solid var(--ambar);
+  box-shadow: 0 0 26px -4px var(--ambar), 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: var(--texto);
+  text-decoration: none;
+  transform: translateX(-50%);
+  animation: aviso-entra 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  transition: transform 0.4s, opacity 0.4s;
+}
+
+.aviso-logro.fuera {
+  opacity: 0;
+  transform: translate(-50%, -30px);
+}
+
+.aviso-icono {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.aviso-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.aviso-texto small {
+  white-space: nowrap;
+  color: var(--ambar);
+  font: 800 0.72rem var(--fuente-juego);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aviso-texto b {
+  white-space: nowrap;
+  font: 900 1.05rem var(--fuente-juego);
+}
+
+@keyframes aviso-entra {
+  from { opacity: 0; transform: translate(-50%, -40px) scale(0.8); }
 }

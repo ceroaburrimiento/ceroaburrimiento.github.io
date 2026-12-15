@@ -313,3 +313,185 @@ a.tarjeta:active {
     padding: 6px 12px;
   }
 }
+
+/* ---------- Etiqueta «Nuevo» ---------- */
+.etiqueta-nuevo {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 900 0.7rem var(--fuente-juego);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0a0a18;
+  background: var(--verde);
+  box-shadow: 0 0 14px -2px var(--verde);
+  animation: latido-nuevo 1.6s ease-in-out infinite;
+}
+
+@keyframes latido-nuevo {
+  50% { box-shadow: 0 0 22px 1px var(--verde); }
+}
+
+/* ---------- Buscador ---------- */
+.buscador {
+  display: block;
+  width: min(100%, 420px);
+  margin: 22px auto 0;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto);
+  font: 700 1rem var(--fuente);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.buscador::placeholder {
+  color: var(--texto-suave);
+}
+
+.buscador:focus {
+  border-color: var(--cian);
+  box-shadow: 0 0 14px -3px var(--cian);
+}
+
+.sin-resultados {
+  text-align: center;
+  color: var(--texto-suave);
+  font-weight: 800;
+  margin: 30px 0;
+}
+
+.filtro-boton.azar {
+  color: var(--ambar);
+  border-color: rgba(255, 176, 32, 0.4);
+}
+
+/* ---------- Sigue jugando ---------- */
+.sigue-jugando {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.sigue-titulo {
+  color: var(--texto-suave);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.sigue-chip {
+  --color: var(--cian);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--color);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.88rem;
+  box-shadow: 0 0 12px -5px var(--color);
+}
+
+.sigue-icono svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: none;
+  stroke: var(--color);
+  stroke-width: 4;
+}
+
+.pie .boton-compartir {
+  margin-bottom: 14px;
+}
+
+.pie p {
+  margin: 0;
+}
+
+/* ---------- Rendimiento: las tarjetas que no se ven no se dibujan ---------- */
+.tarjeta {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+/* ---------- Entrada escalonada de las tarjetas ---------- */
+.tarjeta {
+  animation: entrar-tarjeta 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes entrar-tarjeta {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+}
+
+/* ---------- Luz que sigue al ratón (ordenador) ---------- */
+.tarjeta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -200px), color-mix(in srgb, var(--color) 22%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  a.tarjeta:hover::after {
+    opacity: 1;
+  }
+}
+
+/* El icono solo flota cuando pasas por encima (ahorra batería en el móvil) */
+.tarjeta-icono svg {
+  animation-play-state: paused;
+}
+
+a.tarjeta:hover .tarjeta-icono svg,
+a.tarjeta:focus-visible .tarjeta-icono svg {
+  animation-play-state: running;
+}
+
+@media (hover: none) {
+  .tarjeta-icono svg {
+    animation: none;
+  }
+}
+
+/* ---------- Botón de logros ---------- */
+.boton-logros {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 176, 32, 0.45);
+  background: var(--panel);
+  color: var(--texto);
+  text-decoration: none;
+  font: 800 0.9rem var(--fuente);
+  box-shadow: 0 0 14px -6px var(--ambar);
+}
+
+.boton-logros b {
+  font-family: var(--fuente-juego);
+  color: var(--ambar);
+}
+
+.boton-logros:hover {
+  border-color: var(--ambar);
+}

@@ -233,6 +233,7 @@ const Efectos = (function () {
 
   function animar() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.globalCompositeOperation = "lighter";
     particulas.forEach(function (p) {
       p.x += p.vx;
       p.y += p.vy;
@@ -245,8 +246,6 @@ const Efectos = (function () {
       ctx.translate(p.x, p.y);
       ctx.rotate(p.giro);
       ctx.fillStyle = p.color;
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur = 8;
       ctx.fillRect(-p.tam / 2, -p.tam / 2, p.tam, p.tam * 0.6);
       ctx.restore();
     });
@@ -295,6 +294,23 @@ const Efectos = (function () {
   }
 
   crearBotonSonido();
+
+  // Recuerda los últimos juegos abiertos (para «Sigue jugando» en el menú)
+  const enJuego = location.pathname.match(/\/juegos\/([^/]+)\//);
+  if (enJuego) {
+    try {
+      let ultimos = JSON.parse(localStorage.getItem("ultimos-juegos")) || [];
+      ultimos = [enJuego[1]].concat(ultimos.filter(function (c) { return c !== enJuego[1]; })).slice(0, 5);
+      localStorage.setItem("ultimos-juegos", JSON.stringify(ultimos));
+    } catch (e) {}
+  }
+
+  // Para poder jugar sin internet (y poder instalar la web como una app)
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
 
   return {
     sonido: sonido,

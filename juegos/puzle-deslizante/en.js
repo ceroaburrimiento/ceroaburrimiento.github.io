@@ -1,0 +1,16 @@
+Idioma.agregar({
+  "Puzle deslizante": "Sliding Puzzle",
+  "Ordena los números del 1 al final": "Put the numbers in order from 1 to the end",
+  "Ordena los números del 1 al": "Put the numbers in order from 1 to",
+  "Tablero del puzle": "Puzzle board",
+  "Tamaño:": "Size:",
+  "3×3 · Fácil": "3×3 · Easy", "4×4 · Normal": "4×4 · Normal", "5×5 · Difícil": "5×5 · Hard",
+  "Mezclar": "Shuffle",
+  "Toca una ficha de la misma fila o columna que el hueco y se deslizan todas de golpe.": "Tap a tile in the same row or column as the gap and they all slide at once.",
+  "También puedes deslizar el dedo o usar las flechas del teclado.": "You can also swipe or use the arrow keys.",
+  "movimientos en": "moves in",
+  "🏆 ¡Resuelto!": "🏆 Solved!",
+  "· ¡doble récord!": "· double best!",
+  "· ¡nuevo récord!": "· new best!",
+  "✨ ¡Resuelto!": "✨ Solved!",
+});

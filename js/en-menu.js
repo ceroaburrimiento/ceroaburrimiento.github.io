@@ -1,0 +1,104 @@
+/* Textos del menú en inglés (ver js/idioma.js) */
+Idioma.agregar({
+  "Cero Aburrimiento": "Cero Aburrimiento",
+  "Minijuegos para matar el aburrimiento": "Mini games to kill boredom",
+  "Hecho con HTML, CSS y JavaScript · Sin anuncios, sin registro": "Made with HTML, CSS and JavaScript · No ads, no sign-up",
+  "Todos": "All",
+  "Arcade": "Arcade",
+  "Pensar": "Brain",
+  "Cartas y mesa": "Cards & board",
+  "Fútbol": "Football",
+  "Jugar ▸": "Play ▸",
+  "Próximamente": "Coming soon",
+  "Aún sin récord. ¡Estrénalo!": "No best score yet. Be the first!",
+  "Filtrar juegos por categoría": "Filter games by category",
+
+  "Tres en raya": "Tic-Tac-Toe",
+  "Gana a la máquina… si puedes. En Imposible, aguanta.": "Beat the computer… if you can. On Impossible, just survive.",
+  "Memoria": "Memory",
+  "Encuentra las parejas antes de que se acabe el tiempo.": "Find all the pairs before time runs out.",
+  "Snake": "Snake",
+  "Come, crece y acelera. ¿Hasta dónde llegas?": "Eat, grow and speed up. How far can you go?",
+  "Esquiva": "Dodge",
+  "Pilota la nave entre una lluvia de meteoros. Una sola vida.": "Fly your ship through a meteor shower. Only one life.",
+  "Reflejos": "Reflexes",
+  "Toca en cuanto se ponga verde. ¿Eres tortuga o rayo?": "Tap as soon as it turns green. Turtle or lightning?",
+  "Carriles": "Lanes",
+  "Cambia de carril y esquiva el tráfico sin frenar.": "Switch lanes and dodge the traffic without braking.",
+  "Corredor": "Runner",
+  "Salta y agáchate por una ciudad de neón cada vez más rápida.": "Jump and duck through a neon city that keeps getting faster.",
+  "Rompebloques": "Brick Breaker",
+  "Ábrete paso a través de un muro de bolitas de neón.": "Smash your way through a wall of neon bricks.",
+  "Mini fútbol": "Mini Football",
+  "Uno contra uno: contra la máquina o contra un amigo.": "One on one: against the computer or a friend.",
+  "Mayor o menor": "Higher or Lower",
+  "¿La siguiente carta será mayor o menor? Encadena aciertos.": "Will the next card be higher or lower? Build a streak.",
+  "Piedra, papel o tijera": "Rock, Paper, Scissors",
+  "La máquina aprende cómo juegas. ¿Podrás despistarla?": "The computer learns how you play. Can you trick it?",
+  "Buscaminas": "Minesweeper",
+  "Destapa todo el campo sin pisar ninguna mina.": "Clear the whole field without stepping on a mine.",
+  "Ahorcado": "Hangman",
+  "Adivina la palabra letra a letra antes de que sea tarde.": "Guess the word letter by letter before it's too late (Spanish words).",
+  "Sudoku": "Sudoku",
+  "Del 1 al 9 sin repetir. Con notas, pistas y tres niveles.": "1 to 9 with no repeats. With notes, hints and three levels.",
+  "Puzle deslizante": "Sliding Puzzle",
+  "Ordena los números deslizando las fichas por el hueco.": "Put the numbers in order by sliding tiles into the gap.",
+  "Hundir la flota": "Sink the Fleet",
+  "Coloca tus barcos y hunde los de la máquina antes que ella.": "Place your ships and sink the computer's fleet first.",
+  "Solitario": "Solitaire",
+  "El clásico de siete columnas. Ordena la baraja de As a Rey.": "The seven-column classic. Sort the deck from Ace to King.",
+  "Ajedrez": "Chess",
+  "Todas las reglas. Contra la máquina o contra un amigo.": "Every rule included. Against the computer or a friend.",
+  "Parchís": "Parchís",
+  "Come, cuenta veinte y llega a casa. Contra la máquina o con amigos.": "The classic Spanish board game: capture, count 20 and get home. Vs the computer or friends.",
+  "¡Última!": "¡Última!",
+  "Cartas de colores: empareja color o número y quédate sin cartas. Y no olvides gritar ¡Última!": "Colour card game: match colour or number and get rid of your cards. Don't forget to shout ¡Última! (Last card!)",
+  "Dominó": "Dominoes",
+  "Fichas del doble 6: a 2 con pozo o a 4 por parejas. ¡Cierra la partida y gana!": "Double-six dominoes: 2 players with a boneyard or 4 in pairs. Block the game and win!",
+  "Palabra del día": "Spanish Word of the Day",
+  "Adivina la palabra de 5 letras en 6 intentos. Una nueva cada día, la misma para todos.": "Guess the 5-letter Spanish word in 6 tries. A new one every day, the same for everyone.",
+  "Encaja": "Encaja",
+  "Bloques que caen: gíralos, completa filas y aguanta cuando todo va más rápido.": "Falling blocks: rotate them, clear rows and hold on as it speeds up.",
+}, [
+  [/^Récord: (.+)$/, function (r) { return "Best: " + recordEnIngles(r); }],
+]);
+
+// "Récord: 3 victorias contra la máquina" → "Best: 3 wins vs the computer"
+function recordEnIngles(r) {
+  const cambios = [
+    [/^(\d+) empates? seguidos en Imposible$/, function (_, n) { return n + (n === "1" ? " draw" : " draws") + " in a row on Impossible"; }],
+    [/^(\d+) movimientos \(Normal\)$/, "$1 moves (Normal)"],
+    [/^(\d+) movimientos \(3×3\)$/, "$1 moves (3×3)"],
+    [/^media de (\d+) ms$/, "$1 ms average"],
+    [/^(\d+) puntos \(nivel (\d+)\)$/, "$1 points (level $2)"],
+    [/^(\d+) victorias? contra la máquina$/, function (_, n) { return n + (n === "1" ? " win" : " wins") + " vs the computer"; }],
+    [/^(\d+) victorias? seguidas$/, function (_, n) { return n + (n === "1" ? " win" : " wins") + " in a row"; }],
+    [/^(\d+) victorias?$/, function (_, n) { return n + (n === "1" ? " win" : " wins"); }],
+    [/^racha de (\d+)$/, "streak of $1"],
+    [/^(\d+) s en Fácil$/, "$1 s on Easy"],
+    [/^(\d+) palabras? seguidas$/, function (_, n) { return n + (n === "1" ? " word" : " words") + " in a row"; }],
+    [/^(\S+) en Fácil$/, "$1 on Easy"],
+    [/^ganaste en (\d+) disparos$/, "won in $1 shots"],
+    [/^ganado en (\S+)$/, "won in $1"],
+    [/^Mejor racha: (\d+) días?$/, function (_, n) { return "best streak " + n + (n === "1" ? " day" : " days"); }],
+    [/^(\d+) puntos$/, "$1 points"],
+  ];
+  for (let i = 0; i < cambios.length; i++) {
+    if (cambios[i][0].test(r)) return r.replace(cambios[i][0], cambios[i][1]);
+  }
+  return r;
+}
+Idioma.agregar({
+  "Nuevo": "New",
+  "🔍 Buscar juego…": "🔍 Search games…",
+  "Buscar juego": "Search games",
+  "No hay ningún juego con ese nombre 😅": "No game with that name 😅",
+  "Sigue jugando:": "Keep playing:",
+  "🎲 Al azar": "🎲 Random",
+});
+Idioma.agregar({
+  "📤 Pásale la web a un amigo": "📤 Share with a friend",
+  "✅ Enlace copiado": "✅ Link copied",
+  "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Free mini games, no ads: snake, chess, dominoes, sudoku and lots more 🎮",
+});
+Idioma.agregar({ "Logros": "Achievements" });

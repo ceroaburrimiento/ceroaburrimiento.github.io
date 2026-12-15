@@ -8,6 +8,7 @@
    - categoria: una de las de CATEGORIAS (sirve para el filtro)
    - icono: un dibujo SVG de 64x64 hecho con líneas (stroke)
    - record: función que devuelve el texto del récord, o null si no hay
+   - nuevo: true para poner la etiqueta «Nuevo» (quítala pasado un tiempo)
    ========================================================= */
 
 // Categorías del filtro del menú (en este orden)
@@ -313,6 +314,7 @@ const JUEGOS = [
   },
   {
     nombre: "¡Última!",
+    nuevo: true,
     descripcion: "Cartas de colores: empareja color o número y quédate sin cartas. Y no olvides gritar ¡Última!",
     categoria: "mesa",
     color: "var(--morado)",
@@ -329,6 +331,7 @@ const JUEGOS = [
   },
   {
     nombre: "Dominó",
+    nuevo: true,
     descripcion: "Fichas del doble 6: a 2 con pozo o a 4 por parejas. ¡Cierra la partida y gana!",
     categoria: "mesa",
     color: "var(--verde)",
@@ -344,6 +347,7 @@ const JUEGOS = [
   },
   {
     nombre: "Palabra del día",
+    nuevo: true,
     descripcion: "Adivina la palabra de 5 letras en 6 intentos. Una nueva cada día, la misma para todos.",
     categoria: "pensar",
     color: "var(--verde)",
@@ -359,6 +363,7 @@ const JUEGOS = [
   },
   {
     nombre: "Encaja",
+    nuevo: true,
     descripcion: "Bloques que caen: gíralos, completa filas y aguanta cuando todo va más rápido.",
     categoria: "arcade",
     color: "var(--cian)",

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/idioma.js"></script>
+  <script src="../js/en-menu.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logros y récords · Cero Aburrimiento</title>
+  <meta name="description" content="Tus logros y récords en Cero Aburrimiento: medallas por jugar, ganar y batir marcas en los 23 minijuegos.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor contenedor-logros">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../index.html">← Menú</a>
+      <h1>Logros</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Logros<strong id="num-logros">0</strong></div>
+      <div class="dato">Juegos probados<strong id="num-juegos">0</strong></div>
+      <div class="dato">Días jugando<strong id="num-dias">0</strong></div>
+    </div>
+
+    <div class="barra-progreso" aria-hidden="true"><span id="barra"></span></div>
+    <p id="favorito" class="favorito"></p>
+
+    <h2 class="seccion">🏅 Medallas</h2>
+    <div id="medallas" class="medallas"></div>
+
+    <h2 class="seccion">🏆 Tus récords</h2>
+    <div id="records" class="records"></div>
+
+    <p class="ayuda-controles">Todo se guarda solo en este dispositivo. Sin cuentas ni registro.</p>
+  </main>
+
+  <script src="../js/efectos.js"></script>
+  <script src="../js/lista-juegos.js"></script>
+  <script src="../js/logros.js"></script>
+  <script src="pagina.js"></script>
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
