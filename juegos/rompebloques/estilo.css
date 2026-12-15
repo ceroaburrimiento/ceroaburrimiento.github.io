@@ -1,0 +1,40 @@
+/* Estilos solo de Rompebloques */
+
+body {
+  --color-juego: var(--cian);
+}
+
+.marcador {
+  max-width: 440px;
+  margin-bottom: 14px;
+}
+
+.dato {
+  border-bottom: 3px solid var(--ambiente);
+  transition: border-color 0.8s;
+}
+
+.zona-lienzo {
+  /* Vertical: que quepa entero en la pantalla */
+  --ancho-lienzo: min(420px, 44vh);
+}
+
+.lienzo-juego {
+  cursor: none;
+}
+
+.ayuda-controles b {
+  font-family: var(--fuente-juego);
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+}
+
+.p-g { color: var(--verde); }
+.p-m { color: var(--cian); }
+.p-f { color: #ff8a3d; }
+
+/* Título largo: un poco más pequeño en el móvil */
+.barra-juego h1 {
+  font-size: clamp(1rem, 5vw, 1.5rem);
+}

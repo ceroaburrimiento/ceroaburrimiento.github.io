@@ -131,4 +131,65 @@ const JUEGOS = [
       return r ? r + " m" : null;
     },
   },
+  {
+    nombre: "Rompebloques",
+    descripcion: "Rompe todos los bloques con la bola. 8 niveles y poderes.",
+    categoria: "arcade",
+    color: "var(--cian)",
+    enlace: "juegos/rompebloques/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="6" y="8" width="15" height="8" rx="2"/><rect x="25" y="8" width="15" height="8" rx="2"/>' +
+      '<rect x="44" y="8" width="14" height="8" rx="2" opacity=".45"/><rect x="6" y="20" width="15" height="8" rx="2" opacity=".45"/>' +
+      '<circle cx="36" cy="40" r="4"/><path d="M20 54h24" stroke-width="5"/></svg>',
+    record: function () {
+      const r = leerRecord("rompebloques-record");
+      return r ? r + " puntos (nivel " + (leerRecord("rompebloques-nivel") || 1) + ")" : null;
+    },
+  },
+  {
+    nombre: "Mini fútbol",
+    descripcion: "Uno contra uno: contra la máquina o contra un amigo.",
+    categoria: "futbol",
+    color: "var(--verde)",
+    enlace: "juegos/mini-futbol/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="4"/><path d="M32 10v44" opacity=".5"/>' +
+      '<circle cx="32" cy="32" r="8" opacity=".5"/><path d="M6 24h6v16H6M58 24h-6v16h6" opacity=".5"/><circle cx="40" cy="30" r="3.5"/></svg>',
+    record: function () {
+      const r = leerRecord("mini-futbol-victorias");
+      return r ? r + (r === 1 ? " victoria" : " victorias") + " contra la máquina" : null;
+    },
+  },
+  {
+    nombre: "Mayor o menor",
+    descripcion: "¿La siguiente carta será mayor o menor? Encadena aciertos.",
+    categoria: "mesa",
+    color: "var(--rosa)",
+    enlace: "juegos/mayor-menor/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="8" y="12" width="26" height="38" rx="4"/><path d="M21 24l5 7-5 7-5-7z"/>' +
+      '<rect x="32" y="16" width="24" height="36" rx="4" opacity=".45" transform="rotate(10 44 34)"/><path d="M46 6l4 5h-8zM46 62l4-5h-8z"/></svg>',
+    record: function () {
+      const r = leerRecord("mayor-menor-record");
+      return r ? "racha de " + r : null;
+    },
+  },
+  {
+    nombre: "Piedra, papel o tijera",
+    descripcion: "La máquina aprende cómo juegas. ¿Podrás despistarla?",
+    categoria: "pensar",
+    color: "var(--ambar)",
+    enlace: "juegos/piedra-papel-tijera/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><path d="M10 40c0-8 4-12 10-12s10 4 10 12-4 10-10 10-10-2-10-10z"/>' +
+      '<path d="M38 50V22l6-6 6 6v28z" opacity=".5"/><path d="M40 10l12 20M52 10L40 30" /><circle cx="40" cy="34" r="3"/><circle cx="52" cy="34" r="3"/></svg>',
+    record: function () {
+      const r = leerRecord("ppt-record");
+      return r ? r + (r === 1 ? " victoria" : " victorias") + " seguidas" : null;
+    },
+  },
 ];

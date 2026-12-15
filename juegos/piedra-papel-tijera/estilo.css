@@ -1,0 +1,206 @@
+/* Estilos solo de Piedra, papel o tijera */
+
+.barra-juego h1 {
+  font-size: clamp(0.95rem, 4.2vw, 1.5rem);
+}
+
+.marcador {
+  max-width: 400px;
+}
+
+.dato.tu strong {
+  color: var(--rosa);
+  text-shadow: 0 0 10px var(--rosa);
+}
+
+.dato.maquina strong {
+  color: var(--cian);
+  text-shadow: 0 0 10px var(--cian);
+}
+
+.rachas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 12px 0 4px;
+  color: var(--texto-suave);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.rachas b {
+  font-family: var(--fuente-juego);
+  color: var(--texto);
+}
+
+#adivina.alta {
+  color: var(--rojo);
+  text-shadow: 0 0 8px var(--rojo);
+}
+
+/* ---------- Las manos ---------- */
+
+.ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 10px auto 6px;
+}
+
+.mano {
+  width: clamp(96px, 28vw, 130px);
+  height: clamp(96px, 28vw, 130px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.04), transparent 70%);
+}
+
+.mano svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor);
+}
+
+.mano.maquina {
+  color: var(--cian);
+  transform: rotate(180deg);
+}
+
+.mano.tuya {
+  color: var(--rosa);
+}
+
+/* Agitar las manos durante la cuenta */
+.mano.agitando svg {
+  animation: agitar 0.33s ease-in-out infinite;
+}
+
+@keyframes agitar {
+  50% { transform: translateY(-14px); }
+}
+
+.mano.gana svg {
+  animation: ganar 0.6s ease-out;
+}
+
+@keyframes ganar {
+  40% { transform: scale(1.2); }
+}
+
+.mano.pierde {
+  opacity: 0.35;
+}
+
+.cuenta {
+  margin: 0;
+  min-height: 1.6em;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: clamp(1rem, 4.5vw, 1.3rem);
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.cuenta.golpe {
+  color: var(--ambar);
+  font-size: clamp(1.4rem, 7vw, 2rem);
+  text-shadow: 0 0 12px var(--ambar);
+}
+
+.cuenta.gana { color: var(--verde); text-shadow: 0 0 12px var(--verde); font-size: clamp(1.4rem, 7vw, 2rem); }
+.cuenta.pierde { color: var(--rojo); text-shadow: 0 0 12px var(--rojo); font-size: clamp(1.4rem, 7vw, 2rem); }
+.cuenta.empata { color: var(--ambar); text-shadow: 0 0 12px var(--ambar); font-size: clamp(1.4rem, 7vw, 2rem); }
+
+.pique {
+  text-align: center;
+  min-height: 1.5em;
+  margin: 6px 0 14px;
+  font-weight: 800;
+  color: var(--cian);
+}
+
+/* ---------- Botones de jugada ---------- */
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.opcion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto);
+  font-family: var(--fuente-titulo);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.opcion .dibujo {
+  width: 58px;
+  height: 58px;
+  color: var(--rosa);
+}
+
+.opcion .dibujo svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.opcion:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--rosa);
+  box-shadow: 0 0 16px -4px var(--rosa);
+}
+
+.opcion:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.opcion.elegida {
+  opacity: 1;
+  border-color: var(--rosa);
+  box-shadow: 0 0 18px -2px var(--rosa);
+}
+
+.opcion kbd {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-family: var(--fuente-juego);
+  font-size: 0.7rem;
+  color: var(--texto-suave);
+}
+
+@media (hover: none) {
+  .opcion kbd {
+    display: none;
+  }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini fútbol · Cero Aburrimiento</title>
+  <meta name="description" content="Mini fútbol 1 contra 1 de neón: juega contra la máquina o contra un amigo en la misma pantalla. Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Mini fútbol</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato equipo-arriba"><span id="nombre-arriba">Máquina</span><strong id="goles-arriba">0</strong></div>
+      <div class="dato">Tiempo<strong id="tiempo">1:30</strong></div>
+      <div class="dato equipo-abajo"><span id="nombre-abajo">Tú</span><strong id="goles-abajo">0</strong></div>
+    </div>
+
+    <div class="zona-lienzo">
+      <canvas id="lienzo" class="lienzo-juego" aria-label="Campo de Mini fútbol"></canvas>
+      <div id="cartel" class="cartel">
+        <p id="cartel-texto">Toca para sacar</p>
+        <small id="cartel-ayuda">Arrastra tu jugador (el rosa, abajo) y golpea el balón. Gana quien llegue a 5 goles o vaya ganando a los 90 segundos.</small>
+      </div>
+    </div>
+
+    <div class="controles">
+      <label class="nivel">
+        Modo:
+        <select id="modo">
+          <option value="facil">Contra la máquina · Fácil</option>
+          <option value="normal" selected>Contra la máquina · Normal</option>
+          <option value="dificil">Contra la máquina · Difícil</option>
+          <option value="amigos">2 jugadores · misma pantalla</option>
+        </select>
+      </label>
+      <button id="reiniciar" class="boton">Nuevo partido</button>
+    </div>
+    <p class="ayuda-controles" id="ayuda">Ordenador: ratón o flechas. En 2 jugadores, el de arriba usa W A S D.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

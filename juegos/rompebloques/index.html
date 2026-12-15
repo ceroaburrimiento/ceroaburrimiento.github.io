@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rompebloques · Cero Aburrimiento</title>
+  <meta name="description" content="Rompebloques de neón: 8 niveles, poderes y una bola que no para de acelerar. Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Rompebloques</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Puntos<strong id="puntos">0</strong></div>
+      <div class="dato">Nivel<strong id="nivel">1</strong></div>
+      <div class="dato">Vidas<strong id="vidas">3</strong></div>
+      <div class="dato">Récord<strong id="record">0</strong></div>
+    </div>
+
+    <div class="zona-lienzo">
+      <canvas id="lienzo" class="lienzo-juego" aria-label="Tablero de Rompebloques"></canvas>
+      <div id="cartel" class="cartel">
+        <p id="cartel-texto">Toca para empezar</p>
+        <small id="cartel-ayuda">Mueve la pala con el dedo o el ratón (o flechas). Toca o pulsa espacio para lanzar la bola.</small>
+      </div>
+    </div>
+
+    <p class="ayuda-controles">Poderes: <b class="p-g">G</b> pala grande · <b class="p-m">M</b> multibola · <b class="p-f">F</b> bola de fuego</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

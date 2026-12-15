@@ -95,6 +95,33 @@ const Efectos = (function () {
       tono(180, 0.55, { tipo: "sawtooth", volumen: 0.09, hasta: 35 });
       tono(95, 0.45, { tipo: "square", volumen: 0.06, hasta: 40, retraso: 0.03 });
     },
+    // Rompebloques: el ladrillo suena más agudo cuantos menos quedan (n = 0…1)
+    rebote: function () { tono(330, 0.05, { tipo: "square", volumen: 0.04 }); },
+    ladrillo: function (n) {
+      const f = 520 + (n || 0) * 700;
+      tono(f, 0.07, { tipo: "square", volumen: 0.045, hasta: f * 1.25 });
+    },
+    duro: function () { tono(240, 0.06, { tipo: "triangle", volumen: 0.07 }); },
+    poder: function () { arpegio([523, 784, 1047, 1568], 0.05, { tipo: "square", volumen: 0.05 }); },
+    vida: function () { tono(400, 0.5, { tipo: "triangle", volumen: 0.09, hasta: 120 }); },
+    // Fútbol
+    golpe: function (fuerza) {
+      tono(160 + (fuerza || 0) * 220, 0.08, { tipo: "triangle", volumen: 0.07 + (fuerza || 0) * 0.05, hasta: 90 });
+    },
+    poste: function () { tono(1250, 0.2, { tipo: "sine", volumen: 0.06, hasta: 1100 }); },
+    silbato: function () {
+      tono(2100, 0.18, { tipo: "sine", volumen: 0.06 });
+      tono(2100, 0.35, { tipo: "sine", volumen: 0.06, retraso: 0.24 });
+    },
+    gol: function () {
+      arpegio([392, 523, 659, 784, 1047], 0.08, { tipo: "square", volumen: 0.06 });
+      tono(180, 0.8, { tipo: "sawtooth", volumen: 0.03, hasta: 260, retraso: 0.1 });
+    },
+    // Piedra, papel o tijera: golpe de tambor
+    tambor: function () {
+      tono(140, 0.16, { volumen: 0.3, hasta: 55 });
+      tono(2000, 0.03, { tipo: "square", volumen: 0.015 });
+    },
   };
 
   function sonido(nombre, valor) {

@@ -1,0 +1,37 @@
+/* Estilos solo de Mini fútbol */
+
+body {
+  --color-juego: var(--verde);
+}
+
+.marcador {
+  max-width: 400px;
+  margin-bottom: 14px;
+}
+
+.equipo-arriba strong {
+  color: var(--cian);
+  text-shadow: 0 0 10px var(--cian);
+}
+
+.equipo-abajo strong {
+  color: var(--rosa);
+  text-shadow: 0 0 10px var(--rosa);
+}
+
+#tiempo.urgente {
+  color: var(--rojo);
+  text-shadow: 0 0 10px var(--rojo);
+}
+
+.zona-lienzo {
+  --ancho-lienzo: min(400px, 42vh);
+}
+
+.lienzo-juego {
+  cursor: grab;
+}
+
+.controles {
+  flex-wrap: wrap;
+}
