@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parchís · Cero Aburrimiento</title>
+  <meta name="description" content="Parchís de neón con las reglas de España: sal con un 5, come y cuenta 20, haz barreras y llega a casa. Contra la máquina o con amigos. Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Parchís</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Turno<strong id="turno">—</strong></div>
+      <div class="dato">En casa<strong id="en-meta">0/4</strong></div>
+      <div class="dato">Victorias<strong id="record">0</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">¡A jugar!</p>
+
+    <div class="zona-tablero">
+      <svg id="tablero" class="tablero" viewBox="0 0 19 19" role="img" aria-label="Tablero de parchís"></svg>
+      <div class="zona-dado">
+        <button id="dado" class="dado" aria-label="Tirar el dado"></button>
+        <span id="texto-dado" class="texto-dado">Toca el dado</span>
+      </div>
+    </div>
+
+    <div class="controles">
+      <label class="nivel">
+        Partida:
+        <select id="modo">
+          <option value="maquina-1">Contra 1 máquina</option>
+          <option value="maquina-2">Contra 2 máquinas</option>
+          <option value="maquina-3" selected>Contra 3 máquinas</option>
+          <option value="amigos-2">2 amigos</option>
+          <option value="amigos-3">3 amigos</option>
+          <option value="amigos-4">4 amigos</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton">Nueva partida</button>
+    </div>
+    <p class="ayuda-controles">Sales de casa con un 5. El 6 repite (y si ya no tienes fichas en casa, cuenta 7). Tres seises seguidos: la última ficha vuelve a casa.<br>Comer = cuentas 20. Llegar = cuentas 10. Dos fichas iguales juntas hacen barrera. En los círculos (seguros) no se come.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="juego.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

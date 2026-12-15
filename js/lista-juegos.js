@@ -266,4 +266,49 @@ const JUEGOS = [
       return r ? "ganaste en " + r + " disparos" : null;
     },
   },
+  {
+    nombre: "Solitario",
+    descripcion: "El clásico de siete columnas. Ordena la baraja de As a Rey.",
+    categoria: "mesa",
+    color: "var(--verde)",
+    enlace: "juegos/solitario/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="6" y="14" width="22" height="32" rx="4" opacity=".45"/><rect x="21" y="10" width="22" height="32" rx="4" opacity=".7"/>' +
+      '<rect x="36" y="18" width="22" height="32" rx="4"/><path d="M47 27c-3 3-6 5-6 8a3 3 0 0 0 6 1 3 3 0 0 0 6-1c0-3-3-5-6-8zM47 37v5"/></svg>',
+    record: function () {
+      const r = leerRecord("solitario-record-tiempo-1");
+      return r ? "ganado en " + Math.floor(r / 60) + ":" + String(r % 60).padStart(2, "0") : null;
+    },
+  },
+  {
+    nombre: "Ajedrez",
+    descripcion: "Todas las reglas. Contra la máquina o contra un amigo.",
+    categoria: "pensar",
+    color: "var(--ambar)",
+    enlace: "juegos/ajedrez/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><path d="M20 56h24M23 50h18l-2-8H25zM26 42l-2-14h16l-2 14M24 28c-4-3-4-9 0-12 2-2 5-3 8-3s6 1 8 3c4 3 4 9 0 12"/>' +
+      '<path d="M32 13V6M28 9h8"/></svg>',
+    record: function () {
+      const r = leerRecord("ajedrez-victorias");
+      return r ? r + (r === 1 ? " victoria" : " victorias") + " contra la máquina" : null;
+    },
+  },
+  {
+    nombre: "Parchís",
+    descripcion: "Come, cuenta veinte y llega a casa. Contra la máquina o con amigos.",
+    categoria: "mesa",
+    color: "var(--rosa)",
+    enlace: "juegos/parchis/index.html",
+    disponible: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="6"/><path d="M26 8v48M38 8v48M8 26h48M8 38h48" opacity=".4"/>' +
+      '<circle cx="17" cy="17" r="4"/><circle cx="47" cy="47" r="4" opacity=".7"/><rect x="27" y="27" width="10" height="10" rx="2"/></svg>',
+    record: function () {
+      const r = leerRecord("parchis-victorias");
+      return r ? r + (r === 1 ? " victoria" : " victorias") : null;
+    },
+  },
 ];

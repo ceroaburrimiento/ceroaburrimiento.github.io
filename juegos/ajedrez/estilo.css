@@ -1,0 +1,219 @@
+/* Estilos solo del Ajedrez */
+
+.marcador {
+  max-width: 420px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.mensaje {
+  min-height: 1.4em;
+}
+
+.zona-tablero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+/* Tablero con letras (a-h) abajo y números (1-8) a la izquierda */
+.mar {
+  --lado: min(86vw, 480px, 56vh);
+  --margen: 18px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--margen) var(--lado);
+  grid-template-rows: var(--lado) var(--margen);
+  grid-template-areas: "numeros tablero" ". letras";
+}
+
+.letras,
+.numeros {
+  display: grid;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: calc(var(--lado) / 8 * 0.2);
+  color: var(--ambar);
+  opacity: 0.75;
+}
+
+.letras {
+  grid-area: letras;
+  grid-template-columns: repeat(8, 1fr);
+  padding: 0 4px;
+  align-items: start;
+  padding-top: 3px;
+}
+
+.numeros {
+  grid-area: numeros;
+  grid-template-rows: repeat(8, 1fr);
+  padding: 4px 4px 4px 0;
+  justify-items: end;
+}
+
+.letras span,
+.numeros span {
+  display: grid;
+  place-items: center;
+}
+
+.tablero {
+  grid-area: tablero;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: var(--lado);
+  height: var(--lado);
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 2px solid var(--ambiente);
+  background: #0b0b1d;
+  box-shadow: 0 0 calc(16px + var(--tension) * 34px) -4px var(--ambiente);
+  transition: border-color 0.5s, box-shadow 0.5s;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.casilla {
+  position: relative;
+  border: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: #17172f;
+}
+
+.casilla.clara {
+  background: #2b2b56;
+}
+
+/* Las 4 esquinas del tablero, redondeadas */
+.casilla:nth-child(1) { border-top-left-radius: 8px; }
+.casilla:nth-child(8) { border-top-right-radius: 8px; }
+.casilla:nth-child(57) { border-bottom-left-radius: 8px; }
+.casilla:nth-child(64) { border-bottom-right-radius: 8px; }
+
+.pieza {
+  font-size: calc(var(--lado) / 8 * 0.74);
+  line-height: 1;
+  pointer-events: none;
+  transition: transform 0.22s ease-out;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
+}
+
+.pieza.blanca {
+  color: #f4f6ff;
+  text-shadow: 0 0 6px var(--cian), 0 0 2px #000;
+}
+
+.pieza.negra {
+  color: var(--rosa);
+  text-shadow: 0 0 6px var(--rosa), 0 0 2px #000;
+}
+
+/* Marcas */
+.casilla.ultima {
+  background: rgba(255, 176, 32, 0.28);
+}
+
+.casilla.elegida {
+  background: rgba(51, 240, 255, 0.35);
+  box-shadow: inset 0 0 0 2px var(--cian);
+}
+
+.casilla.destino::after {
+  content: "";
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: rgba(51, 240, 255, 0.55);
+  box-shadow: 0 0 8px var(--cian);
+}
+
+.casilla.destino.come::after {
+  width: 86%;
+  height: 86%;
+  background: transparent;
+  border: 3px solid rgba(51, 240, 255, 0.7);
+  box-sizing: border-box;
+}
+
+.casilla.jaque {
+  background: radial-gradient(circle, rgba(255, 59, 78, 0.85), rgba(255, 59, 78, 0.15) 70%);
+  animation: latido-jaque 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes latido-jaque {
+  to { box-shadow: inset 0 0 14px 2px var(--rojo); }
+}
+
+/* Piezas comidas y ventaja */
+.comidas {
+  min-height: 1.6em;
+  font-size: 1.15rem;
+  letter-spacing: -2px;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
+}
+
+.comidas .blanca { color: #f4f6ff; }
+.comidas .negra { color: var(--rosa); }
+
+.jugadas {
+  min-height: 1.3em;
+  margin: 2px auto 6px;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Elegir pieza al coronar */
+.coronar {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(10, 10, 24, 0.86);
+  border-radius: 12px;
+}
+
+.coronar p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.opciones-coronar {
+  display: flex;
+  gap: 8px;
+}
+
+.opciones-coronar button {
+  width: calc(var(--lado) / 6);
+  height: calc(var(--lado) / 6);
+  border-radius: 12px;
+  border: 2px solid var(--ambar);
+  background: var(--panel);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.controles {
+  flex-wrap: wrap;
+}
+
+.tablero.pensando {
+  cursor: wait;
+}

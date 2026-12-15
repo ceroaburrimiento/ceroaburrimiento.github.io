@@ -131,6 +131,16 @@ const Efectos = (function () {
       tono(150, 0.3, { tipo: "sawtooth", volumen: 0.08, hasta: 50 });
       tono(600, 0.08, { tipo: "square", volumen: 0.04, hasta: 200 });
     },
+    // Tanda 4
+    dado: function () {
+      for (let k = 0; k < 5; k++) tono(180 + Math.random() * 260, 0.035, { tipo: "square", volumen: 0.035, retraso: k * 0.055 });
+    },
+    pieza: function () { tono(420, 0.06, { tipo: "triangle", volumen: 0.09, hasta: 300 }); },
+    captura: function () {
+      tono(260, 0.12, { tipo: "square", volumen: 0.06, hasta: 120 });
+      tono(900, 0.05, { tipo: "triangle", volumen: 0.05 });
+    },
+    jaque: function () { arpegio([880, 660], 0.09, { tipo: "square", volumen: 0.06 }); },
     // Piedra, papel o tijera: golpe de tambor
     tambor: function () {
       tono(140, 0.16, { volumen: 0.3, hasta: 55 });

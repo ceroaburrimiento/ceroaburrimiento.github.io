@@ -1,0 +1,166 @@
+/* Estilos solo del Parchís */
+
+.marcador {
+  max-width: 420px;
+}
+
+.mensaje {
+  min-height: 1.4em;
+}
+
+.zona-tablero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0;
+}
+
+.tablero {
+  width: min(94vw, 540px, 60vh);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: #0b0b1d;
+  border: 2px solid var(--ambiente);
+  box-shadow: 0 0 calc(16px + var(--tension) * 30px) -4px var(--ambiente);
+  transition: border-color 0.5s, box-shadow 0.5s;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Casillas del recorrido */
+.celda {
+  fill: #191934;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 0.04;
+}
+
+.celda.seguro {
+  fill: #22224a;
+}
+
+.marca-seguro {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 0.05;
+}
+
+.casa {
+  stroke-width: 0.08;
+}
+
+.ficha {
+  transition: transform 0.13s ease-out;
+  cursor: default;
+}
+
+.ficha circle.cuerpo {
+  stroke: #0a0a18;
+  stroke-width: 0.07;
+}
+
+.ficha circle.brillo {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 0.05;
+}
+
+/* El aro solo se ve en las fichas que se pueden mover */
+.ficha circle.aro {
+  fill: none;
+  stroke: none;
+}
+
+/* Fichas que se pueden mover: laten */
+.ficha.movible {
+  cursor: pointer;
+}
+
+.ficha.movible circle.aro {
+  stroke: #fff;
+  stroke-width: 0.08;
+  fill: none;
+  animation: aro 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes aro {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* ---------- Dado ---------- */
+
+.zona-dado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dado {
+  --color-dado: var(--ambar);
+  width: 74px;
+  height: 74px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 3px solid var(--color-dado);
+  background: #15152e;
+  box-shadow: 0 0 18px -4px var(--color-dado);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.dado:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.dado.listo {
+  animation: llamar 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes llamar {
+  to {
+    transform: scale(1.08);
+    box-shadow: 0 0 28px 0 var(--color-dado);
+  }
+}
+
+.dado.rodando {
+  animation: rodar 0.12s linear infinite;
+}
+
+@keyframes rodar {
+  50% { transform: rotate(14deg) scale(0.94); }
+}
+
+.punto {
+  width: 12px;
+  height: 12px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--color-dado);
+  box-shadow: 0 0 6px var(--color-dado);
+  visibility: hidden;
+}
+
+.punto.ve {
+  visibility: visible;
+}
+
+.texto-dado {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--texto-suave);
+  min-height: 1.2em;
+}
+
+.controles {
+  flex-wrap: wrap;
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajedrez · Cero Aburrimiento</title>
+  <meta name="description" content="Ajedrez de neón con todas las reglas: juega contra la máquina en tres niveles o contra un amigo en el mismo dispositivo. Gratis, en móvil y ordenador.">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Nunito:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Ajedrez</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Turno<strong id="turno">Blancas</strong></div>
+      <div class="dato">Ventaja<strong id="ventaja">=</strong></div>
+      <div class="dato">Victorias<strong id="record">0</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Te toca: mueve una pieza blanca</p>
+
+    <div class="zona-tablero">
+      <div id="comidas-arriba" class="comidas" aria-label="Piezas comidas"></div>
+      <div class="mar">
+        <div id="letras" class="letras" aria-hidden="true"></div>
+        <div id="numeros" class="numeros" aria-hidden="true"></div>
+        <div id="tablero" class="tablero" role="grid" aria-label="Tablero de ajedrez"></div>
+        <div id="coronar" class="coronar oculto" role="dialog" aria-label="Elige pieza para coronar">
+          <p>¿En qué se convierte tu peón?</p>
+          <div id="opciones-coronar" class="opciones-coronar"></div>
+        </div>
+      </div>
+      <div id="comidas-abajo" class="comidas" aria-label="Piezas comidas"></div>
+    </div>
+
+    <p id="jugadas" class="jugadas" aria-label="Últimas jugadas"></p>
+
+    <div class="controles">
+      <button id="deshacer" class="boton secundario" disabled>↶ Deshacer</button>
+      <button id="girar" class="boton secundario">⇅ Girar</button>
+    </div>
+    <div class="controles">
+      <label class="nivel">
+        Rival:
+        <select id="modo">
+          <option value="facil">Máquina · Fácil</option>
+          <option value="normal" selected>Máquina · Normal</option>
+          <option value="dificil">Máquina · Difícil</option>
+          <option value="amigos">2 jugadores</option>
+        </select>
+      </label>
+      <label class="nivel" id="eleccion-color">
+        Juegas con:
+        <select id="color">
+          <option value="w">Blancas</option>
+          <option value="b">Negras</option>
+          <option value="azar">Al azar</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton">Nueva partida</button>
+    </div>
+    <p class="ayuda-controles">Toca una pieza para ver adónde puede ir y luego toca la casilla. Están todas las reglas: enroque, captura al paso, coronación y tablas.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="motor.js"></script>
+  <script src="juego.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
