@@ -133,15 +133,14 @@ const JUEGOS = [
   },
   {
     nombre: "Rompebloques",
-    descripcion: "Rompe todos los bloques con la bola. 8 niveles y poderes.",
+    descripcion: "Ábrete paso a través de un muro de bolitas de neón.",
     categoria: "arcade",
     color: "var(--cian)",
     enlace: "juegos/rompebloques/index.html",
     disponible: true,
     icono:
-      '<svg viewBox="0 0 64 64"><rect x="6" y="8" width="15" height="8" rx="2"/><rect x="25" y="8" width="15" height="8" rx="2"/>' +
-      '<rect x="44" y="8" width="14" height="8" rx="2" opacity=".45"/><rect x="6" y="20" width="15" height="8" rx="2" opacity=".45"/>' +
-      '<circle cx="36" cy="40" r="4"/><path d="M20 54h24" stroke-width="5"/></svg>',
+      '<svg viewBox="0 0 64 64"><path d="M8 10h48M8 17h48M8 24h20M38 24h18M8 31h14M44 31h12" stroke-dasharray="0.1 7" stroke-width="4.5"/>' +
+      '<circle cx="33" cy="40" r="3.5"/><path d="M33 40l-5-10" opacity=".4"/><path d="M22 54h22" stroke-width="5"/></svg>',
     record: function () {
       const r = leerRecord("rompebloques-record");
       return r ? r + " puntos (nivel " + (leerRecord("rompebloques-nivel") || 1) + ")" : null;

@@ -1,45 +1,51 @@
 /* =========================================================
-   ROMPEBLOQUES
-   - Mueve la pala y rebota la bola para romper todos los bloques.
-   - 8 niveles. 3 vidas. La bola acelera un poco con cada golpe.
-   - Bloques de 1, 2 o 3 golpes (cian, ámbar, rosa).
-   - A veces cae un poder: G (pala grande), M (multibola), F (fuego:
-     la bola atraviesa y rompe todo lo que toca).
-   - Cuantos menos bloques quedan, más agudo suena cada golpe.
-   - En la última vida la pantalla se pone en alarma.
+   ROMPEBLOQUES (muro de bolitas)
+   - Casi toda la pantalla es un muro de bolitas de neón.
+     Solo queda un hueco pequeño abajo, donde está tu pala.
+   - Cada golpe rompe la bolita y agrieta las de alrededor: te vas abriendo paso
+     hasta meter la bola dentro del muro… y entonces arrasa.
+   - Bolitas cian (1 golpe), ámbar (2) y rosa (3).
+   - 8 niveles, 3 vidas. La bola acelera poco a poco.
+   - A veces cae un poder: G (pala grande), M (multibola),
+     F (fuego: atraviesa el muro sin rebotar).
+   - Cuando queda muy poco muro, lo que queda explota solo.
    ========================================================= */
 
 const ANCHO = 400;
 const ALTO = 560;
 const PALA_Y = 515;
-const PALA_ALTO = 12;
-const PALA_NORMAL = 80;
-const PALA_GRANDE = 130;
-const BOLA_R = 7;
-const COLUMNAS = 10;
-const LADRILLO_ANCHO = 36;
-const LADRILLO_ALTO = 16;
-const HUECO = 4;
-const MARGEN_X = 2;
-const MARGEN_Y = 56;
+const PALA_ALTO = 10;
+const PALA_NORMAL = 74;
+const PALA_GRANDE = 124;
+const BOLA_R = 5;
+const CELDA = 10;                 // separación entre bolitas
+const COLUMNAS = ANCHO / CELDA;   // 40
+const MURO_ARRIBA = 34;           // dónde empieza el muro
+const R_PUNTO = 3.4;              // radio de cada bolita
 const VIDAS = 3;
-const PROB_PODER = 0.13;
+const PROB_PODER = 0.008;
+const FINAL_AUTOMATICO = 0.02;    // con el 2 % del muro en pie, explota solo
 const CLAVE_RECORD = "rompebloques-record";
 const CLAVE_NIVEL = "rompebloques-nivel";
 
-// Cada nivel es un dibujo: el número es cuántos golpes aguanta el bloque, "." es hueco
+// Cada nivel: cuántas filas tiene el muro y cuántos golpes aguanta cada bolita (0 = hueco)
 const NIVELES = [
-  ["..........", "1111111111", "1111111111", "1111111111"],
-  ["2222222222", "1111111111", "1111111111", "2222222222"],
-  ["....22....", "...2112...", "..211112..", ".21111112.", "2111111112"],
-  ["1.2.1.2.1.", ".1.2.1.2.1", "2.1.3.1.2.", ".2.1.1.2.1", "1.2.1.2.1."],
-  ["3333333333", "..........", "2222222222", "1111111111", "..........", "2222222222"],
-  ["....33....", "...3223...", "..322223..", ".32211223.", "..322223..", "...3223...", "....33...."],
-  ["3.3.33.3.3", "3333333333", "2112..2112", "2112..2112", "1111111111"],
-  ["3333333333", "3222222223", "3211111123", "3211331123", "3211111123", "3222222223", "3333333333"],
+  { filas: 28, golpes: function () { return 1; } },
+  { filas: 31, golpes: function (c, f) { return f >= 12 && f <= 15 ? 2 : 1; } },
+  { filas: 33, golpes: function (c, f) { return Math.abs(c - 19.5) + Math.abs(f - 16) < 9 ? 2 : 1; } },
+  // Coraza dura abajo: cuesta entrar, pero dentro es blando
+  { filas: 33, golpes: function (c, f) { return f >= 29 ? 2 : 1; } },
+  { filas: 34, golpes: function (c, f) { return Math.hypot(c - 10, f - 14) < 5 || Math.hypot(c - 29, f - 14) < 5 ? 3 : 1; } },
+  { filas: 35, golpes: function (c, f) { return (f + Math.round(Math.sin(c / 3) * 2) + 40) % 8 < 2 ? 2 : 1; } },
+  // Caja fuerte: muro duro con una cámara vacía dentro
+  { filas: 35, golpes: function (c, f) {
+    if (f >= 8 && f <= 22 && c >= 12 && c <= 27) return f >= 11 && f <= 19 && c >= 15 && c <= 24 ? 0 : 3;
+    return 1;
+  } },
+  { filas: 36, golpes: function (c, f) { return 1 + (Math.floor(f / 4) % 3); } },
 ];
 
-const COLOR_LADRILLO = { 1: [51, 240, 255], 2: [255, 176, 32], 3: [255, 61, 139] };
+const COLOR_GOLPES = { 1: [51, 240, 255], 2: [255, 176, 32], 3: [255, 61, 139] };
 
 const PODERES = {
   grande: { letra: "G", color: [45, 252, 155], texto: "¡Pala grande!" },
@@ -58,14 +64,69 @@ const cartelEl = document.getElementById("cartel");
 const cartelTextoEl = document.getElementById("cartel-texto");
 const cartelAyudaEl = document.getElementById("cartel-ayuda");
 
+// El muro se dibuja en un lienzo aparte y solo se retoca cuando se rompe algo
+// (dibujar mil bolitas en cada fotograma sería muy lento en el móvil)
+const lienzoMuro = document.createElement("canvas");
+const ctxMuro = Lienzo.preparar(lienzoMuro, ANCHO, ALTO);
+
 // Estado
-// "inicio", "listo" (bola en la pala), "jugando", "pausa", "entreNiveles", "fin"
+// "inicio", "listo" (bola en la pala), "jugando", "pausa", "pausaListo", "entreNiveles", "fin"
 let estado = "inicio";
-let pala, objetivoX, bolas, ladrillos, capsulas, particulas, textos;
-let nivel, vidas, puntos, velBase, restantes, total, tiempoGrande, tiempoFuego;
+let pala, objetivoX, bolas, capsulas, particulas, textos;
+let muro, filas, total, restantes;
+let nivel, vidas, puntos, velBase, tiempoGrande, tiempoFuego, ultimoSonido = 0;
 let teclas = { izquierda: false, derecha: false };
 let record = Number(localStorage.getItem(CLAVE_RECORD)) || 0;
 recordEl.textContent = record;
+
+/* ---------- El muro ---------- */
+
+function centroX(c) { return c * CELDA + CELDA / 2; }
+function centroY(f) { return MURO_ARRIBA + f * CELDA + CELDA / 2; }
+
+function cargarNivel() {
+  const datos = NIVELES[nivel];
+  filas = datos.filas;
+  muro = new Int8Array(COLUMNAS * filas);
+  total = 0;
+  for (let f = 0; f < filas; f++) {
+    for (let c = 0; c < COLUMNAS; c++) {
+      const g = datos.golpes(c, f);
+      muro[f * COLUMNAS + c] = g;
+      if (g > 0) total++;
+    }
+  }
+  restantes = total;
+  velBase = 5.3 + nivel * 0.3;
+  dibujarMuroEntero();
+  ponerBolaEnPala();
+  pintarMarcador();
+}
+
+function dibujarMuroEntero() {
+  ctxMuro.clearRect(0, 0, ANCHO, ALTO);
+  for (let f = 0; f < filas; f++) {
+    for (let c = 0; c < COLUMNAS; c++) dibujarPunto(c, f);
+  }
+}
+
+// Dibuja (o borra) una sola bolita en el lienzo del muro
+function dibujarPunto(c, f) {
+  const x = centroX(c);
+  const y = centroY(f);
+  ctxMuro.clearRect(x - CELDA / 2, y - CELDA / 2, CELDA, CELDA);
+  const g = muro[f * COLUMNAS + c];
+  if (g <= 0) return;
+  const color = COLOR_GOLPES[g];
+  ctxMuro.fillStyle = Lienzo.rgba(color, 0.16);   // halo suave
+  ctxMuro.beginPath();
+  ctxMuro.arc(x, y, CELDA / 2, 0, Math.PI * 2);
+  ctxMuro.fill();
+  ctxMuro.fillStyle = Lienzo.rgba(color, 0.95);   // bolita
+  ctxMuro.beginPath();
+  ctxMuro.arc(x, y, R_PUNTO, 0, Math.PI * 2);
+  ctxMuro.fill();
+}
 
 /* ---------- Preparar ---------- */
 
@@ -76,28 +137,6 @@ function nuevaPartida() {
   pala = { x: ANCHO / 2, ancho: PALA_NORMAL };
   objetivoX = ANCHO / 2;
   cargarNivel();
-}
-
-function cargarNivel() {
-  ladrillos = [];
-  NIVELES[nivel].forEach(function (fila, f) {
-    for (let c = 0; c < COLUMNAS; c++) {
-      const hp = Number(fila[c]) || 0;
-      if (!hp) continue;
-      ladrillos.push({
-        x: MARGEN_X + c * (LADRILLO_ANCHO + HUECO),
-        y: MARGEN_Y + f * (LADRILLO_ALTO + HUECO),
-        hp: hp,
-        max: hp,
-        brillo: 0,
-      });
-    }
-  });
-  total = ladrillos.length;
-  restantes = total;
-  velBase = 4.8 + nivel * 0.35;
-  ponerBolaEnPala();
-  pintarMarcador();
 }
 
 function ponerBolaEnPala() {
@@ -113,7 +152,7 @@ function ponerBolaEnPala() {
 
 function lanzar() {
   if (estado !== "listo") return;
-  const angulo = (Math.random() - 0.5) * 0.8; // un poco torcida, al azar
+  const angulo = (Math.random() - 0.5) * 0.8;
   bolas[0].vx = Math.sin(angulo) * velBase;
   bolas[0].vy = -Math.cos(angulo) * velBase;
   estado = "jugando";
@@ -139,7 +178,6 @@ function ocultarCartel() {
 /* ---------- Actualizar ---------- */
 
 function actualizar(dt) {
-  // Pala: va hacia el dedo / ratón, o se mueve con las teclas
   if (teclas.izquierda) objetivoX -= 8 * dt;
   if (teclas.derecha) objetivoX += 8 * dt;
   const anchoDeseado = tiempoGrande > 0 ? PALA_GRANDE : PALA_NORMAL;
@@ -164,7 +202,6 @@ function actualizar(dt) {
     return;
   }
 
-  // Cápsulas de poder que caen
   for (const c of capsulas) {
     c.y += 2.6 * dt;
     if (c.y + 9 >= PALA_Y && c.y - 9 <= PALA_Y + PALA_ALTO && Math.abs(c.x - pala.x) < pala.ancho / 2 + 14) {
@@ -176,27 +213,26 @@ function actualizar(dt) {
 
   actualizarEfectos(dt);
 
-  if (restantes === 0) nivelSuperado();
+  if (restantes <= Math.ceil(total * FINAL_AUTOMATICO)) barridoFinal();
   else actualizarAmbiente();
 }
 
 function moverBola(bola, dt) {
   const velocidad = Math.hypot(bola.vx, bola.vy);
-  // Se mueve a pasitos para no atravesar bloques cuando va muy rápido
-  const pasos = Math.max(1, Math.ceil((velocidad * dt) / 4));
+  // A pasitos pequeños, para no saltarse ninguna bolita
+  const pasos = Math.max(1, Math.ceil((velocidad * dt) / 3));
   for (let p = 0; p < pasos; p++) {
     bola.x += (bola.vx * dt) / pasos;
     bola.y += (bola.vy * dt) / pasos;
 
-    // Paredes
     if (bola.x < BOLA_R) { bola.x = BOLA_R; bola.vx = Math.abs(bola.vx); Efectos.sonido("rebote"); }
     if (bola.x > ANCHO - BOLA_R) { bola.x = ANCHO - BOLA_R; bola.vx = -Math.abs(bola.vx); Efectos.sonido("rebote"); }
-    if (bola.y < BOLA_R) { bola.y = BOLA_R; bola.vy = Math.abs(bola.vy); Efectos.sonido("rebote"); }
+    if (bola.y < BOLA_R) { bola.y = BOLA_R; bola.vy = Math.abs(bola.vy); }
 
-    // Pala: según dónde golpee, la bola sale más o menos torcida
+    // Pala
     if (bola.vy > 0 && bola.y + BOLA_R >= PALA_Y && bola.y < PALA_Y + PALA_ALTO && Math.abs(bola.x - pala.x) <= pala.ancho / 2 + BOLA_R) {
       const golpe = Math.max(-1, Math.min(1, (bola.x - pala.x) / (pala.ancho / 2)));
-      const angulo = golpe * 1.05; // hasta 60 grados
+      const angulo = golpe * 1.05;
       const v = Math.hypot(bola.vx, bola.vy);
       bola.vx = Math.sin(angulo) * v;
       bola.vy = -Math.cos(angulo) * v;
@@ -204,70 +240,122 @@ function moverBola(bola, dt) {
       Efectos.sonido("rebote");
     }
 
-    // Bloques
-    for (const l of ladrillos) {
-      if (l.hp <= 0) continue;
-      const cx = Math.max(l.x, Math.min(bola.x, l.x + LADRILLO_ANCHO));
-      const cy = Math.max(l.y, Math.min(bola.y, l.y + LADRILLO_ALTO));
-      const dx = bola.x - cx;
-      const dy = bola.y - cy;
-      if (dx * dx + dy * dy > BOLA_R * BOLA_R) continue;
-
-      if (tiempoFuego > 0) {
-        golpearLadrillo(l, true); // la bola de fuego atraviesa
-      } else {
-        // Rebota por el lado donde ha tocado
-        const centroX = l.x + LADRILLO_ANCHO / 2;
-        const centroY = l.y + LADRILLO_ALTO / 2;
-        const lx = (bola.x - centroX) / (LADRILLO_ANCHO / 2);
-        const ly = (bola.y - centroY) / (LADRILLO_ALTO / 2);
-        if (Math.abs(lx) > Math.abs(ly)) {
-          bola.vx = Math.sign(lx) * Math.abs(bola.vx);
-          bola.x = lx > 0 ? l.x + LADRILLO_ANCHO + BOLA_R : l.x - BOLA_R;
-        } else {
-          bola.vy = (ly >= 0 ? 1 : -1) * Math.abs(bola.vy);
-          bola.y = ly >= 0 ? l.y + LADRILLO_ALTO + BOLA_R : l.y - BOLA_R;
-        }
-        golpearLadrillo(l, false);
-        break;
-      }
-    }
+    chocarConMuro(bola);
   }
 
-  // Estela cuando va rápida
   bola.rastro.push({ x: bola.x, y: bola.y });
   if (bola.rastro.length > 9) bola.rastro.shift();
 }
 
-function golpearLadrillo(l, fuego) {
-  l.hp = fuego ? 0 : l.hp - 1;
-  l.brillo = 1;
-  puntos += 10;
+// Busca la bolita más cercana (solo mira las casillas de alrededor)
+function chocarConMuro(bola) {
+  const muroAbajo = MURO_ARRIBA + filas * CELDA;
+  if (bola.y - BOLA_R > muroAbajo || bola.y + BOLA_R < MURO_ARRIBA) return;
+  const alcance = BOLA_R + R_PUNTO;
+  const c0 = Math.max(0, Math.floor((bola.x - alcance) / CELDA));
+  const c1 = Math.min(COLUMNAS - 1, Math.floor((bola.x + alcance) / CELDA));
+  const f0 = Math.max(0, Math.floor((bola.y - alcance - MURO_ARRIBA) / CELDA));
+  const f1 = Math.min(filas - 1, Math.floor((bola.y + alcance - MURO_ARRIBA) / CELDA));
 
-  // Cada golpe acelera un poquito todas las bolas (con un límite)
-  const maxima = Math.min(11, velBase * 1.8);
-  for (const b of bolas) {
-    const v = Math.hypot(b.vx, b.vy);
-    if (v > 0 && v < maxima) {
-      b.vx *= 1.012;
-      b.vy *= 1.012;
+  let mejor = -1;
+  let mejorD2 = alcance * alcance;
+  for (let f = f0; f <= f1; f++) {
+    for (let c = c0; c <= c1; c++) {
+      if (muro[f * COLUMNAS + c] <= 0) continue;
+      const dx = bola.x - centroX(c);
+      const dy = bola.y - centroY(f);
+      const d2 = dx * dx + dy * dy;
+      if (d2 < mejorD2) { mejorD2 = d2; mejor = f * COLUMNAS + c; }
+    }
+  }
+  if (mejor < 0) return;
+
+  const c = mejor % COLUMNAS;
+  const f = Math.floor(mejor / COLUMNAS);
+  const fuego = tiempoFuego > 0;
+  if (!fuego) {
+    // Rebote contra una bolita redonda: sale en ángulos variados
+    const d = Math.sqrt(mejorD2) || 1;
+    const nx = (bola.x - centroX(c)) / d;
+    const ny = (bola.y - centroY(f)) / d;
+    const vn = bola.vx * nx + bola.vy * ny;
+    if (vn < 0) {
+      bola.vx -= 2 * vn * nx;
+      bola.vy -= 2 * vn * ny;
+    }
+    bola.x = centroX(c) + nx * alcance;
+    bola.y = centroY(f) + ny * alcance;
+    // Que nunca vaya casi en horizontal (se quedaría dando vueltas)
+    const v = Math.hypot(bola.vx, bola.vy);
+    if (Math.abs(bola.vy) < v * 0.3) {
+      bola.vy = (bola.vy < 0 ? -1 : 1) * v * 0.3;
+      bola.vx = (bola.vx < 0 ? -1 : 1) * Math.sqrt(v * v - bola.vy * bola.vy);
+    }
+  }
+  // Cada golpe agrieta un trocito: la bolita tocada y las de alrededor
+  for (let df = -1; df <= 1; df++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      const cc = c + dc;
+      const ff = f + df;
+      if (cc < 0 || cc >= COLUMNAS || ff < 0 || ff >= filas) continue;
+      if (muro[ff * COLUMNAS + cc] > 0) golpearPunto(cc, ff, fuego);
     }
   }
 
-  if (l.hp > 0) {
-    Efectos.sonido("duro");
+  // Cada golpe acelera un pelín las bolas (con un límite)
+  const maxima = Math.min(9.5, velBase * 1.7);
+  for (const b of bolas) {
+    const v = Math.hypot(b.vx, b.vy);
+    if (v > 0 && v < maxima) {
+      b.vx *= 1.01;
+      b.vy *= 1.01;
+    }
+  }
+}
+
+function golpearPunto(c, f, fuego) {
+  const i = f * COLUMNAS + c;
+  const antes = muro[i];
+  muro[i] = fuego ? 0 : antes - 1;
+  puntos += 5;
+  dibujarPunto(c, f);
+
+  const ahora = performance.now();
+  if (muro[i] > 0) {
+    if (ahora - ultimoSonido > 45) { Efectos.sonido("duro"); ultimoSonido = ahora; }
     return;
   }
   restantes--;
-  puntos += 10 * l.max;
-  Efectos.sonido("ladrillo", 1 - restantes / total);
-  explotar(l.x + LADRILLO_ANCHO / 2, l.y + LADRILLO_ALTO / 2, COLOR_LADRILLO[l.max]);
+  puntos += 5 * antes;
+  // Muchos golpes seguidos: el sonido se limita para que no sature
+  if (ahora - ultimoSonido > 45) {
+    Efectos.sonido("ladrillo", 1 - restantes / total);
+    ultimoSonido = ahora;
+  }
+  explotar(centroX(c), centroY(f), COLOR_GOLPES[antes], 3);
 
   if (Math.random() < PROB_PODER && capsulas.length < 2) {
     const tipos = Object.keys(PODERES);
-    capsulas.push({ x: l.x + LADRILLO_ANCHO / 2, y: l.y + LADRILLO_ALTO / 2, tipo: tipos[Math.floor(Math.random() * tipos.length)] });
+    capsulas.push({ x: centroX(c), y: centroY(f), tipo: tipos[Math.floor(Math.random() * tipos.length)] });
   }
   pintarMarcador();
+}
+
+// Cuando casi no queda muro, lo que queda explota de golpe
+function barridoFinal() {
+  for (let f = 0; f < filas; f++) {
+    for (let c = 0; c < COLUMNAS; c++) {
+      const i = f * COLUMNAS + c;
+      if (muro[i] > 0) {
+        explotar(centroX(c), centroY(f), COLOR_GOLPES[muro[i]], 8);
+        puntos += 5 * muro[i];
+        muro[i] = 0;
+        dibujarPunto(c, f);
+      }
+    }
+  }
+  restantes = 0;
+  nivelSuperado();
 }
 
 function activarPoder(tipo) {
@@ -276,9 +364,8 @@ function activarPoder(tipo) {
   puntos += 25;
   textos.push({ x: pala.x, y: PALA_Y - 30, texto: PODERES[tipo].texto, vida: 1.3, color: "rgb(" + PODERES[tipo].color.join(",") + ")" });
   if (tipo === "grande") tiempoGrande = 12;
-  if (tipo === "fuego") tiempoFuego = 8;
+  if (tipo === "fuego") tiempoFuego = 6;
   if (tipo === "multi") {
-    // Cada bola se divide en tres
     const nuevas = [];
     bolas.slice(0, 3).forEach(function (b) {
       [-0.4, 0.4].forEach(function (giro) {
@@ -292,10 +379,11 @@ function activarPoder(tipo) {
   pintarMarcador();
 }
 
-function explotar(x, y, color) {
-  for (let i = 0; i < 10; i++) {
+function explotar(x, y, color, cantidad) {
+  if (particulas.length > 400) return;
+  for (let i = 0; i < cantidad; i++) {
     const a = Math.random() * Math.PI * 2;
-    const v = 1 + Math.random() * 3;
+    const v = 0.8 + Math.random() * 2.5;
     particulas.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, color: color });
   }
 }
@@ -305,7 +393,7 @@ function actualizarEfectos(dt) {
     p.x += p.vx * dt;
     p.y += p.vy * dt;
     p.vy += 0.08 * dt;
-    p.vida -= 0.035 * dt;
+    p.vida -= 0.04 * dt;
   }
   particulas = particulas.filter(function (p) { return p.vida > 0; });
   for (const t of textos) {
@@ -313,17 +401,15 @@ function actualizarEfectos(dt) {
     t.vida -= 0.018 * dt;
   }
   textos = textos.filter(function (t) { return t.vida > 0; });
-  for (const l of ladrillos) l.brillo = Math.max(0, l.brillo - 0.08 * dt);
 }
 
 function actualizarAmbiente() {
-  const hecho = 1 - restantes / total;              // cuánto del nivel llevas
+  const hecho = 1 - restantes / total;
   const bola = bolas[0];
-  const rapidez = bola ? (Math.hypot(bola.vx, bola.vy) - velBase) / (velBase * 0.8) : 0;
+  const rapidez = bola ? (Math.hypot(bola.vx, bola.vy) - velBase) / (velBase * 0.7) : 0;
   const calor = Math.max(0, Math.min(1, rapidez * 0.6 + hecho * 0.4));
-  let tension = 0.08 + hecho * 0.35 + (vidas === 1 ? 0.25 : 0);
-  // Si alguna bola va bajando cerca de la pala y lejos de ella, un poco más de tensión
-  if (bolas.some(function (b) { return b.vy > 0 && b.y > PALA_Y - 90 && Math.abs(b.x - pala.x) > pala.ancho / 2 + 20; })) tension += 0.1;
+  let tension = 0.08 + hecho * 0.3 + (vidas === 1 ? 0.25 : 0);
+  if (bolas.some(function (b) { return b.vy > 0 && b.y > PALA_Y - 80 && Math.abs(b.x - pala.x) > pala.ancho / 2 + 20; })) tension += 0.1;
   Efectos.ambiente("rgb(" + Lienzo.calor(calor).join(",") + ")", tension);
 }
 
@@ -340,7 +426,7 @@ function perderVida() {
     return;
   }
   ponerBolaEnPala();
-  textos.push({ x: ANCHO / 2, y: ALTO / 2, texto: vidas === 1 ? "¡Última vida!" : "Te quedan " + vidas + " vidas", vida: 1.6, color: vidas === 1 ? "#ff3b4e" : "#ffb020" });
+  textos.push({ x: ANCHO / 2, y: PALA_Y - 70, texto: vidas === 1 ? "¡Última vida!" : "Te quedan " + vidas + " vidas", vida: 1.6, color: vidas === 1 ? "#ff3b4e" : "#ffb020" });
 }
 
 function nivelSuperado() {
@@ -357,7 +443,7 @@ function nivelSuperado() {
   Efectos.sonido("ganar");
   Efectos.confeti(70);
   Efectos.ambiente("var(--verde)", 0.1);
-  mostrarCartel("¡Nivel " + (nivel + 1) + " superado!\n+" + extra + " puntos", "Toca para ir al nivel " + (nivel + 2));
+  mostrarCartel("¡Muro " + (nivel + 1) + " derribado!\n+" + extra + " puntos", "Toca para ir al nivel " + (nivel + 2));
 }
 
 function guardarNivel(n) {
@@ -369,7 +455,7 @@ function finPartida(ganada) {
   estado = "fin";
   Efectos.alarma(false);
   guardarNivel(nivel + 1);
-  let texto = ganada ? "¡Has roto los 8 niveles!\n" + puntos + " puntos" : "Fin de la partida\n" + puntos + " puntos";
+  let texto = ganada ? "¡Has derribado los 8 muros!\n" + puntos + " puntos" : "Fin de la partida\n" + puntos + " puntos";
   if (puntos > record) {
     record = puntos;
     localStorage.setItem(CLAVE_RECORD, record);
@@ -393,7 +479,6 @@ function pausar() {
   mostrarCartel("Pausa", "Toca para seguir");
 }
 
-// Toque en el cartel: según en qué momento estemos
 function continuar() {
   if (estado === "inicio" || estado === "fin") {
     nuevaPartida();
@@ -417,59 +502,29 @@ function dibujar() {
   ctx.fillStyle = "#0b0b1d";
   ctx.fillRect(0, 0, ANCHO, ALTO);
 
-  // Rejilla suave de fondo
-  ctx.strokeStyle = "rgba(255,255,255,0.035)";
-  ctx.lineWidth = 1;
-  for (let x = 20; x < ANCHO; x += 40) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ALTO); ctx.stroke();
-  }
-  for (let y = 20; y < ALTO; y += 40) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(ANCHO, y); ctx.stroke();
-  }
+  // El muro (ya dibujado aparte)
+  ctx.drawImage(lienzoMuro, 0, 0, ANCHO, ALTO);
 
-  if (!ladrillos) return;
+  // Línea que marca el hueco libre de abajo
+  ctx.strokeStyle = "rgba(255,255,255,0.05)";
+  ctx.setLineDash([4, 6]);
+  ctx.beginPath();
+  ctx.moveTo(0, PALA_Y + PALA_ALTO + 6);
+  ctx.lineTo(ANCHO, PALA_Y + PALA_ALTO + 6);
+  ctx.stroke();
+  ctx.setLineDash([]);
 
-  // Bloques
-  for (const l of ladrillos) {
-    if (l.hp <= 0) continue;
-    const color = COLOR_LADRILLO[l.max];
-    ctx.save();
-    ctx.shadowColor = Lienzo.rgba(color, 1);
-    ctx.shadowBlur = 8 + l.brillo * 16;
-    ctx.fillStyle = Lienzo.rgba(color, 0.12 + 0.12 * l.hp + l.brillo * 0.4);
-    ctx.strokeStyle = Lienzo.rgba(color, 0.55 + 0.15 * l.hp);
-    ctx.lineWidth = 2;
-    redondeado(l.x + 1, l.y + 1, LADRILLO_ANCHO - 2, LADRILLO_ALTO - 2, 4);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-    // Rayitas: cuántos golpes le quedan
-    if (l.hp > 1) {
-      ctx.strokeStyle = Lienzo.rgba(color, 0.9);
-      ctx.lineWidth = 2;
-      for (let i = 0; i < l.hp; i++) {
-        const x = l.x + LADRILLO_ANCHO / 2 + (i - (l.hp - 1) / 2) * 7;
-        ctx.beginPath();
-        ctx.moveTo(x, l.y + 5);
-        ctx.lineTo(x, l.y + LADRILLO_ALTO - 5);
-        ctx.stroke();
-      }
-    }
-  }
-
-  // Partículas
   for (const p of particulas) {
     ctx.fillStyle = Lienzo.rgba(p.color, p.vida);
-    ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
+    ctx.fillRect(p.x - 1.2, p.y - 1.2, 2.4, 2.4);
   }
 
-  // Cápsulas de poder
   for (const c of capsulas) {
     const poder = PODERES[c.tipo];
     ctx.save();
     ctx.shadowColor = Lienzo.rgba(poder.color, 1);
     ctx.shadowBlur = 14;
-    ctx.fillStyle = Lienzo.rgba(poder.color, 0.25);
+    ctx.fillStyle = Lienzo.rgba(poder.color, 0.3);
     ctx.strokeStyle = Lienzo.rgba(poder.color, 1);
     ctx.lineWidth = 2;
     redondeado(c.x - 15, c.y - 9, 30, 18, 9);
@@ -491,54 +546,49 @@ function dibujar() {
   ctx.fillStyle = Lienzo.rgba(colorPala, 0.3);
   ctx.strokeStyle = Lienzo.rgba(colorPala, 1);
   ctx.lineWidth = 3;
-  redondeado(pala.x - pala.ancho / 2, PALA_Y, pala.ancho, PALA_ALTO, 6);
+  redondeado(pala.x - pala.ancho / 2, PALA_Y, pala.ancho, PALA_ALTO, 5);
   ctx.fill();
   ctx.stroke();
   ctx.restore();
 
-  // Bolas (con estela si van rápidas)
+  // Bolas con estela
   const fuego = tiempoFuego > 0;
-  const colorBola = fuego ? [255, 138, 61] : [255, 255, 255];
   for (const b of bolas) {
-    const v = Math.hypot(b.vx, b.vy);
-    if (fuego || v > velBase * 1.25) {
-      b.rastro.forEach(function (r, i) {
-        const f = i / b.rastro.length;
-        ctx.fillStyle = Lienzo.rgba(fuego ? [255, 90, 40] : [51, 240, 255], f * 0.35);
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, BOLA_R * (0.4 + f * 0.6), 0, Math.PI * 2);
-        ctx.fill();
-      });
-    }
+    b.rastro.forEach(function (r, i) {
+      const f = i / b.rastro.length;
+      ctx.fillStyle = Lienzo.rgba(fuego ? [255, 90, 40] : [51, 240, 255], f * (fuego ? 0.4 : 0.22));
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, BOLA_R * (0.4 + f * 0.6), 0, Math.PI * 2);
+      ctx.fill();
+    });
     ctx.save();
-    ctx.shadowColor = fuego ? "#ff8a3d" : "#33f0ff";
-    ctx.shadowBlur = fuego ? 22 : 14;
-    ctx.fillStyle = Lienzo.rgba(colorBola, 1);
+    ctx.shadowColor = fuego ? "#ff8a3d" : "#ffffff";
+    ctx.shadowBlur = fuego ? 20 : 12;
+    ctx.fillStyle = fuego ? "#ffb36b" : "#ffffff";
     ctx.beginPath();
     ctx.arc(b.x, b.y, BOLA_R, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
 
-  // Tiempo que queda de cada poder
+  // Información arriba
   ctx.font = "800 12px 'Exo 2', sans-serif";
-  ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  let y = 20;
-  if (tiempoFuego > 0) { ctx.fillStyle = "#ff8a3d"; ctx.fillText("FUEGO " + Math.ceil(tiempoFuego) + "s", 8, y); y += 16; }
-  if (tiempoGrande > 0) { ctx.fillStyle = "#2dfc9b"; ctx.fillText("PALA GRANDE " + Math.ceil(tiempoGrande) + "s", 8, y); }
+  ctx.textAlign = "left";
+  let y = 22;
+  if (tiempoFuego > 0) { ctx.fillStyle = "#ff8a3d"; ctx.fillText("FUEGO " + Math.ceil(tiempoFuego) + "s", 8, y); y += 0; }
+  if (tiempoGrande > 0) { ctx.fillStyle = "#2dfc9b"; ctx.fillText("PALA GRANDE " + Math.ceil(tiempoGrande) + "s", tiempoFuego > 0 ? 90 : 8, y); }
   ctx.textAlign = "right";
-  ctx.fillStyle = "rgba(255,255,255,0.45)";
-  ctx.fillText("Bloques: " + restantes, ANCHO - 8, 20);
+  ctx.fillStyle = "rgba(255,255,255,0.5)";
+  ctx.fillText("Muro: " + Math.ceil((restantes / total) * 100) + "%", ANCHO - 8, 22);
 
   if (estado === "listo") {
     ctx.textAlign = "center";
-    ctx.font = "800 14px 'Exo 2', sans-serif";
+    ctx.font = "800 13px 'Exo 2', sans-serif";
     ctx.fillStyle = "rgba(255,255,255,0.7)";
-    ctx.fillText("Toca o pulsa espacio para lanzar", ANCHO / 2, PALA_Y - 40);
+    ctx.fillText("Toca o pulsa espacio para lanzar", ANCHO / 2, PALA_Y - 30);
   }
 
-  // Textos flotantes
   ctx.textAlign = "center";
   ctx.font = "900 17px 'Exo 2', sans-serif";
   for (const t of textos) {

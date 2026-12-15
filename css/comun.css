@@ -456,3 +456,8 @@ body.alarma::after {
   font-size: 0.85rem;
   margin: 14px 0 0;
 }
+
+/* El botón "← Menú" nunca se parte en dos líneas */
+.barra-juego .boton {
+  white-space: nowrap;
+}
