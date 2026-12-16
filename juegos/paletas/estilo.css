@@ -1,0 +1,5 @@
+/* Estilos solo de Paletas neón */
+.zona-lienzo { --ancho-lienzo: 400px; }
+.controles-arriba { margin: 14px 0 14px; }
+.marcador .dato:first-child strong { color: var(--rosa); text-shadow: 0 0 10px var(--rosa); }
+.marcador .dato:nth-child(2) strong { color: var(--cian); text-shadow: 0 0 10px var(--cian); }

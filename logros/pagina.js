@@ -17,6 +17,10 @@ Idioma.agregar({
 ]);
 
 const total = Logros.LISTA.length;
+// 1000000 → "1 M" (o "1M" en inglés), para que quepa en la medalla
+const numero = function (n) {
+  return new Intl.NumberFormat(Idioma.ingles ? "en" : "es", { notation: n >= 10000 ? "compact" : "standard", maximumFractionDigits: 1 }).format(n);
+};
 const conseguidos = Logros.total();
 // Efecto 3 · "Number ticker" (idea de Magic UI): los números suben contando
 function contar(id, hasta, sufijo) {
@@ -64,7 +68,7 @@ Logros.LISTA.slice().sort(function (a, b) { return Logros.conseguido(b) - Logros
     '<span class="medalla-nombre">' + l.nombre + "</span>" +
     '<span class="medalla-como">' + l.como + "</span>" +
     (ok ? '<span class="medalla-estado">Conseguido</span>'
-      : pr ? '<span class="medalla-barra"><span style="width:' + Math.round((pr[0] / pr[1]) * 100) + '%"></span></span><span class="medalla-num">' + pr[0] + " / " + pr[1] + "</span>" : "");
+      : pr ? '<span class="medalla-barra"><span style="width:' + Math.round((pr[0] / pr[1]) * 100) + '%"></span></span><span class="medalla-num">' + numero(pr[0]) + " / " + numero(pr[1]) + "</span>" : "");
   medallasEl.appendChild(el);
 });
 

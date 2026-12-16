@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../js/idioma.js"></script>
+  <script src="en.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fábrica de chispas · Cero Aburrimiento</title>
+  <meta name="description" content="Fábrica de chispas: toca, fabrica y compra máquinas que trabajan por ti incluso con la web cerrada. Un clicker gratis y sin anuncios.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/juegos/clicker/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Fábrica de chispas · Cero Aburrimiento">
+  <meta property="og:description" content="Fábrica de chispas: toca, fabrica y compra máquinas que trabajan por ti incluso con la web cerrada. Un clicker gratis y sin anuncios.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/juegos/clicker/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Fábrica de chispas</h1>
+    </div>
+
+    <div class="marcador marcador-clicker">
+      <div class="dato dato-grande">Chispas<strong id="chispas">0</strong></div>
+      <div class="dato">Por segundo<strong id="por-segundo">0</strong></div>
+      <div class="dato">Por toque<strong id="por-toque">1</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Toca el núcleo para fabricar chispas</p>
+
+    <div class="zona-nucleo">
+      <button id="nucleo" class="nucleo" aria-label="Núcleo: toca para fabricar chispas">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="anillo a1" cx="100" cy="100" r="88"/>
+          <circle class="anillo a2" cx="100" cy="100" r="70"/>
+          <circle class="centro" cx="100" cy="100" r="48"/>
+          <path class="rayo" d="M108 62 L84 104 H100 L92 138 L118 94 H102 Z"/>
+        </svg>
+      </button>
+      <button id="estrella" class="estrella-bonus" hidden aria-label="Estrella de bonus">⭐</button>
+      <div id="flotantes" class="flotantes" aria-hidden="true"></div>
+    </div>
+
+    <p id="turbo" class="turbo" hidden></p>
+
+    <section class="tienda">
+      <div class="tienda-cabecera">
+        <h2>Tienda</h2>
+        <div class="cantidad" role="group" aria-label="Cuántos comprar">
+          <button class="cantidad-boton activo" data-n="1">x1</button>
+          <button class="cantidad-boton" data-n="10">x10</button>
+        </div>
+      </div>
+      <div id="mejoras" class="mejoras"></div>
+      <div id="productores" class="productores"></div>
+    </section>
+
+    <div class="controles">
+      <button id="borrar" class="boton secundario">Empezar de cero</button>
+    </div>
+    <p class="ayuda-controles">Las chispas se siguen fabricando aunque cierres la web (hasta 8 horas).<br>De vez en cuando aparece una ⭐: tócala rápido para ganar un turbo. Teclado: Espacio para tocar</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="juego.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

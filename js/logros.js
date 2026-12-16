@@ -49,6 +49,12 @@ const Logros = (function () {
     { id: "palabras", icono: "🔤", nombre: "Diccionario", como: "Acierta la palabra del día 3 días seguidos", meta: 3, valor: function () { return leer("palabra-record"); } },
     { id: "adivino", icono: "🔮", nombre: "Adivino", como: "Racha de 10 en Mayor o menor", meta: 10, valor: function () { return leer("mayor-menor-record"); } },
     { id: "ahorcado", icono: "🪢", nombre: "Salvador", como: "Acierta 5 palabras seguidas en Ahorcado", meta: 5, valor: function () { return leer("ahorcado-record"); } },
+    { id: "veintiuno", icono: "🃏", nombre: "Veintiuno", como: "Saca un Blackjack de salida", ok: function () { return leer("blackjack-naturales") > 0; } },
+    { id: "banca", icono: "💰", nombre: "Rompe la banca", como: "Llega a 2.000 fichas en Blackjack", meta: 2000, valor: function () { return leer("blackjack-record"); } },
+    { id: "paletas", icono: "🏓", nombre: "Muñeca de oro", como: "Gana a la máquina en Paletas neón (Difícil)", ok: function () { return leer("paletas-victorias-dificil") > 0; } },
+    { id: "fabrica", icono: "🏭", nombre: "Magnate", como: "Fabrica un millón de chispas", meta: 1000000, valor: function () { return leer("clicker-total"); } },
+    { id: "hoyo1", icono: "⛳", nombre: "Hoyo en uno", como: "Mete la bola de un solo golpe en Minigolf", ok: function () { return leer("minigolf-hoyos-en-uno") > 0; } },
+    { id: "golf", icono: "🏌️", nombre: "Bajo par", como: "Termina los 9 hoyos de Minigolf en 28 golpes o menos", ok: function () { const r = leer("minigolf-record"); return r > 0 && r <= 28; } },
   ];
 
   function meta(l) { return typeof l.meta === "function" ? l.meta() : l.meta; }
@@ -164,4 +170,10 @@ Idioma.agregar({
   "Diccionario": "Dictionary", "Acierta la palabra del día 3 días seguidos": "Solve the word of the day 3 days in a row",
   "Adivino": "Fortune teller", "Racha de 10 en Mayor o menor": "Streak of 10 in Higher or Lower",
   "Salvador": "Lifesaver", "Acierta 5 palabras seguidas en Ahorcado": "Guess 5 words in a row in Hangman",
+  "Veintiuno": "Twenty-one", "Saca un Blackjack de salida": "Get a natural Blackjack",
+  "Rompe la banca": "Break the bank", "Llega a 2.000 fichas en Blackjack": "Reach 2,000 chips in Blackjack",
+  "Muñeca de oro": "Golden wrist", "Gana a la máquina en Paletas neón (Difícil)": "Beat the computer in Neon Paddles (Hard)",
+  "Magnate": "Tycoon", "Fabrica un millón de chispas": "Make a million sparks",
+  "Hoyo en uno": "Hole in one", "Mete la bola de un solo golpe en Minigolf": "Sink the ball in one shot in Mini Golf",
+  "Bajo par": "Under par", "Termina los 9 hoyos de Minigolf en 28 golpes o menos": "Finish the 9 Mini Golf holes in 28 strokes or fewer",
 });

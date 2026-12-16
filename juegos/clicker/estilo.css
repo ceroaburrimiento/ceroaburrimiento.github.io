@@ -1,0 +1,167 @@
+/* Estilos solo de Fábrica de chispas */
+
+.marcador-clicker { max-width: 480px; grid-template-columns: 1.4fr 1fr 1fr; grid-auto-flow: row; }
+.dato-grande strong { color: var(--ambar); text-shadow: 0 0 12px var(--ambar); }
+
+/* ---------- El núcleo ---------- */
+.zona-nucleo {
+  position: relative;
+  height: clamp(220px, 58vw, 280px);
+  display: grid;
+  place-items: center;
+  margin: 4px auto 6px;
+  max-width: 480px;
+}
+
+.nucleo {
+  width: clamp(190px, 52vw, 240px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  filter: drop-shadow(0 0 18px rgba(255, 176, 32, 0.55));
+}
+
+.nucleo svg { width: 100%; height: 100%; overflow: visible; }
+.nucleo .anillo { fill: none; stroke: var(--ambar); stroke-width: 3; stroke-dasharray: 18 14; transform-origin: 100px 100px; }
+.nucleo .a1 { opacity: 0.45; animation: girar 18s linear infinite; }
+.nucleo .a2 { opacity: 0.8; stroke: var(--rosa); animation: girar 11s linear infinite reverse; }
+.nucleo .centro { fill: #2a1a06; stroke: var(--ambar); stroke-width: 4; }
+.nucleo .rayo { fill: var(--ambar); filter: drop-shadow(0 0 6px var(--ambar)); }
+.nucleo:hover .centro { fill: #3a2409; }
+.nucleo.toque svg { animation: latir 0.16s ease-out; }
+.en-turbo .nucleo { filter: drop-shadow(0 0 34px var(--ambar)); }
+.en-turbo .nucleo .a1, .en-turbo .nucleo .a2 { animation-duration: 2s; }
+
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes latir { 50% { transform: scale(0.93); } }
+
+.flotantes { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+
+.flotante {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: 900 1.2rem var(--fuente-juego);
+  color: var(--ambar);
+  text-shadow: 0 0 10px var(--ambar);
+  animation: subir 0.9s ease-out forwards;
+  white-space: nowrap;
+}
+
+@keyframes subir {
+  to { transform: translate(-50%, -110px); opacity: 0; }
+}
+
+.estrella-bonus {
+  position: absolute;
+  z-index: 3;
+  width: 58px;
+  height: 58px;
+  border: none;
+  background: none;
+  font-size: 2.6rem;
+  cursor: pointer;
+  filter: drop-shadow(0 0 14px #ffd54a);
+  animation: estrella-baila 1s ease-in-out infinite alternate;
+}
+
+@keyframes estrella-baila {
+  from { transform: rotate(-12deg) scale(0.95); }
+  to { transform: rotate(12deg) scale(1.12); }
+}
+
+.turbo {
+  text-align: center;
+  margin: 0 0 8px;
+  font: 900 1rem var(--fuente-juego);
+  color: var(--ambar);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px var(--ambar);
+}
+
+/* ---------- Tienda ---------- */
+.tienda { max-width: 560px; margin: 0 auto; }
+
+.tienda-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 10px;
+}
+
+.tienda-cabecera h2 {
+  margin: 0;
+  font: 900 1rem var(--fuente-titulo);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cantidad { display: flex; gap: 6px; }
+
+.cantidad-boton {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto-suave);
+  font: 800 0.85rem var(--fuente-juego);
+  cursor: pointer;
+}
+
+.cantidad-boton.activo { color: var(--cian); border-color: var(--cian); box-shadow: 0 0 10px -3px var(--cian); }
+
+.mejoras { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.mejoras:empty { display: none; }
+
+.mejora, .productor {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  color: var(--texto);
+  font-family: var(--fuente);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.2s, opacity 0.2s;
+}
+
+.mejora {
+  grid-template-columns: 34px 1fr auto;
+  padding: 8px 12px;
+  border: 1.5px solid rgba(163, 92, 255, 0.6);
+  background: rgba(163, 92, 255, 0.1);
+  box-shadow: 0 0 14px -6px var(--morado);
+}
+
+.m-icono, .p-icono { font-size: 1.6rem; text-align: center; }
+.m-texto { display: flex; flex-direction: column; line-height: 1.2; }
+.m-texto b { font-size: 0.92rem; }
+.m-texto small { color: var(--texto-suave); font-size: 0.75rem; font-weight: 700; }
+.m-precio, .p-precio { font: 800 0.9rem var(--fuente-juego); color: var(--ambar); white-space: nowrap; }
+
+.productores { display: flex; flex-direction: column; gap: 8px; }
+
+.productor {
+  grid-template-columns: 40px 1fr auto 38px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+}
+
+.p-info { display: flex; flex-direction: column; line-height: 1.25; }
+.p-nombre { font-size: 1rem; }
+.p-prod { color: var(--texto-suave); font-weight: 700; font-size: 0.78rem; }
+.p-tengo { font: 900 1.4rem var(--fuente-juego); text-align: right; color: var(--cian); }
+
+.mejora:not(:disabled):hover, .productor:not(:disabled):hover { transform: translateX(3px); border-color: var(--cian); }
+.mejora:not(:disabled):active, .productor:not(:disabled):active { transform: scale(0.98); }
+.mejora:disabled, .productor:disabled { opacity: 0.45; cursor: default; }
+.productor.misterio .p-icono, .productor.misterio .p-nombre { filter: blur(5px); }
+.barra-juego h1 { font-size: clamp(0.95rem, 4.4vw, 1.6rem); }
+.productor[hidden] { display: none; }

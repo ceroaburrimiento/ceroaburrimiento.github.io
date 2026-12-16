@@ -1,0 +1,29 @@
+/* Estilos solo de Minigolf */
+.zona-lienzo { --ancho-lienzo: 400px; }
+.marcador { max-width: 460px; }
+
+.elegir-jugadores { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.botones-jugadores { display: flex; gap: 10px; }
+.botones-jugadores .boton { width: 54px; height: 54px; padding: 0; font-size: 1.2rem; }
+
+/* ---------- Tarjeta de golpes ---------- */
+.tarjeta-golf {
+  max-width: min(94vw, 560px);
+  padding: 18px;
+  border-radius: 18px;
+  border: 1.5px solid var(--verde);
+  background: #0d1424;
+  color: var(--texto);
+  box-shadow: 0 0 40px -10px var(--verde);
+  text-align: center;
+}
+
+.tarjeta-golf::backdrop { background: rgba(5, 5, 15, 0.7); backdrop-filter: blur(3px); }
+.tarjeta-golf h2 { margin: 0 0 12px; font: 900 1.1rem var(--fuente-titulo); letter-spacing: 0.1em; text-transform: uppercase; color: var(--verde); }
+.tabla-envoltura { overflow-x: auto; margin-bottom: 14px; }
+.tarjeta-golf table { border-collapse: collapse; width: 100%; font: 800 0.9rem var(--fuente-juego); }
+.tarjeta-golf th, .tarjeta-golf td { padding: 6px 5px; border-bottom: 1px solid var(--borde); text-align: center; min-width: 26px; }
+.tarjeta-golf th { color: var(--texto-suave); font-size: 0.75rem; }
+.tarjeta-golf .fila-par td { color: var(--texto-suave); }
+.tarjeta-golf td.bajo { color: var(--verde); text-shadow: 0 0 8px var(--verde); }
+.tarjeta-golf td.alto { color: var(--rosa); }

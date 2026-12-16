@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../js/idioma.js"></script>
+  <script src="en.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minigolf · Cero Aburrimiento</title>
+  <meta name="description" content="Minigolf neón gratis: 9 hoyos con molinos, agua, arena y rampas. Solo o con amigos pasando el móvil. Sin registro.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/juegos/minigolf/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Minigolf · Cero Aburrimiento">
+  <meta property="og:description" content="Minigolf neón gratis: 9 hoyos con molinos, agua, arena y rampas. Solo o con amigos pasando el móvil. Sin registro.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/juegos/minigolf/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="../../index.html">← Menú</a>
+      <h1>Minigolf</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Hoyo<strong id="hoyo">1/9</strong></div>
+      <div class="dato">Golpes<strong id="golpes">0</strong></div>
+      <div class="dato">Par<strong id="par">2</strong></div>
+      <div class="dato">Récord<strong id="record">—</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Arrastra hacia atrás desde la bola y suelta para tirar</p>
+
+    <div class="zona-lienzo">
+      <canvas id="lienzo" class="lienzo-juego" aria-label="Campo de minigolf"></canvas>
+      <div id="cartel" class="cartel">
+        <p id="cartel-texto">Minigolf</p>
+        <div class="elegir-jugadores">
+          <small>¿Cuántos jugáis?</small>
+          <div class="botones-jugadores">
+            <button class="boton" data-jugadores="1">1</button>
+            <button class="boton" data-jugadores="2">2</button>
+            <button class="boton" data-jugadores="3">3</button>
+            <button class="boton" data-jugadores="4">4</button>
+          </div>
+          <small>Con amigos, os pasáis el móvil: cada uno juega el hoyo entero y luego le toca al siguiente.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="controles">
+      <button id="ver-tarjeta" class="boton secundario">Tarjeta</button>
+      <button id="reiniciar" class="boton secundario">Nueva partida</button>
+    </div>
+
+    <dialog id="tarjeta" class="tarjeta-golf">
+      <h2>Tarjeta</h2>
+      <div class="tabla-envoltura"><table id="tabla"></table></div>
+      <button id="cerrar-tarjeta" class="boton">Cerrar</button>
+    </dialog>
+
+    <p class="ayuda-controles">Cuanto más estires, más fuerte. Cuidado con el agua (+1 golpe), la arena frena y las flechas empujan la bola.<br>Máximo 8 golpes por hoyo. 9 hoyos, par 28.</p>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="juego.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

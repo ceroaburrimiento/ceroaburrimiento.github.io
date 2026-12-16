@@ -59,6 +59,14 @@ Idioma.agregar({
   "Adivina la palabra de 5 letras en 6 intentos. Una nueva cada día, la misma para todos.": "Guess the 5-letter Spanish word in 6 tries. A new one every day, the same for everyone.",
   "Encaja": "Encaja",
   "Bloques que caen: gíralos, completa filas y aguanta cuando todo va más rápido.": "Falling blocks: rotate them, clear rows and hold on as it speeds up.",
+  "Blackjack": "Blackjack",
+  "Acércate a 21 sin pasarte y gánale a la banca. Fichas de mentira, emoción de verdad.": "Get close to 21 without going over and beat the dealer. Fake chips, real thrills.",
+  "Paletas neón": "Neon Paddles",
+  "Dos paletas y una bola que no para de acelerar. Contra la máquina o contra un amigo.": "Two paddles and a ball that keeps speeding up. Against the computer or a friend.",
+  "Fábrica de chispas": "Spark Factory",
+  "Toca, fabrica y compra máquinas que trabajan por ti… incluso con la web cerrada.": "Tap, build and buy machines that work for you… even when the site is closed.",
+  "Minigolf": "Mini Golf",
+  "9 hoyos con molinos, agua y rampas. Solo o con amigos pasando el móvil.": "9 holes with windmills, water and slopes. Solo or with friends passing the phone.",
 }, [
   [/^Récord: (.+)$/, function (r) { return "Best: " + recordEnIngles(r); }],
 ]);
@@ -82,6 +90,9 @@ function recordEnIngles(r) {
     [/^ganado en (\S+)$/, "won in $1"],
     [/^Mejor racha: (\d+) días?$/, function (_, n) { return "best streak " + n + (n === "1" ? " day" : " days"); }],
     [/^(\d+) puntos$/, "$1 points"],
+    [/^(\d+) fichas$/, "$1 chips"],
+    [/^(.+) chispas fabricadas$/, "$1 sparks made"],
+    [/^(\d+) golpes en 9 hoyos$/, "$1 strokes over 9 holes"],
   ];
   for (let i = 0; i < cambios.length; i++) {
     if (cambios[i][0].test(r)) return r.replace(cambios[i][0], cambios[i][1]);

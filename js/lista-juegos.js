@@ -314,7 +314,6 @@ const JUEGOS = [
   },
   {
     nombre: "¡Última!",
-    nuevo: true,
     descripcion: "Cartas de colores: empareja color o número y quédate sin cartas. Y no olvides gritar ¡Última!",
     categoria: "mesa",
     color: "var(--morado)",
@@ -331,7 +330,6 @@ const JUEGOS = [
   },
   {
     nombre: "Dominó",
-    nuevo: true,
     descripcion: "Fichas del doble 6: a 2 con pozo o a 4 por parejas. ¡Cierra la partida y gana!",
     categoria: "mesa",
     color: "var(--verde)",
@@ -347,7 +345,6 @@ const JUEGOS = [
   },
   {
     nombre: "Palabra del día",
-    nuevo: true,
     descripcion: "Adivina la palabra de 5 letras en 6 intentos. Una nueva cada día, la misma para todos.",
     categoria: "pensar",
     color: "var(--verde)",
@@ -363,7 +360,6 @@ const JUEGOS = [
   },
   {
     nombre: "Encaja",
-    nuevo: true,
     descripcion: "Bloques que caen: gíralos, completa filas y aguanta cuando todo va más rápido.",
     categoria: "arcade",
     color: "var(--cian)",
@@ -375,6 +371,71 @@ const JUEGOS = [
     record: function () {
       const r = leerRecord("encaja-record");
       return r ? r + " puntos" : null;
+    },
+  },
+  {
+    nombre: "Blackjack",
+    descripcion: "Acércate a 21 sin pasarte y gánale a la banca. Fichas de mentira, emoción de verdad.",
+    categoria: "mesa",
+    color: "var(--verde)",
+    enlace: "juegos/blackjack/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="8" y="12" width="28" height="40" rx="5" transform="rotate(-10 22 32)" opacity=".5"/>' +
+      '<rect x="26" y="10" width="28" height="40" rx="5" transform="rotate(8 40 30)"/>' +
+      '<text x="40" y="36" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor" stroke="none" transform="rotate(8 40 30)">21</text></svg>',
+    record: function () {
+      const r = leerRecord("blackjack-record");
+      return r > 1000 ? r + " fichas" : null;
+    },
+  },
+  {
+    nombre: "Paletas neón",
+    descripcion: "Dos paletas y una bola que no para de acelerar. Contra la máquina o contra un amigo.",
+    categoria: "arcade",
+    color: "var(--rosa)",
+    enlace: "juegos/paletas/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><path d="M22 10h20M22 54h20"/><circle cx="36" cy="30" r="4"/><path d="M20 44l12-11" opacity=".45" stroke-dasharray="3 5"/>' +
+      '<path d="M6 32h52" opacity=".25" stroke-dasharray="4 6"/></svg>',
+    record: function () {
+      const r = leerRecord("paletas-victorias");
+      return r ? r + (r === 1 ? " victoria" : " victorias") + " contra la máquina" : null;
+    },
+  },
+  {
+    nombre: "Fábrica de chispas",
+    descripcion: "Toca, fabrica y compra máquinas que trabajan por ti… incluso con la web cerrada.",
+    categoria: "arcade",
+    color: "var(--ambar)",
+    enlace: "juegos/clicker/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" stroke-dasharray="8 6" opacity=".5"/><circle cx="32" cy="32" r="14"/>' +
+      '<path d="M35 22l-7 11h5l-2 9 8-12h-5z"/></svg>',
+    record: function () {
+      const r = leerRecord("clicker-total");
+      return r ? new Intl.NumberFormat(typeof Idioma !== "undefined" && Idioma.ingles ? "en" : "es", { notation: "compact", maximumFractionDigits: 1 }).format(r) + " chispas fabricadas" : null;
+    },
+  },
+  {
+    nombre: "Minigolf",
+    descripcion: "9 hoyos con molinos, agua y rampas. Solo o con amigos pasando el móvil.",
+    categoria: "arcade",
+    color: "var(--verde)",
+    enlace: "juegos/minigolf/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><path d="M40 46V10l14 6-14 6"/><ellipse cx="40" cy="48" rx="10" ry="4" opacity=".5"/>' +
+      '<circle cx="16" cy="50" r="5"/><path d="M20 44c6-8 10-10 16-10" opacity=".45" stroke-dasharray="3 5"/></svg>',
+    record: function () {
+      const r = leerRecord("minigolf-record");
+      return r ? r + " golpes en 9 hoyos" : null;
     },
   },
 ];

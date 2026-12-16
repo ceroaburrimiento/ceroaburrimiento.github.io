@@ -1,0 +1,145 @@
+/* Estilos solo de Blackjack */
+
+.marcador { max-width: 440px; }
+
+/* ---------- Mesa de tapete ---------- */
+.mesa-bj {
+  max-width: 560px;
+  margin: 6px auto 0;
+  padding: 18px 14px;
+  border-radius: 26px;
+  border: 2px solid rgba(45, 252, 155, 0.35);
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(45, 252, 155, 0.12), transparent 70%),
+    #0c1a1c;
+  box-shadow: 0 0 30px -10px var(--verde), inset 0 0 40px -20px var(--verde);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.etiqueta {
+  font: 800 0.8rem var(--fuente-juego);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.etiqueta b {
+  display: inline-block;
+  min-width: 2.2em;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--texto);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.etiqueta b:empty { display: none; }
+.etiqueta b.pasado { background: rgba(255, 59, 78, 0.25); color: var(--rojo); }
+
+.mano {
+  display: flex;
+  justify-content: center;
+  min-height: calc(var(--carta) * 1.4);
+  --carta: clamp(58px, 17vw, 82px);
+  padding-left: calc(var(--carta) * 0.35);
+}
+
+/* Las cartas se solapan un poco, como en una mesa de verdad */
+.carta-bj {
+  --c: var(--cian);
+  position: relative;
+  width: var(--carta);
+  aspect-ratio: 5 / 7;
+  margin-left: calc(var(--carta) * -0.35);
+  border-radius: 10px;
+  background: #0f0f26;
+  border: 2px solid var(--c);
+  box-shadow: 0 0 14px -4px var(--c), -4px 0 10px rgba(0, 0, 0, 0.45);
+  color: var(--c);
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+}
+
+.carta-bj.roja { --c: var(--rosa); }
+
+.carta-bj .esquina {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  font-size: calc(var(--carta) * 0.24);
+  text-shadow: 0 0 8px var(--c);
+}
+
+.carta-bj .esquina svg { width: 0.75em; height: 0.75em; margin-top: 2px; }
+.carta-bj .esquina.arriba { top: 5px; left: 6px; }
+.carta-bj .esquina.abajo { bottom: 5px; right: 6px; transform: rotate(180deg); }
+.carta-bj .palo-grande { position: absolute; inset: 0; margin: auto; width: 42%; height: 42%; filter: drop-shadow(0 0 8px var(--c)); }
+.carta-bj svg path { fill: currentColor; }
+
+.carta-bj.dorso {
+  --c: var(--morado);
+  background:
+    repeating-linear-gradient(45deg, rgba(163, 92, 255, 0.2) 0 5px, transparent 5px 11px),
+    #120d26;
+}
+
+.carta-bj.entra { animation: repartir-carta 0.4s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.carta-bj.gira { animation: girar-carta 0.45s ease-out; }
+
+@keyframes repartir-carta {
+  from { transform: translate(40px, -60px) rotate(12deg); opacity: 0; }
+}
+
+@keyframes girar-carta {
+  0% { transform: rotateY(90deg); }
+}
+
+.mano.ganada .carta-bj { box-shadow: 0 0 22px var(--verde); border-color: var(--verde); }
+.mano.perdida .carta-bj { opacity: 0.55; }
+
+/* ---------- Fichas para apostar ---------- */
+.fichas-botones {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ficha-boton {
+  --c: var(--cian);
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 3px dashed var(--c);
+  background: radial-gradient(circle, #1a1838 55%, transparent 56%), color-mix(in srgb, var(--c) 30%, #111);
+  color: var(--texto);
+  font: 900 1.05rem var(--fuente-juego);
+  box-shadow: 0 0 16px -4px var(--c);
+  cursor: pointer;
+  transition: transform 0.12s, opacity 0.2s;
+}
+
+.ficha-boton[data-valor="25"] { --c: var(--verde); }
+.ficha-boton[data-valor="50"] { --c: var(--rosa); }
+.ficha-boton[data-valor="100"] { --c: var(--ambar); }
+.ficha-boton:hover { transform: translateY(-3px) rotate(-8deg); }
+.ficha-boton:active { transform: scale(0.92); }
+.ficha-boton:disabled { opacity: 0.3; cursor: default; transform: none; }
+
+.zona-jugar .plantarse { color: var(--ambar); }
+.zona-jugar .doblar { color: var(--rosa); }
+.boton:disabled { opacity: 0.35; cursor: default; }
+.carta-bj .esquina.abajo { display: none; }

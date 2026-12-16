@@ -1,0 +1,22 @@
+Idioma.agregar({
+  "Paletas neón": "Neon Paddles",
+  "Rival": "Rival", "Tú": "You", "Victorias": "Wins", "Arriba": "Top", "Abajo": "Bottom",
+  "Modo:": "Mode:",
+  "Contra la máquina · Fácil": "Vs computer · Easy",
+  "Contra la máquina · Normal": "Vs computer · Normal",
+  "Contra la máquina · Difícil": "Vs computer · Hard",
+  "2 jugadores (mismo móvil)": "2 players (same phone)",
+  "Campo de Paletas neón": "Neon Paddles court",
+  "Toca para empezar": "Tap to start",
+  "Gana quien llegue antes a 7. Mueve tu paleta con el dedo o el ratón.": "First to 7 wins. Move your paddle with your finger or mouse.",
+  "Cada uno toca en su mitad de la pantalla. Gana quien llegue antes a 7.": "Each player touches their half of the screen. First to 7 wins.",
+  "Golpea la bola con el borde de la paleta para darle más ángulo. Cada golpe la acelera.": "Hit the ball with the edge of the paddle for a sharper angle. Every hit speeds it up.",
+  "Teclado: ← → (a 2 jugadores, el de arriba usa A y D) · P pausa": "Keyboard: ← → (in 2-player mode, top player uses A and D) · P pause",
+  "¡Gana el de abajo!": "Bottom player wins!", "¡Gana el de arriba!": "Top player wins!", "Gana la máquina": "The computer wins",
+  "Pausa": "Paused", "Toca para seguir": "Tap to continue", "Toca para jugar otra": "Tap to play again",
+}, [
+  [/^¡Gana el de abajo!\n(.+)$/, "Bottom player wins!\n$1"],
+  [/^¡Gana el de arriba!\n(.+)$/, "Top player wins!\n$1"],
+  [/^¡Ganas (\d+) - (\d+)! 🏆$/, "You win $1 - $2! 🏆"],
+  [/^Gana la máquina\n(.+)$/, "The computer wins\n$1"],
+]);

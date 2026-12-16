@@ -598,3 +598,8 @@ html {
 @keyframes aviso-entra {
   from { opacity: 0; transform: translate(-50%, -40px) scale(0.8); }
 }
+
+/* Lo que está oculto (atributo hidden) se oculta siempre, aunque tenga display propio */
+[hidden] {
+  display: none !important;
+}
