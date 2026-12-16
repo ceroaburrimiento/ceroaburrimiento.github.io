@@ -24,3 +24,10 @@ Idioma.agregar({
   [/^Ha ganado la máquina (\d+-\d+)$/, "The computer wins $1"],
   [/^¡Gana (\S+)! (\d+-\d+)$/, "$1 wins! $2"],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Mini fútbol 1 contra 1 gratis": "Free 1v1 mini football game",
+  "Un partido de fútbol visto desde arriba. Arrastra a tu jugador y golpea el balón: cuanto más rápido lo muevas, más fuerte sale el disparo.": "A top-down football match. Drag your player and hit the ball: the faster you move, the harder the shot.",
+  "Juega contra la máquina o contra un amigo en la misma pantalla. Gana quien marque 5 goles o quien vaya ganando a los 90 segundos; si hay empate, ¡gol de oro!": "Play against the computer or a friend on the same screen. First to 5 goals, or whoever is ahead after 90 seconds, wins; if it's a draw, golden goal!"
+});

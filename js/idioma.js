@@ -181,7 +181,13 @@ const Idioma = (function () {
     document.addEventListener("DOMContentLoaded", function () {
       traduciendo = true;
       traducirNodo(document.body);
-      document.title = document.title.split(" · ").map(function (p) { return t(p); }).join(" · ");
+      // Primero se prueba el título entero (sin « · Cero Aburrimiento»); si no, trozo a trozo
+      var trozos = document.title.split(" · ");
+      var cuerpo = trozos.slice(0, -1).join(" · ");
+      var entero = cuerpo && t(cuerpo);
+      document.title = entero && entero !== cuerpo
+        ? entero + " · " + trozos[trozos.length - 1]
+        : trozos.map(function (p) { return t(p); }).join(" · ");
       traduciendo = false;
     });
   }
@@ -270,3 +276,17 @@ Idioma.agregar({
   [/^(\d+) punto$/, "$1 point"],
   [/^Racha de (\d+)$/, "Streak of $1"],
 ]);
+
+// Frases del bloque «Cómo se juega» que tienen todos los juegos
+Idioma.agregar({
+  "Cómo se juega": "How to play",
+  "Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.": "Free, no ads, no sign-up. Works on phone and computer, and your best score is saved automatically.",
+  "Más juegos gratis ▸": "More free games ▸",
+});
+
+// Botón «Reta a un amigo» (js/reto.js)
+Idioma.agregar({
+  "Reta a un amigo": "Challenge a friend",
+  "Invita a un amigo": "Invite a friend",
+  "¡Copiado! Pégaselo a quien quieras 📋": "Copied! Paste it to anyone you like 📋",
+});

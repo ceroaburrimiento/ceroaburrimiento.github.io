@@ -53,3 +53,10 @@ Idioma.agregar({
   [/^(.+) está pensando…$/, "$1 is thinking…"],
   [/^(.+) roba del pozo \((\d+)\)$/, "$1 draws from the boneyard ($2)"],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Dominó online gratis": "Free online Dominoes",
+  "Pon fichas que tengan el mismo número que una de las puntas de la mesa. Gana quien se quede antes sin fichas.": "Play tiles that match the number on one of the open ends. The first to run out of tiles wins.",
+  "Juega a 2 con pozo para robar o a 4 por parejas. Si nadie puede poner (cierre), gana quien sume menos puntos.": "Play 2-player with a boneyard to draw from, or 4 players in pairs. If nobody can play (a block), the lowest total wins."
+});

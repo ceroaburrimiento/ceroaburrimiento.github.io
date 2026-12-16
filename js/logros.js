@@ -55,6 +55,8 @@ const Logros = (function () {
     { id: "fabrica", icono: "🏭", nombre: "Magnate", como: "Fabrica un millón de chispas", meta: 1000000, valor: function () { return leer("clicker-total"); } },
     { id: "hoyo1", icono: "⛳", nombre: "Hoyo en uno", como: "Mete la bola de un solo golpe en Minigolf", ok: function () { return leer("minigolf-hoyos-en-uno") > 0; } },
     { id: "golf", icono: "🏌️", nombre: "Bajo par", como: "Termina los 9 hoyos de Minigolf en 28 golpes o menos", ok: function () { const r = leer("minigolf-record"); return r > 0 && r <= 28; } },
+    { id: "reto1", icono: "🎯", nombre: "Retador", como: "Cumple 3 retos del día seguidos", meta: 3, valor: function () { return leer("reto-mejor-racha"); } },
+    { id: "reto7", icono: "🔥", nombre: "Imparable", como: "Cumple 7 retos del día seguidos", meta: 7, valor: function () { return leer("reto-mejor-racha"); } },
   ];
 
   function meta(l) { return typeof l.meta === "function" ? l.meta() : l.meta; }
@@ -172,6 +174,8 @@ Idioma.agregar({
   "Salvador": "Lifesaver", "Acierta 5 palabras seguidas en Ahorcado": "Guess 5 words in a row in Hangman",
   "Veintiuno": "Twenty-one", "Saca un Blackjack de salida": "Get a natural Blackjack",
   "Rompe la banca": "Break the bank", "Llega a 2.000 fichas en Blackjack": "Reach 2,000 chips in Blackjack",
+  "Retador": "Challenger", "Cumple 3 retos del día seguidos": "Complete 3 daily challenges in a row",
+  "Imparable": "Unstoppable", "Cumple 7 retos del día seguidos": "Complete 7 daily challenges in a row",
   "Muñeca de oro": "Golden wrist", "Gana a la máquina en Paletas neón (Difícil)": "Beat the computer in Neon Paddles (Hard)",
   "Magnate": "Tycoon", "Fabrica un millón de chispas": "Make a million sparks",
   "Hoyo en uno": "Hole in one", "Mete la bola de un solo golpe en Minigolf": "Sink the ball in one shot in Mini Golf",

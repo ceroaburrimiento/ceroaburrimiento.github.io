@@ -35,3 +35,10 @@ Idioma.agregar({
   [/^(.+): (.+)$/, function (a, b) { return Idioma.t(a) + ": " + Idioma.t(b); }],
   [/^(.+) × (\d+)$/, function (a, n) { return Idioma.t(a) + " × " + n; }],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Fábrica de chispas · juego clicker gratis": "Spark Factory · free idle clicker game",
+  "Toca el núcleo para fabricar chispas y gástalas en máquinas que fabrican solas: dedos turbo, gatos aburridos, robots y hasta portales cuánticos.": "Tap the core to make sparks and spend them on machines that make sparks for you: turbo fingers, bored cats, robots and even quantum portals.",
+  "Tu fábrica sigue trabajando aunque cierres la web, hasta 8 horas. Si aparece una estrella, tócala para conseguir un turbo.": "Your factory keeps working even when the site is closed, for up to 8 hours. If a star appears, tap it for a turbo."
+});

@@ -39,3 +39,10 @@ Idioma.agregar({
   "blancas": "white", "negras": "black",
   "jugadas": "moves",
 });
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Ajedrez online gratis contra la máquina": "Free online Chess vs the computer",
+  "Ajedrez con todas las reglas: enroque, captura al paso y coronación. Toca una pieza para ver a dónde puede moverse.": "Chess with every rule: castling, en passant and promotion. Tap a piece to see where it can move.",
+  "Juega contra la máquina en varios niveles o contra un amigo en el mismo dispositivo. Puedes deshacer jugadas.": "Play the computer at several levels or a friend on the same device. You can undo moves."
+});

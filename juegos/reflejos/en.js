@@ -31,3 +31,10 @@ Idioma.agregar({
 }, [
   [/^Solo vale el$/, "Only"],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Test de reflejos y tiempo de reacción": "Reaction time test",
+  "Espera a que la pantalla se ponga verde y toca lo más rápido que puedas. Si tocas antes, no vale. Tras cinco intentos verás tu media en milisegundos.": "Wait for the screen to turn green and tap as fast as you can. Tapping early doesn't count. After five tries you'll see your average in milliseconds.",
+  "En Difícil aparecen colores falsos para engañarte: solo vale el verde. ¿Eres tortuga o rayo?": "On Hard, fake colours appear to trick you: only green counts. Are you a tortoise or lightning?"
+});

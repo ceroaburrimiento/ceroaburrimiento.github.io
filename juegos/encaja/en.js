@@ -16,3 +16,10 @@ Idioma.agregar({
   [/^¡Doble! \+(\d+)$/, "Double! +$1"],
   [/^¡Triple! \+(\d+)$/, "Triple! +$1"],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Encaja · juego de bloques que caen gratis": "Encaja · free falling blocks game",
+  "Gira y mueve las piezas que caen para completar filas. Cada fila completa desaparece y suma puntos; cuantas más a la vez, mejor.": "Rotate and move the falling pieces to complete rows. Each full row disappears and scores points; the more at once, the better.",
+  "Puedes ver las siguientes piezas y guardar una para más tarde. Cada 10 filas, sube de nivel y cae más rápido.": "You can see the next pieces and hold one for later. Every 10 rows the level goes up and pieces fall faster."
+});

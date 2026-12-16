@@ -10,3 +10,10 @@ Idioma.agregar({
   "¡Choque!": "Crash!",
   "¡Nuevo récord!": "New best!",
 });
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Carriles · juego de coches gratis": "Lanes · free car game",
+  "Tu coche avanza solo por una carretera de tres carriles. Cambia de carril para no chocar con el tráfico; siempre hay un hueco libre.": "Your car drives itself down a three-lane road. Switch lanes to avoid the traffic; there's always a free gap.",
+  "La velocidad no para de subir y solo tienes una vida. Esquivar un coche en el último momento da metros extra.": "The speed keeps rising and you only have one life. Dodging a car at the last second gives you extra metres."
+});

@@ -21,3 +21,10 @@ Idioma.agregar({
   "✨ ¡Campo limpio en": "✨ Field cleared in",
   "Ya casi… cuidado ahora 😬": "Almost there… careful now 😬",
 });
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Buscaminas online gratis": "Free online Minesweeper",
+  "Destapa todas las casillas que no tienen mina. Cada número te dice cuántas minas hay en las 8 casillas de alrededor.": "Uncover every square that doesn't hide a mine. Each number tells you how many mines are in the 8 surrounding squares.",
+  "El primer toque siempre es seguro. Pon una bandera con clic derecho o manteniendo pulsado donde creas que hay una mina.": "Your first tap is always safe. Place a flag with right-click or a long press where you think there's a mine."
+});

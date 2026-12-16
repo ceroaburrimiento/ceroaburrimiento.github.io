@@ -34,3 +34,10 @@ Idioma.agregar({
   [/^🤖 ¿Otra vez (\w+)\? Qué predecible…$/, "🤖 $1 again? So predictable…"],
   [/^🤖 (\w+), \w+, \w+… 🥱$/, "🤖 $1, $1, $1… 🥱"],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Piedra, papel o tijera online": "Rock, Paper, Scissors online",
+  "Elige piedra, papel o tijera y mira qué saca la máquina. La piedra gana a la tijera, la tijera al papel y el papel a la piedra.": "Pick rock, paper or scissors and see what the computer plays. Rock beats scissors, scissors beat paper and paper beats rock.",
+  "Encadena victorias para batir tu récord de racha.": "Chain wins together to beat your best streak."
+});

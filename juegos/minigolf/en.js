@@ -20,3 +20,10 @@ Idioma.agregar({
   [/^(\d+) golpes$/, "$1 strokes"],
   [/^Player (\d+): hole (\d+) · par (\d+)$/, "Player $1: hole $2 · par $3"],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Minigolf online gratis": "Free online Mini Golf",
+  "Arrastra hacia atrás desde la bola, como un tirachinas, y suelta para tirar: cuanto más estires, más fuerte. Mete la bola en el hoyo con los menos golpes posibles.": "Drag back from the ball like a slingshot and let go to shoot: the further you pull, the harder the shot. Sink the ball in as few strokes as you can.",
+  "Hay 9 hoyos con molinos, agua, arena, rampas y bloques que se mueven. Juega solo o con hasta 4 amigos pasándoos el móvil.": "There are 9 holes with windmills, water, sand, slopes and moving blocks. Play solo or with up to 4 friends passing the phone."
+});

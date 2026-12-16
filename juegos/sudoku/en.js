@@ -17,3 +17,10 @@ Idioma.agregar({
   "✨ ¡Resuelto en": "✨ Solved in",
   "Demasiados errores. Esta era la solución:": "Too many mistakes. This was the solution:",
 });
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Sudoku online gratis": "Free online Sudoku",
+  "Rellena la cuadrícula de 9×9 para que cada fila, cada columna y cada caja de 3×3 tengan los números del 1 al 9 sin repetir.": "Fill the 9×9 grid so every row, column and 3×3 box contains the numbers 1 to 9 with no repeats.",
+  "Cada sudoku es nuevo y tiene una sola solución. Puedes apuntar notas, tienes 3 pistas por partida y, con 5 errores, se acaba.": "Every sudoku is new and has a single solution. You can write notes, you get 3 hints per game, and 5 mistakes ends it."
+});

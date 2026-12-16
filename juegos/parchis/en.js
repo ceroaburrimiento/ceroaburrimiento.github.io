@@ -39,3 +39,10 @@ Idioma.agregar({
   "🏆 ¡Gana": "🏆 Winner:",
   "Fin de la partida": "Game over",
 });
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Parchís online gratis": "Free online Parchís (Spanish Ludo)",
+  "Lleva tus cuatro fichas desde casa hasta la meta. Sales con un 5, el 6 repite y, si comes una ficha, avanzas 20 casillas.": "Get your four pieces from home to the finish. You leave home with a 5, a 6 rolls again, and capturing a piece moves you 20 squares.",
+  "Juega contra 1, 2 o 3 máquinas o con amigos en el mismo móvil.": "Play against 1, 2 or 3 computer players or with friends on the same phone."
+});

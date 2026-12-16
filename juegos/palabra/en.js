@@ -34,3 +34,10 @@ Idioma.agregar({
   [/^Nueva palabra en (\d+) h (\d+) min$/, "New word in $1 h $2 min"],
   [/^nº (\d+)$/, "#$1"],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Palabra del día · adivina la palabra en español": "Spanish word of the day puzzle",
+  "Adivina la palabra de 5 letras en 6 intentos. Verde: la letra está bien colocada. Ámbar: está en la palabra, pero en otro sitio. Gris: no está.": "Guess the 5-letter Spanish word in 6 tries. Green: the letter is in the right place. Amber: it's in the word but somewhere else. Grey: it's not in the word.",
+  "Hay una palabra nueva cada día, la misma para todos. Cuando acabes, comparte tu resultado sin desvelar la palabra.": "There's a new word every day, the same for everyone. When you finish, share your result without giving the word away."
+});

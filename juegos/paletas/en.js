@@ -20,3 +20,10 @@ Idioma.agregar({
   [/^¡Ganas (\d+) - (\d+)! 🏆$/, "You win $1 - $2! 🏆"],
   [/^Gana la máquina\n(.+)$/, "The computer wins\n$1"],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Paletas neón · juego de tenis de mesa retro gratis": "Neon Paddles · free retro table tennis game",
+  "Mueve tu paleta para devolver la bola. Si le das con el borde, sale con más ángulo, y cada golpe la acelera. Gana quien llegue antes a 7 puntos.": "Move your paddle to return the ball. Hit it with the edge for a sharper angle; every hit speeds it up. First to 7 points wins.",
+  "Juega contra la máquina en tres niveles o contra un amigo en el mismo móvil: cada uno toca en su mitad de la pantalla.": "Play the computer at three levels or a friend on the same phone: each player touches their own half of the screen."
+});

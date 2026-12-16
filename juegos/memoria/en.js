@@ -19,3 +19,10 @@ Idioma.agregar({
   "movimientos! 🎉": "moves! 🎉",
   "¡Se acabó el tiempo! ⏱️": "Time's up! ⏱️",
 });
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Juego de memoria de parejas gratis": "Free memory matching game",
+  "Da la vuelta a dos cartas. Si son iguales, se quedan boca arriba; si no, se vuelven a girar. Encuentra todas las parejas con los menos movimientos posibles.": "Flip two cards. If they match, they stay face up; if not, they turn back over. Find all the pairs in as few moves as possible.",
+  "En Fácil juegas sin reloj. En Normal y Difícil juegas contrarreloj: cada pareja te da un segundo más y los combos, todavía más.": "Easy has no timer. Normal and Hard are against the clock: every pair gives you an extra second, and combos give even more."
+});

@@ -34,3 +34,10 @@ Idioma.agregar({
   "La máquina empieza…": "The computer goes first…",
   "🤖 A ver cuánto aguantas.": "🤖 Let's see how long you last.",
 });
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Tres en raya online gratis": "Free online Tic-Tac-Toe",
+  "Pon tres fichas en línea (en fila, en columna o en diagonal) antes que la máquina. Si se llena el tablero sin tres en raya, es empate.": "Get three in a row (across, down or diagonally) before the computer does. If the board fills up with no line, it's a draw.",
+  "Hay tres niveles. En Imposible la máquina no falla nunca: el reto es aguantar sin perder y encadenar empates.": "There are three levels. On Impossible the computer never makes a mistake: the challenge is to hold on and chain draws."
+});

@@ -20,3 +20,10 @@ Idioma.agregar({
   [/^¡Pero has hecho récord: (\d+)! 🏆$/, "But it's a new best: $1! 🏆"],
   [/^(\S+) de (\w+)$/, "$1 of $2"],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Mayor o menor · juego de cartas gratis": "Higher or Lower · free card game",
+  "Mira la carta y adivina si la siguiente será mayor o menor. Cada acierto suma uno a tu racha; un fallo y vuelves a empezar.": "Look at the card and guess whether the next one will be higher or lower. Every right guess adds to your streak; one miss and you start over.",
+  "El As es la carta más alta. Si sale una carta igual, te salvas pero no sumas.": "The Ace is the highest card. If the same value comes up, you're safe but don't score."
+});

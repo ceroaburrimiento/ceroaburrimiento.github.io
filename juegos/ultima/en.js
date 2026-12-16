@@ -61,3 +61,10 @@ Idioma.agregar({
   [/\bun (Salto|Giro|\+2)\b/g, function (c) { return "a " + ({ Salto: "Skip", Giro: "Reverse", "+2": "+2" })[c]; }],
   [/\by\b/g, "and"],
 ]);
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "¡Última! · juego de cartas de colores gratis": "¡Última! · free colour card game",
+  "Suelta una carta del mismo color o del mismo número que la de la mesa. Las cartas especiales saltan turnos, cambian el sentido o hacen robar.": "Play a card that matches the colour or number on the table. Special cards skip turns, reverse direction or make players draw.",
+  "Cuando te quede una sola carta, pulsa «¡Última!»; si se te olvida, robas dos. Gana quien se quede antes sin cartas.": "When you have one card left, press «¡Última!» (Last card!); forget and you draw two. The first to run out of cards wins."
+});

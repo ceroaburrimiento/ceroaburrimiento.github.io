@@ -34,3 +34,10 @@ Idioma.agregar({
   "disparos": "shots",
   "💀 La máquina hundió tu flota. Mira dónde estaban sus barcos": "💀 The computer sank your fleet. See where its ships were",
 });
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Hundir la flota online gratis": "Free online Sink the Fleet",
+  "Coloca tus cinco barcos y dispara al mar de la máquina para encontrar los suyos. Si aciertas, vuelves a disparar. Gana quien hunda antes toda la flota contraria.": "Place your five ships and fire at the computer's sea to find its fleet. If you hit, you shoot again. The first to sink the whole enemy fleet wins.",
+  "La máquina tiene tres niveles: en Difícil calcula dónde es más probable que haya un barco.": "The computer has three levels: on Hard it works out where a ship is most likely to be."
+});

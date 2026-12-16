@@ -16,3 +16,10 @@ Idioma.agregar({
   "! Nuevo récord": "! New best",
   "✨ ¡Ganaste en": "✨ You won in",
 });
+
+// Texto para Google (título y «Cómo se juega»)
+Idioma.agregar({
+  "Solitario clásico online gratis": "Free classic Solitaire (Klondike)",
+  "Lleva todas las cartas a las cuatro pilas de arriba, de As a Rey y del mismo palo. En las columnas, las cartas van de mayor a menor alternando rojo y negro.": "Move every card to the four piles at the top, from Ace to King in the same suit. In the columns, cards go from high to low, alternating red and black.",
+  "Toca una carta para que vaya sola al mejor sitio o arrástrala. Puedes robar de 1 en 1 o de 3 en 3 y deshacer sin límite.": "Tap a card to send it to the best spot, or drag it. Draw 1 or 3 cards at a time and undo as much as you like."
+});
