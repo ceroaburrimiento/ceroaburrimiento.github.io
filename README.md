@@ -17,3 +17,8 @@ Hecho solo con HTML, CSS y JavaScript. Funciona en móvil y ordenador.
 - `404.html`: página para enlaces rotos.
 - `img/portada.jpg`: imagen que sale al compartir el enlace (WhatsApp, redes…).
 - `js/logros.js` + `logros/`: medallas y récords. Para añadir un logro, mete una línea en `LISTA` (y su traducción abajo).
+
+## Recursos gratis usados
+- Iconos de los botones del menú: [Lucide](https://lucide.dev) (licencia ISC), copiados como SVG en `js/menu.js` (`LUCIDE`).
+- Letra de los textos: Satoshi, de [Fontshare](https://www.fontshare.com) (gratis, también para uso comercial).
+- Efectos inspirados en [Magic UI](https://magicui.design) (luz que recorre el borde de los juegos nuevos, números que cuentan en Logros) y [React Bits](https://reactbits.dev) (brillo del lema). Hechos a mano con CSS y JS, sin librerías.

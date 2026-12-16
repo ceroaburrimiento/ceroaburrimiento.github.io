@@ -495,3 +495,100 @@ a.tarjeta:focus-visible .tarjeta-icono svg {
 .boton-logros:hover {
   border-color: var(--ambar);
 }
+
+/* ---------- Iconos Lucide ---------- */
+.lucide {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.caja-buscador {
+  position: relative;
+  display: block;
+  width: min(100%, 420px);
+  margin: 22px auto 0;
+}
+
+.caja-buscador .lucide {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--texto-suave);
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.caja-buscador:focus-within .lucide {
+  color: var(--cian);
+}
+
+.caja-buscador .buscador {
+  width: 100%;
+  margin: 0;
+  padding-left: 44px;
+}
+
+.filtro-boton.azar,
+.boton-logros,
+.sigue-titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.boton-logros .lucide {
+  color: var(--ambar);
+}
+
+.filtro-boton.azar:hover .lucide {
+  animation: girar-dado 0.6s ease-in-out;
+}
+
+@keyframes girar-dado {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Efecto 1 · "Border beam" (idea de Magic UI): una luz recorre el borde de los juegos nuevos ---------- */
+@property --angulo-rayo {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.rayo-borde {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--angulo-rayo), transparent 0deg 300deg, var(--color) 330deg, #fff 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: rayo-borde 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rayo-borde {
+  to { --angulo-rayo: 360deg; }
+}
+
+/* ---------- Efecto 2 · "Shiny text" (idea de React Bits): un brillo cruza el lema ---------- */
+.texto-brillo {
+  background: linear-gradient(110deg, var(--texto-suave) 40%, #fff 50%, var(--texto-suave) 60%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brillo-texto 5s ease-in-out infinite;
+}
+
+@keyframes brillo-texto {
+  0%, 30% { background-position: 100% 0; }
+  70%, 100% { background-position: 0% 0; }
+}

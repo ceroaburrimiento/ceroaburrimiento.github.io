@@ -18,9 +18,21 @@ Idioma.agregar({
 
 const total = Logros.LISTA.length;
 const conseguidos = Logros.total();
-document.getElementById("num-logros").textContent = conseguidos + "/" + total;
-document.getElementById("num-juegos").textContent = Logros.juegosProbados() + "/" + JUEGOS.length;
-document.getElementById("num-dias").textContent = Logros.diasJugados();
+// Efecto 3 · "Number ticker" (idea de Magic UI): los números suben contando
+function contar(id, hasta, sufijo) {
+  const el = document.getElementById(id);
+  const inicio = performance.now();
+  const dura = 900;
+  (function paso(ahora) {
+    const t = Math.min(1, (ahora - inicio) / dura);
+    const suave = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(hasta * suave) + (sufijo || "");
+    if (t < 1) requestAnimationFrame(paso);
+  })(inicio);
+}
+contar("num-logros", conseguidos, "/" + total);
+contar("num-juegos", Logros.juegosProbados(), "/" + JUEGOS.length);
+contar("num-dias", Logros.diasJugados());
 requestAnimationFrame(function () {
   document.getElementById("barra").style.width = Math.round((conseguidos / total) * 100) + "%";
 });

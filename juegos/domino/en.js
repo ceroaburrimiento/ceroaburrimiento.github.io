@@ -49,4 +49,7 @@ Idioma.agregar({
 }, [
   [/^Robar del pozo \((\d+)\)$/, "Draw from boneyard ($1)"],
   [/^Ficha (\d) y (\d)$/, "Tile $1 and $2"],
+  [/^Turno de (.+)$/, "$1's turn"],
+  [/^(.+) está pensando…$/, "$1 is thinking…"],
+  [/^(.+) roba del pozo \((\d+)\)$/, "$1 draws from the boneyard ($2)"],
 ]);

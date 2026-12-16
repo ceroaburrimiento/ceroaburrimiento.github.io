@@ -3,7 +3,7 @@
    Siempre intenta descargar lo último; si no hay conexión,
    usa la copia guardada. Así nunca se queda una versión vieja.
    ========================================================= */
-const CACHE = "cero-aburrimiento-v1";
+const CACHE = "cero-aburrimiento-v2";
 
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
@@ -13,7 +13,7 @@ self.addEventListener("fetch", function (e) {
   if (pet.method !== "GET") return;
   const url = new URL(pet.url);
   const propia = url.origin === location.origin;
-  const fuentes = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
+  const fuentes = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com" || url.hostname === "api.fontshare.com" || url.hostname === "cdn.fontshare.com";
   if (!propia && !fuentes) return; // el contador de visitas y lo demás, sin tocar
   e.respondWith(
     fetch(pet).then(function (resp) {

@@ -102,3 +102,6 @@ Idioma.agregar({
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Free mini games, no ads: snake, chess, dominoes, sudoku and lots more 🎮",
 });
 Idioma.agregar({ "Logros": "Achievements" });
+Idioma.agregar({ "Buscar juego…": "Search games…", "Al azar": "Random", "Sigue jugando:": "Keep playing:" });
+Idioma.agregar({ "Pásale la web a un amigo": "Share with a friend" });
+Idioma.agregar({ "Logros y récords": "Achievements and records" });

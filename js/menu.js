@@ -28,7 +28,7 @@ JUEGOS.forEach(function (juego) {
   const record = juego.record ? juego.record() : null;
 
   tarjeta.innerHTML =
-    (juego.nuevo ? '<span class="etiqueta-nuevo">Nuevo</span>' : "") +
+    (juego.nuevo ? '<span class="etiqueta-nuevo">Nuevo</span><span class="rayo-borde" aria-hidden="true"></span>' : "") +
     '<div class="tarjeta-icono">' + juego.icono + "</div>" +
     "<h2>" + juego.nombre + "</h2>" +
     "<p>" + juego.descripcion + "</p>" +
@@ -90,15 +90,32 @@ function aplicarFiltros() {
   sinResultadosEl.hidden = visibles > 0;
 }
 
+/* ---------- Iconos Lucide (lucide.dev, licencia ISC), copiados como SVG ---------- */
+const LUCIDE = {
+  buscar: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  dados: '<rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/>',
+  trofeo: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  compartir: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+  historial: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+};
+
+function icono(nombre) {
+  return '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">' + LUCIDE[nombre] + "</svg>";
+}
+
 /* ---------- Buscador ---------- */
 
 const buscadorEl = document.createElement("input");
 buscadorEl.type = "search";
 buscadorEl.className = "buscador";
-buscadorEl.placeholder = "🔍 Buscar juego…";
+buscadorEl.placeholder = "Buscar juego…";
 buscadorEl.setAttribute("aria-label", "Buscar juego");
 buscadorEl.addEventListener("input", aplicarFiltros);
-filtroEl.parentNode.insertBefore(buscadorEl, filtroEl);
+const cajaBuscador = document.createElement("label");
+cajaBuscador.className = "caja-buscador";
+cajaBuscador.innerHTML = icono("buscar");
+cajaBuscador.appendChild(buscadorEl);
+filtroEl.parentNode.insertBefore(cajaBuscador, filtroEl);
 
 const sinResultadosEl = document.createElement("p");
 sinResultadosEl.className = "sin-resultados";
@@ -117,7 +134,7 @@ rejilla.parentNode.insertBefore(sinResultadosEl, rejilla.nextSibling);
   if (!juegos.length) return;
   const caja = document.createElement("div");
   caja.className = "sigue-jugando";
-  caja.innerHTML = '<span class="sigue-titulo">Sigue jugando:</span>';
+  caja.innerHTML = '<span class="sigue-titulo">' + icono("historial") + "<span>Sigue jugando:</span></span>";
   juegos.forEach(function (j) {
     const a = document.createElement("a");
     a.href = j.enlace;
@@ -126,7 +143,7 @@ rejilla.parentNode.insertBefore(sinResultadosEl, rejilla.nextSibling);
     a.innerHTML = '<span class="sigue-icono">' + j.icono + "</span>" + j.nombre;
     caja.appendChild(a);
   });
-  buscadorEl.parentNode.insertBefore(caja, buscadorEl);
+  cajaBuscador.parentNode.insertBefore(caja, cajaBuscador);
 })();
 
 crearBotonFiltro("todos", "Todos", JUEGOS.length);
@@ -138,7 +155,7 @@ Object.keys(CATEGORIAS).forEach(function (clave) {
 (function () {
   const boton = document.createElement("button");
   boton.className = "filtro-boton azar";
-  boton.textContent = "🎲 Al azar";
+  boton.innerHTML = icono("dados") + "<span>Al azar</span>";
   boton.addEventListener("click", function () {
     Efectos.sonido("dado");
     const disponibles = JUEGOS.filter(function (j) { return j.disponible; });
@@ -152,6 +169,7 @@ filtrar("todos");
 
 /* ---------- Compartir la web ---------- */
 
+document.getElementById("compartir-web").insertAdjacentHTML("afterbegin", icono("compartir"));
 document.getElementById("compartir-web").addEventListener("click", function () {
   const boton = this;
   const datos = {
@@ -163,8 +181,9 @@ document.getElementById("compartir-web").addEventListener("click", function () {
     navigator.share(datos).catch(function () {});
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(datos.text + " " + datos.url).then(function () {
+      const antes = boton.innerHTML;
       boton.textContent = Idioma.t("✅ Enlace copiado");
-      setTimeout(function () { boton.textContent = Idioma.t("📤 Pásale la web a un amigo"); }, 2500);
+      setTimeout(function () { boton.innerHTML = antes; }, 2500);
     });
   }
 });
@@ -177,6 +196,6 @@ document.getElementById("compartir-web").addEventListener("click", function () {
   const a = document.createElement("a");
   a.className = "boton-logros";
   a.href = "logros/index.html";
-  a.innerHTML = "🏅 <span>" + Idioma.t("Logros") + "</span> <b>" + Logros.total() + "/" + Logros.LISTA.length + "</b>";
+  a.innerHTML = icono("trofeo") + "<span>" + Idioma.t("Logros") + "</span> <b>" + Logros.total() + "/" + Logros.LISTA.length + "</b>";
   barra.insertBefore(a, barra.firstChild);
 })();

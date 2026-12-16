@@ -28,7 +28,7 @@
   /* Letras */
   --fuente-titulo: "Orbitron", "Trebuchet MS", sans-serif;
   --fuente-juego: "Exo 2", "Trebuchet MS", sans-serif; /* números y mensajes */
-  --fuente: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente: "Satoshi", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radio: 18px;
 }
