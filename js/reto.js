@@ -15,13 +15,13 @@
   const juego = JUEGOS.find(function (j) { return j.enlace.indexOf("juegos/" + nombreCarpeta + "/") === 0; });
   if (!juego) return;
 
-  const ingles = typeof Idioma !== "undefined" && Idioma.ingles;
+  const lengua = typeof Idioma !== "undefined" ? Idioma.codigo : "es";
   const t = function (s) { return typeof Idioma !== "undefined" ? Idioma.t(s) : s; };
 
-  // En inglés hace falta la traducción de los récords (está en en-menu.js)
-  if (ingles && typeof recordEnIngles === "undefined") {
+  // En otro idioma hace falta la traducción de los récords (está en en-menu.js / pt-menu.js)
+  if (lengua !== "es") {
     const s = document.createElement("script");
-    s.src = "../../js/en-menu.js";
+    s.src = "../../js/" + lengua + "-menu.js";
     document.head.appendChild(s);
   }
 
@@ -50,20 +50,24 @@
   setInterval(pintar, 5000);
 
   boton.addEventListener("click", function () {
-    const url = "https://ceroaburrimiento.github.io/juegos/" + nombreCarpeta + "/";
+    const url = "https://ceroaburrimiento.github.io/juegos/" + nombreCarpeta + "/" + (lengua !== "es" ? "?idioma=" + lengua : "");
     const h1 = document.querySelector("h1");
     const nombre = h1 ? h1.textContent.trim() : t(juego.nombre);
     let record = leerRecord();
     let texto;
     if (record) {
-      if (ingles && typeof recordEnIngles === "function") record = recordEnIngles(record);
-      texto = ingles
-        ? "🎮 My best in " + nombre + ": " + record + ". Can you beat me? Free, no sign-up 👉 " + url
-        : "🎮 Mi récord en " + nombre + ": " + record + ". ¿Me superas? Gratis y sin registro 👉 " + url;
+      record = Idioma.record(record);
+      texto = {
+        es: "🎮 Mi récord en " + nombre + ": " + record + ". ¿Me superas? Gratis y sin registro 👉 " + url,
+        en: "🎮 My best in " + nombre + ": " + record + ". Can you beat me? Free, no sign-up 👉 " + url,
+        pt: "🎮 Meu recorde em " + nombre + ": " + record + ". Consegue me superar? Grátis e sem cadastro 👉 " + url,
+      }[lengua];
     } else {
-      texto = ingles
-        ? "🎮 Play " + nombre + " for free with me, no sign-up 👉 " + url
-        : "🎮 Juega gratis a " + nombre + " conmigo, sin registro 👉 " + url;
+      texto = {
+        es: "🎮 Juega gratis a " + nombre + " conmigo, sin registro 👉 " + url,
+        en: "🎮 Play " + nombre + " for free with me, no sign-up 👉 " + url,
+        pt: "🎮 Jogue " + nombre + " de graça comigo, sem cadastro 👉 " + url,
+      }[lengua];
     }
 
     if (typeof Efectos !== "undefined") Efectos.sonido("clic");

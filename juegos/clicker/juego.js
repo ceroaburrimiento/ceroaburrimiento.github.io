@@ -118,8 +118,8 @@ function precio(x, n) {
   return Math.ceil((x.base * Math.pow(SUBIDA, ya) * (Math.pow(SUBIDA, n) - 1)) / (SUBIDA - 1));
 }
 
-const formato = new Intl.NumberFormat(Idioma.ingles ? "en" : "es", { notation: "compact", maximumFractionDigits: 1 });
-const formatoCorto = new Intl.NumberFormat(Idioma.ingles ? "en" : "es", { maximumFractionDigits: 1 });
+const formato = new Intl.NumberFormat(Idioma.codigo, { notation: "compact", maximumFractionDigits: 1 });
+const formatoCorto = new Intl.NumberFormat(Idioma.codigo, { maximumFractionDigits: 1 });
 function bonito(n) {
   if (n < 1000) return formatoCorto.format(n < 10 ? Math.floor(n * 10) / 10 : Math.floor(n));
   return formato.format(Math.floor(n));

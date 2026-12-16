@@ -1,0 +1,15 @@
+Idioma.agregar({
+  "Carriles": "Pistas",
+  "Distancia": "Distância",
+  "Velocidad": "Velocidade",
+  "Carretera de Carriles": "Estrada do Pistas",
+  "Toca para arrancar": "Toque para arrancar",
+  "Móvil: desliza o toca a un lado · Ordenador: flechas o A/D": "Celular: deslize ou toque de um lado · Computador: setas ou A/D",
+  "Adelanta muy cerca de un coche para ganar metros extra.": "Ultrapasse bem perto de um carro para ganhar metros extras.",
+  "¡Rozando! +50 m": "Raspando! +50 m",
+  "¡Choque!": "Batida!",
+  "¡Nuevo récord!": "Novo recorde!",
+  "Carriles · juego de coches gratis": "Pistas · jogo de carros grátis",
+  "Tu coche avanza solo por una carretera de tres carriles. Cambia de carril para no chocar con el tráfico; siempre hay un hueco libre.": "Seu carro anda sozinho por uma estrada de três pistas. Mude de pista para não bater no trânsito; sempre há um espaço livre.",
+  "La velocidad no para de subir y solo tienes una vida. Esquivar un coche en el último momento da metros extra.": "A velocidade não para de subir e você só tem uma vida. Desviar de um carro no último momento dá metros extras.",
+});

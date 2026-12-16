@@ -19,7 +19,7 @@ Idioma.agregar({
 const total = Logros.LISTA.length;
 // 1000000 → "1 M" (o "1M" en inglés), para que quepa en la medalla
 const numero = function (n) {
-  return new Intl.NumberFormat(Idioma.ingles ? "en" : "es", { notation: n >= 10000 ? "compact" : "standard", maximumFractionDigits: 1 }).format(n);
+  return new Intl.NumberFormat(Idioma.codigo, { notation: n >= 10000 ? "compact" : "standard", maximumFractionDigits: 1 }).format(n);
 };
 const conseguidos = Logros.total();
 // Efecto 3 · "Number ticker" (idea de Magic UI): los números suben contando
@@ -84,6 +84,6 @@ JUEGOS.forEach(function (j) {
   a.innerHTML =
     '<span class="record-icono">' + j.icono + "</span>" +
     '<span class="record-nombre">' + j.nombre + "<small>" + (n ? n + (n === 1 ? " partida" : " partidas") : "Aún sin jugar") + "</small></span>" +
-    '<span class="record-valor">' + (r ? (typeof recordEnIngles === "function" && Idioma.ingles ? recordEnIngles(r) : r) : "Sin récord todavía") + "</span>";
+    '<span class="record-valor">' + (r ? Idioma.record(r) : "Sin récord todavía") + "</span>";
   recordsEl.appendChild(a);
 });

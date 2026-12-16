@@ -419,7 +419,7 @@ const JUEGOS = [
       '<path d="M35 22l-7 11h5l-2 9 8-12h-5z"/></svg>',
     record: function () {
       const r = leerRecord("clicker-total");
-      return r ? new Intl.NumberFormat(typeof Idioma !== "undefined" && Idioma.ingles ? "en" : "es", { notation: "compact", maximumFractionDigits: 1 }).format(r) + " chispas fabricadas" : null;
+      return r ? new Intl.NumberFormat(typeof Idioma !== "undefined" ? Idioma.codigo : "es", { notation: "compact", maximumFractionDigits: 1 }).format(r) + " chispas fabricadas" : null;
     },
   },
   {

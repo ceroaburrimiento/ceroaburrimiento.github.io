@@ -1,0 +1,15 @@
+Idioma.agregar({
+  "Velocidad": "Velocidade",
+  "Tablero de Snake": "Tabuleiro do Snake",
+  "Pulsa para empezar": "Toque para começar",
+  "Ordenador: flechas o WASD · Móvil: desliza el dedo": "Computador: setas ou WASD · Celular: deslize o dedo",
+  "Controles": "Controles", "Arriba": "Cima", "Izquierda": "Esquerda", "Pausa": "Pausa", "Derecha": "Direita", "Abajo": "Baixo",
+  "¡Has llenado el tablero! 🏆": "Você encheu o tabuleiro! 🏆",
+  "¡Fin!": "Fim!",
+  "puntos": "pontos",
+  "¡Nuevo récord!": "Novo recorde!",
+  "Pulsa para jugar otra vez": "Toque para jogar de novo",
+  "Snake online gratis": "Snake online grátis (jogo da cobrinha)",
+  "Guía a la serpiente para que coma manzanas. Cada manzana suma un punto, la hace más larga y un poco más rápida. Pierdes si chocas con la pared o con tu propia cola.": "Guie a cobrinha para comer maçãs. Cada maçã vale um ponto e a deixa mais comprida e um pouco mais rápida. Você perde se bater na parede ou no próprio rabo.",
+  "Se juega con las flechas o WASD, deslizando el dedo o con la cruceta de la pantalla. Si vas a chocar, la casilla brilla en rojo para avisarte.": "Joga-se com as setas ou WASD, deslizando o dedo ou com o direcional da tela. Se você for bater, a casa brilha em vermelho para avisar.",
+});

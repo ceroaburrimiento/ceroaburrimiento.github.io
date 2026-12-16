@@ -1,0 +1,17 @@
+Idioma.agregar({
+  "Corredor": "Corredor",
+  "Metros": "Metros",
+  "Velocidad": "Velocidade",
+  "Ciudad del Corredor": "Cidade do Corredor",
+  "Toca para correr": "Toque para correr",
+  "Toca para saltar (mantén para saltar más) · Desliza abajo para agacharte": "Toque para pular (segure para pular mais) · Deslize para baixo para abaixar",
+  "Ordenador: espacio / ↑ salta, ↓ agacha": "Computador: espaço / ↑ pula, ↓ abaixa",
+  "Agacharse": "Abaixar", "Agachar": "Abaixar", "Saltar": "Pular",
+  "¡Justo! +5 m": "Na hora! +5 m",
+  "¡Plaf!": "Plaft!",
+  "¡Nuevo récord!": "Novo recorde!",
+  "Toca para correr otra vez": "Toque para correr de novo",
+  "Corredor · juego de saltar obstáculos gratis": "Corredor · jogo de pular obstáculos grátis",
+  "Un cubo de neón corre solo por una ciudad de noche. Salta los pinchos y los muros y agáchate para pasar por debajo de los drones.": "Um cubo neon corre sozinho por uma cidade à noite. Pule os espinhos e os muros e abaixe para passar por baixo dos drones.",
+  "Toca o pulsa espacio para saltar (mantén para saltar más alto) y desliza hacia abajo para agacharte. Cada vez va más rápido.": "Toque ou aperte espaço para pular (segure para pular mais alto) e deslize para baixo para abaixar. Fica cada vez mais rápido.",
+});

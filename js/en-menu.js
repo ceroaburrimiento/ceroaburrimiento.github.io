@@ -119,3 +119,9 @@ Idioma.agregar({ "Logros": "Achievements" });
 Idioma.agregar({ "Buscar juego…": "Search games…", "Al azar": "Random", "Sigue jugando:": "Keep playing:" });
 Idioma.agregar({ "Pásale la web a un amigo": "Share with a friend" });
 Idioma.agregar({ "Logros y récords": "Achievements and records" });
+
+// Los récords se traducen con esta función (la usan el menú, Logros y «Reta a un amigo»)
+if (Idioma.codigo === "en") Idioma.record = recordEnIngles;
+
+// Enlaces a las páginas por tema
+Idioma.agregar({"Por temas:": "By topic:", "Juegos por tema": "Games by topic", "Juegos de cartas": "Card games", "Juegos de mesa": "Board games", "Juegos arcade": "Arcade games", "Juegos de lógica": "Logic games", "Juegos de deportes": "Sports games", "Juegos para 2": "2-player games"});

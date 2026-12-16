@@ -592,3 +592,19 @@ a.tarjeta:focus-visible .tarjeta-icono svg {
   0%, 30% { background-position: 100% 0; }
   70%, 100% { background-position: 0% 0; }
 }
+
+/* ---------- Páginas por tema (cartas, mesa, arcade…) ---------- */
+
+.cabecera-tema { margin: 18px 0 0; text-align: center; }
+.cabecera-tema h1 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--cian);
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+}
+.cabecera-tema p { max-width: 640px; margin: 0 auto; color: var(--texto-suave); }
+.pagina-tema .como-se-juega { margin-top: 32px; }

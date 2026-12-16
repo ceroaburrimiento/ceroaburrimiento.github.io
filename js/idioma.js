@@ -1,45 +1,63 @@
 /* =========================================================
-   IDIOMA: español / inglés
+   IDIOMA: español / inglés / portugués
    - La web está escrita en español. Si se elige inglés, este archivo
      traduce los textos de la página según van apareciendo
      (también los que se dibujan en los <canvas>).
    - Cada juego añade sus frases con Idioma.agregar(exactas, reglas):
        exactas: { "Texto en español": "English text" }
+     Las frases en inglés van en en.js (y en los archivos comunes);
+     las de portugués, en pt.js / pt-menu.js / pt-comun.js. Cada archivo
+     solo cuenta si su idioma es el elegido (se mira por el nombre del archivo).
+   - ?idioma=en o ?idioma=pt en la dirección elige el idioma (sirve para Google).
        reglas:  [[/^Te quedan (\d+) intentos$/, "$1 tries left"], ...]
-   - Botón ES/EN en la barra de arriba. La elección se guarda.
+   - Botón ES/EN/PT en la barra de arriba. La elección se guarda.
    Se carga en el <head>, antes que nada.
    ========================================================= */
 
 const Idioma = (function () {
+  const IDIOMAS = ["es", "en", "pt"];
+  const deLaDireccion = (location.search.match(/[?&](?:idioma|lang)=([a-z]{2})/) || [])[1];
+  if (IDIOMAS.indexOf(deLaDireccion) >= 0) localStorage.setItem("idioma", deLaDireccion);
   const guardado = localStorage.getItem("idioma");
-  const delNavegador = (navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en";
-  const idioma = guardado === "es" || guardado === "en" ? guardado : delNavegador;
+  const nav = (navigator.language || "es").toLowerCase();
+  const delNavegador = nav.indexOf("es") === 0 ? "es" : nav.indexOf("pt") === 0 ? "pt" : "en";
+  const idioma = IDIOMAS.indexOf(guardado) >= 0 ? guardado : delNavegador;
   const ingles = idioma === "en";
+  const traducir = idioma !== "es";
 
   const exactas = Object.create(null);
   // Para revisar traducciones: en la consola, Idioma.faltan muestra lo que quedó sin traducir
-  const faltan = ingles ? new Set() : null;
+  const faltan = traducir ? new Set() : null;
   const reglas = [];
+  const yaTraducidas = new Set(); // para no apuntar como «sin traducir» un texto que ya está traducido
 
   let trozos = null; // frases ordenadas de más larga a más corta (se calcula al usarlas)
 
   const cambios = []; // [/expresión/g, "sustituto"] que se aplican dentro de cualquier texto
 
-  function agregar(nuevas, nuevasReglas, nuevosCambios) {
+  // ¿De qué idioma son las frases que se añaden? pt.js, pt-menu.js, pt-comun.js → portugués;
+  // el resto (en.js, en-menu.js y los archivos comunes) → inglés
+  function idiomaDelArchivo() {
+    const src = (document.currentScript && document.currentScript.src) || "";
+    return /\/pt(-[a-z]+)?\.js(\?|$)/.test(src) ? "pt" : "en";
+  }
+
+  function agregar(nuevas, nuevasReglas, nuevosCambios, lengua) {
+    if ((lengua || idiomaDelArchivo()) !== idioma) return;
     trozos = null;
     if (nuevosCambios) nuevosCambios.forEach(function (c) { cambios.push(c); });
-    if (nuevas) Object.keys(nuevas).forEach(function (k) { exactas[k] = nuevas[k]; });
+    if (nuevas) Object.keys(nuevas).forEach(function (k) { exactas[k] = nuevas[k]; if (faltan) yaTraducidas.add(nuevas[k]); });
     if (nuevasReglas) nuevasReglas.forEach(function (r) { reglas.push(r); });
   }
 
   // Traduce un texto (si no hay traducción, lo deja igual)
   function t(texto) {
-    if (!ingles || typeof texto !== "string") return texto;
+    if (!traducir || typeof texto !== "string") return texto;
     const limpio = texto.trim();
     if (!limpio || !/[A-Za-zÁÉÍÓÚÑáéíóúñ¡¿]/.test(limpio)) return texto;
     let fuera = traducirLimpio(limpio);
     if (fuera === limpio) {
-      if (faltan && /[áéíóúñ¿¡]|\b(de|la|el|los|las|para|con|que|tu|una|un|en|por|del|al|y)\b/i.test(limpio)) faltan.add(limpio);
+      if (faltan && !yaTraducidas.has(limpio) && /[áéíóúñ¿¡]|\b(de|la|el|los|las|para|con|que|tu|una|un|en|por|del|al|y)\b/i.test(limpio)) faltan.add(limpio);
       return texto;
     }
     return texto.replace(limpio, function () { return fuera; });
@@ -105,8 +123,8 @@ const Idioma = (function () {
       }
     }
     if (!hecho) return s;
-    // En inglés no se usan ¡ ni ¿ al principio
-    return texto.replace(/[¡¿]/g, "").replace(/\u0001(\d+)\u0002/g, function (_, n) { return marcas[n]; });
+    // En inglés y portugués no se usan ¡ ni ¿ al principio
+    return texto.replace(/[¡¿](?!Última)/g, "").replace(/\u0001(\d+)\u0002/g, function (_, n) { return marcas[n]; });
   }
 
   // Para los huecos de una regla (por ejemplo un nombre o un color)
@@ -129,6 +147,7 @@ const Idioma = (function () {
       return;
     }
     if (nodo.nodeType !== 1 || nodo.nodeName === "SCRIPT" || nodo.nodeName === "STYLE") return;
+    if (nodo.closest && nodo.closest(".boton-idioma")) return; // los nombres de los idiomas no se traducen
     ATRIBUTOS.forEach(function (a) {
       const v = nodo.getAttribute(a);
       if (v) {
@@ -142,8 +161,8 @@ const Idioma = (function () {
     for (let h = nodo.firstChild; h; h = h.nextSibling) traducirNodo(h);
   }
 
-  if (ingles) {
-    document.documentElement.lang = "en";
+  if (traducir) {
+    document.documentElement.lang = idioma;
     const observador = new MutationObserver(function (cambios) {
       if (traduciendo) return;
       traduciendo = true;
@@ -197,30 +216,68 @@ const Idioma = (function () {
     return { nodeType: 1, nodeName: el.nodeName, getAttribute: el.getAttribute.bind(el), setAttribute: el.setAttribute.bind(el), firstChild: null };
   }
 
-  /* ---------- Botón ES / EN ---------- */
+  /* ---------- Botón ES / EN / PT ---------- */
 
   function crearBoton() {
     const sitio = document.querySelector(".barra-juego, .barra-menu");
     if (!sitio) return;
-    const boton = document.createElement("button");
-    boton.className = "boton-idioma";
-    boton.type = "button";
-    boton.innerHTML = '<span class="' + (ingles ? "" : "activo") + '">ES</span><span class="' + (ingles ? "activo" : "") + '">EN</span>';
-    boton.setAttribute("aria-label", ingles ? "Cambiar a español" : "Switch to English");
-    boton.title = ingles ? "Español" : "English";
-    boton.addEventListener("click", function () {
-      localStorage.setItem("idioma", ingles ? "es" : "en");
-      location.reload();
+    const grupo = document.createElement("div");
+    grupo.className = "boton-idioma";
+    grupo.setAttribute("role", "group");
+    grupo.setAttribute("aria-label", "Idioma / Language / Idioma");
+    const NOMBRES = { es: "Español", en: "English", pt: "Português" };
+    IDIOMAS.forEach(function (codigo) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = codigo.toUpperCase();
+      b.title = NOMBRES[codigo];
+      b.setAttribute("aria-label", NOMBRES[codigo]);
+      if (codigo === idioma) { b.className = "activo"; b.setAttribute("aria-pressed", "true"); }
+      b.addEventListener("click", function () {
+        if (codigo === idioma) return;
+        localStorage.setItem("idioma", codigo);
+        // Si la dirección lleva ?idioma=, se quita para que mande lo elegido
+        if (/[?&](idioma|lang)=/.test(location.search)) location.replace(location.pathname + location.hash);
+        else location.reload();
+      });
+      grupo.appendChild(b);
     });
     const sonido = sitio.querySelector(".boton-sonido");
-    if (sonido) sitio.insertBefore(boton, sonido);
-    else sitio.appendChild(boton);
+    if (sonido) sitio.insertBefore(grupo, sonido);
+    else sitio.appendChild(grupo);
   }
+
+  /* ---------- Para Google: enlaces a cada idioma de la página ---------- */
+  function enlacesDeIdioma() {
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) return;
+    const base = canon.href.split("?")[0];
+    IDIOMAS.forEach(function (codigo) {
+      const l = document.createElement("link");
+      l.rel = "alternate";
+      l.hreflang = codigo;
+      l.href = codigo === "es" ? base : base + "?idioma=" + codigo;
+      document.head.appendChild(l);
+    });
+    const x = document.createElement("link");
+    x.rel = "alternate";
+    x.hreflang = "x-default";
+    x.href = base;
+    document.head.appendChild(x);
+    // La página en otro idioma tiene su propia dirección
+    if (deLaDireccion && deLaDireccion !== "es") canon.href = base + "?idioma=" + deLaDireccion;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enlacesDeIdioma);
+  else enlacesDeIdioma();
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", crearBoton);
   else crearBoton();
 
-  return { idioma: idioma, ingles: ingles, t: t, agregar: agregar, faltan: faltan };
+  return {
+    idioma: idioma, codigo: idioma, ingles: ingles, traducir: traducir, t: t, agregar: agregar, faltan: faltan,
+    // Traduce el texto de un récord («31 golpes en 9 hoyos»); lo cambian en-menu.js / pt-menu.js
+    record: function (r) { return r; },
+  };
 })();
 
 /* ---------- Frases comunes a toda la web ---------- */
