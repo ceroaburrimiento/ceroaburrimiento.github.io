@@ -10,6 +10,7 @@
    ========================================================= */
 
 const FICHAS_INICIO = 1000;
+const APUESTA_MINIMA = 10;  // la ficha más pequeña
 const CLAVE_FICHAS = "blackjack-fichas";
 const CLAVE_RECORD = "blackjack-record";
 const CLAVE_GANADAS = "blackjack-ganadas";
@@ -43,6 +44,7 @@ const botonPlantarse = document.getElementById("plantarse");
 const botonDoblar = document.getElementById("doblar");
 
 let fichas = Number(localStorage.getItem(CLAVE_FICHAS)) || FICHAS_INICIO;
+if (fichas < APUESTA_MINIMA) fichas = FICHAS_INICIO; // con menos no se puede apostar
 let record = Math.max(FICHAS_INICIO, Number(localStorage.getItem(CLAVE_RECORD)) || 0);
 let apuesta = 0;
 let ultimaApuesta = 0;
@@ -366,8 +368,8 @@ function terminar(resultado, texto) {
   }
   manoTuEl.classList.add(resultado === "pierdes" ? "perdida" : resultado === "empate" ? "empatada" : "ganada");
 
-  // Sin fichas: empiezas de nuevo
-  if (fichas <= 0) {
+  // Sin fichas (o sin llegar a la apuesta mínima): empiezas de nuevo
+  if (fichas < APUESTA_MINIMA) {
     fichas = FICHAS_INICIO;
     guardar();
     setTimeout(function () { decir("Te has quedado sin fichas. ¡Te regalamos otras 1000! 🎁"); pintar(); }, 2200);

@@ -3,7 +3,7 @@
    Siempre intenta descargar lo último; si no hay conexión,
    usa la copia guardada. Así nunca se queda una versión vieja.
    ========================================================= */
-const CACHE = "cero-aburrimiento-v3";
+const CACHE = "cero-aburrimiento-v4";
 
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
@@ -12,6 +12,22 @@ self.addEventListener("activate", function (e) {
     return Promise.all(nombres.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); }));
   }).then(function () { return self.clients.claim(); }));
 });
+
+function pausa(ms) {
+  return new Promise(function (ok) { setTimeout(ok, ms); });
+}
+
+// Manda al menú guardado (primero el de su idioma). Si no hay ninguno guardado, no devuelve nada
+function irAlMenu(url) {
+  const idioma = (url.pathname.match(/^\/(en|pt|fr)\//) || [""])[0];
+  const menus = (idioma ? [idioma, idioma + "index.html"] : []).concat(["/", "/index.html"])
+    .filter(function (m) { return m !== url.pathname; });
+  return menus.reduce(function (antes, m) {
+    return antes.then(function (r) {
+      return r || caches.match(url.origin + m).then(function (c) { return c && Response.redirect(url.origin + m, 302); });
+    });
+  }, Promise.resolve(null));
+}
 
 self.addEventListener("fetch", function (e) {
   const pet = e.request;
@@ -38,7 +54,12 @@ self.addEventListener("fetch", function (e) {
 
   // Lo demás: siempre lo último de internet; si internet va muy lento (más de 3 s)
   // o no hay, se usa la copia guardada para no hacer esperar
-  const deInternet = fetch(pet).then(function (resp) {
+  // Si la conexión se corta un momento, se vuelve a intentar dos veces antes de rendirse
+  const deInternet = fetch(pet).catch(function () {
+    return pausa(250).then(function () { return fetch(pet); });
+  }).catch(function () {
+    return pausa(700).then(function () { return fetch(pet); });
+  }).then(function (resp) {
     if (resp && resp.ok) {
       const copia = resp.clone();
       caches.open(CACHE).then(function (c) { c.put(pet, copia); });
@@ -46,7 +67,12 @@ self.addEventListener("fetch", function (e) {
     return resp;
   });
   function copiaGuardada() {
-    return caches.match(pet, { ignoreSearch: true });
+    return caches.match(pet, { ignoreSearch: true }).then(function (r) {
+      if (r || pet.mode !== "navigate") return r;
+      // "/juegos/snake/" y "/juegos/snake/index.html" son la misma página
+      const otra = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname.replace(/index\.html$/, "");
+      return otra === url.pathname ? r : caches.match(url.origin + otra, { ignoreSearch: true });
+    });
   }
   e.respondWith(
     new Promise(function (resolver) {
@@ -55,9 +81,10 @@ self.addEventListener("fetch", function (e) {
       const espera = setTimeout(function () { copiaGuardada().then(listo); }, 3000);
       deInternet.then(function (r) { clearTimeout(espera); listo(r); }).catch(function () {
         clearTimeout(espera);
-        // Sin internet: la copia guardada o, si no hay, el menú
+        // Sin internet: la copia guardada o, si es una página que no está guardada, se va al menú
+        // (se redirige: si se enseñara el menú en la dirección del juego, saldría roto)
         copiaGuardada().then(function (r) {
-          return r || caches.match(new URL("index.html", self.registration.scope).href);
+          return r || (pet.mode === "navigate" ? irAlMenu(url) : null);
         }).then(function (r) {
           if (r) listo(r);
           else if (!hecho) { hecho = true; resolver(Response.error()); }
