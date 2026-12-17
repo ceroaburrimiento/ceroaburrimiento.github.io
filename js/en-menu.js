@@ -38,7 +38,7 @@ Idioma.agregar({
   "Buscaminas": "Minesweeper",
   "Destapa todo el campo sin pisar ninguna mina.": "Clear the whole field without stepping on a mine.",
   "Ahorcado": "Hangman",
-  "Adivina la palabra letra a letra antes de que sea tarde.": "Guess the word letter by letter before it's too late (Spanish words).",
+  "Adivina la palabra letra a letra antes de que sea tarde.": "Guess the word letter by letter before it's too late.",
   "Sudoku": "Sudoku",
   "Del 1 al 9 sin repetir. Con notas, pistas y tres niveles.": "1 to 9 with no repeats. With notes, hints and three levels.",
   "Puzle deslizante": "Sliding Puzzle",
@@ -55,8 +55,8 @@ Idioma.agregar({
   "Cartas de colores: empareja color o número y quédate sin cartas. Y no olvides gritar ¡Última!": "Colour card game: match colour or number and get rid of your cards. Don't forget to shout ¡Última! (Last card!)",
   "Dominó": "Dominoes",
   "Fichas del doble 6: a 2 con pozo o a 4 por parejas. ¡Cierra la partida y gana!": "Double-six dominoes: 2 players with a boneyard or 4 in pairs. Block the game and win!",
-  "Palabra del día": "Spanish Word of the Day",
-  "Adivina la palabra de 5 letras en 6 intentos. Una nueva cada día, la misma para todos.": "Guess the 5-letter Spanish word in 6 tries. A new one every day, the same for everyone.",
+  "Palabra del día": "Word of the Day",
+  "Adivina la palabra de 5 letras en 6 intentos. Una nueva cada día, la misma para todos.": "Guess the 5-letter word in 6 tries. A new one every day, the same for everyone.",
   "Encaja": "Encaja",
   "Bloques que caen: gíralos, completa filas y aguanta cuando todo va más rápido.": "Falling blocks: rotate them, clear rows and hold on as it speeds up.",
   "Blackjack": "Blackjack",
@@ -124,4 +124,4 @@ Idioma.agregar({ "Logros y récords": "Achievements and records" });
 if (Idioma.codigo === "en") Idioma.record = recordEnIngles;
 
 // Enlaces a las páginas por tema
-Idioma.agregar({"Por temas:": "By topic:", "Juegos por tema": "Games by topic", "Juegos de cartas": "Card games", "Juegos de mesa": "Board games", "Juegos arcade": "Arcade games", "Juegos de lógica": "Logic games", "Juegos de deportes": "Sports games", "Juegos para 2": "2-player games"});
+Idioma.agregar({"Por temas:": "By topic:", "Juegos por tema": "Games by topic", "Juegos de cartas": "Card games", "Juegos de mesa": "Board games", "Juegos arcade": "Arcade games", "Juegos de lógica": "Logic games", "Juegos de deportes": "Sports games", "Juegos para 2": "2-player games", "Juegos para mayores": "Games for seniors", "Juegos sin internet": "Offline games", "Juegos para un descanso": "Games for a break"});

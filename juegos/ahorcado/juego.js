@@ -8,7 +8,10 @@
    ========================================================= */
 
 const MAX_FALLOS = 6;
-const FILAS_TECLADO = ["QWERTYUIOP", "ASDFGHJKLÑ", "ZXCVBNM"];
+// La Ñ solo sale cuando se juega en español
+const FILAS_TECLADO = Idioma.codigo === "es" ? ["QWERTYUIOP", "ASDFGHJKLÑ", "ZXCVBNM"] : ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+// Espacios, guiones y apóstrofos («ÁGUA-VIVA», «TIR À L'ARC») se ven desde el principio
+function esLetra(l) { return /\p{L}/u.test(l); }
 const CLAVE_RECORD = "ahorcado-record";
 
 // Elementos de la página
@@ -32,7 +35,7 @@ recordEl.textContent = record;
 
 // Quita las tildes y la diéresis, pero respeta la Ñ
 function base(letra) {
-  if (letra === "Ñ") return "Ñ";
+  if (letra === "Ñ" && Idioma.codigo === "es") return "Ñ";
   return letra.normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
@@ -100,16 +103,17 @@ function crearHuecos() {
   palabra.split("").forEach(function (letra) {
     const span = document.createElement("span");
     span.className = "hueco" + (letra === " " ? " espacio" : "");
+    if (letra !== " " && !esLetra(letra)) { span.textContent = letra; span.classList.add("acertada"); }
     palabraEl.appendChild(span);
   });
-  palabraEl.setAttribute("aria-label", "Palabra de " + palabra.replace(/ /g, "").length + " letras");
+  palabraEl.setAttribute("aria-label", "Palabra de " + palabra.split("").filter(esLetra).length + " letras");
 }
 
 // Rellena las letras acertadas (y, si pierdes, enseña el resto en rojo)
 function pintarPalabra(revelar) {
   palabra.split("").forEach(function (letra, i) {
     const span = palabraEl.children[i];
-    if (letra === " " || span.classList.contains("acertada")) return;
+    if (!esLetra(letra) || span.classList.contains("acertada")) return;
     if (probadas.has(letrasBase[i])) {
       span.textContent = letra;
       span.classList.add("acertada");
@@ -134,7 +138,7 @@ function probar(letra) {
     teclas[letra].classList.add("bien");
     Efectos.sonido("letra");
     pintarPalabra();
-    if (letrasBase.every(function (l) { return l === " " || probadas.has(l); })) ganar();
+    if (letrasBase.every(function (l) { return !esLetra(l) || probadas.has(l); })) ganar();
   } else {
     teclas[letra].classList.add("mal");
     partesEl[fallos].classList.add("visible");

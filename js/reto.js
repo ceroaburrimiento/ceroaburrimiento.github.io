@@ -50,7 +50,7 @@
   setInterval(pintar, 5000);
 
   boton.addEventListener("click", function () {
-    const url = "https://ceroaburrimiento.github.io/juegos/" + nombreCarpeta + "/" + (lengua !== "es" ? "?idioma=" + lengua : "");
+    const url = "https://ceroaburrimiento.github.io/" + (lengua !== "es" ? lengua + "/" : "") + "juegos/" + nombreCarpeta + "/";
     const h1 = document.querySelector("h1");
     const nombre = h1 ? h1.textContent.trim() : t(juego.nombre);
     let record = leerRecord();
@@ -61,12 +61,14 @@
         es: "🎮 Mi récord en " + nombre + ": " + record + ". ¿Me superas? Gratis y sin registro 👉 " + url,
         en: "🎮 My best in " + nombre + ": " + record + ". Can you beat me? Free, no sign-up 👉 " + url,
         pt: "🎮 Meu recorde em " + nombre + ": " + record + ". Consegue me superar? Grátis e sem cadastro 👉 " + url,
+        fr: "🎮 Mon record à " + nombre + " : " + record + ". Tu peux me battre ? Gratuit et sans inscription 👉 " + url,
       }[lengua];
     } else {
       texto = {
         es: "🎮 Juega gratis a " + nombre + " conmigo, sin registro 👉 " + url,
         en: "🎮 Play " + nombre + " for free with me, no sign-up 👉 " + url,
         pt: "🎮 Jogue " + nombre + " de graça comigo, sem cadastro 👉 " + url,
+        fr: "🎮 Joue à " + nombre + " gratuitement avec moi, sans inscription 👉 " + url,
       }[lengua];
     }
 

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+  <meta charset="UTF-8"><base href="/juegos/palabra/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Palavra do dia · adivinhe a palavra de 5 letras · Cero Aburrimiento</title>
+  <meta name="description" content="Adivinhe a palavra do dia em 6 tentativas: uma palavra de 5 letras em português. Verde se a letra estiver certa, âmbar se estiver em outro lugar. Grátis, online e com modo livre.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/pt/juegos/palabra/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/palabra/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/palabra/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/palabra/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/palabra/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/palabra/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Palavra do dia · adivinhe a palavra de 5 letras · Cero Aburrimiento">
+  <meta property="og:description" content="Adivinhe a palavra do dia em 6 tentativas: uma palavra de 5 letras em português. Verde se a letra estiver certa, âmbar se estiver em outro lugar. Grátis, online e com modo livre.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/pt/juegos/palabra/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Palavra do dia","alternateName":"Palavra do dia · adivinhe a palavra de 5 letras","description":"Adivinhe a palavra do dia em 6 tentativas: uma palavra de 5 letras em português. Verde se a letra estiver certa, âmbar se estiver em outro lugar. Grátis, online e com modo livre.","url":"https://ceroaburrimiento.github.io/pt/juegos/palabra/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
+</head>
+<body>
+  <main class="contenedor contenedor-palabra">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/pt/index.html">← Menu</a>
+      <h1>Palavra do dia</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Sequência<strong id="racha">0</strong></div>
+      <div class="dato">Melhor sequência<strong id="record">0</strong></div>
+      <div class="dato">Acertadas<strong id="acertadas">0</strong></div>
+    </div>
+
+    <div class="pestanas" role="tablist">
+      <button id="modo-dia" class="pestana activa" role="tab">📅 Do dia <span id="numero"></span></button>
+      <button id="modo-libre" class="pestana" role="tab">♾️ Livre</button>
+    </div>
+
+    <p id="mensaje" class="mensaje">Escreva uma palavra de 5 letras</p>
+
+    <div id="rejilla" class="rejilla" aria-label="Suas tentativas"></div>
+
+    <div id="final" class="final oculto">
+      <p id="final-texto"></p>
+      <div class="final-botones">
+        <button id="compartir" class="boton">Compartilhar resultado</button>
+        <button id="otra" class="boton secundario">Jogar outra (livre)</button>
+      </div>
+      <p id="proxima" class="proxima"></p>
+    </div>
+
+    <div id="teclado" class="teclado" aria-label="Teclado"></div>
+
+    <p class="ayuda-controles">
+      <span class="muestra verde">A</span> letra no lugar certo ·
+      <span class="muestra amarilla">B</span> está, mas em outro lugar ·
+      <span class="muestra gris">C</span> não está.<br>
+      Há uma palavra nova a cada dia, a mesma para todos. No modo «Livre» você pode jogar quantas quiser. Sem acentos.
+    </p>
+
+    <section class="como-se-juega">
+      <h2>Como jogar</h2>
+      <p>Adivinhe a palavra de 5 letras em 6 tentativas. Verde: a letra está no lugar certo. Âmbar: está na palavra, mas em outro lugar. Cinza: não está.</p>
+      <p>Há uma palavra nova a cada dia, a mesma para todos. Quando terminar, compartilhe seu resultado sem revelar a palavra.</p>
+      <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
+      <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="palabras.js"></script>
+  <script src="palabras-en.js"></script>
+  <script src="palabras-pt.js"></script>
+  <script src="palabras-fr.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

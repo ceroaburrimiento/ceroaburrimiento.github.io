@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <meta charset="UTF-8"><base href="/juegos/parchis/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parchís en ligne gratuit (petits chevaux espagnols) · Cero Aburrimiento</title>
+  <meta name="description" content="Parchís néon avec les règles espagnoles : sors avec un 5, capture et avance de 20, fais des barrages et rentre à la maison. Contre l'ordinateur ou entre amis. Gratuit, sur mobile et ordinateur.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/fr/juegos/parchis/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/parchis/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/parchis/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/parchis/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/parchis/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/parchis/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Parchís en ligne gratuit (petits chevaux espagnols) · Cero Aburrimiento">
+  <meta property="og:description" content="Parchís néon avec les règles espagnoles : sors avec un 5, capture et avance de 20, fais des barrages et rentre à la maison. Contre l'ordinateur ou entre amis. Gratuit, sur mobile et ordinateur.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/fr/juegos/parchis/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Parchís","alternateName":"Parchís en ligne gratuit (petits chevaux espagnols)","description":"Parchís néon avec les règles espagnoles : sors avec un 5, capture et avance de 20, fais des barrages et rentre à la maison. Contre l'ordinateur ou entre amis. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/parchis/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/fr/index.html">← Menu</a>
+      <h1>Parchís</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Tour<strong id="turno">—</strong></div>
+      <div class="dato">À la maison<strong id="en-meta">0/4</strong></div>
+      <div class="dato">Victoires<strong id="record">0</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">On joue !</p>
+
+    <div class="zona-tablero">
+      <svg id="tablero" class="tablero" viewBox="0 0 19 19" role="img" aria-label="Plateau de Parchís"></svg>
+      <div class="zona-dado">
+        <button id="dado" class="dado" aria-label="Lancer le dé"></button>
+        <span id="texto-dado" class="texto-dado">Touche le dé</span>
+      </div>
+    </div>
+
+    <div class="controles">
+      <label class="nivel">
+        Partie :
+        <select id="modo">
+          <option value="maquina-1">Contre 1 ordinateur</option>
+          <option value="maquina-2">Contre 2 ordinateurs</option>
+          <option value="maquina-3" selected="">Contre 3 ordinateurs</option>
+          <option value="amigos-2">2 amis</option>
+          <option value="amigos-3">3 amis</option>
+          <option value="amigos-4">4 amis</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton">Nouvelle partie</button>
+    </div>
+    <p class="ayuda-controles">Tu sors de la maison avec un 5. Le 6 rejoue (et compte 7 si tu n'as plus de pions à la maison). Trois 6 d'affilée : le dernier pion rentre à la maison.<br>Capturer = avancer de 20. Arriver = avancer de 10. Deux pions de la même couleur ensemble font un barrage. Pas de capture sur les cercles (cases sûres).</p>
+
+    <section class="como-se-juega">
+      <h2>Comment jouer</h2>
+      <p>Amène tes quatre pions de la maison jusqu'à l'arrivée. Tu sors avec un 5, le 6 rejoue et, si tu captures un pion, tu avances de 20 cases.</p>
+      <p>Joue contre 1, 2 ou 3 ordinateurs ou entre amis sur le même téléphone.</p>
+      <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
+      <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

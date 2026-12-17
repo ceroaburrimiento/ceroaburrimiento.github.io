@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+  <meta charset="UTF-8"><base href="/juegos/sudoku/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku online grátis · Cero Aburrimiento</title>
+  <meta name="description" content="Sudoku neon com três níveis, notas e dicas. Cada sudoku é novo e tem uma só solução. Grátis, no celular e no computador.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/pt/juegos/sudoku/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/sudoku/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/sudoku/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/sudoku/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/sudoku/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/sudoku/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Sudoku online grátis · Cero Aburrimiento">
+  <meta property="og:description" content="Sudoku neon com três níveis, notas e dicas. Cada sudoku é novo e tem uma só solução. Grátis, no celular e no computador.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/pt/juegos/sudoku/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sudoku","alternateName":"Sudoku online grátis","description":"Sudoku neon com três níveis, notas e dicas. Cada sudoku é novo e tem uma só solução. Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/sudoku/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/pt/index.html">← Menu</a>
+      <h1>Sudoku</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Erros<strong id="errores">0/5</strong></div>
+      <div class="dato">Tempo<strong id="tiempo">0:00</strong></div>
+      <div class="dato">Recorde<strong id="record">—</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Preencha cada linha, coluna e caixa com os números de 1 a 9</p>
+
+    <div id="tablero" class="tablero" role="grid" aria-label="Tabuleiro de sudoku"></div>
+
+    <div class="herramientas">
+      <button id="notas" class="herramienta" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg>
+        Notas: <b>não</b>
+      </button>
+      <button id="borrar" class="herramienta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9L4 15l9-10 8 8-6 7"></path><path d="M8 11l6 6"></path></svg>
+        Apagar
+      </button>
+      <button id="pista" class="herramienta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"></path></svg>
+        Dica <b id="pistas-quedan">3</b>
+      </button>
+    </div>
+
+    <div id="numeros" class="numeros" aria-label="Números"></div>
+
+    <div class="controles">
+      <label class="nivel">
+        Nível:
+        <select id="nivel">
+          <option value="facil">Fácil</option>
+          <option value="medio">Médio</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+      <button id="nuevo" class="boton">Novo sudoku</button>
+    </div>
+    <p class="ayuda-controles">Computador: setas para mover, números para escrever, N para notas, Backspace para apagar.</p>
+
+    <section class="como-se-juega">
+      <h2>Como jogar</h2>
+      <p>Preencha a grade de 9×9 para que cada linha, cada coluna e cada caixa de 3×3 tenham os números de 1 a 9 sem repetir.</p>
+      <p>Cada sudoku é novo e tem uma única solução. Você pode anotar números, tem 3 dicas por partida e, com 5 erros, o jogo acaba.</p>
+      <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
+      <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="generador.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

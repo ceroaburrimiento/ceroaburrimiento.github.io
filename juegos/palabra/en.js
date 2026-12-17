@@ -1,5 +1,5 @@
 Idioma.agregar({
-  "Palabra del día": "Spanish Word of the Day",
+  "Palabra del día": "Word of the Day",
   "Acertadas": "Solved",
   "📅 Del día": "📅 Daily",
   "♾️ Libre": "♾️ Free play",
@@ -12,7 +12,7 @@ Idioma.agregar({
   "está, pero en otro sitio ·": "in the word, wrong spot ·",
   "no está.": "not in the word.",
   "Hay una palabra nueva cada día, la misma para todos. En «Libre» puedes jugar todas las que quieras. Sin tildes.":
-    "The words are in Spanish. There's a new one every day, the same for everyone. In «Free play» you can play as many as you like. No accents needed.",
+    "There's a new word every day, the same for everyone. In «Free play» you can play as many as you like. No accents needed.",
   "¡Increíble! 🤯": "Incredible! 🤯", "¡Genial! 🔥": "Brilliant! 🔥", "¡Muy bien! ⭐": "Great! ⭐",
   "¡Bien hecho! 👏": "Well done! 👏", "¡Bien! 😄": "Nice! 😄", "¡Por los pelos! 😅": "Phew, just in time! 😅",
   "ENVIAR": "ENTER", "Borrar": "Delete",
@@ -37,7 +37,7 @@ Idioma.agregar({
 
 // Texto para Google (título y «Cómo se juega»)
 Idioma.agregar({
-  "Palabra del día · adivina la palabra en español": "Spanish word of the day puzzle",
-  "Adivina la palabra de 5 letras en 6 intentos. Verde: la letra está bien colocada. Ámbar: está en la palabra, pero en otro sitio. Gris: no está.": "Guess the 5-letter Spanish word in 6 tries. Green: the letter is in the right place. Amber: it's in the word but somewhere else. Grey: it's not in the word.",
+  "Palabra del día · adivina la palabra en español": "Word of the day · guess the 5-letter word",
+  "Adivina la palabra de 5 letras en 6 intentos. Verde: la letra está bien colocada. Ámbar: está en la palabra, pero en otro sitio. Gris: no está.": "Guess the 5-letter word in 6 tries. Green: the letter is in the right place. Amber: it's in the word but somewhere else. Grey: it's not in the word.",
   "Hay una palabra nueva cada día, la misma para todos. Cuando acabes, comparte tu resultado sin desvelar la palabra.": "There's a new word every day, the same for everyone. When you finish, share your result without giving the word away."
 });

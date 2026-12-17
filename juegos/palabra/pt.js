@@ -1,5 +1,5 @@
 Idioma.agregar({
-  "Palabra del día": "Palavra do dia (espanhol)",
+  "Palabra del día": "Palavra do dia",
   "Acertadas": "Acertadas",
   "📅 Del día": "📅 Do dia",
   "♾️ Libre": "♾️ Livre",
@@ -12,7 +12,7 @@ Idioma.agregar({
   "está, pero en otro sitio ·": "está, mas em outro lugar ·",
   "no está.": "não está.",
   "Hay una palabra nueva cada día, la misma para todos. En «Libre» puedes jugar todas las que quieras. Sin tildes.":
-    "As palavras são em espanhol. Há uma nova a cada dia, a mesma para todos. No modo «Livre» você pode jogar quantas quiser. Sem acentos.",
+    "Há uma palavra nova a cada dia, a mesma para todos. No modo «Livre» você pode jogar quantas quiser. Sem acentos.",
   "¡Increíble! 🤯": "Incrível! 🤯", "¡Genial! 🔥": "Genial! 🔥", "¡Muy bien! ⭐": "Muito bem! ⭐",
   "¡Bien hecho! 👏": "Mandou bem! 👏", "¡Bien! 😄": "Boa! 😄", "¡Por los pelos! 😅": "Por um triz! 😅",
   "ENVIAR": "ENVIAR", "Borrar": "Apagar",
@@ -24,8 +24,8 @@ Idioma.agregar({
   "Hoy no pudo ser": "Hoje não deu",
   "¡Copiado! Pégalo donde quieras 📋": "Copiado! Cole onde quiser 📋",
   "No se pudo copiar": "Não foi possível copiar",
-  "Palabra del día · adivina la palabra en español": "Palavra do dia · adivinhe a palavra em espanhol",
-  "Adivina la palabra de 5 letras en 6 intentos. Verde: la letra está bien colocada. Ámbar: está en la palabra, pero en otro sitio. Gris: no está.": "Adivinhe a palavra em espanhol de 5 letras em 6 tentativas. Verde: a letra está no lugar certo. Âmbar: está na palavra, mas em outro lugar. Cinza: não está.",
+  "Palabra del día · adivina la palabra en español": "Palavra do dia · adivinhe a palavra de 5 letras",
+  "Adivina la palabra de 5 letras en 6 intentos. Verde: la letra está bien colocada. Ámbar: está en la palabra, pero en otro sitio. Gris: no está.": "Adivinhe a palavra de 5 letras em 6 tentativas. Verde: a letra está no lugar certo. Âmbar: está na palavra, mas em outro lugar. Cinza: não está.",
   "Hay una palabra nueva cada día, la misma para todos. Cuando acabes, comparte tu resultado sin desvelar la palabra.": "Há uma palavra nova a cada dia, a mesma para todos. Quando terminar, compartilhe seu resultado sem revelar a palavra.",
 }, [
   [/^Sigue: te quedan (\d+) intentos$/, "Continue: restam $1 tentativas"],

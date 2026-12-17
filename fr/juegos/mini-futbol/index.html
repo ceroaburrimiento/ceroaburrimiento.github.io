@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <meta charset="UTF-8"><base href="/juegos/mini-futbol/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini foot 1 contre 1 gratuit · Cero Aburrimiento</title>
+  <meta name="description" content="Mini foot néon en 1 contre 1 : joue contre l'ordinateur ou contre un ami sur le même écran. Gratuit, sur mobile et ordinateur.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/fr/juegos/mini-futbol/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/mini-futbol/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/mini-futbol/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/mini-futbol/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/mini-futbol/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/mini-futbol/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Mini foot 1 contre 1 gratuit · Cero Aburrimiento">
+  <meta property="og:description" content="Mini foot néon en 1 contre 1 : joue contre l'ordinateur ou contre un ami sur le même écran. Gratuit, sur mobile et ordinateur.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/fr/juegos/mini-futbol/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Mini foot","alternateName":"Mini foot 1 contre 1 gratuit","description":"Mini foot néon en 1 contre 1 : joue contre l'ordinateur ou contre un ami sur le même écran. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/mini-futbol/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Deportes","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/fr/index.html">← Menu</a>
+      <h1>Mini foot</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato equipo-arriba"><span id="nombre-arriba">Ordinateur</span><strong id="goles-arriba">0</strong></div>
+      <div class="dato">Temps<strong id="tiempo">1:30</strong></div>
+      <div class="dato equipo-abajo"><span id="nombre-abajo">Toi</span><strong id="goles-abajo">0</strong></div>
+    </div>
+
+    <div class="zona-lienzo">
+      <canvas id="lienzo" class="lienzo-juego" aria-label="Terrain de Mini foot"></canvas>
+      <div id="cartel" class="cartel">
+        <p id="cartel-texto">Touche pour donner le coup d'envoi</p>
+        <small id="cartel-ayuda">Fais glisser ton joueur (le rose, en bas) et frappe le ballon. Le premier à 5 buts ou celui qui mène après 90 secondes gagne.</small>
+      </div>
+    </div>
+
+    <div class="controles">
+      <label class="nivel">
+        Mode :
+        <select id="modo">
+          <option value="facil">Contre l'ordinateur · Facile</option>
+          <option value="normal" selected="">Contre l'ordinateur · Normal</option>
+          <option value="dificil">Contre l'ordinateur · Difficile</option>
+          <option value="amigos">2 joueurs · même écran</option>
+        </select>
+      </label>
+      <button id="reiniciar" class="boton">Nouveau match</button>
+    </div>
+    <p class="ayuda-controles" id="ayuda">Ordinateur : souris ou flèches. À 2 joueurs, celui du haut utilise W A S D.</p>
+
+    <section class="como-se-juega">
+      <h2>Comment jouer</h2>
+      <p>Un match de foot vu du dessus. Fais glisser ton joueur et frappe le ballon : plus tu le bouges vite, plus le tir est fort.</p>
+      <p>Joue contre l'ordinateur ou contre un ami sur le même écran. Le premier à 5 buts ou celui qui mène après 90 secondes gagne ; en cas d'égalité, but en or !</p>
+      <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
+      <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

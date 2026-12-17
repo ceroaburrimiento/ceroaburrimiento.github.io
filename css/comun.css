@@ -720,3 +720,8 @@ html {
   .reto-icono svg { width: 40px; height: 40px; }
 }
 @keyframes reto-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Letra grande: se activa en «Juegos para mayores» y se guarda para toda la web */
+html.letra-grande { font-size: 118%; }
+html.letra-grande body { line-height: 1.6; }
+.boton-letra { font-size: 0.9rem; }

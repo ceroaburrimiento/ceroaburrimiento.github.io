@@ -3,11 +3,11 @@ Idioma.agregar({
   "Fallos": "Misses",
   "Categoría": "Category",
   "Categoría:": "Category:",
-  "¡Adivina la palabra!": "Guess the word! (in Spanish)",
+  "¡Adivina la palabra!": "Guess the word!",
   "Teclado": "Keyboard",
   "Todas": "All", "Animales": "Animals", "Comida": "Food", "Países": "Countries", "Deportes": "Sports", "Objetos": "Objects",
   "Otra palabra": "Another word",
-  "Puedes usar el teclado del ordenador. Las tildes no importan: con la A vale la Á.": "The words are in Spanish. You can use your keyboard. Accents don't matter: A also counts for Á.",
+  "Puedes usar el teclado del ordenador. Las tildes no importan: con la A vale la Á.": "You can use your keyboard. Accents don't matter: A also counts for Á.",
   "espacio": "space",
   "Palabra de": "Word with",
   "letras": "letters",
@@ -23,7 +23,7 @@ Idioma.agregar({
 
 // Texto para Google (título y «Cómo se juega»)
 Idioma.agregar({
-  "Ahorcado online gratis en español": "Free online Hangman (Spanish words)",
+  "Ahorcado online gratis en español": "Free online Hangman",
   "Adivina la palabra pulsando letras. Cada letra que no está dibuja una parte del ahorcado: con 6 fallos, pierdes.": "Guess the word by choosing letters. Every wrong letter draws part of the hangman: 6 misses and you lose.",
-  "Las tildes no cuentan, pero la Ñ sí es una letra distinta. Acierta palabras seguidas para hacer racha.": "The words are in Spanish. Accents don't matter, but Ñ is its own letter. Guess words in a row to build a streak."
+  "Las tildes no cuentan, pero la Ñ sí es una letra distinta. Acierta palabras seguidas para hacer racha.": "Accents don't matter. Guess words in a row to build a streak."
 });

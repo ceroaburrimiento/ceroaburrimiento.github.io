@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <meta charset="UTF-8"><base href="/juegos/paletas/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raquettes néon · jeu de tennis de table rétro gratuit · Cero Aburrimiento</title>
+  <meta name="description" content="Raquettes néon : le classique à deux raquettes et une balle, contre l'ordinateur ou à 2 joueurs sur le même téléphone. Gratuit, sans inscription.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/fr/juegos/paletas/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/paletas/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/paletas/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/paletas/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/paletas/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/paletas/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Raquettes néon · jeu de tennis de table rétro gratuit · Cero Aburrimiento">
+  <meta property="og:description" content="Raquettes néon : le classique à deux raquettes et une balle, contre l'ordinateur ou à 2 joueurs sur le même téléphone. Gratuit, sans inscription.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/fr/juegos/paletas/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Raquettes néon","alternateName":"Raquettes néon · jeu de tennis de table rétro gratuit","description":"Raquettes néon : le classique à deux raquettes et une balle, contre l'ordinateur ou à 2 joueurs sur le même téléphone. Gratuit, sans inscription.","url":"https://ceroaburrimiento.github.io/fr/juegos/paletas/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/fr/index.html">← Menu</a>
+      <h1>Raquettes néon</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Adversaire<strong id="puntos-arriba">0</strong></div>
+      <div class="dato">Toi<strong id="puntos-abajo">0</strong></div>
+      <div class="dato">Victoires<strong id="record">0</strong></div>
+    </div>
+
+    <div class="controles controles-arriba">
+      <label class="nivel">Mode :
+        <select id="modo">
+          <option value="facil">Contre l'ordinateur · Facile</option>
+          <option value="normal" selected="">Contre l'ordinateur · Normal</option>
+          <option value="dificil">Contre l'ordinateur · Difficile</option>
+          <option value="dos">2 joueurs (même téléphone)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="zona-lienzo">
+      <canvas id="lienzo" class="lienzo-juego" aria-label="Terrain de Raquettes néon"></canvas>
+      <div id="cartel" class="cartel">
+        <p id="cartel-texto">Touche pour commencer</p>
+        <small id="cartel-ayuda">Le premier à 7 gagne. Déplace ta raquette au doigt ou à la souris.</small>
+      </div>
+    </div>
+
+    <p class="ayuda-controles">Frappe la balle avec le bord de la raquette pour lui donner plus d'angle. Chaque coup l'accélère.<br>Clavier : ← → (à 2 joueurs, celui du haut utilise A et D) · P pause</p>
+
+    <section class="como-se-juega">
+      <h2>Comment jouer</h2>
+      <p>Déplace ta raquette pour renvoyer la balle. Si tu la touches avec le bord, elle part avec plus d'angle, et chaque coup l'accélère. Le premier à 7 points gagne.</p>
+      <p>Joue contre l'ordinateur sur trois niveaux ou contre un ami sur le même téléphone : chacun touche sa moitié de l'écran.</p>
+      <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
+      <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

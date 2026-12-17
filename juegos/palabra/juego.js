@@ -10,12 +10,15 @@
 const LETRAS = 5;
 const INTENTOS = 6;
 const INICIO = new Date(2026, 11, 15); // día 1 de la palabra del día
-const CLAVE_DIA = "palabra-dia";
+// Cada idioma tiene su propia palabra del día
+const SUFIJO = Idioma.codigo === "es" ? "" : "-" + Idioma.codigo;
+const CLAVE_DIA = "palabra-dia" + SUFIJO;
 const CLAVE_RACHA = "palabra-racha";
 const CLAVE_RECORD = "palabra-record";
 const CLAVE_ACERTADAS = "palabra-acertadas";
-const CLAVE_ULTIMO = "palabra-ultimo-dia";
-const FILAS_TECLADO = ["QWERTYUIOP", "ASDFGHJKLÑ", "<ZXCVBNM>"];
+const CLAVE_ULTIMO = "palabra-ultimo-dia" + SUFIJO;
+// La Ñ solo sale cuando se juega en español
+const FILAS_TECLADO = Idioma.codigo === "es" ? ["QWERTYUIOP", "ASDFGHJKLÑ", "<ZXCVBNM>"] : ["QWERTYUIOP", "ASDFGHJKL", "<ZXCVBNM>"];
 const ANIMOS = ["¡Increíble! 🤯", "¡Genial! 🔥", "¡Muy bien! ⭐", "¡Bien hecho! 👏", "¡Bien! 😄", "¡Por los pelos! 😅"];
 
 const mensajeEl = document.getElementById("mensaje");

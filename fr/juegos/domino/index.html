@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <meta charset="UTF-8"><base href="/juegos/domino/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dominos en ligne gratuits · Cero Aburrimiento</title>
+  <meta name="description" content="Dominos en ligne gratuits : à 2 joueurs avec pioche ou à 4 en équipes contre l'ordinateur. Dominos double-six, parties bloquées et trois niveaux. Sur mobile et ordinateur, sans téléchargement.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/fr/juegos/domino/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/domino/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/domino/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/domino/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/domino/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/domino/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Dominos en ligne gratuits · Cero Aburrimiento">
+  <meta property="og:description" content="Dominos en ligne gratuits : à 2 joueurs avec pioche ou à 4 en équipes contre l'ordinateur. Dominos double-six, parties bloquées et trois niveaux. Sur mobile et ordinateur, sans téléchargement.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/fr/juegos/domino/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Dominos","alternateName":"Dominos en ligne gratuits","description":"Dominos en ligne gratuits : à 2 joueurs avec pioche ou à 4 en équipes contre l'ordinateur. Dominos double-six, parties bloquées et trois niveaux. Sur mobile et ordinateur, sans téléchargement.","url":"https://ceroaburrimiento.github.io/fr/juegos/domino/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
+</head>
+<body>
+  <main class="contenedor contenedor-domino">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/fr/index.html">← Menu</a>
+      <h1>Dominos</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Victoires<strong id="victorias">0</strong></div>
+      <div class="dato">Série<strong id="racha">0</strong></div>
+      <div class="dato">Meilleure série<strong id="record">0</strong></div>
+    </div>
+
+    <div class="herramientas">
+      <label class="nivel">
+        Mode :
+        <select id="modo">
+          <option value="2">2 joueurs · avec pioche</option>
+          <option value="4" selected="">4 en équipes</option>
+        </select>
+      </label>
+      <label class="nivel">
+        Niveau :
+        <select id="nivel">
+          <option value="facil">Facile</option>
+          <option value="normal" selected="">Normal</option>
+          <option value="dificil">Difficile</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton secundario">Nouvelle partie</button>
+    </div>
+
+    <p id="mensaje" class="mensaje">Pose un domino avec le même nombre qu'un des bouts</p>
+
+    <div id="mesa" class="mesa">
+      <div id="jugadores" class="jugadores"></div>
+
+      <div id="cadena" class="cadena" aria-label="Dominos sur la table"></div>
+
+      <div class="zona-tuya">
+        <div class="acciones">
+          <button id="lado-izq" class="boton lado oculto"></button>
+          <button id="robar" class="boton oculto">Piocher</button>
+          <button id="pasar" class="boton secundario oculto">Je passe ▸</button>
+          <button id="lado-der" class="boton lado oculto"></button>
+        </div>
+        <div id="mano" class="mano" aria-label="Tes dominos"></div>
+      </div>
+
+      <div id="cartel" class="cartel oculto">
+        <p id="cartel-texto"></p>
+        <small>Touche pour rejouer</small>
+      </div>
+    </div>
+
+    <p class="ayuda-controles">Touche un domino qui brille pour le poser. Il doit avoir le même nombre qu'un des <b>bouts</b>.<br>
+      Le premier sans dominos gagne. Si personne ne peut jouer (<b>partie bloquée</b>), celui qui a le moins de points gagne.<br>
+      À 4 : tu fais équipe avec 🦊 Nova, assise en face.</p>
+
+    <section class="como-se-juega">
+      <h2>Comment jouer</h2>
+      <p>Pose des dominos avec le même nombre qu'un des bouts sur la table. Le premier qui n'a plus de dominos gagne.</p>
+      <p>Joue à 2 avec une pioche ou à 4 en équipes. Si personne ne peut jouer (partie bloquée), celui qui a le moins de points gagne.</p>
+      <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
+      <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <meta charset="UTF-8"><base href="/juegos/puzle-deslizante/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taquin de nombres gratuit · Cero Aburrimiento</title>
+  <meta name="description" content="Taquin de nombres en néon : remets les pièces dans l'ordre en les faisant glisser vers la case vide. Grilles 3×3, 4×4 et 5×5. Gratuit, sur mobile et ordinateur.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/fr/juegos/puzle-deslizante/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/puzle-deslizante/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/puzle-deslizante/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/puzle-deslizante/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/puzle-deslizante/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/puzle-deslizante/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Taquin de nombres gratuit · Cero Aburrimiento">
+  <meta property="og:description" content="Taquin de nombres en néon : remets les pièces dans l'ordre en les faisant glisser vers la case vide. Grilles 3×3, 4×4 et 5×5. Gratuit, sur mobile et ordinateur.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/fr/juegos/puzle-deslizante/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Taquin","alternateName":"Taquin de nombres gratuit","description":"Taquin de nombres en néon : remets les pièces dans l'ordre en les faisant glisser vers la case vide. Grilles 3×3, 4×4 et 5×5. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/puzle-deslizante/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/fr/index.html">← Menu</a>
+      <h1>Taquin</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Coups<strong id="movimientos">0</strong></div>
+      <div class="dato">Temps<strong id="tiempo">0:00</strong></div>
+      <div class="dato">Record<strong id="record">—</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Range les nombres de 1 jusqu'à la fin</p>
+
+    <div id="tablero" class="tablero" aria-label="Plateau du taquin"></div>
+
+    <div class="controles">
+      <label class="nivel">
+        Taille :
+        <select id="tamano">
+          <option value="3">3×3 · Facile</option>
+          <option value="4">4×4 · Normal</option>
+          <option value="5">5×5 · Difficile</option>
+        </select>
+      </label>
+      <button id="nuevo" class="boton">Mélanger</button>
+    </div>
+    <p class="ayuda-controles">Touche une pièce de la même ligne ou colonne que la case vide et elles glissent toutes d'un coup.<br>Tu peux aussi glisser le doigt ou utiliser les flèches du clavier.</p>
+
+    <section class="como-se-juega">
+      <h2>Comment jouer</h2>
+      <p>Range les nombres en faisant glisser les pièces vers la case vide. Si tu touches une pièce de la même ligne ou colonne que la case vide, toutes celles du milieu bougent.</p>
+      <p>Il y a des grilles de 3×3, 4×4 et 5×5, toujours solubles. Les pièces déjà bien placées brillent.</p>
+      <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
+      <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+  <meta charset="UTF-8"><base href="/juegos/domino/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dominó online grátis · Cero Aburrimiento</title>
+  <meta name="description" content="Dominó online grátis: a 2 com monte ou a 4 em duplas contra a máquina. Peças até o duplo 6, jogo fechado e três níveis. No celular e no computador, sem baixar.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/pt/juegos/domino/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/domino/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/domino/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/domino/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/domino/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/domino/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Dominó online grátis · Cero Aburrimiento">
+  <meta property="og:description" content="Dominó online grátis: a 2 com monte ou a 4 em duplas contra a máquina. Peças até o duplo 6, jogo fechado e três níveis. No celular e no computador, sem baixar.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/pt/juegos/domino/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Dominó","alternateName":"Dominó online grátis","description":"Dominó online grátis: a 2 com monte ou a 4 em duplas contra a máquina. Peças até o duplo 6, jogo fechado e três níveis. No celular e no computador, sem baixar.","url":"https://ceroaburrimiento.github.io/pt/juegos/domino/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
+</head>
+<body>
+  <main class="contenedor contenedor-domino">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/pt/index.html">← Menu</a>
+      <h1>Dominó</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Vitórias<strong id="victorias">0</strong></div>
+      <div class="dato">Sequência<strong id="racha">0</strong></div>
+      <div class="dato">Melhor sequência<strong id="record">0</strong></div>
+    </div>
+
+    <div class="herramientas">
+      <label class="nivel">
+        Modo:
+        <select id="modo">
+          <option value="2">2 jogadores · com monte</option>
+          <option value="4" selected="">4 em duplas</option>
+        </select>
+      </label>
+      <label class="nivel">
+        Nível:
+        <select id="nivel">
+          <option value="facil">Fácil</option>
+          <option value="normal" selected="">Normal</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton secundario">Novo jogo</button>
+    </div>
+
+    <p id="mensaje" class="mensaje">Jogue uma peça com o mesmo número de uma das pontas</p>
+
+    <div id="mesa" class="mesa">
+      <div id="jugadores" class="jugadores"></div>
+
+      <div id="cadena" class="cadena" aria-label="Peças na mesa"></div>
+
+      <div class="zona-tuya">
+        <div class="acciones">
+          <button id="lado-izq" class="boton lado oculto"></button>
+          <button id="robar" class="boton oculto">Comprar do monte</button>
+          <button id="pasar" class="boton secundario oculto">Passo ▸</button>
+          <button id="lado-der" class="boton lado oculto"></button>
+        </div>
+        <div id="mano" class="mano" aria-label="Suas peças"></div>
+      </div>
+
+      <div id="cartel" class="cartel oculto">
+        <p id="cartel-texto"></p>
+        <small>Toque para jogar de novo</small>
+      </div>
+    </div>
+
+    <p class="ayuda-controles">Toque uma peça que brilha para jogá-la. Ela precisa ter o mesmo número de uma das <b>pontas</b>.<br>
+      Vence quem ficar sem peças. Se ninguém puder jogar (<b>jogo fechado</b>), vence quem somar menos pontos.<br>
+      A 4: você joga em dupla com 🦊 Nova, sentada à sua frente.</p>
+
+    <section class="como-se-juega">
+      <h2>Como jogar</h2>
+      <p>Jogue peças com o mesmo número de uma das pontas da mesa. Vence quem ficar sem peças primeiro.</p>
+      <p>Jogue a 2 com monte para comprar ou a 4 em duplas. Se ninguém puder jogar (jogo fechado), vence quem somar menos pontos.</p>
+      <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
+      <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

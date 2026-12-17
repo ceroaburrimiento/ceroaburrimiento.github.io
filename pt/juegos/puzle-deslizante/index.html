@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+  <meta charset="UTF-8"><base href="/juegos/puzle-deslizante/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quebra-cabeça deslizante de números grátis · Cero Aburrimiento</title>
+  <meta name="description" content="Quebra-cabeça deslizante de números neon: ordene as peças deslizando-as pelo espaço vazio. Tabuleiros 3×3, 4×4 e 5×5. Grátis, no celular e no computador.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/pt/juegos/puzle-deslizante/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/puzle-deslizante/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/puzle-deslizante/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/puzle-deslizante/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/puzle-deslizante/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/puzle-deslizante/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Quebra-cabeça deslizante de números grátis · Cero Aburrimiento">
+  <meta property="og:description" content="Quebra-cabeça deslizante de números neon: ordene as peças deslizando-as pelo espaço vazio. Tabuleiros 3×3, 4×4 e 5×5. Grátis, no celular e no computador.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/pt/juegos/puzle-deslizante/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Quebra-cabeça deslizante","alternateName":"Quebra-cabeça deslizante de números grátis","description":"Quebra-cabeça deslizante de números neon: ordene as peças deslizando-as pelo espaço vazio. Tabuleiros 3×3, 4×4 e 5×5. Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/puzle-deslizante/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/pt/index.html">← Menu</a>
+      <h1>Quebra-cabeça deslizante</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Movimentos<strong id="movimientos">0</strong></div>
+      <div class="dato">Tempo<strong id="tiempo">0:00</strong></div>
+      <div class="dato">Recorde<strong id="record">—</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Ordene os números do 1 até o fim</p>
+
+    <div id="tablero" class="tablero" aria-label="Tabuleiro do quebra-cabeça"></div>
+
+    <div class="controles">
+      <label class="nivel">
+        Tamanho:
+        <select id="tamano">
+          <option value="3">3×3 · Fácil</option>
+          <option value="4">4×4 · Normal</option>
+          <option value="5">5×5 · Difícil</option>
+        </select>
+      </label>
+      <button id="nuevo" class="boton">Embaralhar</button>
+    </div>
+    <p class="ayuda-controles">Toque uma peça da mesma linha ou coluna do espaço vazio e todas deslizam de uma vez.<br>Você também pode deslizar o dedo ou usar as setas do teclado.</p>
+
+    <section class="como-se-juega">
+      <h2>Como jogar</h2>
+      <p>Ordene os números deslizando as peças para o espaço vazio. Se você tocar uma peça da mesma linha ou coluna do espaço, todas as do meio se movem.</p>
+      <p>Há tabuleiros de 3×3, 4×4 e 5×5, e sempre têm solução. As peças que já estão no lugar brilham.</p>
+      <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
+      <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+  <meta charset="UTF-8"><base href="/juegos/blackjack/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack 21 online grátis · Cero Aburrimiento</title>
+  <meta name="description" content="Blackjack 21 grátis contra a banca: peça carta, pare ou dobre com fichas de mentira. Sem cadastro, no celular e no computador.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/pt/juegos/blackjack/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/blackjack/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/blackjack/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/blackjack/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/blackjack/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/blackjack/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Blackjack 21 online grátis · Cero Aburrimiento">
+  <meta property="og:description" content="Blackjack 21 grátis contra a banca: peça carta, pare ou dobre com fichas de mentira. Sem cadastro, no celular e no computador.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/pt/juegos/blackjack/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Blackjack","alternateName":"Blackjack 21 online grátis","description":"Blackjack 21 grátis contra a banca: peça carta, pare ou dobre com fichas de mentira. Sem cadastro, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/blackjack/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/pt/index.html">← Menu</a>
+      <h1>Blackjack</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Fichas<strong id="fichas">1000</strong></div>
+      <div class="dato">Aposta<strong id="apuesta">0</strong></div>
+      <div class="dato">Recorde<strong id="record">1000</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Escolha sua aposta e distribua</p>
+
+    <section class="mesa-bj" aria-label="Mesa">
+      <div class="lado">
+        <div class="etiqueta">Banca <b id="total-banca"></b></div>
+        <div id="mano-banca" class="mano"></div>
+      </div>
+      <div class="lado">
+        <div class="etiqueta">Você <b id="total-tu"></b></div>
+        <div id="mano-tu" class="mano"></div>
+      </div>
+    </section>
+
+    <!-- Antes de repartir: elegir fichas -->
+    <div id="zona-apuesta" class="zona-apuesta">
+      <div class="fichas-botones">
+        <button class="ficha-boton" data-valor="10">10</button>
+        <button class="ficha-boton" data-valor="25">25</button>
+        <button class="ficha-boton" data-valor="50">50</button>
+        <button class="ficha-boton" data-valor="100">100</button>
+      </div>
+      <div class="controles">
+        <button id="borrar" class="boton secundario">Tirar aposta</button>
+        <button id="repetir" class="boton secundario">Repetir</button>
+        <button id="repartir" class="boton">Distribuir</button>
+      </div>
+    </div>
+
+    <!-- Durante la mano -->
+    <div id="zona-jugar" class="controles zona-jugar" hidden="">
+      <button id="pedir" class="boton">Pedir</button>
+      <button id="plantarse" class="boton plantarse">Parar</button>
+      <button id="doblar" class="boton doblar">Dobrar</button>
+    </div>
+
+    <p class="ayuda-controles">Chegue perto de 21 sem passar. As figuras valem 10 e o Ás 1 ou 11.<br>A banca pede até chegar a 17. Blackjack (Ás + 10 de saída) paga 3 para 2.<br>Teclado: P pedir · Espaço parar · D dobrar · Enter distribuir</p>
+
+    <section class="como-se-juega">
+      <h2>Como jogar</h2>
+      <p>Chegue o mais perto possível de 21 sem passar. As figuras valem 10 e o Ás vale 1 ou 11. Peça carta, pare ou dobre a aposta; a banca pede até chegar a 17.</p>
+      <p>Joga-se com fichas de mentira: você começa com 1000. Um Blackjack de saída (Ás e uma carta de 10) paga 3 para 2.</p>
+      <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
+      <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

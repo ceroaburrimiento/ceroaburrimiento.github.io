@@ -160,7 +160,7 @@ Object.keys(CATEGORIAS).forEach(function (clave) {
     Efectos.sonido("dado");
     const disponibles = JUEGOS.filter(function (j) { return j.disponible; });
     const j = disponibles[Math.floor(Math.random() * disponibles.length)];
-    setTimeout(function () { location.href = j.enlace; }, 250);
+    setTimeout(function () { location.href = (Idioma.idiomaRuta ? "/" + Idioma.idiomaRuta + "/" : "") + j.enlace; }, 250);
   });
   filtroEl.appendChild(boton);
 })();

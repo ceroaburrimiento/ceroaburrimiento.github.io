@@ -38,7 +38,7 @@ Idioma.agregar({
   "Buscaminas": "Campo minado",
   "Destapa todo el campo sin pisar ninguna mina.": "Revele todo o campo sem pisar em nenhuma mina.",
   "Ahorcado": "Forca",
-  "Adivina la palabra letra a letra antes de que sea tarde.": "Adivinhe a palavra letra por letra antes que seja tarde (palavras em espanhol).",
+  "Adivina la palabra letra a letra antes de que sea tarde.": "Adivinhe a palavra letra por letra antes que seja tarde.",
   "Sudoku": "Sudoku",
   "Del 1 al 9 sin repetir. Con notas, pistas y tres niveles.": "Do 1 ao 9 sem repetir. Com notas, dicas e três níveis.",
   "Puzle deslizante": "Quebra-cabeça deslizante",
@@ -55,8 +55,8 @@ Idioma.agregar({
   "Cartas de colores: empareja color o número y quédate sin cartas. Y no olvides gritar ¡Última!": "Cartas coloridas: combine cor ou número e fique sem cartas. E não esqueça de gritar ¡Última! (Última!)",
   "Dominó": "Dominó",
   "Fichas del doble 6: a 2 con pozo o a 4 por parejas. ¡Cierra la partida y gana!": "Peças do duplo 6: a 2 com monte ou a 4 em duplas. Feche o jogo e vença!",
-  "Palabra del día": "Palavra do dia (espanhol)",
-  "Adivina la palabra de 5 letras en 6 intentos. Una nueva cada día, la misma para todos.": "Adivinhe a palavra em espanhol de 5 letras em 6 tentativas. Uma nova a cada dia, a mesma para todos.",
+  "Palabra del día": "Palavra do dia",
+  "Adivina la palabra de 5 letras en 6 intentos. Una nueva cada día, la misma para todos.": "Adivinhe a palavra de 5 letras em 6 tentativas. Uma nova a cada dia, a mesma para todos.",
   "Encaja": "Encaja",
   "Bloques que caen: gíralos, completa filas y aguanta cuando todo va más rápido.": "Blocos que caem: gire, complete linhas e aguente quando tudo acelera.",
   "Blackjack": "Blackjack",
@@ -120,4 +120,4 @@ function recordEnPortugues(r) {
 if (Idioma.codigo === "pt") Idioma.record = recordEnPortugues;
 
 // Enlaces a las páginas por tema
-Idioma.agregar({"Por temas:": "Por temas:", "Juegos por tema": "Jogos por tema", "Juegos de cartas": "Jogos de cartas", "Juegos de mesa": "Jogos de tabuleiro", "Juegos arcade": "Jogos arcade", "Juegos de lógica": "Jogos de lógica", "Juegos de deportes": "Jogos de esportes", "Juegos para 2": "Jogos para 2"});
+Idioma.agregar({"Por temas:": "Por temas:", "Juegos por tema": "Jogos por tema", "Juegos de cartas": "Jogos de cartas", "Juegos de mesa": "Jogos de tabuleiro", "Juegos arcade": "Jogos arcade", "Juegos de lógica": "Jogos de lógica", "Juegos de deportes": "Jogos de esportes", "Juegos para 2": "Jogos para 2", "Juegos para mayores": "Jogos para idosos", "Juegos sin internet": "Jogos sem internet", "Juegos para un descanso": "Jogos para o intervalo"});

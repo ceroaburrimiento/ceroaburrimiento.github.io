@@ -4,7 +4,7 @@
    Pueden llevar tildes y espacios (por ejemplo "COSTA RICA").
    ========================================================= */
 
-const PALABRAS = {
+var PALABRAS = { // (var: palabras-en.js, -pt.js y -fr.js la cambian según el idioma)
   animales: {
     nombre: "Animales",
     lista: [

@@ -6,7 +6,7 @@
 
 .tablero {
   --columnas: 9;
-  --lado: min(calc((92vw - 8px) / var(--columnas)), calc((58vh - 8px) / var(--filas, 9)), 40px);
+  --lado: min(calc((90vw - 12px - (var(--columnas) - 1) * 2px) / var(--columnas)), calc((58vh - 8px) / var(--filas, 9)), 40px);
   display: grid;
   grid-template-columns: repeat(var(--columnas), var(--lado));
   grid-auto-rows: var(--lado);

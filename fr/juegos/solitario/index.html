@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <meta charset="UTF-8"><base href="/juegos/solitario/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solitaire classique en ligne gratuit · Cero Aburrimiento</title>
+  <meta name="description" content="Solitaire classique à sept colonnes en néon : pioche une ou trois cartes, annule tes coups et termine automatiquement. Gratuit, sur mobile et ordinateur.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/fr/juegos/solitario/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/solitario/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/solitario/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/solitario/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/solitario/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/solitario/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Solitaire classique en ligne gratuit · Cero Aburrimiento">
+  <meta property="og:description" content="Solitaire classique à sept colonnes en néon : pioche une ou trois cartes, annule tes coups et termine automatiquement. Gratuit, sur mobile et ordinateur.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/fr/juegos/solitario/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Solitaire","alternateName":"Solitaire classique en ligne gratuit","description":"Solitaire classique à sept colonnes en néon : pioche une ou trois cartes, annule tes coups et termine automatiquement. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/solitario/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
+</head>
+<body>
+  <main class="contenedor contenedor-solitario">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/fr/index.html">← Menu</a>
+      <h1>Solitaire</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Coups<strong id="movimientos">0</strong></div>
+      <div class="dato">Temps<strong id="tiempo">0:00</strong></div>
+      <div class="dato">Record<strong id="record">—</strong></div>
+    </div>
+
+    <div class="herramientas">
+      <button id="deshacer" class="boton secundario" disabled="">↶ Annuler</button>
+      <button id="autocompletar" class="boton oculto">⚡ Terminer</button>
+      <label class="nivel">
+        Piocher :
+        <select id="robar">
+          <option value="1">1 carte · Facile</option>
+          <option value="3">3 cartes · Difficile</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton secundario">Nouvelle partie</button>
+    </div>
+
+    <p id="mensaje" class="mensaje">Mets toutes les cartes en haut à droite, de l'As au Roi</p>
+
+    <div id="mesa" class="mesa" aria-label="Table du solitaire"></div>
+
+    <p class="ayuda-controles">Touche une carte et elle va seule à la meilleure place, ou fais-la glisser. Dans les colonnes : alterne rouge et noir, de la plus haute à la plus basse.<br>Seul un Roi peut aller dans une colonne vide.</p>
+
+    <section class="como-se-juega">
+      <h2>Comment jouer</h2>
+      <p>Place toutes les cartes sur les quatre piles du haut, de l'As au Roi et de la même couleur. Dans les colonnes, les cartes vont de la plus haute à la plus basse en alternant rouge et noir.</p>
+      <p>Touche une carte pour qu'elle aille seule à la meilleure place ou fais-la glisser. Tu peux piocher 1 par 1 ou 3 par 3 et annuler sans limite.</p>
+      <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
+      <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

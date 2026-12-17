@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+  <meta charset="UTF-8"><base href="/juegos/reflejos/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teste de reflexos e tempo de reação · Cero Aburrimiento</title>
+  <meta name="description" content="Meça seu tempo de reação: toque assim que a tela ficar verde. Você é tartaruga ou raio? Grátis, no celular e no computador.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/pt/juegos/reflejos/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/reflejos/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/reflejos/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/reflejos/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/reflejos/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/reflejos/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Teste de reflexos e tempo de reação · Cero Aburrimiento">
+  <meta property="og:description" content="Meça seu tempo de reação: toque assim que a tela ficar verde. Você é tartaruga ou raio? Grátis, no celular e no computador.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/pt/juegos/reflejos/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Reflexos","alternateName":"Teste de reflexos e tempo de reação","description":"Meça seu tempo de reação: toque assim que a tela ficar verde. Você é tartaruga ou raio? Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/reflejos/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/pt/index.html">← Menu</a>
+      <h1>Reflexos</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Tentativa<strong id="intento">1/5</strong></div>
+      <div class="dato">Melhor média<strong id="record-media">—</strong></div>
+      <div class="dato">Toque mais rápido<strong id="record-mejor">—</strong></div>
+    </div>
+
+    <!-- Toda la zona es el botón: se toca aquí -->
+    <div id="zona" class="zona" role="button" tabindex="0" aria-live="polite">
+      <p id="titulo" class="zona-titulo">Toque para começar</p>
+      <p id="detalle" class="zona-detalle">Quando a tela ficar <b>verde</b>, toque o mais rápido que puder.<br>Se tocar antes, não vale.</p>
+    </div>
+
+    <!-- Los 5 intentos de la ronda -->
+    <ol id="intentos" class="intentos" aria-label="Tempos desta rodada"></ol>
+
+    <div class="controles">
+      <label class="nivel">
+        Nível:
+        <select id="nivel">
+          <option value="normal">Normal</option>
+          <option value="dificil">Difícil · com pegadinhas</option>
+        </select>
+      </label>
+    </div>
+    <p class="ayuda-controles">Computador: a barra de espaço também vale.</p>
+
+    <section class="como-se-juega">
+      <h2>Como jogar</h2>
+      <p>Espere a tela ficar verde e toque o mais rápido que puder. Se tocar antes, não vale. Depois de cinco tentativas você vê sua média em milissegundos.</p>
+      <p>No Difícil aparecem cores falsas para te enganar: só vale o verde. Você é tartaruga ou raio?</p>
+      <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
+      <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

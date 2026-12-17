@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+  <meta charset="UTF-8"><base href="/juegos/hundir-la-flota/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batalha naval online grátis · Cero Aburrimiento</title>
+  <meta name="description" content="Batalha naval neon: posicione seus navios e afunde os da máquina antes dela. Três níveis de dificuldade. Grátis, no celular e no computador.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/pt/juegos/hundir-la-flota/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/hundir-la-flota/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/hundir-la-flota/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/hundir-la-flota/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/hundir-la-flota/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/hundir-la-flota/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Batalha naval online grátis · Cero Aburrimiento">
+  <meta property="og:description" content="Batalha naval neon: posicione seus navios e afunde os da máquina antes dela. Três níveis de dificuldade. Grátis, no celular e no computador.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/pt/juegos/hundir-la-flota/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Batalha naval","alternateName":"Batalha naval online grátis","description":"Batalha naval neon: posicione seus navios e afunde os da máquina antes dela. Três níveis de dificuldade. Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/hundir-la-flota/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
+</head>
+<body>
+  <main class="contenedor contenedor-flota">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/pt/index.html">← Menu</a>
+      <h1>Batalha naval</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Tiros<strong id="disparos">0</strong></div>
+      <div class="dato">Sua frota<strong id="mis-barcos">5</strong></div>
+      <div class="dato">Melhor<strong id="record">—</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Posicione seus navios</p>
+
+    <div id="tableros" class="tableros colocando">
+      <section class="panel-tablero panel-enemigo">
+        <h2>Mar inimigo</h2>
+        <div class="mar"><div class="letras" aria-hidden="true"></div><div class="numeros" aria-hidden="true"></div><div id="tablero-enemigo" class="tablero" aria-label="Mar inimigo: toque para atirar"></div></div>
+        <ul id="flota-enemiga" class="lista-flota" aria-label="Navios inimigos"></ul>
+      </section>
+      <section class="panel-tablero panel-mio">
+        <h2>Seu mar</h2>
+        <div class="mar"><div class="letras" aria-hidden="true"></div><div class="numeros" aria-hidden="true"></div><div id="tablero-mio" class="tablero" aria-label="Seu mar"></div></div>
+      </section>
+    </div>
+
+    <div id="controles-colocar" class="controles">
+      <button id="girar" class="boton secundario">↻ Girar: <b>horizontal</b></button>
+      <button id="azar" class="boton secundario">🎲 Aleatório</button>
+      <button id="quitar" class="boton secundario">Tirar tudo</button>
+    </div>
+    <div id="controles-empezar" class="controles">
+      <label class="nivel">
+        Máquina:
+        <select id="nivel">
+          <option value="facil">Fácil</option>
+          <option value="normal" selected="">Normal</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+      <button id="empezar" class="boton" disabled="">Vamos jogar!</button>
+    </div>
+    <div id="controles-batalla" class="controles oculto">
+      <button id="nueva" class="boton">Novo jogo</button>
+    </div>
+
+    <p class="ayuda-controles">Os navios não podem se tocar, nem na diagonal. Se acertar, você atira de novo.<br>Quando um navio afunda, a água em volta é marcada sozinha.</p>
+
+    <section class="como-se-juega">
+      <h2>Como jogar</h2>
+      <p>Posicione seus cinco navios e atire no mar da máquina para encontrar os dela. Se acertar, atira de novo. Vence quem afundar primeiro toda a frota inimiga.</p>
+      <p>A máquina tem três níveis: no Difícil ela calcula onde é mais provável haver um navio.</p>
+      <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
+      <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>

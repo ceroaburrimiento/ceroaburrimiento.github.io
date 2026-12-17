@@ -608,3 +608,6 @@ a.tarjeta:focus-visible .tarjeta-icono svg {
 }
 .cabecera-tema p { max-width: 640px; margin: 0 auto; color: var(--texto-suave); }
 .pagina-tema .como-se-juega { margin-top: 32px; }
+
+/* Páginas por tema: si la barra no cabe (botón de letra grande + idiomas), baja de línea */
+.pagina-tema .barra-juego { flex-wrap: wrap; row-gap: 10px; }

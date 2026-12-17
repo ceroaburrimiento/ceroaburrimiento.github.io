@@ -1,0 +1,15 @@
+Idioma.agregar({
+  "Velocidad": "Vitesse",
+  "Tablero de Snake": "Plateau de Snake",
+  "Pulsa para empezar": "Touche pour commencer",
+  "Ordenador: flechas o WASD · Móvil: desliza el dedo": "Ordinateur : flèches ou WASD · Mobile : glisse ton doigt",
+  "Controles": "Commandes", "Arriba": "Haut", "Izquierda": "Gauche", "Pausa": "Pause", "Derecha": "Droite", "Abajo": "Bas",
+  "¡Has llenado el tablero! 🏆": "Tu as rempli le plateau ! 🏆",
+  "¡Fin!": "Fin !",
+  "puntos": "points",
+  "¡Nuevo récord!": "Nouveau record !",
+  "Pulsa para jugar otra vez": "Touche pour rejouer",
+  "Snake online gratis": "Snake en ligne gratuit (jeu du serpent)",
+  "Guía a la serpiente para que coma manzanas. Cada manzana suma un punto, la hace más larga y un poco más rápida. Pierdes si chocas con la pared o con tu propia cola.": "Guide le serpent pour qu'il mange des pommes. Chaque pomme rapporte un point, le rallonge et l'accélère un peu. Tu perds si tu touches un mur ou ta propre queue.",
+  "Se juega con las flechas o WASD, deslizando el dedo o con la cruceta de la pantalla. Si vas a chocar, la casilla brilla en rojo para avisarte.": "Se joue avec les flèches ou WASD, en glissant le doigt ou avec la croix à l'écran. Si tu vas te cogner, la case brille en rouge pour te prévenir.",
+});

@@ -8,19 +8,32 @@
      Las frases en inglés van en en.js (y en los archivos comunes);
      las de portugués, en pt.js / pt-menu.js / pt-comun.js. Cada archivo
      solo cuenta si su idioma es el elegido (se mira por el nombre del archivo).
-   - ?idioma=en o ?idioma=pt en la dirección elige el idioma (sirve para Google).
+   - En la web de verdad cada idioma tiene sus propias páginas: /en/…, /pt/…
+     (las crea herramientas/generar-idiomas.mjs ya traducidas, para Google).
+     Fuera de ahí (itch.io) se traduce al vuelo como siempre.
+   - ?idioma=en o ?idioma=pt en la dirección también elige el idioma.
        reglas:  [[/^Te quedan (\d+) intentos$/, "$1 tries left"], ...]
    - Botón ES/EN/PT en la barra de arriba. La elección se guarda.
    Se carga en el <head>, antes que nada.
    ========================================================= */
 
 const Idioma = (function () {
-  const IDIOMAS = ["es", "en", "pt"];
-  const deLaDireccion = (location.search.match(/[?&](?:idioma|lang)=([a-z]{2})/) || [])[1];
+  const IDIOMAS = ["es", "en", "pt", "fr"];
+  // Carpeta raíz de la web (donde está /js/). En ceroaburrimiento.github.io es «/»;
+  // solo ahí existen las páginas /en/, /pt/…
+  const RAIZ = (function () {
+    try { return new URL("..", document.currentScript.src).pathname; } catch (e) { return ""; }
+  })();
+  const conRutas = RAIZ === "/";
+  const deLaRuta = conRutas ? (location.pathname.match(/^\/([a-z]{2})\//) || [])[1] : null;
+  const idiomaRuta = IDIOMAS.indexOf(deLaRuta) > 0 ? deLaRuta : null;
+  // La dirección sin el idioma delante: /en/juegos/snake/ → /juegos/snake/
+  const rutaBase = idiomaRuta ? location.pathname.slice(3) : location.pathname;
+  const deLaDireccion = idiomaRuta || (location.search.match(/[?&](?:idioma|lang)=([a-z]{2})/) || [])[1];
   if (IDIOMAS.indexOf(deLaDireccion) >= 0) localStorage.setItem("idioma", deLaDireccion);
   const guardado = localStorage.getItem("idioma");
   const nav = (navigator.language || "es").toLowerCase();
-  const delNavegador = nav.indexOf("es") === 0 ? "es" : nav.indexOf("pt") === 0 ? "pt" : "en";
+  const delNavegador = nav.indexOf("es") === 0 ? "es" : nav.indexOf("pt") === 0 ? "pt" : nav.indexOf("fr") === 0 ? "fr" : "en";
   const idioma = IDIOMAS.indexOf(guardado) >= 0 ? guardado : delNavegador;
   const ingles = idioma === "en";
   const traducir = idioma !== "es";
@@ -39,7 +52,8 @@ const Idioma = (function () {
   // el resto (en.js, en-menu.js y los archivos comunes) → inglés
   function idiomaDelArchivo() {
     const src = (document.currentScript && document.currentScript.src) || "";
-    return /\/pt(-[a-z]+)?\.js(\?|$)/.test(src) ? "pt" : "en";
+    const m = src.match(/\/(pt|fr)(-[a-z]+)?\.js(\?|$)/);
+    return m ? m[1] : "en";
   }
 
   function agregar(nuevas, nuevasReglas, nuevosCambios, lengua) {
@@ -224,8 +238,8 @@ const Idioma = (function () {
     const grupo = document.createElement("div");
     grupo.className = "boton-idioma";
     grupo.setAttribute("role", "group");
-    grupo.setAttribute("aria-label", "Idioma / Language / Idioma");
-    const NOMBRES = { es: "Español", en: "English", pt: "Português" };
+    grupo.setAttribute("aria-label", "Idioma / Language / Idioma / Langue");
+    const NOMBRES = { es: "Español", en: "English", pt: "Português", fr: "Français" };
     IDIOMAS.forEach(function (codigo) {
       const b = document.createElement("button");
       b.type = "button";
@@ -236,8 +250,10 @@ const Idioma = (function () {
       b.addEventListener("click", function () {
         if (codigo === idioma) return;
         localStorage.setItem("idioma", codigo);
+        // En la web de verdad se va a la página de ese idioma
+        if (conRutas) location.href = (codigo === "es" ? "" : "/" + codigo) + rutaBase + location.hash;
         // Si la dirección lleva ?idioma=, se quita para que mande lo elegido
-        if (/[?&](idioma|lang)=/.test(location.search)) location.replace(location.pathname + location.hash);
+        else if (/[?&](idioma|lang)=/.test(location.search)) location.replace(location.pathname + location.hash);
         else location.reload();
       });
       grupo.appendChild(b);
@@ -251,6 +267,13 @@ const Idioma = (function () {
   function enlacesDeIdioma() {
     const canon = document.querySelector('link[rel="canonical"]');
     if (!canon) return;
+    // Las páginas ya traen sus enlaces de idioma escritos (los pone generar-idiomas.mjs)
+    if (document.querySelector('link[hreflang]')) {
+      if (conRutas && !idiomaRuta && deLaDireccion && deLaDireccion !== "es") {
+        canon.href = location.origin + "/" + deLaDireccion + rutaBase;
+      }
+      return;
+    }
     const base = canon.href.split("?")[0];
     IDIOMAS.forEach(function (codigo) {
       const l = document.createElement("link");
@@ -270,11 +293,23 @@ const Idioma = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enlacesDeIdioma);
   else enlacesDeIdioma();
 
+  // En una página /en/…, los enlaces a otras páginas de la web se quedan en ese idioma
+  if (idiomaRuta) {
+    document.addEventListener("click", function (e) {
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a) return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || /^\/[a-z]{2}\//.test(u.pathname)) return;
+      if (!/(\/|\.html)$/.test(u.pathname)) return;
+      a.href = "/" + idiomaRuta + u.pathname + u.search + u.hash;
+    }, true);
+  }
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", crearBoton);
   else crearBoton();
 
   return {
-    idioma: idioma, codigo: idioma, ingles: ingles, traducir: traducir, t: t, agregar: agregar, faltan: faltan,
+    idioma: idioma, codigo: idioma, idiomaRuta: idiomaRuta, ingles: ingles, traducir: traducir, t: t, agregar: agregar, faltan: faltan,
     // Traduce el texto de un récord («31 golpes en 9 hoyos»); lo cambian en-menu.js / pt-menu.js
     record: function (r) { return r; },
   };
@@ -347,3 +382,29 @@ Idioma.agregar({
   "Invita a un amigo": "Invite a friend",
   "¡Copiado! Pégaselo a quien quieras 📋": "Copied! Paste it to anyone you like 📋",
 });
+
+/* ---------- Letra grande (se elige en «Juegos para mayores» y vale para toda la web) ---------- */
+(function () {
+  const raiz = document.documentElement;
+  let grande = false;
+  try { grande = localStorage.getItem("letra-grande") === "1"; } catch (e) {}
+  if (grande) raiz.classList.add("letra-grande");
+
+  function pintar(b) {
+    const activa = raiz.classList.contains("letra-grande");
+    b.setAttribute("aria-pressed", activa ? "true" : "false");
+    b.textContent = Idioma.t(activa ? "🔍 Letra normal" : "🔍 Letra grande");
+  }
+  function preparar() {
+    document.querySelectorAll(".boton-letra").forEach(function (b) {
+      pintar(b);
+      b.addEventListener("click", function () {
+        const activa = raiz.classList.toggle("letra-grande");
+        try { localStorage.setItem("letra-grande", activa ? "1" : "0"); } catch (e) {}
+        pintar(b);
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", preparar);
+  else preparar();
+})();

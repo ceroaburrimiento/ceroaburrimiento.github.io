@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <meta charset="UTF-8"><base href="/juegos/minigolf/">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minigolf en ligne gratuit · Cero Aburrimiento</title>
+  <meta name="description" content="Minigolf néon gratuit : 9 trous avec moulins, eau, sable et pentes. Seul ou entre amis en se passant le téléphone. Sans inscription.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/fr/juegos/minigolf/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/minigolf/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/minigolf/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/minigolf/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/minigolf/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/minigolf/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Minigolf en ligne gratuit · Cero Aburrimiento">
+  <meta property="og:description" content="Minigolf néon gratuit : 9 trous avec moulins, eau, sable et pentes. Seul ou entre amis en se passant le téléphone. Sans inscription.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/fr/juegos/minigolf/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a18">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Minigolf","alternateName":"Minigolf en ligne gratuit","description":"Minigolf néon gratuit : 9 trous avec moulins, eau, sable et pentes. Seul ou entre amis en se passant le téléphone. Sans inscription.","url":"https://ceroaburrimiento.github.io/fr/juegos/minigolf/","image":"https://ceroaburrimiento.github.io/img/portada.jpg","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="barra-juego">
+      <a class="boton secundario" href="/fr/index.html">← Menu</a>
+      <h1>Minigolf</h1>
+    </div>
+
+    <div class="marcador">
+      <div class="dato">Trou<strong id="hoyo">1/9</strong></div>
+      <div class="dato">Coups<strong id="golpes">0</strong></div>
+      <div class="dato">Par<strong id="par">2</strong></div>
+      <div class="dato">Record<strong id="record">—</strong></div>
+    </div>
+
+    <p id="mensaje" class="mensaje">Tire en arrière depuis la balle et relâche pour frapper</p>
+
+    <div class="zona-lienzo">
+      <canvas id="lienzo" class="lienzo-juego" aria-label="Parcours de minigolf"></canvas>
+      <div id="cartel" class="cartel">
+        <p id="cartel-texto">Minigolf</p>
+        <div class="elegir-jugadores">
+          <small>Combien de joueurs ?</small>
+          <div class="botones-jugadores">
+            <button class="boton" data-jugadores="1">1</button>
+            <button class="boton" data-jugadores="2">2</button>
+            <button class="boton" data-jugadores="3">3</button>
+            <button class="boton" data-jugadores="4">4</button>
+          </div>
+          <small>Entre amis, passez-vous le téléphone : chacun joue le trou entier, puis c'est au suivant.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="controles">
+      <button id="ver-tarjeta" class="boton secundario">Carte de score</button>
+      <button id="reiniciar" class="boton secundario">Nouvelle partie</button>
+    </div>
+
+    <dialog id="tarjeta" class="tarjeta-golf">
+      <h2>Carte de score</h2>
+      <div class="tabla-envoltura"><table id="tabla"></table></div>
+      <button id="cerrar-tarjeta" class="boton">Fermer</button>
+    </dialog>
+
+    <p class="ayuda-controles">Plus tu tires, plus c'est fort. Attention à l'eau (+1 coup) ; le sable freine et les flèches poussent la balle.<br>8 coups maximum par trou. 9 trous, par 28.</p>
+
+    <section class="como-se-juega">
+      <h2>Comment jouer</h2>
+      <p>Tire en arrière depuis la balle, comme un lance-pierre, et relâche pour frapper : plus tu tires, plus c'est fort. Mets la balle dans le trou en un minimum de coups.</p>
+      <p>Il y a 9 trous avec moulins, eau, sable, pentes et blocs qui bougent. Joue seul ou avec jusqu'à 4 amis en vous passant le téléphone.</p>
+      <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
+      <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
+    </section>
+  </main>
+
+  <script src="../../js/efectos.js"></script>
+  <script src="../../js/logros.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="juego.js"></script>
+  <script src="../../js/lista-juegos.js"></script>
+  <script src="../../js/reto.js"></script>
+  <script src="../../js/reto-dia.js"></script>
+  <!-- Contador de visitas (GoatCounter): sin cookies -->
+  <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body></html>
