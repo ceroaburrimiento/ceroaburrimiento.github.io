@@ -243,7 +243,7 @@ function terminar(n) {
   let pleno = false;
   Object.keys(apuestas).forEach(function (k) {
     const v = apuestas[k];
-    if (k[0] === "n") { if (Number(k.slice(1)) === n) { ganado += v * 36; pleno = true; } }
+    if (!FUERA[k]) { if (Number(k.slice(1)) === n) { ganado += v * 36; pleno = true; } }
     else if (FUERA[k].cubre(n)) ganado += v * FUERA[k].paga;
   });
   apuestas = {};
