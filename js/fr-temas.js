@@ -56,9 +56,17 @@ Idioma.agregar({
  "Juegos para un descanso": "Jeux pour la pause",
  "← Menú": "← Menu",
  "Más temas:": "Plus de thèmes :",
- "Ver los 27 juegos ▸": "Voir les 27 jeux ▸",
+ "Ver los 30 juegos ▸": "Voir les 30 jeux ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Gratuits, sans pub ni inscription. Ils fonctionnent sur mobile et ordinateur, et ton record est enregistré automatiquement.",
  "Más temas": "Plus de thèmes",
  "🔍 Letra grande": "🔍 Gros caractères",
  "🔍 Letra normal": "🔍 Texte normal"
+});
+
+Idioma.agregar({
+ "Juegos de casino online gratis": "Jeux de casino en ligne gratuits",
+ "Juegos de casino online gratis · Cero Aburrimiento": "Jeux de casino en ligne gratuits · Cero Aburrimiento",
+ "Ruleta, póker, tragaperras y blackjack para jugar gratis en el móvil o en el ordenador. Todo con fichas de mentira: aquí nunca se juega dinero real, solo por diversión.": "Roulette, poker, machine à sous et blackjack, gratuits sur mobile ou ordinateur. Tout avec des jetons pour de faux : jamais d'argent réel, juste pour s'amuser.",
+ "Las fichas son compartidas: lo que ganas en la ruleta te sirve en el póker o en la tragaperras, y si te quedas sin ninguna te regalamos otras 1000. Así puedes aprender las reglas y probar suerte sin arriesgar nada.": "Les jetons sont partagés : ce que tu gagnes à la roulette sert au poker ou à la machine à sous, et si tu n'en as plus on t'en donne 1000. Apprends les règles et tente ta chance sans rien risquer.",
+ "Gratis, sin anuncios y sin registro. No hay dinero real ni premios de verdad: son juegos para pasar el rato.": "Gratuit, sans pub ni inscription. Pas d'argent réel ni de vrais gains : juste des jeux pour passer le temps."
 });

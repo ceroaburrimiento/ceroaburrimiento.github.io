@@ -1,0 +1,125 @@
+/* Estilos solo de Tragaperras */
+.marcador { max-width: 440px; }
+
+.maquina {
+  max-width: 420px;
+  margin: 6px auto 0;
+  padding: 20px 16px 18px;
+  border-radius: 28px;
+  border: 2px solid rgba(255, 176, 32, 0.5);
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 176, 32, 0.16), transparent 70%), #160f22;
+  box-shadow: 0 0 34px -10px var(--ambar), inset 0 0 40px -20px var(--rosa);
+}
+
+.ventana {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #07060f;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.rodillo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1c1830, #2a2446 50%, #1c1830);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.rodillo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+.simbolo {
+  font-size: clamp(2.6rem, 14vw, 4rem);
+  line-height: 1;
+}
+
+.simbolo.siete,
+.simbolos.siete {
+  font: 900 clamp(2.8rem, 15vw, 4.2rem) var(--fuente-juego);
+  color: var(--rosa);
+  text-shadow: 0 0 14px var(--rosa);
+}
+
+.simbolos.siete { font-size: 1.1rem; }
+
+.rodillo.gira .simbolo { animation: rodar 0.07s linear infinite; filter: blur(2px); }
+.rodillo.acierto { border-color: var(--ambar); box-shadow: 0 0 22px var(--ambar), inset 0 0 18px rgba(255, 176, 32, 0.4); }
+.rodillo.acierto .simbolo { animation: latir 0.6s ease-in-out 2; }
+
+@keyframes rodar {
+  from { transform: translateY(-30%); }
+  to { transform: translateY(30%); }
+}
+
+@keyframes latir {
+  50% { transform: scale(1.2); }
+}
+
+.maquina.gana { animation: brillo 0.5s ease-in-out 3; }
+.maquina.jackpot { animation: brillo 0.3s ease-in-out 8; border-color: var(--rosa); }
+
+@keyframes brillo {
+  50% { box-shadow: 0 0 60px 4px var(--ambar), inset 0 0 40px -10px var(--rosa); }
+}
+
+.boton-tirar {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  font-size: 1.25rem;
+  padding: 14px;
+}
+
+/* Fichas para apostar */
+.fichas-botones { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+.ficha-boton {
+  --c: var(--cian);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 3px dashed var(--c);
+  background: radial-gradient(circle, #1a1838 55%, transparent 56%), color-mix(in srgb, var(--c) 30%, #111);
+  color: var(--texto);
+  font: 900 1rem var(--fuente-juego);
+  box-shadow: 0 0 14px -4px var(--c);
+  cursor: pointer;
+  transition: transform 0.12s, opacity 0.2s;
+}
+.ficha-boton[data-valor="20"] { --c: var(--verde); }
+.ficha-boton[data-valor="50"] { --c: var(--rosa); }
+.ficha-boton[data-valor="100"] { --c: var(--ambar); }
+.ficha-boton.elegida { transform: translateY(-4px) scale(1.08); box-shadow: 0 0 24px var(--c); border-style: solid; }
+.ficha-boton:disabled { opacity: 0.3; cursor: default; }
+.boton:disabled { opacity: 0.35; cursor: default; }
+
+.tabla {
+  max-width: 300px;
+  margin: 20px auto 0;
+  display: grid;
+  gap: 4px;
+}
+
+.fila-premio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 1.05rem;
+}
+
+.fila-premio b { color: var(--ambar); font-family: var(--fuente-juego); }

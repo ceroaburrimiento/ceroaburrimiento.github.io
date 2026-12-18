@@ -110,7 +110,7 @@ Idioma.agregar({
 Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Share with a friend",
   "✅ Enlace copiado": "✅ Link copied",
-  "27 minijuegos gratis online sin descargar": "27 free online mini games, no download",
+  "30 minijuegos gratis online sin descargar": "30 free online mini games, no download",
   "Todos los juegos": "All games",
   "Todos los juegos:": "All games:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Free mini games, no ads: snake, chess, dominoes, sudoku and lots more 🎮",
@@ -125,3 +125,25 @@ if (Idioma.codigo === "en") Idioma.record = recordEnIngles;
 
 // Enlaces a las páginas por tema
 Idioma.agregar({"Por temas:": "By topic:", "Juegos por tema": "Games by topic", "Juegos de cartas": "Card games", "Juegos de mesa": "Board games", "Juegos arcade": "Arcade games", "Juegos de lógica": "Logic games", "Juegos de deportes": "Sports games", "Juegos para 2": "2-player games", "Juegos para mayores": "Games for seniors", "Juegos sin internet": "Offline games", "Juegos para un descanso": "Games for a break"});
+
+// Tanda casino
+Idioma.agregar({
+ "Casino": "Casino",
+ "Ruleta": "Roulette",
+ "Póker": "Poker",
+ "Tragaperras": "Slot Machine",
+ "Apuesta a tu número, color o docena y gira la rueda. Con fichas de mentira.": "Bet on your number, color or dozen and spin the wheel. With pretend chips.",
+ "Cinco cartas: guarda las buenas, cambia el resto y busca la escalera real.": "Five cards: hold the good ones, draw the rest and chase the royal flush.",
+ "Tira y saca tres iguales. Con tres 7, premio gordo. Con fichas de mentira.": "Spin and get three of a kind. Three 7s hit the jackpot. With pretend chips.",
+ "📲 Instalar la app": "📲 Install the app",
+ "🔆 Modo cómodo: sí": "🔆 Comfort mode: on",
+ "🔅 Modo cómodo: no": "🔅 Comfort mode: off",
+ "En iPhone: pulsa Compartir y luego «Añadir a pantalla de inicio».": "On iPhone: tap Share, then “Add to Home Screen”.",
+ "Juegos de casino": "Casino games",
+ "¡Jackpot!": "Jackpot!",
+ "Saca 7 7 7 en la Tragaperras": "Get 7 7 7 on the Slot Machine",
+ "Pleno": "Straight up",
+ "Acierta el número exacto en la Ruleta": "Hit the exact number in Roulette",
+ "Escalera": "Straight",
+ "Consigue una escalera o mejor en Póker": "Get a straight or better in Poker"
+});

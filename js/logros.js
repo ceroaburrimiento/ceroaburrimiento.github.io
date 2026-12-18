@@ -51,6 +51,9 @@ const Logros = (function () {
     { id: "ahorcado", icono: "🪢", nombre: "Salvador", como: "Acierta 5 palabras seguidas en Ahorcado", meta: 5, valor: function () { return leer("ahorcado-record"); } },
     { id: "veintiuno", icono: "🃏", nombre: "Veintiuno", como: "Saca un Blackjack de salida", ok: function () { return leer("blackjack-naturales") > 0; } },
     { id: "banca", icono: "💰", nombre: "Rompe la banca", como: "Llega a 2.000 fichas en Blackjack", meta: 2000, valor: function () { return leer("blackjack-record"); } },
+    { id: "jackpot", icono: "🎰", nombre: "¡Jackpot!", como: "Saca 7 7 7 en la Tragaperras", ok: function () { return leer("tragaperras-jackpots") > 0; } },
+    { id: "pleno", icono: "🎡", nombre: "Pleno", como: "Acierta el número exacto en la Ruleta", ok: function () { return leer("ruleta-plenos") > 0; } },
+    { id: "escalera", icono: "🂮", nombre: "Escalera", como: "Consigue una escalera o mejor en Póker", ok: function () { return leer("poker-escaleras") > 0; } },
     { id: "paletas", icono: "🏓", nombre: "Muñeca de oro", como: "Gana a la máquina en Paletas neón (Difícil)", ok: function () { return leer("paletas-victorias-dificil") > 0; } },
     { id: "fabrica", icono: "🏭", nombre: "Magnate", como: "Fabrica un millón de chispas", meta: 1000000, valor: function () { return leer("clicker-total"); } },
     { id: "hoyo1", icono: "⛳", nombre: "Hoyo en uno", como: "Mete la bola de un solo golpe en Minigolf", ok: function () { return leer("minigolf-hoyos-en-uno") > 0; } },
@@ -180,4 +183,13 @@ Idioma.agregar({
   "Magnate": "Tycoon", "Fabrica un millón de chispas": "Make a million sparks",
   "Hoyo en uno": "Hole in one", "Mete la bola de un solo golpe en Minigolf": "Sink the ball in one shot in Mini Golf",
   "Bajo par": "Under par", "Termina los 9 hoyos de Minigolf en 28 golpes o menos": "Finish the 9 Mini Golf holes in 28 strokes or fewer",
+});
+
+Idioma.agregar({
+ "¡Jackpot!": "Jackpot!",
+ "Saca 7 7 7 en la Tragaperras": "Get 7 7 7 on the Slot Machine",
+ "Pleno": "Straight up",
+ "Acierta el número exacto en la Ruleta": "Hit the exact number in Roulette",
+ "Escalera": "Straight",
+ "Consigue una escalera o mejor en Póker": "Get a straight or better in Poker"
 });

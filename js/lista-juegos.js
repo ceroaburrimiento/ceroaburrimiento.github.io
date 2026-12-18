@@ -16,6 +16,7 @@ const CATEGORIAS = {
   arcade: "Arcade",
   pensar: "Pensar",
   mesa: "Cartas y mesa",
+  casino: "Casino",
   futbol: "Fútbol",
 };
 
@@ -376,7 +377,7 @@ const JUEGOS = [
   {
     nombre: "Blackjack",
     descripcion: "Acércate a 21 sin pasarte y gánale a la banca. Fichas de mentira, emoción de verdad.",
-    categoria: "mesa",
+    categoria: "casino",
     color: "var(--verde)",
     enlace: "juegos/blackjack/index.html",
     disponible: true,
@@ -387,6 +388,56 @@ const JUEGOS = [
       '<text x="40" y="36" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor" stroke="none" transform="rotate(8 40 30)">21</text></svg>',
     record: function () {
       const r = leerRecord("blackjack-record");
+      return r > 1000 ? r + " fichas" : null;
+    },
+  },
+  {
+    nombre: "Ruleta",
+    descripcion: "Apuesta a tu número, color o docena y gira la rueda. Con fichas de mentira.",
+    categoria: "casino",
+    color: "var(--ambar)",
+    enlace: "juegos/ruleta/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="12" opacity=".6"/>' +
+      '<path d="M32 8v12M32 44v12M8 32h12M44 32h12M15 15l8 8M41 41l8 8M49 15l-8 8M23 41l-8 8" opacity=".5"/><circle cx="32" cy="14" r="3"/></svg>',
+    record: function () {
+      const r = leerRecord("casino-record");
+      return r > 1000 ? r + " fichas" : null;
+    },
+  },
+  {
+    nombre: "Póker",
+    descripcion: "Cinco cartas: guarda las buenas, cambia el resto y busca la escalera real.",
+    categoria: "casino",
+    color: "var(--morado)",
+    enlace: "juegos/poker/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="6" y="16" width="22" height="32" rx="4" transform="rotate(-12 17 32)" opacity=".45"/>' +
+      '<rect x="21" y="12" width="22" height="32" rx="4" opacity=".7"/><rect x="36" y="16" width="22" height="32" rx="4" transform="rotate(12 47 32)"/>' +
+      '<text x="47" y="36" text-anchor="middle" font-size="12" font-weight="900" fill="currentColor" stroke="none" transform="rotate(12 47 32)">A</text></svg>',
+    record: function () {
+      const r = leerRecord("casino-record");
+      return r > 1000 ? r + " fichas" : null;
+    },
+  },
+  {
+    nombre: "Tragaperras",
+    descripcion: "Tira y saca tres iguales. Con tres 7, premio gordo. Con fichas de mentira.",
+    categoria: "casino",
+    color: "var(--rosa)",
+    enlace: "juegos/tragaperras/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="8" y="12" width="42" height="40" rx="7"/><path d="M15 22h28v20H15z" opacity=".55"/>' +
+      '<path d="M24.3 22v20M33.7 22v20" opacity=".55"/><path d="M50 22h4v14" /><circle cx="54" cy="18" r="3"/>' +
+      '<text x="29" y="37" text-anchor="middle" font-size="11" font-weight="900" fill="currentColor" stroke="none">777</text></svg>',
+    record: function () {
+      const r = leerRecord("casino-record");
       return r > 1000 ? r + " fichas" : null;
     },
   },

@@ -56,9 +56,17 @@ Idioma.agregar({
  "Juegos para un descanso": "Games for a break",
  "← Menú": "← Menu",
  "Más temas:": "More topics:",
- "Ver los 27 juegos ▸": "See all 27 games ▸",
+ "Ver los 30 juegos ▸": "See all 30 games ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Free, no ads and no sign-up. They work on phones and computers, and your record is saved automatically.",
  "Más temas": "More topics",
  "🔍 Letra grande": "🔍 Large text",
  "🔍 Letra normal": "🔍 Normal text"
+});
+
+Idioma.agregar({
+ "Juegos de casino online gratis": "Free online casino games",
+ "Juegos de casino online gratis · Cero Aburrimiento": "Free online casino games · Cero Aburrimiento",
+ "Ruleta, póker, tragaperras y blackjack para jugar gratis en el móvil o en el ordenador. Todo con fichas de mentira: aquí nunca se juega dinero real, solo por diversión.": "Roulette, poker, slots and blackjack to play free on your phone or computer. All with pretend chips: no real money here, just for fun.",
+ "Las fichas son compartidas: lo que ganas en la ruleta te sirve en el póker o en la tragaperras, y si te quedas sin ninguna te regalamos otras 1000. Así puedes aprender las reglas y probar suerte sin arriesgar nada.": "Chips are shared: what you win at roulette works in poker or slots, and if you run out we give you another 1000. Learn the rules and try your luck without risking anything.",
+ "Gratis, sin anuncios y sin registro. No hay dinero real ni premios de verdad: son juegos para pasar el rato.": "Free, no ads, no sign-up. No real money or real prizes: just games to pass the time."
 });

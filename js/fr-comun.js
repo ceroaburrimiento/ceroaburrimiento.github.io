@@ -123,3 +123,14 @@ Idioma.agregar({
   [/^Tu juego favorito: (.+) \((\d+) partidas?\)$/, function (j, n) { return "Ton jeu préféré : " + j + " (" + n + (n === "1" ? " visite)" : " visites)"); }],
   [/^(\d+) partidas?$/, function (n) { return n + (n === "1" ? " visite" : " visites"); }],
 ]);
+
+Idioma.agregar({
+ "¡Jackpot!": "Jackpot !",
+ "Saca 7 7 7 en la Tragaperras": "Aligne 7 7 7 à la Machine à sous",
+ "Pleno": "Plein",
+ "Acierta el número exacto en la Ruleta": "Trouve le numéro exact à la Roulette",
+ "Escalera": "Quinte",
+ "Consigue una escalera o mejor en Póker": "Obtiens une quinte ou mieux au Poker"
+}, [
+
+], null, "fr");

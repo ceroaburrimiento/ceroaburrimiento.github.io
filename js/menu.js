@@ -202,3 +202,63 @@ document.getElementById("compartir-web").addEventListener("click", function () {
 
 // Buzón de opiniones
 { const s = document.createElement("script"); s.src = new URL("opinion.js", document.currentScript.src).href; document.head.appendChild(s); }
+
+// Botones del pie: instalar la app y modo cómodo
+(function () {
+  const compartir = document.getElementById("compartir-web");
+  if (!compartir) return;
+  const caja = document.createElement("div");
+  caja.className = "botones-pie";
+  compartir.insertAdjacentElement("afterend", caja);
+
+  // Modo cómodo (letra grande y menos brillo)
+  const comodo = document.createElement("button");
+  comodo.type = "button";
+  comodo.className = "boton secundario";
+  function textoComodo() {
+    comodo.textContent = document.documentElement.classList.contains("comodo") ? "🔆 Modo cómodo: sí" : "🔅 Modo cómodo: no";
+  }
+  comodo.addEventListener("click", function () {
+    const activo = document.documentElement.classList.toggle("comodo");
+    document.documentElement.classList.toggle("letra-grande", activo);
+    try { localStorage.setItem("modo-comodo", activo ? "1" : "0"); localStorage.setItem("letra-grande", activo ? "1" : "0"); } catch (e) {}
+    textoComodo();
+  });
+  textoComodo();
+  caja.appendChild(comodo);
+
+  // Instalar la app (si ya está instalada, no se enseña)
+  const instalada = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (instalada) return;
+  const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let peticion = null;
+  const instalar = document.createElement("button");
+  instalar.type = "button";
+  instalar.className = "boton";
+  instalar.textContent = "📲 Instalar la app";
+  instalar.hidden = !esIOS;
+  const aviso = document.createElement("p");
+  aviso.className = "aviso-instalar";
+  aviso.hidden = true;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    peticion = e;
+    instalar.hidden = false;
+  });
+  window.addEventListener("appinstalled", function () { instalar.hidden = true; aviso.hidden = true; });
+  instalar.addEventListener("click", function () {
+    if (peticion) {
+      peticion.prompt();
+      peticion.userChoice.then(function (r) {
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "instalar-" + r.outcome, event: true });
+        peticion = null;
+        if (r.outcome === "accepted") instalar.hidden = true;
+      });
+    } else {
+      aviso.textContent = Idioma.t("En iPhone: pulsa Compartir y luego «Añadir a pantalla de inicio».");
+      aviso.hidden = false;
+    }
+  });
+  caja.prepend(instalar);
+  caja.insertAdjacentElement("afterend", aviso);
+})();

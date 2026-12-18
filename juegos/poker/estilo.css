@@ -1,0 +1,123 @@
+/* Estilos solo de Póker */
+.marcador { max-width: 440px; }
+
+.mesa-poker {
+  max-width: 560px;
+  margin: 6px auto 0;
+  padding: 18px 10px;
+  border-radius: 26px;
+  border: 2px solid rgba(163, 92, 255, 0.4);
+  background: radial-gradient(ellipse at 50% 30%, rgba(163, 92, 255, 0.14), transparent 70%), #120f22;
+  box-shadow: 0 0 30px -10px var(--morado);
+}
+
+.mano-poker {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(4px, 1.5vw, 10px);
+  --carta: clamp(54px, 17vw, 92px);
+}
+
+.carta {
+  --c: var(--cian);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  border-radius: 10px;
+  background: #0f0f26;
+  border: 2px solid var(--c);
+  box-shadow: 0 0 14px -4px var(--c);
+  color: var(--c);
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.carta.roja { --c: var(--rosa); }
+.carta .cara { position: absolute; inset: 0; }
+.carta .esquina {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  font-size: calc(var(--carta) * 0.24);
+  text-shadow: 0 0 8px var(--c);
+}
+.carta .esquina svg { width: 0.75em; height: 0.75em; margin-top: 2px; }
+.carta .palo-grande { position: absolute; inset: 0; margin: auto; width: 46%; height: 46%; filter: drop-shadow(0 0 8px var(--c)); }
+.carta svg path { fill: currentColor; }
+
+.carta.dorso {
+  --c: var(--morado);
+  background: repeating-linear-gradient(45deg, rgba(163, 92, 255, 0.2) 0 5px, transparent 5px 11px), #120d26;
+  cursor: default;
+}
+
+.carta.entra { animation: repartir-carta 0.35s cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes repartir-carta { from { transform: translateY(-50px) rotate(8deg); opacity: 0; } }
+
+.carta.guardada { transform: translateY(-10px); box-shadow: 0 0 22px var(--ambar); border-color: var(--ambar); }
+.marca-guardada {
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ambar);
+  color: #1a1000;
+  font: 900 clamp(0.5rem, 1.8vw, 0.65rem) var(--fuente-juego);
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: none;
+}
+.carta.guardada .marca-guardada { display: block; }
+.carta:disabled { cursor: default; }
+
+.boton-accion { display: block; width: 100%; max-width: 320px; margin: 18px auto 0; font-size: 1.15rem; padding: 13px; }
+
+.fichas-botones { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+.ficha-boton {
+  --c: var(--cian);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px dashed var(--c);
+  background: radial-gradient(circle, #1a1838 55%, transparent 56%), color-mix(in srgb, var(--c) 30%, #111);
+  color: var(--texto);
+  font: 900 0.95rem var(--fuente-juego);
+  box-shadow: 0 0 14px -4px var(--c);
+  cursor: pointer;
+  transition: transform 0.12s, opacity 0.2s;
+}
+.ficha-boton[data-valor="20"] { --c: var(--verde); }
+.ficha-boton[data-valor="50"] { --c: var(--rosa); }
+.ficha-boton[data-valor="100"] { --c: var(--ambar); }
+.ficha-boton.elegida { transform: translateY(-4px) scale(1.08); box-shadow: 0 0 24px var(--c); border-style: solid; }
+.ficha-boton:disabled { opacity: 0.3; cursor: default; }
+.boton:disabled { opacity: 0.35; cursor: default; }
+
+.tabla {
+  max-width: 340px;
+  margin: 18px auto 0;
+  display: grid;
+  gap: 3px;
+}
+
+.fila-premio {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: 0.92rem;
+  transition: background 0.2s;
+}
+
+.fila-premio b { color: var(--ambar); font-family: var(--fuente-juego); }
+.fila-premio.resaltada { background: rgba(255, 176, 32, 0.22); box-shadow: 0 0 12px rgba(255, 176, 32, 0.4); }

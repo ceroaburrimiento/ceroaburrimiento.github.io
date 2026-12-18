@@ -79,7 +79,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Partage le site avec un ami",
   "Pásale la web a un amigo": "Partage le site avec un ami",
   "✅ Enlace copiado": "✅ Lien copié",
-  "27 minijuegos gratis online sin descargar": "27 mini-jeux gratuits en ligne sans téléchargement",
+  "30 minijuegos gratis online sin descargar": "30 mini-jeux gratuits en ligne sans téléchargement",
   "Todos los juegos": "Tous les jeux",
   "Todos los juegos:": "Tous les jeux :",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Mini-jeux gratuits sans pub : snake, échecs, dominos, sudoku et bien plus 🎮",
@@ -121,3 +121,25 @@ if (Idioma.codigo === "fr") Idioma.record = recordEnFrances;
 
 // Enlaces a las páginas por tema
 Idioma.agregar({"Por temas:": "Par thème :", "Juegos por tema": "Jeux par thème", "Juegos de cartas": "Jeux de cartes", "Juegos de mesa": "Jeux de société", "Juegos arcade": "Jeux d'arcade", "Juegos de lógica": "Jeux de logique", "Juegos de deportes": "Jeux de sport", "Juegos para 2": "Jeux à 2", "Juegos para mayores": "Jeux pour seniors", "Juegos sin internet": "Jeux sans internet", "Juegos para un descanso": "Jeux pour la pause"});
+
+// Tanda casino
+Idioma.agregar({
+ "Casino": "Casino",
+ "Ruleta": "Roulette",
+ "Póker": "Poker",
+ "Tragaperras": "Machine à sous",
+ "Apuesta a tu número, color o docena y gira la rueda. Con fichas de mentira.": "Mise sur ton numéro, ta couleur ou ta douzaine et lance la roue. Avec des jetons pour de faux.",
+ "Cinco cartas: guarda las buenas, cambia el resto y busca la escalera real.": "Cinq cartes : garde les bonnes, change le reste et vise la quinte flush royale.",
+ "Tira y saca tres iguales. Con tres 7, premio gordo. Con fichas de mentira.": "Lance et aligne trois identiques. Trois 7, c'est le jackpot. Avec des jetons pour de faux.",
+ "📲 Instalar la app": "📲 Installer l'appli",
+ "🔆 Modo cómodo: sí": "🔆 Mode confort : oui",
+ "🔅 Modo cómodo: no": "🔅 Mode confort : non",
+ "En iPhone: pulsa Compartir y luego «Añadir a pantalla de inicio».": "Sur iPhone : touche Partager, puis « Sur l'écran d'accueil ».",
+ "Juegos de casino": "Jeux de casino",
+ "¡Jackpot!": "Jackpot !",
+ "Saca 7 7 7 en la Tragaperras": "Aligne 7 7 7 à la Machine à sous",
+ "Pleno": "Plein",
+ "Acierta el número exacto en la Ruleta": "Trouve le numéro exact à la Roulette",
+ "Escalera": "Quinte",
+ "Consigue una escalera o mejor en Póker": "Obtiens une quinte ou mieux au Poker"
+});

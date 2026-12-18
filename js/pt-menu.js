@@ -79,7 +79,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Mande o site para um amigo",
   "Pásale la web a un amigo": "Mande o site para um amigo",
   "✅ Enlace copiado": "✅ Link copiado",
-  "27 minijuegos gratis online sin descargar": "27 minijogos grátis online sem baixar nada",
+  "30 minijuegos gratis online sin descargar": "30 minijogos grátis online sem baixar nada",
   "Todos los juegos": "Todos os jogos",
   "Todos los juegos:": "Todos os jogos:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Minijogos grátis sem anúncios: snake, xadrez, dominó, sudoku e muito mais 🎮",
@@ -121,3 +121,25 @@ if (Idioma.codigo === "pt") Idioma.record = recordEnPortugues;
 
 // Enlaces a las páginas por tema
 Idioma.agregar({"Por temas:": "Por temas:", "Juegos por tema": "Jogos por tema", "Juegos de cartas": "Jogos de cartas", "Juegos de mesa": "Jogos de tabuleiro", "Juegos arcade": "Jogos arcade", "Juegos de lógica": "Jogos de lógica", "Juegos de deportes": "Jogos de esportes", "Juegos para 2": "Jogos para 2", "Juegos para mayores": "Jogos para idosos", "Juegos sin internet": "Jogos sem internet", "Juegos para un descanso": "Jogos para o intervalo"});
+
+// Tanda casino
+Idioma.agregar({
+ "Casino": "Cassino",
+ "Ruleta": "Roleta",
+ "Póker": "Pôquer",
+ "Tragaperras": "Caça-níqueis",
+ "Apuesta a tu número, color o docena y gira la rueda. Con fichas de mentira.": "Aposte no seu número, cor ou dúzia e gire a roda. Com fichas de mentira.",
+ "Cinco cartas: guarda las buenas, cambia el resto y busca la escalera real.": "Cinco cartas: guarde as boas, troque o resto e busque o royal flush.",
+ "Tira y saca tres iguales. Con tres 7, premio gordo. Con fichas de mentira.": "Gire e tire três iguais. Com três 7, prêmio máximo. Com fichas de mentira.",
+ "📲 Instalar la app": "📲 Instalar o app",
+ "🔆 Modo cómodo: sí": "🔆 Modo confortável: sim",
+ "🔅 Modo cómodo: no": "🔅 Modo confortável: não",
+ "En iPhone: pulsa Compartir y luego «Añadir a pantalla de inicio».": "No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”.",
+ "Juegos de casino": "Jogos de cassino",
+ "¡Jackpot!": "Jackpot!",
+ "Saca 7 7 7 en la Tragaperras": "Tire 7 7 7 no Caça-níqueis",
+ "Pleno": "Número pleno",
+ "Acierta el número exacto en la Ruleta": "Acerte o número exato na Roleta",
+ "Escalera": "Sequência",
+ "Consigue una escalera o mejor en Póker": "Consiga uma sequência ou melhor no Pôquer"
+});

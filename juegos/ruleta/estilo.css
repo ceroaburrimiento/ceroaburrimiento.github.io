@@ -1,0 +1,125 @@
+/* Estilos solo de Ruleta */
+.marcador { max-width: 440px; }
+
+.rueda-caja {
+  max-width: 320px;
+  margin: 4px auto 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 40px -8px var(--ambar);
+}
+
+#rueda { width: 100%; height: 100%; display: block; }
+
+.historial {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  min-height: 26px;
+  margin: 10px 0 4px;
+  flex-wrap: wrap;
+}
+
+.bolita {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font: 800 0.75rem var(--fuente-juego);
+}
+
+.bolita:first-child { outline: 2px solid var(--cian); }
+
+.mesa-ruleta {
+  max-width: 560px;
+  margin: 8px auto 0;
+  padding: 12px;
+  border-radius: 22px;
+  border: 2px solid rgba(45, 252, 155, 0.35);
+  background: radial-gradient(ellipse at 50% 30%, rgba(45, 252, 155, 0.1), transparent 70%), #0c1a1c;
+}
+
+.tapete {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.tapete .cero { grid-row: 1 / 4; grid-column: auto; }
+.tapete { grid-template-columns: 1.2fr repeat(12, 1fr); }
+
+.casilla {
+  position: relative;
+  min-height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #fff;
+  font: 800 clamp(0.62rem, 2.6vw, 0.9rem) var(--fuente-juego);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.casilla:active { transform: scale(0.94); }
+.casilla.rojo, .bolita.rojo { background: #c8246a; }
+.casilla.negro, .bolita.negro { background: #1b1a33; }
+.casilla.verde, .bolita.verde { background: #1a9e64; }
+.bolita { color: #fff; }
+
+/* La tabla cambia de orden para que los números queden como en una mesa real:
+   columna 1 arriba = 3, 6, 9… */
+.casilla.ganadora { box-shadow: 0 0 0 3px var(--ambar), 0 0 18px var(--ambar); z-index: 1; }
+
+.ficha-puesta {
+  position: absolute;
+  right: -4px;
+  top: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--ambar);
+  color: #1a1000;
+  font: 900 0.6rem/20px var(--fuente-juego);
+  font-style: normal;
+  box-shadow: 0 0 8px var(--ambar);
+  display: none;
+}
+
+.con-ficha .ficha-puesta { display: block; }
+
+.fuera {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.fuera .casilla { background: rgba(255, 255, 255, 0.05); min-height: 40px; }
+.fuera .fuera-rojo { background: #c8246a; }
+.fuera .fuera-negro { background: #1b1a33; }
+
+.fichas-botones { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
+.ficha-boton {
+  --c: var(--cian);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px dashed var(--c);
+  background: radial-gradient(circle, #1a1838 55%, transparent 56%), color-mix(in srgb, var(--c) 30%, #111);
+  color: var(--texto);
+  font: 900 0.95rem var(--fuente-juego);
+  box-shadow: 0 0 14px -4px var(--c);
+  cursor: pointer;
+  transition: transform 0.12s, opacity 0.2s;
+}
+.ficha-boton[data-valor="25"] { --c: var(--verde); }
+.ficha-boton[data-valor="50"] { --c: var(--rosa); }
+.ficha-boton[data-valor="100"] { --c: var(--ambar); }
+.ficha-boton.elegida { transform: translateY(-4px) scale(1.08); box-shadow: 0 0 24px var(--c); border-style: solid; }
+.ficha-boton:disabled { opacity: 0.3; cursor: default; }
+.boton:disabled { opacity: 0.35; cursor: default; }

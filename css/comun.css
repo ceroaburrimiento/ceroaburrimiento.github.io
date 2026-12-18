@@ -725,3 +725,14 @@ html {
 html.letra-grande { font-size: 118%; }
 html.letra-grande body { line-height: 1.6; }
 .boton-letra { font-size: 0.9rem; }
+
+/* ---------- Modo cómodo: letra más grande, menos brillo y sin animaciones fuertes ---------- */
+html.comodo body { filter: saturate(0.75) brightness(0.95); }
+html.comodo *, html.comodo *::before, html.comodo *::after { text-shadow: none !important; }
+html.comodo .boton, html.comodo .tarjeta, html.comodo .dato { box-shadow: none !important; }
+html.comodo *, html.comodo *::before, html.comodo *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+.botones-pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.aviso-instalar { max-width: 340px; margin: 8px auto 0; font-size: 0.9rem; color: var(--texto-suave); }

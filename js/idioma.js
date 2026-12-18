@@ -1,3 +1,5 @@
+/* modo-comodo */
+try { if (localStorage.getItem("modo-comodo") === "1") document.documentElement.classList.add("comodo"); } catch (e) {}
 /* =========================================================
    IDIOMA: español / inglés / portugués
    - La web está escrita en español. Si se elige inglés, este archivo
