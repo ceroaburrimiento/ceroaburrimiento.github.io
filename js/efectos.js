@@ -332,6 +332,7 @@ const Efectos = (function () {
 (function () {
   const POR_JUEGO = {
     blackjack: "casino", ruleta: "casino", poker: "casino", tragaperras: "casino",
+    "cuanto-cuesta": "pizarra", "mas-alto-mas-bajo": "pizarra",
     "mini-futbol": "estadio", minigolf: "estadio",
     "mayor-menor": "cartas", solitario: "cartas", ultima: "cartas", memoria: "cartas",
     parchis: "madera", domino: "madera", ajedrez: "madera", "tres-en-raya": "madera",

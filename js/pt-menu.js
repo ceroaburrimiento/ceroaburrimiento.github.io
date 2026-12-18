@@ -79,7 +79,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Mande o site para um amigo",
   "Pásale la web a un amigo": "Mande o site para um amigo",
   "✅ Enlace copiado": "✅ Link copiado",
-  "30 minijuegos gratis online sin descargar": "30 minijogos grátis online sem baixar nada",
+  "32 minijuegos gratis online sin descargar": "32 minijogos grátis online sem baixar nada",
   "Todos los juegos": "Todos os jogos",
   "Todos los juegos:": "Todos os jogos:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Minijogos grátis sem anúncios: snake, xadrez, dominó, sudoku e muito mais 🎮",
@@ -142,4 +142,12 @@ Idioma.agregar({
  "Acierta el número exacto en la Ruleta": "Acerte o número exato na Roleta",
  "Escalera": "Sequência",
  "Consigue una escalera o mejor en Póker": "Consiga uma sequência ou melhor no Pôquer"
+});
+
+Idioma.agregar({
+ "¿Cuánto cuesta?": "Quanto custa?",
+ "Más alto o más bajo": "Mais alto ou mais baixo",
+ "Adivina el precio de cosas reales, del pan a un avión. ¿Cuánto te acercas?": "Adivinhe o preço de coisas reais, do pão a um avião. Até onde você chega?",
+ "¿Qué país tiene más gente? ¿Qué animal corre más? Haz la racha más larga.": "Que país tem mais gente? Que animal corre mais? Faça a maior sequência.",
+ "Adivina el precio de cosas reales, del pan a un avión. Con ranking mundial.": "Adivinhe o preço de coisas reais, do pão a um avião. Com ranking mundial."
 });

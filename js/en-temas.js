@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Games for a break",
  "← Menú": "← Menu",
  "Más temas:": "More topics:",
- "Ver los 30 juegos ▸": "See all 30 games ▸",
+ "Ver los 32 juegos ▸": "See all 32 games ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Free, no ads and no sign-up. They work on phones and computers, and your record is saved automatically.",
  "Más temas": "More topics",
  "🔍 Letra grande": "🔍 Large text",
@@ -69,4 +69,12 @@ Idioma.agregar({
  "Ruleta, póker, tragaperras y blackjack para jugar gratis en el móvil o en el ordenador. Todo con fichas de mentira: aquí nunca se juega dinero real, solo por diversión.": "Roulette, poker, slots and blackjack to play free on your phone or computer. All with pretend chips: no real money here, just for fun.",
  "Las fichas son compartidas: lo que ganas en la ruleta te sirve en el póker o en la tragaperras, y si te quedas sin ninguna te regalamos otras 1000. Así puedes aprender las reglas y probar suerte sin arriesgar nada.": "Chips are shared: what you win at roulette works in poker or slots, and if you run out we give you another 1000. Learn the rules and try your luck without risking anything.",
  "Gratis, sin anuncios y sin registro. No hay dinero real ni premios de verdad: son juegos para pasar el rato.": "Free, no ads, no sign-up. No real money or real prizes: just games to pass the time."
+});
+
+Idioma.agregar({
+ "¿Cuánto cuesta?": "How much does it cost?",
+ "Más alto o más bajo": "Higher or Lower",
+ "Adivina el precio de cosas reales, del pan a un avión. ¿Cuánto te acercas?": "Guess the price of real things, from bread to a plane. How close can you get?",
+ "¿Qué país tiene más gente? ¿Qué animal corre más? Haz la racha más larga.": "Which country has more people? Which animal runs faster? Build the longest streak.",
+ "Adivina el precio de cosas reales, del pan a un avión. Con ranking mundial.": "Guess the price of real things, from bread to a plane. With a world ranking."
 });

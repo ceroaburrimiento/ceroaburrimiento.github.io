@@ -110,7 +110,7 @@ Idioma.agregar({
 Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Share with a friend",
   "✅ Enlace copiado": "✅ Link copied",
-  "30 minijuegos gratis online sin descargar": "30 free online mini games, no download",
+  "32 minijuegos gratis online sin descargar": "32 free online mini games, no download",
   "Todos los juegos": "All games",
   "Todos los juegos:": "All games:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Free mini games, no ads: snake, chess, dominoes, sudoku and lots more 🎮",
@@ -146,4 +146,12 @@ Idioma.agregar({
  "Acierta el número exacto en la Ruleta": "Hit the exact number in Roulette",
  "Escalera": "Straight",
  "Consigue una escalera o mejor en Póker": "Get a straight or better in Poker"
+});
+
+Idioma.agregar({
+ "¿Cuánto cuesta?": "How much does it cost?",
+ "Más alto o más bajo": "Higher or Lower",
+ "Adivina el precio de cosas reales, del pan a un avión. ¿Cuánto te acercas?": "Guess the price of real things, from bread to a plane. How close can you get?",
+ "¿Qué país tiene más gente? ¿Qué animal corre más? Haz la racha más larga.": "Which country has more people? Which animal runs faster? Build the longest streak.",
+ "Adivina el precio de cosas reales, del pan a un avión. Con ranking mundial.": "Guess the price of real things, from bread to a plane. With a world ranking."
 });

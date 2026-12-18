@@ -1,0 +1,98 @@
+/* Estilos solo de ¿Cuánto cuesta? */
+.marcador { max-width: 420px; }
+
+.tablero-cc {
+  max-width: 460px;
+  margin: 14px auto 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+/* Etiqueta de precio de tienda, colgando de un hilo */
+.etiqueta-precio {
+  position: relative;
+  width: min(100%, 360px);
+  padding: 34px 22px 22px;
+  border-radius: 18px 18px 18px 18px;
+  background:
+    radial-gradient(circle at 50% 16px, #0a0a18 0 7px, transparent 8px),
+    linear-gradient(160deg, #fff8e6, #ffe9b8 60%, #f7d48a);
+  color: #2a1a05;
+  text-align: center;
+  box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(255, 176, 32, 0.6), 0 0 30px -6px var(--ambar, #ffb020);
+  transform-origin: 50% -30px;
+  animation: balanceo 4s ease-in-out infinite;
+}
+.etiqueta-precio::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  width: 2px;
+  height: 44px;
+  background: linear-gradient(#ffb020, #c98a1a);
+  transform: translateX(-50%);
+}
+@keyframes balanceo { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.emoji-cosa { font-size: clamp(3.4rem, 16vw, 4.6rem); line-height: 1.1; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.3)); }
+.cosa {
+  margin: 8px 0 0;
+  font-family: var(--fuente-juego);
+  font-weight: 800;
+  font-size: clamp(1.05rem, 4.6vw, 1.3rem);
+  line-height: 1.25;
+}
+.tablero-cc.nueva .etiqueta-precio { animation: entra-etiqueta 0.5s cubic-bezier(0.2, 1.4, 0.4, 1), balanceo 4s ease-in-out 0.5s infinite; }
+@keyframes entra-etiqueta { from { transform: translateY(-40px) rotate(-12deg); opacity: 0; } }
+
+.zona-respuesta { display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(100%, 360px); }
+.caja-precio {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 14px;
+  border: 2px solid var(--cian);
+  background: rgba(10, 10, 30, 0.8);
+  box-shadow: 0 0 16px -4px var(--cian);
+  padding: 0 14px;
+}
+.caja-precio input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 800 1.6rem var(--fuente-juego);
+  padding: 12px 0;
+  outline: none;
+  text-align: center;
+}
+.caja-precio span { font: 900 1.5rem var(--fuente-juego); color: var(--cian); }
+.vista { min-height: 1.2em; color: var(--texto-suave, #b9b9d9); font-weight: 700; }
+.zona-respuesta .boton { width: 100%; }
+.tablero-cc.revelado .caja-precio { opacity: 0.55; }
+
+.resultado-cc { text-align: center; min-height: 6px; }
+.resultado-cc .real { font-size: 1.1rem; font-weight: 700; }
+.resultado-cc .real b {
+  display: block;
+  font: 900 clamp(2rem, 10vw, 2.8rem) var(--fuente-juego);
+  color: var(--ambar, #ffb020);
+  text-shadow: 0 0 18px rgba(255, 176, 32, 0.7);
+}
+.resultado-cc .dicho { margin-top: 4px; opacity: 0.85; }
+.resultado-cc .nota { margin-top: 8px; font: 900 1.4rem var(--fuente-juego); animation: salta-nota 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.9s both; }
+.nota.n3 { color: var(--verde); text-shadow: 0 0 12px var(--verde); }
+.nota.n2 { color: var(--ambar, #ffb020); }
+.nota.n1 { color: var(--rojo, #ff3b4e); }
+@keyframes salta-nota { from { transform: scale(0.2); opacity: 0; } }
+
+.fin-cc { text-align: center; margin: 18px auto; max-width: 420px; }
+.titulo-fin { margin: 0; font-weight: 700; opacity: 0.8; }
+.total-cc { font-family: var(--fuente-juego); font-weight: 900; }
+.total-cc b { font-size: clamp(3.6rem, 18vw, 5rem); color: var(--ambar, #ffb020); text-shadow: 0 0 24px rgba(255, 176, 32, 0.8); }
+.total-cc span { font-size: 1.4rem; opacity: 0.7; }
+.cuadros { font-size: 1.6rem; letter-spacing: 2px; margin: 6px 0; }
+.aviso-record { color: var(--verde); font-weight: 800; min-height: 1em; }
+html.comodo .etiqueta-precio { animation: none; }

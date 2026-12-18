@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Jogos para o intervalo",
  "← Menú": "← Menu",
  "Más temas:": "Mais temas:",
- "Ver los 30 juegos ▸": "Ver os 30 jogos ▸",
+ "Ver los 32 juegos ▸": "Ver os 32 jogos ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Grátis, sem anúncios e sem cadastro. Funcionam no celular e no computador, e seu recorde é salvo automaticamente.",
  "Más temas": "Mais temas",
  "🔍 Letra grande": "🔍 Letra grande",
@@ -69,4 +69,12 @@ Idioma.agregar({
  "Ruleta, póker, tragaperras y blackjack para jugar gratis en el móvil o en el ordenador. Todo con fichas de mentira: aquí nunca se juega dinero real, solo por diversión.": "Roleta, pôquer, caça-níqueis e blackjack para jogar grátis no celular ou no computador. Tudo com fichas de mentira: aqui nunca se joga dinheiro real, só por diversão.",
  "Las fichas son compartidas: lo que ganas en la ruleta te sirve en el póker o en la tragaperras, y si te quedas sin ninguna te regalamos otras 1000. Así puedes aprender las reglas y probar suerte sin arriesgar nada.": "As fichas são compartilhadas: o que você ganha na roleta vale no pôquer ou no caça-níqueis, e se acabarem você ganha mais 1000. Aprenda as regras e teste a sorte sem arriscar nada.",
  "Gratis, sin anuncios y sin registro. No hay dinero real ni premios de verdad: son juegos para pasar el rato.": "Grátis, sem anúncios e sem cadastro. Não há dinheiro real nem prêmios de verdade: são jogos para passar o tempo."
+});
+
+Idioma.agregar({
+ "¿Cuánto cuesta?": "Quanto custa?",
+ "Más alto o más bajo": "Mais alto ou mais baixo",
+ "Adivina el precio de cosas reales, del pan a un avión. ¿Cuánto te acercas?": "Adivinhe o preço de coisas reais, do pão a um avião. Até onde você chega?",
+ "¿Qué país tiene más gente? ¿Qué animal corre más? Haz la racha más larga.": "Que país tem mais gente? Que animal corre mais? Faça a maior sequência.",
+ "Adivina el precio de cosas reales, del pan a un avión. Con ranking mundial.": "Adivinhe o preço de coisas reais, do pão a um avião. Com ranking mundial."
 });

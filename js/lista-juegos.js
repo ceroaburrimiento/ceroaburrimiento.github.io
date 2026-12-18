@@ -489,4 +489,36 @@ const JUEGOS = [
       return r ? r + " golpes en 9 hoyos" : null;
     },
   },
+  {
+    nombre: "¿Cuánto cuesta?",
+    descripcion: "Adivina el precio de cosas reales, del pan a un avión. ¿Cuánto te acercas?",
+    categoria: "pensar",
+    color: "var(--ambar)",
+    enlace: "juegos/cuanto-cuesta/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><path d="M30 8h22v22L28 54 6 32z"/><circle cx="43" cy="17" r="4"/>' +
+      '<text x="27" y="39" text-anchor="middle" font-size="16" font-weight="900" fill="currentColor" stroke="none" transform="rotate(-45 27 34)">€?</text></svg>',
+    record: function () {
+      const r = leerRecord("cuanto-cuesta-record");
+      return r ? r + " puntos" : null;
+    },
+  },
+  {
+    nombre: "Más alto o más bajo",
+    descripcion: "¿Qué país tiene más gente? ¿Qué animal corre más? Haz la racha más larga.",
+    categoria: "pensar",
+    color: "var(--verde)",
+    enlace: "juegos/mas-alto-mas-bajo/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><rect x="6" y="14" width="22" height="36" rx="5"/><rect x="36" y="14" width="22" height="36" rx="5"/>' +
+      '<path d="M47 24v16M41 30l6-6 6 6M17 28v12M11 34l6 6 6-6"/></svg>',
+    record: function () {
+      const r = leerRecord("mas-alto-record");
+      return r ? "Racha de " + r : null;
+    },
+  },
 ];

@@ -1,0 +1,135 @@
+/* =========================================================
+   RANKING MUNDIAL
+   - Las puntuaciones se envían a un formulario de Google y se leen
+     de la hoja publicada (CSV). Gratis, sin servidor.
+   - Solo apodos: se filtran palabrotas y nombres raros.
+   - La hoja publicada tarda unos minutos en actualizarse: mientras,
+     tu puntuación se enseña igual en tu ranking.
+   Uso: <section id="ranking"> en la página y Ranking.mostrar(juego, puntos)
+   ========================================================= */
+const Ranking = (function () {
+  const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd6sy_0R5W6bcCzPa2NX39kFhUeoNkiTiqqHoaBbl5jjELsLw/formResponse";
+  const CAMPOS = { juego: "entry.474783488", nombre: "entry.1830180211", puntos: "entry.378339186" };
+  const HOJA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZmbK9o9nBcwXrvQnkTWgOlTSgUE4FbmX_jvEPf835lVO8QOFOH66I6LmQfHMT1OtwOg9mEuHtqjY0/pub?output=csv";
+  const MAXIMO = { "cuanto-cuesta": 1000, "mas-alto-mas-bajo": 200 }; // más que esto es trampa
+  const L = typeof Idioma !== "undefined" ? Idioma.codigo : "es";
+  const T = {
+    es: { titulo: "🏆 Ranking mundial", vacio: "Nadie todavía. ¡Sé el primero!", cargando: "Cargando…", error: "No se ha podido cargar el ranking", apodo: "Tu apodo", subir: "Subir mi puntuación", aviso: "Pon un apodo, no tu nombre real.", malo: "Ese apodo no vale. Prueba con otro.", espera: "Espera un momento antes de volver a subir.", enviado: "¡Subido! Aparecerá para todos en unos minutos.", tu: "tú", tus: "Tus puntos" },
+    en: { titulo: "🏆 World ranking", vacio: "Nobody yet. Be the first!", cargando: "Loading…", error: "Couldn't load the ranking", apodo: "Your nickname", subir: "Submit my score", aviso: "Use a nickname, not your real name.", malo: "That nickname isn't allowed. Try another.", espera: "Wait a moment before submitting again.", enviado: "Submitted! Everyone will see it in a few minutes.", tu: "you", tus: "Your score" },
+    pt: { titulo: "🏆 Ranking mundial", vacio: "Ninguém ainda. Seja o primeiro!", cargando: "Carregando…", error: "Não foi possível carregar o ranking", apodo: "Seu apelido", subir: "Enviar minha pontuação", aviso: "Use um apelido, não seu nome real.", malo: "Esse apelido não vale. Tente outro.", espera: "Espere um pouco antes de enviar de novo.", enviado: "Enviado! Todos vão ver em alguns minutos.", tu: "você", tus: "Seus pontos" },
+    fr: { titulo: "🏆 Classement mondial", vacio: "Personne pour l'instant. Sois le premier !", cargando: "Chargement…", error: "Impossible de charger le classement", apodo: "Ton pseudo", subir: "Envoyer mon score", aviso: "Mets un pseudo, pas ton vrai nom.", malo: "Ce pseudo n'est pas accepté. Essaie un autre.", espera: "Attends un peu avant de renvoyer.", enviado: "Envoyé ! Tout le monde le verra dans quelques minutes.", tu: "toi", tus: "Ton score" },
+  }[L] || null;
+  const tx = T || {};
+  // Palabras que no se aceptan en un apodo (sin tildes; también con números: p0ll4)
+  const PROHIBIDAS = ["puta", "puto", "mierda", "polla", "pene", "cono", "coño", "cabron", "maric", "follar", "folla", "joder", "zorra", "nazi", "hitler", "fuck", "shit", "bitch", "cunt", "nigg", "fag", "dick", "cock", "pussy", "porn", "sex", "rape", "viola", "caralho", "porra", "merda", "buceta", "merde", "pute", "connard", "salope", "encul", "bite", "retrasad", "subnormal", "mongol", "gilipoll", "idiota", "imbecil", "kkk", "isis", "pedo"];
+  function limpio(nombre) {
+    const s = nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4|@/g, "a").replace(/5|\$/g, "s").replace(/7/g, "t").replace(/[^a-z]/g, "");
+    return !PROHIBIDAS.some(function (p) { return s.indexOf(p.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) >= 0; });
+  }
+  function valido(nombre) { return /^[\p{L}\p{N}][\p{L}\p{N} _.\-]{1,13}$/u.test(nombre) && limpio(nombre); }
+
+  // CSV sencillo (con comillas)
+  function filas(csv) {
+    const out = []; let fila = [], campo = "", comillas = false;
+    for (let i = 0; i < csv.length; i++) {
+      const c = csv[i];
+      if (comillas) { if (c === '"' && csv[i + 1] === '"') { campo += '"'; i++; } else if (c === '"') comillas = false; else campo += c; }
+      else if (c === '"') comillas = true;
+      else if (c === ",") { fila.push(campo); campo = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && csv[i + 1] === "\n") i++; fila.push(campo); out.push(fila); fila = []; campo = ""; }
+      else campo += c;
+    }
+    if (campo || fila.length) { fila.push(campo); out.push(fila); }
+    return out;
+  }
+  // Mejor puntuación de cada apodo, de mayor a menor
+  function mejores(datos, juego) {
+    const max = MAXIMO[juego] || 1e9, porNombre = {};
+    datos.slice(1).forEach(function (f) {
+      if (f[1] !== juego) return;
+      const nombre = (f[2] || "").trim(), p = Math.floor(Number(f[3]));
+      if (!valido(nombre) || !(p >= 0) || p > max) return;
+      const k = nombre.toLowerCase();
+      if (!porNombre[k] || porNombre[k].p < p) porNombre[k] = { n: nombre, p: p };
+    });
+    return Object.keys(porNombre).map(function (k) { return porNombre[k]; }).sort(function (a, b) { return b.p - a.p; });
+  }
+
+  const caja = document.getElementById("ranking");
+  let lista = null, juegoActual = null;
+  const guardado = function (j) { try { return JSON.parse(localStorage.getItem("ranking-mio-" + j)) || null; } catch (e) { return null; } };
+
+  function pintar(juego, extra) {
+    if (!caja) return;
+    let datos = (lista || []).slice();
+    const mio = guardado(juego);
+    // Lo que acabas de subir todavía no está en la hoja publicada: se añade aquí
+    if (mio && !datos.some(function (d) { return d.n.toLowerCase() === mio.n.toLowerCase() && d.p >= mio.p; })) {
+      datos = datos.filter(function (d) { return d.n.toLowerCase() !== mio.n.toLowerCase(); }).concat([mio]).sort(function (a, b) { return b.p - a.p; });
+    }
+    const top = datos.slice(0, 10);
+    const ol = top.length
+      ? "<ol>" + top.map(function (d, i) {
+          const yo = mio && d.n.toLowerCase() === mio.n.toLowerCase();
+          return '<li class="' + (yo ? "yo" : "") + '"><span class="pos">' + (i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1) + '</span><span class="nom"></span><b>' + d.p + "</b></li>";
+        }).join("") + "</ol>"
+      : '<p class="vacio">' + (lista ? tx.vacio : lista === false ? tx.error : tx.cargando) + "</p>";
+    caja.innerHTML = "<h2>" + tx.titulo + "</h2>" + ol + (extra || "");
+    // Los apodos se ponen como texto (nunca como HTML)
+    caja.querySelectorAll("li .nom").forEach(function (el, i) { el.textContent = top[i].n + (mio && top[i].n.toLowerCase() === mio.n.toLowerCase() ? " (" + tx.tu + ")" : ""); });
+    const f = caja.querySelector("form");
+    if (f) {
+      f.apodo.value = escrito || localStorage.getItem("ranking-apodo") || "";
+      f.apodo.addEventListener("input", function () { escrito = f.apodo.value; });
+      f.addEventListener("submit", enviar);
+    }
+  }
+  let escrito = "";
+  function cargar(juego) {
+    juegoActual = juego;
+    pintar(juego);
+    fetch(HOJA + "&t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (csv) { lista = mejores(filas(csv), juego); pintar(juego, formulario); })
+      .catch(function () { lista = false; pintar(juego, formulario); });
+  }
+
+  let formulario = "", puntosPendientes = null;
+  function mostrar(juego, puntos) {
+    if (!caja || !T) return;
+    puntosPendientes = puntos;
+    const mio = guardado(juego);
+    formulario = puntos > 0 && (!mio || puntos > mio.p)
+      ? '<form class="subir-ranking"><p class="tus">' + tx.tus + ": <b>" + puntos + '</b></p><div class="fila-ranking"><input name="apodo" maxlength="14" autocomplete="nickname" placeholder="' + tx.apodo + '" required><button class="boton">' + tx.subir + '</button></div><small class="aviso-ranking">' + tx.aviso + "</small></form>"
+      : "";
+    pintar(juego, formulario);
+    caja.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function enviar(e) {
+    e.preventDefault();
+    const f = e.target, aviso = f.querySelector(".aviso-ranking");
+    const nombre = f.apodo.value.trim().replace(/\s+/g, " ");
+    if (!valido(nombre)) { aviso.textContent = tx.malo; return; }
+    const ahora = Date.now(), antes = Number(localStorage.getItem("ranking-ultimo")) || 0;
+    if (ahora - antes < 20000) { aviso.textContent = tx.espera; return; }
+    localStorage.setItem("ranking-ultimo", ahora);
+    localStorage.setItem("ranking-apodo", nombre);
+    const datos = new URLSearchParams();
+    datos.append(CAMPOS.juego, juegoActual);
+    datos.append(CAMPOS.nombre, nombre);
+    datos.append(CAMPOS.puntos, String(puntosPendientes));
+    fetch(FORM, { method: "POST", mode: "no-cors", body: datos }).catch(function () {});
+    localStorage.setItem("ranking-mio-" + juegoActual, JSON.stringify({ n: nombre, p: puntosPendientes }));
+    if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "ranking-" + juegoActual, event: true });
+    formulario = '<p class="aviso-ranking ok">' + tx.enviado + "</p>";
+    pintar(juegoActual, formulario);
+    if (window.Efectos) Efectos.sonido("poder");
+  }
+
+  // Al abrir la página ya se ve el ranking
+  const carpeta = (location.pathname.split("/juegos/")[1] || "").split("/")[0];
+  if (caja && T && MAXIMO[carpeta]) cargar(carpeta);
+
+  return { mostrar: mostrar, valido: valido };
+})();

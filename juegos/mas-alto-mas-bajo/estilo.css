@@ -1,0 +1,60 @@
+/* Estilos solo de Más alto o más bajo */
+.marcador { max-width: 440px; }
+.marcador .tema { font-size: 0.85rem; text-transform: uppercase; line-height: 1.6; }
+
+.duelo {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 20px);
+  margin: 14px auto 18px;
+  max-width: 560px;
+}
+.vs {
+  align-self: center;
+  font: 900 1.4rem var(--fuente-juego);
+  color: var(--ambar, #ffb020);
+  text-shadow: 0 0 14px rgba(255, 176, 32, 0.8);
+}
+.carta-dato {
+  --c: var(--rosa);
+  flex: 1;
+  max-width: 240px;
+  min-height: 230px;
+  padding: 18px 12px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%),
+    linear-gradient(170deg, #1b1838, #0e0c20);
+  border: 2px solid var(--c);
+  box-shadow: 0 0 22px -6px var(--c), 0 18px 30px -14px rgba(0, 0, 0, 0.8);
+  transition: transform 0.25s, opacity 0.25s, border-color 0.3s, box-shadow 0.3s;
+}
+.carta-dato.conocida { --c: var(--cian); }
+.emoji-carta { font-size: clamp(3rem, 14vw, 4rem); line-height: 1.1; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)); }
+.nombre-carta { font-family: var(--fuente-juego); font-weight: 800; font-size: clamp(0.95rem, 3.8vw, 1.15rem); line-height: 1.25; }
+.dato-carta {
+  font: 900 clamp(1.25rem, 5.6vw, 1.7rem) var(--fuente-juego);
+  color: var(--c);
+  text-shadow: 0 0 14px var(--c);
+  font-variant-numeric: tabular-nums;
+}
+.carta-dato.bien { --c: var(--verde); animation: latido-bien 0.5s; }
+.carta-dato.mal { --c: var(--rojo, #ff3b4e); animation: tiembla 0.4s; }
+@keyframes latido-bien { 50% { transform: scale(1.06); } }
+@keyframes tiembla { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.carta-dato.cambia { opacity: 0; transform: translateX(-24px) scale(0.96); }
+
+.botones-duelo .boton { min-width: 130px; font-size: 1.15rem; }
+.boton-mas { --c: var(--verde); }
+.boton-menos { --c: var(--rosa); }
+@media (max-width: 420px) {
+  .carta-dato { min-height: 200px; padding: 14px 8px; }
+  .vs { font-size: 1.05rem; }
+}
