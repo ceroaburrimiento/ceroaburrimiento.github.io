@@ -2,12 +2,15 @@
 .marcador { max-width: 440px; }
 
 .maquina {
+  position: relative;
   max-width: 420px;
   margin: 6px auto 0;
   padding: 20px 16px 18px;
   border-radius: 28px;
   border: 2px solid rgba(255, 176, 32, 0.5);
-  background: radial-gradient(ellipse at 50% 0%, rgba(255, 176, 32, 0.16), transparent 70%), #160f22;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 176, 32, 0.22), transparent 70%),
+    linear-gradient(160deg, #2a1d3e, #160f22 45%, #0f0a18);
   box-shadow: 0 0 34px -10px var(--ambar), inset 0 0 40px -20px var(--rosa);
 }
 
@@ -55,7 +58,8 @@
 
 .simbolos.siete { font-size: 1.1rem; }
 
-.rodillo.gira .simbolo { animation: rodar 0.07s linear infinite; filter: blur(2px); }
+/* Desenfoque de movimiento (solo en vertical) mientras gira */
+.rodillo.gira .tira { filter: url(#desenfoque-v) blur(0.5px); }
 .rodillo.acierto { border-color: var(--ambar); box-shadow: 0 0 22px var(--ambar), inset 0 0 18px rgba(255, 176, 32, 0.4); }
 .rodillo.acierto .simbolo { animation: latir 0.6s ease-in-out 2; }
 
@@ -123,3 +127,99 @@
 }
 
 .fila-premio b { color: var(--ambar); font-family: var(--fuente-juego); }
+
+/* ---------- Rodillos como cilindros ---------- */
+.rodillo { display: block; background: linear-gradient(180deg, #2a2446, #3a3360 50%, #2a2446); }
+.tira {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+.tira .simbolo {
+  flex: none;
+  height: var(--alto, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rodillo::after {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.15) 26%, transparent 40%, transparent 60%, rgba(0, 0, 0, 0.15) 74%, rgba(0, 0, 0, 0.85)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 20%, transparent 80%, rgba(0, 0, 0, 0.25));
+  z-index: 1;
+}
+/* Línea de premio */
+.ventana { position: relative; }
+.ventana::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 61, 139, 0.8), transparent);
+  box-shadow: 0 0 10px rgba(255, 61, 139, 0.8);
+  pointer-events: none;
+}
+
+/* ---------- Palanca ---------- */
+.palanca {
+  position: absolute;
+  right: -34px;
+  top: 38px;
+  width: 30px;
+  height: 120px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 300px;
+}
+.palanca::after {
+  /* La base metálica */
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: 0;
+  width: 26px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #6d6a80, #e6e4f0 45%, #8a879c);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+.palo-palanca {
+  position: absolute;
+  left: 11px;
+  bottom: 18px;
+  width: 8px;
+  height: 96px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8a879c, #f4f2ff 45%, #6d6a80);
+  transform-origin: 50% 100%;
+}
+.bola-palanca {
+  position: absolute;
+  left: -9px;
+  top: -18px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb3c4, #ff1f4b 45%, #8a0020);
+  box-shadow: 0 0 14px rgba(255, 40, 80, 0.7), 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.palanca:hover .bola-palanca { box-shadow: 0 0 22px rgba(255, 40, 80, 1), 0 4px 8px rgba(0, 0, 0, 0.5); }
+.palanca.tirada .palo-palanca { animation: tirar-palanca 0.75s cubic-bezier(0.3, 0.7, 0.4, 1); }
+@keyframes tirar-palanca {
+  0% { transform: rotateX(0); }
+  30% { transform: rotateX(165deg); }
+  45% { transform: rotateX(158deg); }
+  100% { transform: rotateX(0); }
+}
+@media (max-width: 480px) {
+  .maquina { margin-right: 30px; }
+  .palanca { right: -30px; transform: scale(0.85); transform-origin: 0 0; }
+}

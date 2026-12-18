@@ -756,6 +756,8 @@ html.amb body::before { display: none; }
   inset: 0;
   background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
 }
+.decor { transition: opacity 0.6s ease; }
+.decor.entrando, .decor.saliendo { opacity: 0; }
 .decor > * { position: absolute; }
 .decor i, .decor b { display: block; }
 
@@ -778,7 +780,7 @@ html.amb body::before { display: none; }
 }
 
 /* ---------- CASINO ---------- */
-.amb-casino .decor {
+.decor.amb-casino {
   background:
     radial-gradient(ellipse 70% 45% at 50% -8%, rgba(255, 190, 80, 0.32), transparent 65%),
     radial-gradient(ellipse 110% 70% at 50% 0%, #5a0f2e 0%, transparent 70%),
@@ -861,7 +863,7 @@ html.amb body::before { display: none; }
 @keyframes girar-ficha { to { transform: rotateY(360deg) rotateZ(120deg); } }
 
 /* ---------- ESTADIO ---------- */
-.amb-estadio .decor {
+.decor.amb-estadio {
   background: linear-gradient(#01040c 0%, #061433 40%, #0a2147 55%, #031208 100%);
 }
 .cielo-estadio {
@@ -921,7 +923,7 @@ html.amb body::before { display: none; }
 }
 
 /* ---------- TAPETE DE CARTAS ---------- */
-.amb-cartas .decor {
+.decor.amb-cartas {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(ellipse 75% 65% at 50% 40%, #17804f 0%, #0c4c2f 55%, #03170d 100%);
@@ -982,7 +984,7 @@ html.amb body::before { display: none; }
 @media (max-width: 700px) { .naipe { opacity: 0.35; } }
 
 /* ---------- MESA DE MADERA ---------- */
-.amb-madera .decor {
+.decor.amb-madera {
   background:
     radial-gradient(ellipse 50% 40% at 50% 4%, rgba(255, 196, 120, 0.30), transparent 70%),
     linear-gradient(#170d07, #0d0704 58%, #1c0f06 100%);
@@ -1040,7 +1042,7 @@ html.amb body::before { display: none; }
 }
 
 /* ---------- OCÉANO ---------- */
-.amb-oceano .decor {
+.decor.amb-oceano {
   background:
     radial-gradient(ellipse 80% 50% at 50% 0%, rgba(51, 240, 255, 0.14), transparent 70%),
     linear-gradient(#010d1a 0%, #02243d 55%, #03375c 100%);
@@ -1092,7 +1094,7 @@ html.amb body::before { display: none; }
 }
 
 /* ---------- RECREATIVA (synthwave) ---------- */
-.amb-arcade .decor {
+.decor.amb-arcade {
   background: linear-gradient(#05021a 0%, #160a3c 35%, #3b0f52 57%, #12051f 58%, #07020f 100%);
 }
 .estrella {
@@ -1152,7 +1154,7 @@ html.amb body::before { display: none; }
 }
 
 /* ---------- PIZARRA (lógica) ---------- */
-.amb-pizarra .decor {
+.decor.amb-pizarra {
   background:
     radial-gradient(ellipse 70% 50% at 50% 0%, rgba(61, 169, 255, 0.18), transparent 70%),
     linear-gradient(#061224, #0a1d38 60%, #071428);
@@ -1230,3 +1232,77 @@ html.comodo .flash, html.comodo .mota, html.comodo .burbuja, html.comodo .ficha-
   .contenedor { animation: aparecer-pagina 0.45s ease-out; }
 }
 @keyframes aparecer-pagina { from { opacity: 0; } }
+
+/* ---------- CIUDAD DE NEÓN (menú principal) ---------- */
+.decor.amb-ciudad {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 62%, rgba(255, 61, 139, 0.28), transparent 70%),
+    linear-gradient(#04020f 0%, #120a35 40%, #2c0d4a 60%, #07030f 61%, #05030c 100%);
+}
+.luna {
+  right: 12%;
+  top: 9%;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6e0, #ffd9a8 60%, #e8a8d8);
+  box-shadow: 0 0 40px 8px rgba(255, 200, 220, 0.35), 0 0 120px 30px rgba(163, 92, 255, 0.2);
+}
+.skyline {
+  left: 0;
+  right: 0;
+  bottom: 39%;
+  height: 46vh;
+}
+.edificio {
+  position: absolute;
+  bottom: 0;
+  background-color: #0d0820;
+  background-image:
+    linear-gradient(rgba(13, 8, 32, 1) 0 6px, transparent 6px),
+    repeating-linear-gradient(transparent 0 6px, #0d0820 6px 13px),
+    repeating-linear-gradient(90deg, #0d0820 0 5px, transparent 5px 9px),
+    linear-gradient(rgba(255, 214, 140, var(--ventanas)), rgba(255, 150, 200, calc(var(--ventanas) * 0.6)));
+  background-size: 100% 100%, 100% 13px, 9px 100%, 100% 100%;
+  border-top: 2px solid var(--neon);
+  box-shadow: 0 -4px 14px -4px var(--neon), inset 0 30px 40px -20px rgba(0, 0, 0, 0.6);
+}
+.edificio.f1 {
+  bottom: 0;
+  background-color: #1a0f3a;
+  background-image: none;
+  filter: brightness(0.6) saturate(0.7);
+  z-index: -1;
+  transform: translateY(-4vh);
+}
+.edificio.f0 { z-index: 1; }
+.antena {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 22px;
+  background: #3a2a60;
+}
+.antena::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff3b4e;
+  box-shadow: 0 0 8px 2px #ff3b4e;
+  animation: titilar 1.2s steps(1) infinite alternate;
+}
+.decor.amb-ciudad .escena { perspective-origin: 50% 61%; }
+.decor.amb-ciudad .suelo {
+  top: 61%;
+  background:
+    linear-gradient(rgba(255, 61, 139, 0.7) 2px, transparent 2px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(51, 240, 255, 0.55) 2px, transparent 2px) 0 0 / 60px 60px,
+    linear-gradient(#0e0520, #05030c);
+  animation: avanzar-suelo 2.4s linear infinite;
+}
+@media (max-width: 700px) { .luna { display: none; } }

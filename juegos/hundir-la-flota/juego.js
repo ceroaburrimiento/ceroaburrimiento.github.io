@@ -190,7 +190,18 @@ function pintarMar(el, flota, verBarcos, ultimo) {
     if (tiro === 2) clase += " tocado";
     if (tiro === 2 && flota.barcos[n - 1].hundido) clase += " hundido";
     if (i === ultimo) clase += " ultimo";
+    // Dibujo del barco: proa, centro o popa, en horizontal o en vertical
+    const barco = n ? flota.barcos[n - 1] : null;
+    if (barco && (verBarcos || barco.hundido)) {
+      const cs = barco.casillas.slice().sort(function (a, b) { return a - b; });
+      const k = cs.indexOf(i);
+      clase += " parte " + (cs[1] - cs[0] === 1 ? "h" : "v") + (k === 0 ? " proa" : k === cs.length - 1 ? " popa" : " medio");
+    }
     c.className = clase;
+    // Humo saliendo de los barcos hundidos
+    const humo = c.querySelector(".humo");
+    if (tiro === 2 && barco && barco.hundido) { if (!humo) c.insertAdjacentHTML("beforeend", '<i class="humo"></i><i class="humo h2"></i>'); }
+    else if (humo) c.querySelectorAll(".humo").forEach(function (h) { h.remove(); });
   }
 }
 
@@ -414,11 +425,13 @@ function turnoMaquina() {
 }
 
 function efectoDisparo(el, r, esMio) {
+  const caja = el.getBoundingClientRect();
   if (r.resultado === "agua") {
     Efectos.sonido("agua");
+    Efectos.chispas(caja.left + caja.width / 2, caja.top + caja.height / 2, "#bff6ff");
     return;
   }
-  const caja = el.getBoundingClientRect();
+  Efectos.chispas(caja.left + caja.width / 2, caja.top + caja.height / 2, "#ffb020");
   Efectos.chispas(caja.left + caja.width / 2, caja.top + caja.height / 2, esMio ? "#ff4fd8" : "#ff3b4e");
   Efectos.sonido("tocado");
   if (r.resultado === "hundido") {

@@ -80,6 +80,7 @@ let categoriaActual = "todos";
 
 function filtrar(valor) {
   categoriaActual = valor;
+  if (window.Ambiente) Ambiente.porCategoria(valor); // el fondo cambia al tema elegido
   filtroEl.querySelectorAll(".filtro-boton").forEach(function (b) {
     if (b.dataset.valor) b.setAttribute("aria-pressed", b.dataset.valor === valor ? "true" : "false");
   });

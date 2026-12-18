@@ -217,3 +217,58 @@
 .tablero.pensando {
   cursor: wait;
 }
+
+/* =========================================================
+   Aspecto de tablero de madera con piezas de marfil y ébano
+   ========================================================= */
+.tablero {
+  padding: 10px;
+  border: 0;
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 40%),
+    repeating-linear-gradient(95deg, #4a2810 0 5px, #5c3417 5px 11px, #42230c 11px 14px);
+  transform: perspective(1100px) rotateX(12deg);
+  transform-origin: 50% 60%;
+  box-shadow:
+    0 1px 0 #2e1708, 0 2px 0 #2a1507, 0 3px 0 #261306, 0 4px 0 #221105, 0 5px 0 #1e0f04, 0 6px 0 #1a0d04,
+    0 28px 36px -6px rgba(0, 0, 0, 0.75),
+    0 0 calc(10px + var(--tension) * 34px) -4px var(--ambiente);
+}
+.casilla {
+  background-color: #7a4a22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.015 .4' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .02 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E");
+  background-size: cover;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+}
+.casilla.clara { background-color: #dcb88a; }
+.casilla:nth-child(odd) { background-position: 30% 0; }
+.casilla.ultima { background-image: linear-gradient(rgba(255, 196, 60, 0.45), rgba(255, 196, 60, 0.45)); }
+.casilla.elegida {
+  background-image: linear-gradient(rgba(51, 240, 255, 0.45), rgba(51, 240, 255, 0.45));
+  box-shadow: inset 0 0 0 3px var(--cian);
+}
+.casilla.destino::after { background: rgba(20, 60, 70, 0.55); box-shadow: 0 0 0 2px rgba(51, 240, 255, 0.7); }
+
+.pieza {
+  transform: translateY(-6%);
+  filter: drop-shadow(0 calc(var(--lado) * 0.008) calc(var(--lado) * 0.006) rgba(0, 0, 0, 0.7));
+}
+.pieza.blanca {
+  background: linear-gradient(165deg, #ffffff 15%, #f1e8d4 50%, #bfae8c 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.2px #3e2c18;
+  text-shadow: none;
+}
+.pieza.negra {
+  background: linear-gradient(165deg, #8a8aa2 10%, #2a2a38 45%, #07070c 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 232, 190, 0.65);
+  text-shadow: none;
+}
+.casilla:hover .pieza { transform: translateY(-14%) scale(1.06); }
+.letras span, .numeros span { color: #c9a77a; }

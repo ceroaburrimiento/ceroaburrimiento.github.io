@@ -334,3 +334,86 @@
 #girar b {
   font-weight: 800;
 }
+
+/* =========================================================
+   Mar con olas, barcos dibujados, explosiones y humo
+   ========================================================= */
+.tablero {
+  background:
+    repeating-radial-gradient(ellipse 60px 18px at 20% 30%, transparent 0 10px, rgba(120, 220, 255, 0.07) 11px 12px, transparent 13px 22px),
+    repeating-radial-gradient(ellipse 80px 22px at 75% 70%, transparent 0 12px, rgba(120, 220, 255, 0.06) 13px 14px, transparent 15px 26px),
+    radial-gradient(circle at 30% 20%, rgba(51, 240, 255, 0.14), transparent 60%),
+    linear-gradient(160deg, #0a2a4a, #061a33 60%, #041226);
+  background-size: 200% 200%, 220% 220%, 100% 100%, 100% 100%;
+  animation: oleaje 14s linear infinite;
+}
+@keyframes oleaje {
+  to { background-position: 100% 50%, 0% 100%, 0 0, 0 0; }
+}
+.casilla { background: rgba(120, 220, 255, 0.045); }
+
+/* Barcos: casco gris con cubierta y torreta */
+.casilla.barco, .casilla.parte { background: transparent; box-shadow: none; }
+.casilla.parte::before {
+  content: "";
+  position: absolute;
+  background:
+    radial-gradient(circle, #d7dde8 0 18%, #5b6578 20% 28%, transparent 30%),
+    linear-gradient(var(--giro, 180deg), #c4ccd9, #7d8799 55%, #4a5366);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  z-index: 0;
+}
+.casilla.parte.h::before { top: 20%; bottom: 20%; left: calc(var(--separa, 2px) / -2 - 0.5px); right: calc(var(--separa, 2px) / -2 - 0.5px); }
+.casilla.parte.v::before { left: 20%; right: 20%; top: calc(var(--separa, 2px) / -2 - 0.5px); bottom: calc(var(--separa, 2px) / -2 - 0.5px); --giro: 90deg; }
+.casilla.parte.h.proa::before { left: 6%; clip-path: polygon(0 50%, 38% 0, 100% 0, 100% 100%, 38% 100%); }
+.casilla.parte.h.popa::before { right: 10%; border-radius: 0 40% 40% 0 / 0 50% 50% 0; }
+.casilla.parte.v.proa::before { top: 6%; clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%); }
+.casilla.parte.v.popa::before { bottom: 10%; border-radius: 0 0 40% 40% / 0 0 50% 50%; }
+.casilla.parte.proa::before, .casilla.parte.popa::before {
+  background: linear-gradient(var(--giro, 180deg), #c4ccd9, #7d8799 55%, #4a5366);
+}
+/* Barco hundido: casco quemado */
+.casilla.parte.hundido::before { filter: brightness(0.45) sepia(0.6) hue-rotate(-20deg); }
+.casilla.hundido { background: rgba(255, 59, 78, 0.18); box-shadow: none; }
+.casilla::after { position: relative; z-index: 1; }
+
+/* Fuego en lo tocado */
+.casilla.tocado::after { animation: fuego 0.5s ease-in-out infinite alternate; }
+@keyframes fuego {
+  from { box-shadow: 0 0 8px #ff3b4e, 0 0 2px #ffb020; }
+  to { box-shadow: 0 0 14px 2px #ff7a1a, 0 -3px 10px #ffb020; }
+}
+.casilla.tocado.ultimo { animation: explosion 0.7s ease-out; }
+@keyframes explosion {
+  0% { background: #fff6c8; box-shadow: 0 0 0 0 rgba(255, 200, 80, 1); }
+  30% { background: #ff7a1a; box-shadow: 0 0 26px 14px rgba(255, 110, 30, 0.75); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 110, 30, 0); }
+}
+
+/* Salpicadura al caer en el agua */
+.casilla.agua.ultimo { animation: salpicar 0.8s ease-out; }
+@keyframes salpicar {
+  0% { box-shadow: 0 0 0 0 rgba(190, 245, 255, 0.9), inset 0 0 0 0 rgba(190, 245, 255, 0.6); }
+  100% { box-shadow: 0 0 0 16px rgba(190, 245, 255, 0), inset 0 0 0 0 rgba(190, 245, 255, 0); }
+}
+
+/* Humo de los barcos hundidos */
+.humo {
+  position: absolute;
+  left: 30%;
+  bottom: 40%;
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(70, 70, 80, 0.75), rgba(70, 70, 80, 0) 70%);
+  z-index: 2;
+  pointer-events: none;
+  animation: humo 2.6s ease-out infinite;
+}
+.humo.h2 { animation-delay: -1.3s; left: 40%; }
+@keyframes humo {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translateY(-160%) scale(1.8); opacity: 0; }
+}
+html.comodo .humo, html.comodo .tablero { animation: none; }

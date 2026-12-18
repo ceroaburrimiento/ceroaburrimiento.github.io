@@ -625,3 +625,39 @@ a.tarjeta:focus-visible .tarjeta-icono svg {
 @keyframes entrar-tarjeta {
   from { opacity: 0; transform: perspective(800px) rotateX(18deg) translateY(30px) scale(0.96); }
 }
+
+/* ---------- Letrero de neón: se enciende al abrir la web ---------- */
+.cabecera .logo {
+  position: relative;
+  padding: 14px clamp(16px, 4vw, 30px);
+  border-radius: 20px;
+  background: linear-gradient(rgba(14, 8, 34, 0.75), rgba(8, 4, 20, 0.75));
+  box-shadow:
+    0 0 0 2px rgba(255, 61, 139, 0.55),
+    0 0 18px rgba(255, 61, 139, 0.45),
+    inset 0 0 22px rgba(255, 61, 139, 0.18),
+    0 20px 40px -10px rgba(0, 0, 0, 0.8);
+  animation: encender 1.6s ease-out 0.15s backwards;
+}
+/* Los dos cables de los que cuelga el letrero */
+.cabecera .logo::before,
+.cabecera .logo::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(transparent, #4a3a70);
+}
+.cabecera .logo::before { left: 18%; }
+.cabecera .logo::after { right: 18%; }
+@keyframes encender {
+  0% { opacity: 0; filter: brightness(0.2); }
+  8% { opacity: 1; filter: brightness(1.4); }
+  11% { opacity: 0.15; filter: brightness(0.3); }
+  20% { opacity: 1; filter: brightness(1.2); }
+  23% { opacity: 0.3; }
+  34% { opacity: 1; filter: brightness(1); }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .cabecera .logo { animation: none; } }

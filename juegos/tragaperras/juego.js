@@ -42,6 +42,58 @@ function pintarSimbolo(el, x) {
   el.classList.toggle("siete", x.s === "7");
 }
 
+/* ---------- Rodillos de verdad: una tira de símbolos que baja y frena ---------- */
+const ALTO = 62; // % del rodillo que ocupa cada símbolo
+function crearCasilla(x) {
+  const s = document.createElement("span");
+  s.className = "simbolo";
+  pintarSimbolo(s, x);
+  return s;
+}
+function medir(el, tira) {
+  const alto = el.clientHeight * ALTO / 100;
+  tira.style.setProperty("--alto", alto + "px");
+  return alto;
+}
+function prepararRodillo(el, central) {
+  el.textContent = "";
+  const tira = document.createElement("div");
+  tira.className = "tira";
+  [azar(), central, azar()].forEach(function (x) { tira.appendChild(crearCasilla(x)); });
+  el.appendChild(tira);
+  const alto = medir(el, tira);
+  tira.style.transform = "translateY(" + (el.clientHeight / 2 - alto * 1.5) + "px)";
+  el._central = central;
+}
+// Desenfoque solo en vertical (como en una máquina de verdad)
+document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="desenfoque-v"><feGaussianBlur stdDeviation="0 7"/></filter></svg>');
+window.addEventListener("resize", function () { if (!girando) rodillos.forEach(function (el) { prepararRodillo(el, el._central); }); });
+function girarRodillo(el, final, dura, cuantos) {
+  // La tira empieza con lo que se ve ahora y termina en el símbolo que toca
+  const tira = document.createElement("div");
+  tira.className = "tira";
+  const lista = [azar(), el._central || azar(), azar()];
+  for (let k = 0; k < cuantos; k++) lista.push(azar());
+  lista.push(azar(), final, azar());
+  lista.reverse(); // gira hacia abajo: el final queda arriba de la tira
+  lista.forEach(function (x) { tira.appendChild(crearCasilla(x)); });
+  el.textContent = "";
+  el.appendChild(tira);
+  const n = lista.length;
+  const alto = medir(el, tira);
+  const centro = el.clientHeight / 2;
+  const yInicio = centro - alto * (n - 2 + 0.5);
+  const yFin = centro - alto * 1.5;
+  tira.style.transition = "none";
+  tira.style.transform = "translateY(" + yInicio + "px)";
+  void tira.offsetHeight;
+  el.classList.add("gira");
+  tira.style.transition = "transform " + dura + "ms cubic-bezier(0.25, 0.1, 0.25, 1.06)";
+  tira.style.transform = "translateY(" + yFin + "px)";
+  setTimeout(function () { el.classList.remove("gira"); }, dura * 0.78);
+  setTimeout(function () { prepararRodillo(el, final); }, dura + 60);
+}
+
 function pintar() {
   fichasEl.textContent = Casino.fichas();
   apuestaEl.textContent = apuesta;
@@ -88,19 +140,21 @@ function tirar() {
   Efectos.vibrar(15);
   pintar();
 
+  // Se baja la palanca
+  palanca.classList.remove("tirada");
+  void palanca.offsetWidth;
+  palanca.classList.add("tirada");
+
   const resultado = [azar(), azar(), azar()];
   rodillos.forEach(function (el, i) {
-    el.classList.add("gira");
-    const cambio = setInterval(function () { pintarSimbolo(el.querySelector(".simbolo"), azar()); }, 70);
+    // Tensión: si los dos primeros coinciden, el tercero tarda un poco más
+    const dura = 900 + i * 450 + (i === 2 && resultado[0] === resultado[1] ? 700 : 0);
+    girarRodillo(el, resultado[i], dura, 14 + i * 6);
     setTimeout(function () {
-      clearInterval(cambio);
-      el.classList.remove("gira");
-      pintarSimbolo(el.querySelector(".simbolo"), resultado[i]);
       Efectos.sonido("tic");
       Efectos.vibrar(10);
       if (i === 2) terminar(resultado);
-      // Tensión: si los dos primeros coinciden, el tercero tarda un poco más
-    }, 700 + i * 450 + (i === 2 && resultado[0] === resultado[1] ? 600 : 0));
+    }, dura);
   });
 }
 
@@ -168,6 +222,14 @@ document.addEventListener("keydown", function (e) {
   if (e.code === "Space" || e.key === "Enter") { e.preventDefault(); tirar(); }
 });
 
-rodillos.forEach(function (el) { pintarSimbolo(el.querySelector(".simbolo"), azar()); });
+// Palanca a la derecha de la máquina (también se puede tirar de ella)
+const palanca = document.createElement("button");
+palanca.type = "button";
+palanca.className = "palanca";
+palanca.setAttribute("aria-label", "Palanca");
+palanca.innerHTML = '<span class="palo-palanca"><span class="bola-palanca"></span></span>';
+palanca.addEventListener("click", function () { if (!botonTirar.disabled) tirar(); });
+document.getElementById("maquina").appendChild(palanca);
+rodillos.forEach(function (el) { prepararRodillo(el, azar()); });
 if (Casino.huboRegalo()) decir("Te has quedado sin fichas. ¡Te regalamos otras 1000! 🎁");
 pintar();

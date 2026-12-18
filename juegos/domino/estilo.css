@@ -333,3 +333,57 @@
 @keyframes marcar {
   0%, 60% { box-shadow: 0 0 0 3px var(--ambar), 0 0 18px var(--ambar); }
 }
+
+/* =========================================================
+   Fichas de marfil con relieve sobre un tapete con marco de madera
+   ========================================================= */
+.mesa {
+  border: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255, 230, 170, 0.14), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 45%, #17714a, #0b4129 70%, #062a1a);
+  box-shadow:
+    inset 0 0 0 10px #5a3217,
+    inset 0 0 0 12px #c8891a,
+    inset 0 10px 30px rgba(0, 0, 0, 0.55),
+    0 22px 40px -10px rgba(0, 0, 0, 0.8),
+    0 0 30px -10px var(--ambiente);
+  padding: 22px 18px 24px;
+}
+.ficha {
+  background: linear-gradient(160deg, #ffffff 0%, #f4efe2 45%, #ded5c0 100%);
+  border: 0;
+  box-shadow:
+    0 1px 0 #c9bfa8, 0 2px 0 #b8ad94, 0 3px 0 #a3977c,
+    0 6px 8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.ficha .mitad + .mitad,
+.mano .ficha .mitad + .mitad { border-left-color: rgba(70, 55, 35, 0.45); border-top-color: rgba(70, 55, 35, 0.45); }
+.ficha.vertical .mitad + .mitad { border-top-color: rgba(70, 55, 35, 0.45); }
+/* Clavo dorado en el centro de cada ficha */
+.ficha { position: relative; }
+.ficha::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 0.16);
+  height: calc(var(--u) * 0.16);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 35%, #fff3c4, #c8891a 60%, #6b4508);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+/* Puntos tallados, con un toque del color de cada número */
+.ficha .punto {
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--col) 55%, #000), #0c0a14 75%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.mano.tu-turno .ficha.jugable {
+  box-shadow:
+    0 1px 0 #c9bfa8, 0 2px 0 #b8ad94, 0 3px 0 #a3977c,
+    0 12px 16px rgba(0, 0, 0, 0.5),
+    0 0 0 2px var(--verde), 0 0 18px var(--verde);
+}

@@ -348,7 +348,9 @@ const Efectos = (function () {
   const ruta = location.pathname;
   const j = ruta.match(/\/juegos\/([^/]+)\//);
   const p = ruta.match(/\/(juegos-[a-z-]+)\//);
-  const tema = j ? POR_JUEGO[j[1]] : p ? POR_PAGINA[p[1]] : null;
+  // El menú principal (/, /en/, /pt/, /fr/) tiene su propia escena: una ciudad de neón
+  const esMenu = /^\/((en|pt|fr)\/)?(index\.html)?$/.test(ruta);
+  const tema = j ? POR_JUEGO[j[1]] : p ? POR_PAGINA[p[1]] : esMenu ? "ciudad" : null;
   if (!tema) return;
 
   // Números "al azar" pero siempre iguales (así no cambia el fondo al recargar)
@@ -368,6 +370,29 @@ const Efectos = (function () {
   }
 
   const ESCENAS = {
+    ciudad: function () {
+      const colores = ["#ff3d8b", "#33f0ff", "#a35cff", "#ffb020", "#2dfc9b"];
+      let x = -2;
+      let edificios = "";
+      // Dos filas de edificios: la de atrás más baja y oscura
+      [0, 1].forEach(function (fila) {
+        x = -2;
+        while (x < 100) {
+          const ancho = azar(5, 11);
+          const alto = fila ? azar(18, 36) : azar(10, 28);
+          const neon = azar(0, 1) < 0.35 ? colores[Math.floor(azar(0, colores.length))] : "";
+          edificios += '<div class="edificio f' + fila + '" style="left:' + n(x) + '%;width:' + n(ancho) + '%;height:' + n(alto) + 'vh;--neon:' + (neon || "transparent") +
+            ';--ventanas:' + n(azar(0.12, 0.45)) + ';background-position:' + Math.floor(azar(0, 40)) + 'px 0">' +
+            (azar(0, 1) < 0.3 ? '<i class="antena"></i>' : "") + "</div>";
+          x += ancho + azar(0, 1.5);
+        }
+      });
+      return '<div class="luna"></div>' +
+        varios(40, function () {
+          return '<i class="estrella" style="left:' + n(azar(0, 100)) + '%;top:' + n(azar(0, 30)) + '%;--t:' + n(azar(2, 5)) + 's;--d:-' + n(azar(0, 5)) + 's;--s:' + n(azar(1, 2.2)) + 'px"></i>';
+        }) +
+        '<div class="skyline">' + edificios + '</div><div class="escena"><div class="suelo"></div></div>';
+    },
     casino: function () {
       const colores = ["#e8173f", "#1a1a1a", "#1f6fe8", "#13a35b", "#ffb020", "#7b2ff7"];
       return '<div class="foco foco-i"></div><div class="foco foco-d"></div>' +
@@ -429,15 +454,31 @@ const Efectos = (function () {
     },
   };
 
-  function montar() {
-    if (document.querySelector(".decor")) return;
-    document.documentElement.classList.add("amb", "amb-" + tema);
+  let actual = null;
+  // Pone una escena; si ya había otra, se funden una en otra
+  function poner(nuevo) {
+    if (!ESCENAS[nuevo] || nuevo === actual) return;
+    actual = nuevo;
+    document.documentElement.classList.add("amb");
+    const vieja = document.querySelector(".decor:not(.saliendo)");
     const d = document.createElement("div");
-    d.className = "decor";
+    d.className = "decor amb-" + nuevo + (vieja ? " entrando" : "");
     d.setAttribute("aria-hidden", "true");
-    d.innerHTML = ESCENAS[tema]();
+    d.innerHTML = ESCENAS[nuevo]();
     document.body.insertBefore(d, document.body.firstChild);
+    if (vieja) {
+      vieja.classList.add("saliendo");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.remove("entrando"); }); });
+      setTimeout(function () { vieja.remove(); }, 700);
+    }
   }
-  if (document.body) montar();
-  else document.addEventListener("DOMContentLoaded", montar);
+  window.Ambiente = {
+    poner: poner,
+    // Para el filtro del menú: categoría → escena
+    porCategoria: function (c) {
+      poner({ casino: "casino", futbol: "estadio", mesa: "madera", arcade: "arcade", pensar: "pizarra" }[c] || "ciudad");
+    },
+  };
+  if (document.body) poner(tema);
+  else document.addEventListener("DOMContentLoaded", function () { poner(tema); });
 })();

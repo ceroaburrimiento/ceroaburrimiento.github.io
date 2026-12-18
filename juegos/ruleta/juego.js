@@ -53,12 +53,31 @@ function decir(t) { mensajeEl.textContent = t; }
 /* ---------- Rueda ---------- */
 const COLORES = { rojo: "#ff3d8b", negro: "#1b1a33", verde: "#2dfc9b" };
 
+// Dónde está la bola: ángulo en la pantalla y distancia al centro (en partes del radio)
+let bola = { a: -Math.PI / 2, f: 0.66 };
+let bolaFuera = false; // la bola se ve desde la primera tirada
+
 function dibujarRueda(bolaVisible) {
   const t = lienzo.width;
   const c = t / 2;
-  const r = c - 6;
-  const paso = (Math.PI * 2) / ORDEN.length;
+  const r = c - t * 0.06;
   ctx.clearRect(0, 0, t, t);
+  // Aro exterior de madera y oro (no gira)
+  const aro = ctx.createRadialGradient(c, c, r * 0.95, c, c, c);
+  aro.addColorStop(0, "#3a1d0c");
+  aro.addColorStop(0.45, "#6b3a17");
+  aro.addColorStop(0.8, "#3a1d0c");
+  aro.addColorStop(1, "#1a0c05");
+  ctx.beginPath();
+  ctx.arc(c, c, c - 1, 0, Math.PI * 2);
+  ctx.fillStyle = aro;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(c, c, r + 1, 0, Math.PI * 2);
+  ctx.strokeStyle = "#ffcf5a";
+  ctx.lineWidth = Math.max(2, t * 0.008);
+  ctx.stroke();
+  const paso = (Math.PI * 2) / ORDEN.length;
   ctx.save();
   ctx.translate(c, c);
   ctx.rotate(angulo);
@@ -70,8 +89,8 @@ function dibujarRueda(bolaVisible) {
     ctx.closePath();
     ctx.fillStyle = COLORES[colorDe(n)];
     ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.15)";
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(255,207,90,0.55)";
+    ctx.lineWidth = Math.max(1, t * 0.003);
     ctx.stroke();
     ctx.save();
     ctx.rotate(a0 + paso / 2);
@@ -84,10 +103,24 @@ function dibujarRueda(bolaVisible) {
     ctx.fillText(String(n), 0, 0);
     ctx.restore();
   });
-  // Centro
+  // Sombra que da profundidad a las casillas
+  const hondo = ctx.createRadialGradient(0, 0, r * 0.55, 0, 0, r);
+  hondo.addColorStop(0, "rgba(0,0,0,0.45)");
+  hondo.addColorStop(0.35, "rgba(0,0,0,0)");
+  hondo.addColorStop(0.9, "rgba(0,0,0,0)");
+  hondo.addColorStop(1, "rgba(0,0,0,0.35)");
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fillStyle = hondo;
+  ctx.fill();
+  // Centro abombado
+  const cupula = ctx.createRadialGradient(-r * 0.15, -r * 0.18, r * 0.05, 0, 0, r * 0.58);
+  cupula.addColorStop(0, "#5a3a1e");
+  cupula.addColorStop(0.6, "#2b1709");
+  cupula.addColorStop(1, "#130a04");
   ctx.beginPath();
   ctx.arc(0, 0, r * 0.58, 0, Math.PI * 2);
-  ctx.fillStyle = "#0d0b1c";
+  ctx.fillStyle = cupula;
   ctx.fill();
   ctx.strokeStyle = "#ffb020";
   ctx.lineWidth = 3;
@@ -97,19 +130,38 @@ function dibujarRueda(bolaVisible) {
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(r * 0.5, 0);
-    ctx.strokeStyle = "rgba(255,176,32,0.6)";
+    ctx.strokeStyle = "rgba(255,207,90,0.75)";
+    ctx.lineWidth = Math.max(2, t * 0.012);
+    ctx.lineCap = "round";
     ctx.stroke();
   }
+  // Pomo dorado
+  const pomo = ctx.createRadialGradient(-r * 0.03, -r * 0.03, 1, 0, 0, r * 0.1);
+  pomo.addColorStop(0, "#fff3c4");
+  pomo.addColorStop(0.5, "#ffb020");
+  pomo.addColorStop(1, "#8a5a10");
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.1, 0, Math.PI * 2);
+  ctx.fillStyle = pomo;
+  ctx.fill();
   ctx.restore();
   // Bola (arriba, en el puntero)
   if (bolaVisible) {
+    const bx = c + Math.cos(bola.a) * r * bola.f;
+    const by = c + Math.sin(bola.a) * r * bola.f;
+    const rb = t * 0.024;
     ctx.beginPath();
-    ctx.arc(c, c - r * 0.66, t * 0.022, 0, Math.PI * 2);
-    ctx.fillStyle = "#fff";
-    ctx.shadowColor = "#fff";
-    ctx.shadowBlur = 12;
+    ctx.arc(bx + rb * 0.35, by + rb * 0.45, rb, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
     ctx.fill();
-    ctx.shadowBlur = 0;
+    const brillo = ctx.createRadialGradient(bx - rb * 0.35, by - rb * 0.35, rb * 0.1, bx, by, rb);
+    brillo.addColorStop(0, "#ffffff");
+    brillo.addColorStop(0.6, "#e6e6f0");
+    brillo.addColorStop(1, "#9a9ab0");
+    ctx.beginPath();
+    ctx.arc(bx, by, rb, 0, Math.PI * 2);
+    ctx.fillStyle = brillo;
+    ctx.fill();
   }
   // Puntero
   ctx.beginPath();
@@ -124,7 +176,7 @@ function dibujarRueda(bolaVisible) {
 function prepararLienzo() {
   const lado = Math.round(Math.min(320, lienzo.parentElement.clientWidth) * (window.devicePixelRatio || 1));
   lienzo.width = lienzo.height = lado;
-  dibujarRueda(false);
+  dibujarRueda(bolaFuera);
 }
 
 /* ---------- Tapete ---------- */
@@ -225,11 +277,25 @@ function girar() {
   const DURA = 4200;
   const t0 = performance.now();
   let ultimoTic = 0;
+  const casillaBola = ORDEN.indexOf(numero) * paso;
+  const VUELTAS_BOLA = Math.PI * 2 * 5;
+  let ultimoBote = 0;
   function cuadro(ahora) {
     const p = Math.min(1, (ahora - t0) / DURA);
     const e = 1 - Math.pow(1 - p, 3);
     angulo = inicio + (destino - inicio) * e;
-    dibujarRueda(p > 0.15);
+    // Hasta el 85 % la bola va por su cuenta (en sentido contrario); luego va pegada a su casilla
+    const q = Math.min(1, p / 0.85);
+    bola.a = -Math.PI / 2 + casillaBola + angulo + Math.pow(1 - q, 2.2) * VUELTAS_BOLA;
+    if (p < 0.55) bola.f = 0.92;
+    else if (p < 0.85) {
+      const u = (p - 0.55) / 0.3;
+      bola.f = 0.66 + 0.26 * (1 - u) * Math.abs(Math.cos(u * Math.PI * 3.5));
+      const bote = Math.floor(u * 3.5 + 0.5);
+      if (bote !== ultimoBote) { ultimoBote = bote; Efectos.sonido("clic"); }
+    } else bola.f = 0.66;
+    bolaFuera = true;
+    dibujarRueda(true);
     const casilla = Math.floor(-angulo / paso);
     if (casilla !== ultimoTic && p > 0.5) { ultimoTic = casilla; Efectos.sonido("tic"); }
     if (p < 1) requestAnimationFrame(cuadro);
