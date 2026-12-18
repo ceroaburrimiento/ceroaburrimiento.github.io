@@ -1,7 +1,7 @@
 {
   "name": "Cero Aburrimiento · Minijuegos gratis",
   "short_name": "Cero Aburrimiento",
-  "description": "23 minijuegos gratis de neón. Sin anuncios ni registro.",
+  "description": "Minijuegos gratis de neón. Sin anuncios ni registro.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
