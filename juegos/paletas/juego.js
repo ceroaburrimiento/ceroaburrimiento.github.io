@@ -24,8 +24,8 @@ const CLAVE_DIFICIL = "paletas-victorias-dificil";
 // Lo bien que juega la máquina: velocidad máxima y cuánto falla al calcular
 const NIVELES = {
   facil: { vel: 3.1, error: 46, reaccion: 0.45 },
-  normal: { vel: 4.6, error: 32, reaccion: 0.3 },
-  dificil: { vel: 6.6, error: 13, reaccion: 0.12 },
+  normal: { vel: 4.6, error: 28, reaccion: 0.3 },
+  dificil: { vel: 6.6, error: 24, reaccion: 0.12 },
 };
 
 const lienzo = document.getElementById("lienzo");
@@ -52,7 +52,7 @@ function dosJugadores() {
 
 function prepararPartida() {
   abajo = { x: ANCHO / 2, puntos: 0, brillo: 0 };
-  arriba = { x: ANCHO / 2, puntos: 0, brillo: 0, apunta: ANCHO / 2, piensa: 0 };
+  arriba = { x: ANCHO / 2, puntos: 0, brillo: 0, apunta: ANCHO / 2, piensa: 0, fallo: null };
   objetivoAbajo = objetivoArriba = ANCHO / 2;
   estela = [];
   chispas = [];
@@ -144,9 +144,16 @@ function moverMaquina(dt) {
   const n = NIVELES[modoEl.value];
   arriba.piensa -= dt / 60;
   if (arriba.piensa <= 0) {
-    // Cada poco "vuelve a mirar" la bola, con algo de error (más error cuanto más rápida va)
+    // Cada poco "vuelve a mirar" la bola. El fallo lo decide una vez por cada bola que le llega
+    // (si lo sorteara cada vez, los fallos se compensarían y no perdería nunca), y crece con la velocidad.
     arriba.piensa = n.reaccion;
-    arriba.apunta = bola.vy < 0 ? prediccion() + (Math.random() * 2 - 1) * n.error * (bola.vel / VEL_INICIO) : ANCHO / 2 + (bola.x - ANCHO / 2) * 0.3;
+    if (bola.vy < 0) {
+      if (arriba.fallo == null) arriba.fallo = Math.random() * 2 - 1;
+      arriba.apunta = prediccion() + arriba.fallo * n.error * (bola.vel / VEL_INICIO);
+    } else {
+      arriba.fallo = null;
+      arriba.apunta = ANCHO / 2 + (bola.x - ANCHO / 2) * 0.3;
+    }
   }
   const d = arriba.apunta - arriba.x;
   arriba.x += Math.max(-n.vel * dt, Math.min(n.vel * dt, d * 0.25));
