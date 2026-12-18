@@ -1,0 +1,125 @@
+/* =========================================================
+   ¿QUÉ FAMOSO ERES?
+   - Eliges futbolistas, cantantes o todos, y 10 preguntas.
+   - 5 rasgos: E energía/fiesta, L liderazgo, T trabajo/constancia,
+     C creatividad/estilo, S calma/cercanía. Cada respuesta puntúa
+     algunos rasgos de 0 a 3; tu perfil es la media de cada rasgo.
+   - Te toca el famoso cuyo perfil está más cerca del tuyo.
+   - Fotos de Wikimedia Commons con licencia libre (crédito abajo).
+   ========================================================= */
+const VERSION = typeof Idioma !== "undefined" && (Idioma.codigo === "en" || Idioma.codigo === "fr") ? "en" : "es";
+const I = VERSION === "en" ? 1 : 0;
+const $ = (id) => document.getElementById(id);
+const CREDITOS = {"lionelmessi": ["Bryan Berlin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"], "cristianoronal": ["Bryan Berlin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg"], "kylianmbapp": ["Bryan Berlin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg"], "vinciusjnior": ["Bryan Berlin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_(cropped).jpg"], "lamineyamal": ["Bryan Berlin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-142.jpg"], "erlinghaaland": ["Jahrenvisuals", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Erling_Braut_Haaland_Norway.jpg"], "pedri": ["Bryan Berlin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Pedri_France_v_Spain_7.24.26-245.jpg"], "judebellingham": ["Bryan Berlin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_(cropped).jpg"], "neymar": ["Bryan Berlin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg"], "lukamodri": ["Bryan Berlin", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg"], "badbunny": ["Toglenn", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bad_Bunny_2019_by_Glenn_Francis_(cropped).jpg"], "shakira": ["Junta de Andalucía", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:2023-11-16_Gala_de_los_Latin_Grammy,_03_(cropped)02.jpg"], "rosala": ["Jorge Jaramillo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:27th_Latin_GRAMMY_Awards_-_Red_Carpet_0275_-_Rosal%C3%ADa_Vila_Tobella_(cropped_2).jpg"], "karolg": ["Junta de Andalucía", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:2023-11-16_Gala_de_los_Latin_Grammy,_15.jpg"], "taylorswift": ["iHeartRadioCA", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png"], "dualipa": ["Harald Krichel", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Dua_Lipa-69798_(cropped).jpg"], "quevedo": ["Helly", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Quevedo2023hh.jpg"], "pesopluma": ["Villa Records México", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Peso_Pluma,_performing_in_Monterrey_(2024-09-24)_(1).png"], "edsheeran": ["Number 10", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Ed_Sheeran_2022_(3x4_crop).jpg"]};
+
+// id: [nombre, grupo, [E,L,T,C,S], [descripción es, en]]
+const FAMOSOS = {
+  lionelmessi: ["Lionel Messi", "futbol", [1, 1, 2, 3, 3], ["Genio tranquilo. No necesitas hacer ruido: hablas con lo que haces, y cuando te toca brillar, brillas.", "A quiet genius. You don't need to make noise: your actions speak, and when it's your moment, you shine."]],
+  cristianoronal: ["Cristiano Ronaldo", "futbol", [2, 3, 3, 1, 1], ["Disciplina total. Te pones metas enormes y trabajas más que nadie hasta conseguirlas. ¡Siuuu!", "Total discipline. You set huge goals and outwork everyone until you get there."]],
+  kylianmbapp: ["Kylian Mbappé", "futbol", [2, 3, 2, 2, 1], ["Ambicioso y rapidísimo. Sabes lo que quieres y vas a por ello sin mirar atrás.", "Ambitious and lightning fast. You know what you want and go for it."]],
+  vinciusjnior: ["Vinícius Júnior", "futbol", [3, 2, 1, 3, 1], ["Pura alegría. Juegas con pasión, celebras bailando y contagias energía a todo el mundo.", "Pure joy. You play with passion, celebrate dancing and give energy to everyone."]],
+  lamineyamal: ["Lamine Yamal", "futbol", [3, 1, 1, 3, 2], ["Talento descarado. Joven, creativo y sin miedo: haces cosas que a nadie más se le ocurren.", "Fearless talent. Young, creative and bold: you try things nobody else would."]],
+  erlinghaaland: ["Erling Haaland", "futbol", [2, 1, 3, 1, 2], ["Una máquina. Vas al grano, cumples siempre y, fuera del campo, eres de lo más sencillo.", "A machine. Straight to the point, always delivers, and super down-to-earth off the pitch."]],
+  pedri: ["Pedri", "futbol", [1, 1, 2, 2, 3], ["Cerebro tranquilo. Piensas antes que nadie, nunca pierdes la calma y haces fácil lo difícil.", "A calm mind. You think one step ahead, never lose your cool and make the hard look easy."]],
+  judebellingham: ["Jude Bellingham", "futbol", [2, 3, 2, 2, 2], ["Líder nato. Maduro, seguro de ti y con ganas de cargar con el equipo cuando hace falta.", "A born leader. Mature, confident and ready to carry the team when it matters."]],
+  neymar: ["Neymar", "futbol", [3, 2, 0, 3, 1], ["Showman. Regates, fiestas y espectáculo: contigo nadie se aburre nunca.", "A showman. Tricks, parties and spectacle: nobody's ever bored around you."]],
+  lukamodri: ["Luka Modrić", "futbol", [1, 2, 3, 2, 3], ["Elegancia y constancia. El que nunca falla, el que todos respetan, año tras año.", "Elegance and consistency. The one who never fails, respected by everyone, year after year."]],
+  badbunny: ["Bad Bunny", "musica", [2, 2, 2, 3, 1], ["Rompes las reglas. Tienes un estilo propio y te da igual lo que digan: tú marcas la tendencia.", "You break the rules. Your own style, no matter what anyone says: you set the trend."]],
+  shakira: ["Shakira", "musica", [2, 2, 3, 2, 2], ["Luchadora incansable. Trabajas duro, te levantas siempre y lo conviertes todo en éxito.", "A tireless fighter. You work hard, always get back up and turn everything into a hit."]],
+  rosala: ["Rosalía", "musica", [1, 2, 3, 3, 1], ["Artista perfeccionista. Mezclas cosas que nadie había mezclado y cuidas cada detalle.", "A perfectionist artist. You mix things nobody had mixed and care about every detail."]],
+  karolg: ["Karol G", "musica", [3, 2, 2, 1, 3], ["Alegría y cercanía. Te encanta tu gente, la fiesta y que todo el mundo se sienta bien.", "Joy and warmth. You love your people, a good party and making everyone feel good."]],
+  taylorswift: ["Taylor Swift", "musica", [1, 3, 3, 2, 3], ["Cerebro y corazón. Planificas cada paso, cuentas historias como nadie y cuidas a los tuyos.", "Brains and heart. You plan every step, tell stories like nobody else and care for your people."]],
+  dualipa: ["Dua Lipa", "musica", [3, 2, 2, 1, 1], ["Elegancia en la pista de baile. Segura de ti, con estilo, y siempre lista para salir.", "Elegance on the dance floor. Confident, stylish and always ready to go out."]],
+  quevedo: ["Quevedo", "musica", [1, 0, 2, 2, 2], ["Humilde y auténtico. No buscas ser el centro, pero cuando te escuchan, todo el mundo se queda.", "Humble and genuine. You don't seek the spotlight, but when people hear you, they stay."]],
+  pesopluma: ["Peso Pluma", "musica", [3, 2, 1, 2, 1], ["Atrevido y con flow. Llegas, lo revolucionas todo y te vas con estilo.", "Bold and with flow. You arrive, shake everything up and leave in style."]],
+  edsheeran: ["Ed Sheeran", "musica", [1, 1, 2, 2, 3], ["Sencillo y cercano. Con una guitarra y buena gente ya eres feliz. Te quiere todo el mundo.", "Simple and warm. A guitar and good company is all you need. Everyone loves you."]],
+};
+// [emoji, [pregunta], [[[opción], {rasgo: valor}], ...]]
+const PREGUNTAS = [
+  ["🎉", ["Es viernes por la noche. ¿Qué haces?", "It's Friday night. What do you do?"], [[["Fiesta hasta que cierren", "Party till they close"], { E: 3 }], [["Cena con los de siempre", "Dinner with my close friends"], { E: 2, S: 3 }], [["Sofá, peli y manta", "Sofa, film and blanket"], { E: 0, S: 2 }], [["Entreno o trabajo en lo mío", "Train or work on my thing"], { E: 1, T: 3 }]]],
+  ["👥", ["En un trabajo en grupo, tú eres…", "In a group project, you're…"], [[["El que manda y reparte", "The one in charge"], { L: 3 }], [["El de las ideas locas", "The one with crazy ideas"], { C: 3, L: 1 }], [["El que lo hace todo bien y a tiempo", "The one who does it right and on time"], { T: 3, L: 1 }], [["El que mantiene la paz", "The peacekeeper"], { S: 3, L: 0 }]]],
+  ["🏆", ["Ganas algo importante. ¿Cómo lo celebras?", "You win something big. How do you celebrate?"], [[["Bailando delante de todos", "Dancing in front of everyone"], { E: 3, C: 2 }], [["Gritando y sacando pecho", "Shouting and showing off"], { L: 3, E: 2 }], [["Una sonrisa y a por la siguiente", "A smile, then on to the next"], { T: 3, S: 2, E: 0 }], [["Abrazando a mi familia", "Hugging my family"], { S: 3 }]]],
+  ["😤", ["Algo te sale mal. ¿Qué haces?", "Something goes wrong. What do you do?"], [[["Entreno el doble", "Train twice as hard"], { T: 3, L: 2 }], [["Lo intento de otra forma", "Try a different way"], { C: 3 }], [["Me enfado, pero se me pasa rápido", "Get angry, but it passes fast"], { E: 3, S: 0 }], [["Lo hablo con alguien de confianza", "Talk it over with someone I trust"], { S: 3 }]]],
+  ["👕", ["Tu forma de vestir es…", "Your style is…"], [[["Llamativa: que me vean", "Loud: I want to be seen"], { C: 3, E: 3 }], [["Elegante siempre", "Always elegant"], { T: 2, L: 2, C: 1 }], [["Cómoda y sencilla", "Comfy and simple"], { C: 0, S: 3 }], [["Rara, me invento tendencias", "Weird, I invent trends"], { C: 3, L: 1 }]]],
+  ["📱", ["En redes sociales eres…", "On social media you're…"], [[["Subo de todo, todo el rato", "I post everything, all the time"], { E: 3 }], [["Poco, pero cuidado al detalle", "Rarely, but perfectly curated"], { T: 3, C: 2 }], [["Solo miro, casi no subo", "I only watch, rarely post"], { E: 0, L: 0, S: 2 }], [["Contesto a todos mis seguidores", "I reply to all my followers"], { S: 3, L: 2 }]]],
+  ["⏰", ["Tu despertador suena a las 7. Tú…", "Your alarm rings at 7. You…"], [[["Ya estaba despierto", "Was already awake"], { T: 3 }], [["Cinco minutos más… (x6)", "Five more minutes… (x6)"], { T: 0, E: 1 }], [["Me levanto cantando", "Get up singing"], { E: 3, C: 2 }], [["Me levanto sin hablar con nadie", "Get up without talking to anyone"], { E: 0, S: 1 }]]],
+  ["✈️", ["Viaje soñado:", "Dream trip:"], [[["Ibiza con amigos", "Ibiza with friends"], { E: 3 }], [["Una ciudad llena de arte y moda", "A city full of art and fashion"], { C: 3, T: 1 }], [["Casa rural con mi gente", "A cottage with my people"], { S: 3, E: 0 }], [["Donde nadie me conozca", "Somewhere nobody knows me"], { L: 0, C: 2 }]]],
+  ["🎤", ["Te piden un discurso sin avisar.", "You're asked to give a speech, no warning."], [[["Encantado, dame el micro", "Sure, give me the mic"], { L: 3, E: 2 }], [["Hago reír a todo el mundo", "Make everyone laugh"], { C: 3, E: 3 }], [["Digo algo corto y bonito", "Say something short and sweet"], { S: 3, L: 1 }], [["Me pongo rojo y digo tres palabras", "Blush and say three words"], { L: 0, E: 0 }]]],
+  ["⭐", ["¿Qué te gustaría que dijeran de ti?", "What would you like people to say about you?"], [[["Que fui el mejor", "That I was the best"], { L: 3, T: 3 }], [["Que fui diferente", "That I was different"], { C: 3 }], [["Que fui buena persona", "That I was a good person"], { S: 3 }], [["Que con él/ella siempre había fiesta", "That with me there was always a party"], { E: 3 }]]],
+];
+const AJUSTE = {"lionelmessi":3.52,"cristianoronal":-4.31,"kylianmbapp":-4.32,"vinciusjnior":-4.45,"lamineyamal":-0.44,"erlinghaaland":0.96,"pedri":1.52,"judebellingham":-0.97,"neymar":-6.46,"lukamodri":3.6,"badbunny":-1.74,"shakira":1.53,"rosala":-0.18,"karolg":0.36,"taylorswift":2.12,"dualipa":-5.73,"quevedo":0.21,"pesopluma":-4.75,"edsheeran":2.09};
+const GRUPOS_FAMOSOS = [["futbol", "⚽", ["Futbolistas", "Footballers"]], ["musica", "🎤", ["Cantantes", "Singers"]], ["todos", "🌟", ["Sorpréndeme", "Surprise me"]]];
+const TX = {
+  es: { elige: "¿Con quién quieres compararte?", pregunta: "Pregunta $1 de $2", eres: "Eres…", segundo: "También te pareces a $1", mismo: "Al $1% de la gente le salió lo mismo", foto: "Foto: $1 · $2 · Wikimedia Commons", aviso: "Test de broma, sin relación con los famosos.", comparte: "He hecho el test y soy $1 $2\n¿Qué famoso eres tú?", copiar: "Compartir resultado", copiado: "¡Copiado! Pégalo donde quieras" },
+  en: { elige: "Who do you want to compare yourself with?", pregunta: "Question $1 of $2", eres: "You are…", segundo: "You're also a bit like $1", mismo: "$1% of people got the same", foto: "Photo: $1 · $2 · Wikimedia Commons", aviso: "Just for fun, not affiliated with the celebrities.", comparte: "I took the test and I'm $1 $2\nWhich celebrity are you?", copiar: "Share result", copiado: "Copied! Paste it anywhere" },
+}[VERSION];
+let grupo, paso, suma, cuenta, votos = null;
+const mezclar = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+
+function inicio() {
+  $("resultado").hidden = true; $("pregunta").hidden = true; $("relleno").style.width = "0";
+  $("progreso").textContent = TX.elige; $("mundos").hidden = false;
+  const caja = $("mundos"); caja.textContent = "";
+  GRUPOS_FAMOSOS.forEach(([id, emoji, nombre]) => {
+    const b = document.createElement("button"); b.className = "boton opcion-dde mundo-quiz";
+    b.innerHTML = "<b></b><span></span>"; b.querySelector("b").textContent = emoji; b.querySelector("span").textContent = nombre[I];
+    b.onclick = () => { Efectos.sonido("clic"); grupo = id; paso = 0; suma = {}; cuenta = {}; $("mundos").hidden = true; $("pregunta").hidden = false; pintar(); };
+    caja.appendChild(b);
+  });
+}
+function pintar() {
+  const [emoji, texto, opciones] = PREGUNTAS[paso];
+  $("progreso").textContent = TX.pregunta.replace("$1", paso + 1).replace("$2", PREGUNTAS.length);
+  $("relleno").style.width = (paso / PREGUNTAS.length) * 100 + "%";
+  $("emoji").textContent = emoji; $("enunciado").textContent = texto[I];
+  const caja = $("opciones"); caja.textContent = "";
+  mezclar(opciones).forEach(([t, rasgos]) => {
+    const b = document.createElement("button"); b.className = "boton opcion-dde"; b.textContent = t[I];
+    b.onclick = () => {
+      Efectos.sonido("clic");
+      for (const k in rasgos) { suma[k] = (suma[k] || 0) + rasgos[k]; cuenta[k] = (cuenta[k] || 0) + 1; }
+      paso++; paso < PREGUNTAS.length ? pintar() : final();
+    };
+    caja.appendChild(b);
+  });
+  const p = $("pregunta"); p.classList.remove("entra"); void p.offsetWidth; p.classList.add("entra");
+}
+function final() {
+  // se estira el perfil (las medias tiran al centro) y se suma un ajuste por famoso,
+  // calculado simulando miles de partidas, para que todos salgan con frecuencia parecida
+  const yo = ["E", "L", "T", "C", "S"].map((k) => 1.5 + ((cuenta[k] ? suma[k] / cuenta[k] : 1.5) - 1.5) * 2);
+  const lista = Object.keys(FAMOSOS).filter((id) => grupo === "todos" || FAMOSOS[id][1] === grupo)
+    .map((id) => [id, FAMOSOS[id][2].reduce((d, v, i) => d + (v - yo[i]) ** 2, 0) + AJUSTE[id] + Math.random() * 0.05])
+    .sort((a, b) => a[1] - b[1]);
+  const [id] = lista[0], f = FAMOSOS[id], cr = CREDITOS[id];
+  $("relleno").style.width = "100%"; $("pregunta").hidden = true; $("resultado").hidden = false;
+  $("progreso").textContent = TX.eres; $("sub").textContent = "";
+  const foto = $("foto"); foto.src = "fotos/" + id + ".webp"; foto.alt = f[0];
+  // la animación de entrada se repite cada partida
+  const marco = foto.parentNode; marco.style.animation = "none"; void marco.offsetWidth; marco.style.animation = "";
+  $("titulo").textContent = f[0]; $("texto").textContent = f[3][I];
+  $("segundo").textContent = TX.segundo.replace("$1", FAMOSOS[lista[1][0]][0]);
+  const c = $("credito"); c.textContent = "";
+  const a = document.createElement("a"); a.href = cr[2]; a.target = "_blank"; a.rel = "noopener";
+  a.textContent = TX.foto.replace("$1", cr[0]).replace("$2", cr[1]); c.append(a, document.createElement("br"), TX.aviso);
+  Efectos.sonido("ganar"); Efectos.confeti(120);
+  // % real de gente con el mismo resultado: solo si ya hay bastantes votos
+  $("mismo").textContent = "";
+  if (typeof Ranking !== "undefined") {
+    Ranking.votar("famoso", id);
+    if (votos) {
+      let total = 0; Object.keys(FAMOSOS).forEach((k) => (total += votos[k] || 0));
+      if (total >= 30) $("mismo").textContent = TX.mismo.replace("$1", Math.max(1, Math.round(((votos[id] || 0) / total) * 100)));
+    }
+  }
+  $("compartir").textContent = TX.copiar;
+  $("compartir").onclick = () => {
+    const texto = TX.comparte.replace("$1", f[0]).replace("$2", grupo === "musica" ? "🎤" : grupo === "futbol" ? "⚽" : "🌟") + "\n" + location.href.split("?")[0] + (VERSION === "en" ? "?idioma=en" : "");
+    if (navigator.share) navigator.share({ text: texto }).catch(function () {});
+    else navigator.clipboard.writeText(texto).then(() => ($("compartir").textContent = TX.copiado));
+  };
+  if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "famoso-" + id, event: true });
+}
+$("otra").onclick = inicio;
+window.addEventListener("load", () => { if (typeof Ranking !== "undefined") Ranking.contar("famoso", (c) => (votos = c)); });
+inicio();

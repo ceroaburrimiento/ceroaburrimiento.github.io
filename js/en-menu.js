@@ -110,7 +110,7 @@ Idioma.agregar({
 Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Share with a friend",
   "✅ Enlace copiado": "✅ Link copied",
-  "40 minijuegos gratis online sin descargar": "40 free online mini games, no download",
+  "41 minijuegos gratis online sin descargar": "41 free online mini games, no download",
   "Todos los juegos": "All games",
   "Todos los juegos:": "All games:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Free mini games, no ads: snake, chess, dominoes, sudoku and lots more 🎮",
@@ -169,5 +169,7 @@ Idioma.agregar({
  "¿Qué personaje de terror eres?": "Which horror character are you?",
  "¿El que muere primero o el listo que sobrevive? Descúbrelo.": "The one who dies first or the smart survivor? Find out.",
  "¿Cuánto es un minuto?": "How long is a minute?",
- "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Tap when you think a minute has passed, no clock."
+ "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Tap when you think a minute has passed, no clock.",
+ "¿Qué famoso eres?": "Which celebrity are you?",
+ "¿Qué futbolista o cantante eres según tu forma de ser?": "Which footballer or singer are you, based on your personality?"
 });

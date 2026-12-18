@@ -620,4 +620,15 @@ const JUEGOS = [
       return r ? "±" + ((1000 - r) / 100).toFixed(2) + " s" : null;
     },
   },
+  {
+    nombre: "¿Qué famoso eres?",
+    descripcion: "¿Qué futbolista o cantante eres según tu forma de ser?",
+    categoria: "pensar",
+    color: "var(--amarillo)",
+    enlace: "juegos/que-famoso-eres/index.html",
+    disponible: true,
+    nuevo: true,
+    icono: '<svg viewBox="0 0 64 64"><path d="M32 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 23l16-2z"/></svg>',
+    record: function () { return null; },
+  },
 ];

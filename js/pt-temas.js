@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Jogos para o intervalo",
  "← Menú": "← Menu",
  "Más temas:": "Mais temas:",
- "Ver los 40 juegos ▸": "Ver os 40 jogos ▸",
+ "Ver los 41 juegos ▸": "Ver os 41 jogos ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Grátis, sem anúncios e sem cadastro. Funcionam no celular e no computador, e seu recorde é salvo automaticamente.",
  "Más temas": "Mais temas",
  "🔍 Letra grande": "🔍 Letra grande",
@@ -92,5 +92,7 @@ Idioma.agregar({
  "¿Qué personaje de terror eres?": "Que personagem de terror você é?",
  "¿El que muere primero o el listo que sobrevive? Descúbrelo.": "O que morre primeiro ou o esperto que sobrevive? Descubra.",
  "¿Cuánto es un minuto?": "Quanto dura um minuto?",
- "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Toque quando achar que passou um minuto, sem relógio."
+ "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Toque quando achar que passou um minuto, sem relógio.",
+ "¿Qué famoso eres?": "Que famoso você é?",
+ "¿Qué futbolista o cantante eres según tu forma de ser?": "Que jogador ou cantor você é, segundo sua personalidade?"
 });

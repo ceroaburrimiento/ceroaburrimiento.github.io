@@ -79,7 +79,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Mande o site para um amigo",
   "Pásale la web a un amigo": "Mande o site para um amigo",
   "✅ Enlace copiado": "✅ Link copiado",
-  "40 minijuegos gratis online sin descargar": "40 minijogos grátis online sem baixar nada",
+  "41 minijuegos gratis online sin descargar": "41 minijogos grátis online sem baixar nada",
   "Todos los juegos": "Todos os jogos",
   "Todos los juegos:": "Todos os jogos:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Minijogos grátis sem anúncios: snake, xadrez, dominó, sudoku e muito mais 🎮",
@@ -165,5 +165,7 @@ Idioma.agregar({
  "¿Qué personaje de terror eres?": "Que personagem de terror você é?",
  "¿El que muere primero o el listo que sobrevive? Descúbrelo.": "O que morre primeiro ou o esperto que sobrevive? Descubra.",
  "¿Cuánto es un minuto?": "Quanto dura um minuto?",
- "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Toque quando achar que passou um minuto, sem relógio."
+ "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Toque quando achar que passou um minuto, sem relógio.",
+ "¿Qué famoso eres?": "Que famoso você é?",
+ "¿Qué futbolista o cantante eres según tu forma de ser?": "Que jogador ou cantor você é, segundo sua personalidade?"
 });

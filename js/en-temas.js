@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Games for a break",
  "← Menú": "← Menu",
  "Más temas:": "More topics:",
- "Ver los 40 juegos ▸": "See all 40 games ▸",
+ "Ver los 41 juegos ▸": "See all 41 games ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Free, no ads and no sign-up. They work on phones and computers, and your record is saved automatically.",
  "Más temas": "More topics",
  "🔍 Letra grande": "🔍 Large text",
@@ -92,5 +92,7 @@ Idioma.agregar({
  "¿Qué personaje de terror eres?": "Which horror character are you?",
  "¿El que muere primero o el listo que sobrevive? Descúbrelo.": "The one who dies first or the smart survivor? Find out.",
  "¿Cuánto es un minuto?": "How long is a minute?",
- "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Tap when you think a minute has passed, no clock."
+ "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Tap when you think a minute has passed, no clock.",
+ "¿Qué famoso eres?": "Which celebrity are you?",
+ "¿Qué futbolista o cantante eres según tu forma de ser?": "Which footballer or singer are you, based on your personality?"
 });
