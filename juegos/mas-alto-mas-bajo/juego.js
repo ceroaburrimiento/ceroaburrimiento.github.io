@@ -32,6 +32,13 @@ const TEMAS = [
       ["🇳🇴", ["Noruega", "Norway", "Noruega", "Norvège"], 5.6e6], ["🇮🇪", ["Irlanda", "Ireland", "Irlanda", "Irlande"], 5.3e6],
       ["🇺🇾", ["Uruguay", "Uruguay", "Uruguai", "Uruguay"], 3.4e6], ["🇮🇸", ["Islandia", "Iceland", "Islândia", "Islande"], 390000],
       ["🇦🇩", ["Andorra", "Andorra", "Andorra", "Andorre"], 80000], ["🇲🇨", ["Mónaco", "Monaco", "Mónaco", "Monaco"], 39000],
+      ["🇵🇰", ["Pakistán", "Pakistan", "Paquistão", "Pakistan"], 251e6], ["🇧🇩", ["Bangladés", "Bangladesh", "Bangladesh", "Bangladesh"], 174e6],
+      ["🇵🇭", ["Filipinas", "Philippines", "Filipinas", "Philippines"], 116e6], ["🇻🇳", ["Vietnam", "Vietnam", "Vietnã", "Viêt Nam"], 101e6],
+      ["🇰🇷", ["Corea del Sur", "South Korea", "Coreia do Sul", "Corée du Sud"], 52e6], ["🇵🇱", ["Polonia", "Poland", "Polônia", "Pologne"], 38e6],
+      ["🇻🇪", ["Venezuela", "Venezuela", "Venezuela", "Venezuela"], 28e6], ["🇸🇪", ["Suecia", "Sweden", "Suécia", "Suède"], 10.6e6],
+      ["🇨🇺", ["Cuba", "Cuba", "Cuba", "Cuba"], 11e6], ["🇳🇿", ["Nueva Zelanda", "New Zealand", "Nova Zelândia", "Nouvelle-Zélande"], 5.2e6],
+      ["🇯🇲", ["Jamaica", "Jamaica", "Jamaica", "Jamaïque"], 2.8e6], ["🇱🇺", ["Luxemburgo", "Luxembourg", "Luxemburgo", "Luxembourg"], 670000],
+      ["🇲🇹", ["Malta", "Malta", "Malta", "Malte"], 540000], ["🇻🇦", ["El Vaticano", "Vatican City", "O Vaticano", "Le Vatican"], 800],
     ],
   },
   {
@@ -52,6 +59,11 @@ const TEMAS = [
       ["🦒", ["Una jirafa adulta", "An adult giraffe", "Uma girafa adulta", "Une girafe adulte"], 5.5],
       ["🐘", ["Un elefante africano (hasta el lomo)", "An African elephant (at the shoulder)", "Um elefante africano (até o dorso)", "Un éléphant d'Afrique (au garrot)"], 3.3],
       ["🧍", ["Una persona adulta media", "An average adult", "Uma pessoa adulta média", "Un adulte moyen"], 1.7],
+      ["🏢", ["El Empire State", "The Empire State Building", "O Empire State", "L'Empire State Building"], 443],
+      ["🕰️", ["El Big Ben", "Big Ben", "O Big Ben", "Big Ben"], 96], ["⛪", ["La catedral de Colonia", "Cologne Cathedral", "A catedral de Colônia", "La cathédrale de Cologne"], 157],
+      ["⛰️", ["Montserrat", "Montserrat", "Montserrat", "Montserrat"], 1236], ["🌊", ["La ola más grande surfeada", "The biggest wave ever surfed", "A maior onda já surfada", "La plus grande vague surfée"], 26],
+      ["🦖", ["Un T-Rex (de alto)", "A T. rex (height)", "Um T-Rex (de altura)", "Un T-Rex (hauteur)"], 4], ["🚌", ["Un autobús de dos pisos", "A double-decker bus", "Um ônibus de dois andares", "Un bus à impériale"], 4.4],
+      ["🏀", ["Una canasta de baloncesto", "A basketball hoop", "Uma cesta de basquete", "Un panier de basket"], 3.05], ["🥅", ["Una portería de fútbol", "A football goal", "Um gol de futebol", "Un but de foot"], 2.44],
     ],
   },
   {
@@ -70,6 +82,10 @@ const TEMAS = [
       ["🏎️", ["Un coche de Fórmula 1", "A Formula 1 car", "Um carro de Fórmula 1", "Une Formule 1"], 360],
       ["✈️", ["Un avión de pasajeros en crucero", "A passenger jet cruising", "Um avião de passageiros em cruzeiro", "Un avion de ligne en croisière"], 900],
       ["🔊", ["El sonido en el aire", "Sound in air", "O som no ar", "Le son dans l'air"], 1235],
+      ["🚗", ["Un Bugatti Chiron", "A Bugatti Chiron", "Um Bugatti Chiron", "Une Bugatti Chiron"], 490], ["🏍️", ["Una moto de MotoGP", "A MotoGP bike", "Uma moto de MotoGP", "Une moto de MotoGP"], 366],
+      ["🐕", ["Un galgo", "A greyhound", "Um galgo", "Un lévrier"], 72], ["🐻", ["Un oso pardo", "A brown bear", "Um urso-pardo", "Un ours brun"], 56],
+      ["🐝", ["Una abeja", "A bee", "Uma abelha", "Une abeille"], 25], ["🦈", ["Un tiburón blanco", "A great white shark", "Um tubarão-branco", "Un grand requin blanc"], 40],
+      ["🐎", ["Un caballo de carreras", "A racehorse", "Um cavalo de corrida", "Un cheval de course"], 88], ["🚴", ["Un ciclista al esprint", "A cyclist sprinting", "Um ciclista no sprint", "Un cycliste au sprint"], 70],
     ],
   },
   {
@@ -83,10 +99,16 @@ const TEMAS = [
       ["🧍", ["Una persona adulta", "An adult person", "Uma pessoa adulta", "Un adulte"], 70], ["🐧", ["Un pingüino emperador", "An emperor penguin", "Um pinguim-imperador", "Un manchot empereur"], 30],
       ["🐈", ["Un gato", "A cat", "Um gato", "Un chat"], 4.5], ["🐔", ["Una gallina", "A hen", "Uma galinha", "Une poule"], 2],
       ["🐹", ["Un hámster", "A hamster", "Um hamster", "Un hamster"], 0.1], ["🐦", ["Un colibrí", "A hummingbird", "Um beija-flor", "Un colibri"], 0.004],
+      ["🦖", ["Un T-Rex", "A T. rex", "Um T-Rex", "Un T-Rex"], 8000], ["🦒", ["Una jirafa", "A giraffe", "Uma girafa", "Une girafe"], 1200],
+      ["🐄", ["Una vaca", "A cow", "Uma vaca", "Une vache"], 700], ["🦁", ["Un león", "A lion", "Um leão", "Un lion"], 190],
+      ["🐼", ["Un panda gigante", "A giant panda", "Um panda-gigante", "Un panda géant"], 110], ["🐕", ["Un labrador", "A labrador", "Um labrador", "Un labrador"], 30],
+      ["⚽", ["Un balón de fútbol", "A football", "Uma bola de futebol", "Un ballon de foot"], 0.43], ["📱", ["Un móvil", "A smartphone", "Um celular", "Un smartphone"], 0.2],
+      ["🐊", ["Un cocodrilo del Nilo", "A Nile crocodile", "Um crocodilo-do-nilo", "Un crocodile du Nil"], 400], ["🏍️", ["Una moto grande", "A big motorbike", "Uma moto grande", "Une grosse moto"], 250],
     ],
   },
   {
     pregunta: ["temperatura", "temperature", "temperatura", "température"],
+    kelvin: true,
     formato: (v) => num(v) + " °C",
     cosas: [
       ["☀️", ["La superficie del Sol", "The surface of the Sun", "A superfície do Sol", "La surface du Soleil"], 5500], ["🌋", ["La lava de un volcán", "Volcano lava", "A lava de um vulcão", "La lave d'un volcan"], 1100],
@@ -95,6 +117,11 @@ const TEMAS = [
       ["🌡️", ["El cuerpo humano", "The human body", "O corpo humano", "Le corps humain"], 37], ["🧊", ["Un congelador de casa", "A home freezer", "Um congelador doméstico", "Un congélateur"], -18],
       ["🔴", ["La media de Marte", "Mars on average", "A média de Marte", "La moyenne sur Mars"], -63], ["🥶", ["El récord de frío en la Tierra", "Earth's cold record", "O recorde de frio na Terra", "Le record de froid sur Terre"], -89],
       ["🧪", ["El nitrógeno líquido", "Liquid nitrogen", "O nitrogênio líquido", "L'azote liquide"], -196], ["🌑", ["La superficie de Plutón", "The surface of Pluto", "A superfície de Plutão", "La surface de Pluton"], -230],
+      ["🐧", ["La Antártida (media del año)", "Antarctica (yearly average)", "A Antártida (média do ano)", "L'Antarctique (moyenne annuelle)"], -49],
+      ["☕", ["Un café recién hecho", "A freshly made coffee", "Um café recém-feito", "Un café tout juste fait"], 70], ["🧖", ["Una sauna", "A sauna", "Uma sauna", "Un sauna"], 90],
+      ["🌕", ["La Luna de día", "The Moon by day", "A Lua de dia", "La Lune le jour"], 120], ["💨", ["El hielo seco", "Dry ice", "O gelo seco", "La glace carbonique"], -78],
+      ["☿️", ["Mercurio de día", "Mercury by day", "Mercúrio de dia", "Mercure le jour"], 430], ["💡", ["El filamento de una bombilla", "A light bulb filament", "O filamento de uma lâmpada", "Le filament d'une ampoule"], 2500],
+      ["🕯️", ["La llama de una vela", "A candle flame", "A chama de uma vela", "La flamme d'une bougie"], 1000], ["🏖️", ["Un día de verano en Sevilla", "A summer day in Seville", "Um dia de verão em Sevilha", "Un jour d'été à Séville"], 40],
     ],
   },
 ];
@@ -116,11 +143,15 @@ recordEl.textContent = record;
 botonMas.textContent = T.mas; botonMenos.textContent = T.menos;
 
 const azar = (lista) => lista[Math.floor(Math.random() * lista.length)];
+// Cuánto se parecen dos cosas: cuántas veces es mayor una que otra (1 = iguales).
+// La temperatura se compara desde el cero absoluto para que tenga sentido.
+const medir = (c) => tema.kelvin ? c[2] + 273 : Math.abs(c[2]);
+function veces(x, y) { const p = medir(x), q = medir(y); return Math.max(p, q) / Math.min(p, q); }
 // Que no estén demasiado cerca (sería injusto)
-function distintos(x, y) {
-  const p = Math.abs(x[2]), q = Math.abs(y[2]);
-  return Math.abs(x[2] - y[2]) >= 0.18 * Math.max(p, q);
-}
+function distintos(x, y) { return veces(x, y) >= 1.15; }
+// Cuanto más larga la racha, más parecidas son las dos cosas
+const NIVELES = [[2.5, Infinity], [1.5, 8], [1.2, 3], [1.15, 1.7]];
+function nivel() { return racha < 3 ? 0 : racha < 7 ? 1 : racha < 12 ? 2 : 3; }
 function nuevoTema() {
   let otro; do otro = azar(TEMAS); while (TEMAS.length > 1 && otro === tema);
   tema = otro; enTema = 0; usados = new Set();
@@ -128,10 +159,17 @@ function nuevoTema() {
   b = siguiente();
 }
 function siguiente() {
-  const libres = tema.cosas.filter((c) => !usados.has(c) && distintos(c, a));
-  const c = azar(libres.length ? libres : tema.cosas.filter((c) => c !== a && distintos(c, a)));
-  usados.add(c);
-  return c;
+  const libres = tema.cosas.filter((c) => !usados.has(c) && c !== a && distintos(c, a));
+  const todos = tema.cosas.filter((c) => c !== a && distintos(c, a));
+  // Busca del nivel que toca; si no hay, prueba el más cercano
+  for (let n = nivel(); n >= 0; n--) {
+    const [min, max] = NIVELES[n];
+    for (const lista of [libres, todos]) {
+      const ok = lista.filter((c) => { const v = veces(c, a); return v >= min && v <= max; });
+      if (ok.length) { const c = azar(ok); usados.add(c); return c; }
+    }
+  }
+  const c = azar(todos); usados.add(c); return c;
 }
 function pintarCarta(el, c, conDato) {
   el.innerHTML = '<div class="emoji-carta">' + c[0] + '</div><div class="nombre-carta">' + c[1][IDX] + "</div>" +
