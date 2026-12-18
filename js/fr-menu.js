@@ -79,7 +79,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Partage le site avec un ami",
   "Pásale la web a un amigo": "Partage le site avec un ami",
   "✅ Enlace copiado": "✅ Lien copié",
-  "34 minijuegos gratis online sin descargar": "34 mini-jeux gratuits en ligne sans téléchargement",
+  "37 minijuegos gratis online sin descargar": "37 mini-jeux gratuits en ligne sans téléchargement",
   "Todos los juegos": "Tous les jeux",
   "Todos los juegos:": "Tous les jeux :",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Mini-jeux gratuits sans pub : snake, échecs, dominos, sudoku et bien plus 🎮",
@@ -153,5 +153,11 @@ Idioma.agregar({
  "¿De dónde eres?": "D'où viens-tu ? (espagnol)",
  "Dinos cómo dices las cosas y adivinamos de qué país eres.": "Dis-nous comment tu dis les choses en espagnol et on devine ton pays.",
  "Círculo perfecto": "Cercle parfait",
- "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Dessine un cercle à la main. À quel point est-il parfait ?"
+ "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Dessine un cercle à la main. À quel point est-il parfait ?",
+ "¿Qué edad tienes?": "Quel âge as-tu ? (anglais)",
+ "Adivinamos tu edad por las cosas que recuerdas.": "On devine ton âge grâce à tes souvenirs.",
+ "Edad mental": "Âge mental",
+ "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?": "5 tests rapides : quel âge a ton cerveau ?",
+ "¿Qué prefieres?": "Tu préfères ? (anglais)",
+ "Dilemas imposibles y lo que ha votado el resto del mundo.": "Des dilemmes impossibles et ce que le reste du monde a voté."
 });

@@ -1,0 +1,3 @@
+/* Estilos solo de ¿Qué edad tienes? (usa también los de ¿De dónde eres?) */
+.edad-grande { font: 900 clamp(4rem, 22vw, 6.5rem) var(--fuente-juego); line-height: 1.05; color: var(--cian); text-shadow: 0 0 28px var(--cian); animation: salta-dde .8s cubic-bezier(.2,1.6,.4,1); }
+.edad-grande small { font-size: .35em; color: #fff; text-shadow: none; }

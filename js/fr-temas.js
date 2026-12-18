@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Jeux pour la pause",
  "← Menú": "← Menu",
  "Más temas:": "Plus de thèmes :",
- "Ver los 34 juegos ▸": "Voir les 34 jeux ▸",
+ "Ver los 37 juegos ▸": "Voir les 37 jeux ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Gratuits, sans pub ni inscription. Ils fonctionnent sur mobile et ordinateur, et ton record est enregistré automatiquement.",
  "Más temas": "Plus de thèmes",
  "🔍 Letra grande": "🔍 Gros caractères",
@@ -80,5 +80,11 @@ Idioma.agregar({
  "¿De dónde eres?": "D'où viens-tu ? (espagnol)",
  "Dinos cómo dices las cosas y adivinamos de qué país eres.": "Dis-nous comment tu dis les choses en espagnol et on devine ton pays.",
  "Círculo perfecto": "Cercle parfait",
- "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Dessine un cercle à la main. À quel point est-il parfait ?"
+ "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Dessine un cercle à la main. À quel point est-il parfait ?",
+ "¿Qué edad tienes?": "Quel âge as-tu ? (anglais)",
+ "Adivinamos tu edad por las cosas que recuerdas.": "On devine ton âge grâce à tes souvenirs.",
+ "Edad mental": "Âge mental",
+ "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?": "5 tests rapides : quel âge a ton cerveau ?",
+ "¿Qué prefieres?": "Tu préfères ? (anglais)",
+ "Dilemas imposibles y lo que ha votado el resto del mundo.": "Des dilemmes impossibles et ce que le reste du monde a voté."
 });

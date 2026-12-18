@@ -79,7 +79,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Mande o site para um amigo",
   "Pásale la web a un amigo": "Mande o site para um amigo",
   "✅ Enlace copiado": "✅ Link copiado",
-  "34 minijuegos gratis online sin descargar": "34 minijogos grátis online sem baixar nada",
+  "37 minijuegos gratis online sin descargar": "37 minijogos grátis online sem baixar nada",
   "Todos los juegos": "Todos os jogos",
   "Todos los juegos:": "Todos os jogos:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Minijogos grátis sem anúncios: snake, xadrez, dominó, sudoku e muito mais 🎮",
@@ -153,5 +153,11 @@ Idioma.agregar({
  "¿De dónde eres?": "De onde você é? (espanhol)",
  "Dinos cómo dices las cosas y adivinamos de qué país eres.": "Diga como você fala as coisas em espanhol e adivinhamos seu país.",
  "Círculo perfecto": "Círculo perfeito",
- "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Desenhe um círculo à mão. Quão perfeito ele fica?"
+ "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Desenhe um círculo à mão. Quão perfeito ele fica?",
+ "¿Qué edad tienes?": "Quantos anos você tem? (espanhol)",
+ "Adivinamos tu edad por las cosas que recuerdas.": "Adivinhamos sua idade pelo que você lembra.",
+ "Edad mental": "Idade mental",
+ "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?": "5 testes rápidos: quantos anos tem seu cérebro?",
+ "¿Qué prefieres?": "O que você prefere? (espanhol)",
+ "Dilemas imposibles y lo que ha votado el resto del mundo.": "Dilemas impossíveis e o que o resto do mundo votou."
 });

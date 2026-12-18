@@ -1,0 +1,17 @@
+/* Estilos solo de Edad mental */
+.marcador { max-width: 320px; }
+.zona-mental { max-width: 480px; margin: 0 auto; text-align: center; }
+.panel-reflejos { width: 100%; aspect-ratio: 4 / 3; border-radius: 26px; border: 2px solid var(--rosa); display: grid; place-items: center; cursor: pointer; user-select: none; touch-action: manipulation;
+  font: 900 clamp(1.4rem, 6vw, 2rem) var(--fuente-juego); background: linear-gradient(160deg, #2a1030, #12081c); box-shadow: 0 0 30px -10px var(--rosa); transition: background .1s; }
+.panel-reflejos.ya { background: radial-gradient(circle, #3dff9a, #0b8f4e); border-color: var(--verde); color: #04210f; box-shadow: 0 0 40px var(--verde); }
+.numero-memoria { font: 900 clamp(2.4rem, 12vw, 3.6rem) var(--fuente-juego); letter-spacing: .12em; color: var(--ambar, #ffb020); text-shadow: 0 0 20px rgba(255,176,32,.6); min-height: 1.4em; }
+.entrada-memoria { width: 100%; max-width: 320px; font: 800 2rem var(--fuente-juego); text-align: center; letter-spacing: .1em; padding: 10px; border-radius: 16px; border: 2px solid var(--cian); background: #0c0b1d; color: #fff; }
+.palabra-color { font: 900 clamp(2.8rem, 15vw, 4.2rem) var(--fuente-juego); margin: 10px 0 18px; text-shadow: 0 0 18px currentColor; }
+.botones-color { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.botones-color button { height: 64px; border-radius: 16px; border: 2px solid rgba(255,255,255,.25); cursor: pointer; box-shadow: 0 0 16px -4px currentColor; }
+.tiempo-mental { font: 800 1.1rem var(--fuente-juego); opacity: .85; margin-bottom: 6px; }
+
+.rejilla-vista { display: grid; gap: 6px; max-width: 360px; margin: 0 auto; }
+.rejilla-vista button { aspect-ratio: 1; font-size: clamp(1.4rem, 7vw, 2rem); border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); cursor: pointer; padding: 0; }
+.rejilla-vista button.mal { background: rgba(255,77,109,.35); }
+#bk .boton { font-size: 1.4rem; }

@@ -548,4 +548,40 @@ const JUEGOS = [
       return r ? r + "%" : null;
     },
   },
+  {
+    nombre: "¿Qué edad tienes?",
+    descripcion: "Adivinamos tu edad por las cosas que recuerdas.",
+    categoria: "pensar",
+    color: "var(--ambar)",
+    enlace: "juegos/que-edad-tienes/index.html",
+    disponible: true,
+    nuevo: true,
+    icono: '<svg viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="30" rx="6"/><circle cx="22" cy="33" r="6"/><circle cx="42" cy="33" r="6"/><path d="M22 27h20"/></svg>',
+    record: function () { return null; },
+  },
+  {
+    nombre: "Edad mental",
+    descripcion: "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?",
+    categoria: "pensar",
+    color: "var(--verde)",
+    enlace: "juegos/edad-mental/index.html",
+    disponible: true,
+    nuevo: true,
+    icono: '<svg viewBox="0 0 64 64"><path d="M24 12c-8 0-14 6-14 13 0 3 1 5 2 7-2 2-3 4-3 7 0 7 6 12 13 12h4V12z"/><path d="M40 12c8 0 14 6 14 13 0 3-1 5-2 7 2 2 3 4 3 7 0 7-6 12-13 12h-4V12z"/></svg>',
+    record: function () {
+      const r = leerRecord("edad-mental-record");
+      return r ? r + " años" : null;
+    },
+  },
+  {
+    nombre: "¿Qué prefieres?",
+    descripcion: "Dilemas imposibles y lo que ha votado el resto del mundo.",
+    categoria: "pensar",
+    color: "var(--rosa)",
+    enlace: "juegos/que-prefieres/index.html",
+    disponible: true,
+    nuevo: true,
+    icono: '<svg viewBox="0 0 64 64"><rect x="6" y="16" width="22" height="32" rx="6"/><rect x="36" y="16" width="22" height="32" rx="6"/><path d="M17 26v6M17 38v1M47 26c0-3 6-3 6 1s-4 3-4 6M49 39v1" transform="translate(-2 0)"/></svg>',
+    record: function () { return null; },
+  },
 ];

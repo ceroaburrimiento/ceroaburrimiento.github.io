@@ -173,5 +173,22 @@ const Ranking = (function () {
       .catch(function () { cuentas = false; pintarPaises(juego, nombres); });
   }
 
-  return { mostrar: mostrar, valido: valido, paises: paises };
+  // Votos sin apodo (¿Qué prefieres?): votar(juego, clave) y contar(juego, cb) → { clave: votos }
+  function votar(juego, clave) {
+    const datos = new URLSearchParams();
+    datos.append(CAMPOS.juego, juego); datos.append(CAMPOS.nombre, clave); datos.append(CAMPOS.puntos, "1");
+    fetch(FORM, { method: "POST", mode: "no-cors", body: datos }).catch(function () {});
+  }
+  function contar(juego, cb) {
+    fetch(HOJA + "&t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (csv) {
+        const c = {};
+        filas(csv).slice(1).forEach(function (f) { if (f[1] === juego && f[3] === "1" && /^[a-z0-9-]{1,40}$/.test(f[2])) c[f[2]] = (c[f[2]] || 0) + 1; });
+        cb(c);
+      })
+      .catch(function () { cb(null); });
+  }
+
+  return { mostrar: mostrar, valido: valido, paises: paises, votar: votar, contar: contar };
 })();

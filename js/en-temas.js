@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Games for a break",
  "← Menú": "← Menu",
  "Más temas:": "More topics:",
- "Ver los 34 juegos ▸": "See all 34 games ▸",
+ "Ver los 37 juegos ▸": "See all 37 games ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Free, no ads and no sign-up. They work on phones and computers, and your record is saved automatically.",
  "Más temas": "More topics",
  "🔍 Letra grande": "🔍 Large text",
@@ -80,5 +80,11 @@ Idioma.agregar({
  "¿De dónde eres?": "Where are you from? (Spanish)",
  "Dinos cómo dices las cosas y adivinamos de qué país eres.": "Tell us how you say things in Spanish and we'll guess your country.",
  "Círculo perfecto": "Perfect circle",
- "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Draw a circle by hand. How perfect is it?"
+ "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Draw a circle by hand. How perfect is it?",
+ "¿Qué edad tienes?": "How old are you?",
+ "Adivinamos tu edad por las cosas que recuerdas.": "We guess your age from the things you remember.",
+ "Edad mental": "Mental age",
+ "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?": "5 quick tests: how old is your brain?",
+ "¿Qué prefieres?": "Would you rather?",
+ "Dilemas imposibles y lo que ha votado el resto del mundo.": "Impossible dilemmas and what the rest of the world voted."
 });
