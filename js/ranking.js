@@ -11,7 +11,7 @@ const Ranking = (function () {
   const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd6sy_0R5W6bcCzPa2NX39kFhUeoNkiTiqqHoaBbl5jjELsLw/formResponse";
   const CAMPOS = { juego: "entry.474783488", nombre: "entry.1830180211", puntos: "entry.378339186" };
   const HOJA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZmbK9o9nBcwXrvQnkTWgOlTSgUE4FbmX_jvEPf835lVO8QOFOH66I6LmQfHMT1OtwOg9mEuHtqjY0/pub?output=csv";
-  const MAXIMO = { "cuanto-cuesta": 1000, "mas-alto-mas-bajo": 200, "circulo-perfecto": 999 }; // más que esto es trampa
+  const MAXIMO = { "cuanto-cuesta": 1000, "mas-alto-mas-bajo": 200, "circulo-perfecto": 999, "un-minuto": 1000 }; // más que esto es trampa
   const L = typeof Idioma !== "undefined" ? Idioma.codigo : "es";
   const T = {
     es: { titulo: "🏆 Ranking mundial", vacio: "Nadie todavía. ¡Sé el primero!", cargando: "Cargando…", error: "No se ha podido cargar el ranking", apodo: "Tu apodo", subir: "Subir mi puntuación", aviso: "Pon un apodo, no tu nombre real.", malo: "Ese apodo no vale. Prueba con otro.", espera: "Espera un momento antes de volver a subir.", enviado: "¡Subido! Aparecerá para todos en unos minutos.", tu: "tú", tus: "Tus puntos" },
@@ -21,7 +21,11 @@ const Ranking = (function () {
   }[L] || null;
   const tx = T || {};
   // Cómo se enseñan los puntos de cada juego (el círculo guarda décimas: 943 = 94,3%)
-  const FORMATO = { "circulo-perfecto": function (p) { return (p / 10).toLocaleString(L === "en" ? "en-GB" : L, { minimumFractionDigits: 1 }) + "%"; } };
+  const FORMATO = {
+    "circulo-perfecto": function (p) { return (p / 10).toLocaleString(L === "en" ? "en-GB" : L, { minimumFractionDigits: 1 }) + "%"; },
+    // un minuto: 1000 = clavado; cada punto menos es una centésima de error
+    "un-minuto": function (p) { return "±" + ((1000 - p) / 100).toLocaleString(L === "en" ? "en-GB" : L, { minimumFractionDigits: 2 }) + " s"; },
+  };
   const ver = function (j, p) { return FORMATO[j] ? FORMATO[j](p) : p; };
   // Palabras que no se aceptan en un apodo (sin tildes; también con números: p0ll4)
   const PROHIBIDAS = ["puta", "puto", "mierda", "polla", "pene", "cono", "coño", "cabron", "maric", "follar", "folla", "joder", "zorra", "nazi", "hitler", "fuck", "shit", "bitch", "cunt", "nigg", "fag", "dick", "cock", "pussy", "porn", "sex", "rape", "viola", "caralho", "porra", "merda", "buceta", "merde", "pute", "connard", "salope", "encul", "bite", "retrasad", "subnormal", "mongol", "gilipoll", "idiota", "imbecil", "kkk", "isis", "pedo"];

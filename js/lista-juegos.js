@@ -584,4 +584,40 @@ const JUEGOS = [
     icono: '<svg viewBox="0 0 64 64"><rect x="6" y="16" width="22" height="32" rx="6"/><rect x="36" y="16" width="22" height="32" rx="6"/><path d="M17 26v6M17 38v1M47 26c0-3 6-3 6 1s-4 3-4 6M49 39v1" transform="translate(-2 0)"/></svg>',
     record: function () { return null; },
   },
+  {
+    nombre: "¿Cuánto durarías?",
+    descripcion: "Zombis, isla desierta o Edad Media: ¿cuántos días sobrevivirías?",
+    categoria: "pensar",
+    color: "var(--verde)",
+    enlace: "juegos/cuanto-durarias/index.html",
+    disponible: true,
+    nuevo: true,
+    icono: '<svg viewBox="0 0 64 64"><circle cx="32" cy="26" r="16"/><circle cx="26" cy="24" r="3"/><circle cx="38" cy="24" r="3"/><path d="M24 42v10M32 42v10M40 42v10M26 33h12"/></svg>',
+    record: function () { return null; },
+  },
+  {
+    nombre: "¿Qué personaje de terror eres?",
+    descripcion: "¿El que muere primero o el listo que sobrevive? Descúbrelo.",
+    categoria: "pensar",
+    color: "var(--rosa)",
+    enlace: "juegos/personaje-de-terror/index.html",
+    disponible: true,
+    nuevo: true,
+    icono: '<svg viewBox="0 0 64 64"><path d="M14 54V28a18 18 0 0 1 36 0v26l-6-5-6 5-6-5-6 5-6-5z"/><circle cx="26" cy="28" r="3"/><circle cx="38" cy="28" r="3"/></svg>',
+    record: function () { return null; },
+  },
+  {
+    nombre: "¿Cuánto es un minuto?",
+    descripcion: "Pulsa cuando creas que ha pasado un minuto, sin reloj.",
+    categoria: "arcade",
+    color: "var(--cian)",
+    enlace: "juegos/un-minuto/index.html",
+    disponible: true,
+    nuevo: true,
+    icono: '<svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="20"/><path d="M32 36V24M28 8h8M32 8v8M48 18l4-4"/></svg>',
+    record: function () {
+      const r = leerRecord("un-minuto-record");
+      return r ? "±" + ((1000 - r) / 100).toFixed(2) + " s" : null;
+    },
+  },
 ];

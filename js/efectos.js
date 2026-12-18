@@ -332,7 +332,7 @@ const Efectos = (function () {
 (function () {
   const POR_JUEGO = {
     blackjack: "casino", ruleta: "casino", poker: "casino", tragaperras: "casino",
-    "cuanto-cuesta": "pizarra", "mas-alto-mas-bajo": "pizarra", "de-donde-eres": "pizarra", "circulo-perfecto": "recreativa", "que-edad-tienes": "pizarra", "edad-mental": "pizarra", "que-prefieres": "pizarra",
+    "cuanto-cuesta": "pizarra", "mas-alto-mas-bajo": "pizarra", "de-donde-eres": "pizarra", "circulo-perfecto": "recreativa", "que-edad-tienes": "pizarra", "edad-mental": "pizarra", "que-prefieres": "pizarra", "cuanto-durarias": "pizarra", "personaje-de-terror": "pizarra", "un-minuto": "recreativa",
     "mini-futbol": "estadio", minigolf: "estadio",
     "mayor-menor": "cartas", solitario: "cartas", ultima: "cartas", memoria: "cartas",
     parchis: "madera", domino: "madera", ajedrez: "madera", "tres-en-raya": "madera",

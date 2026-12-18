@@ -79,7 +79,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Mande o site para um amigo",
   "Pásale la web a un amigo": "Mande o site para um amigo",
   "✅ Enlace copiado": "✅ Link copiado",
-  "37 minijuegos gratis online sin descargar": "37 minijogos grátis online sem baixar nada",
+  "40 minijuegos gratis online sin descargar": "40 minijogos grátis online sem baixar nada",
   "Todos los juegos": "Todos os jogos",
   "Todos los juegos:": "Todos os jogos:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Minijogos grátis sem anúncios: snake, xadrez, dominó, sudoku e muito mais 🎮",
@@ -159,5 +159,11 @@ Idioma.agregar({
  "Edad mental": "Idade mental",
  "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?": "5 testes rápidos: quantos anos tem seu cérebro?",
  "¿Qué prefieres?": "O que você prefere? (espanhol)",
- "Dilemas imposibles y lo que ha votado el resto del mundo.": "Dilemas impossíveis e o que o resto do mundo votou."
+ "Dilemas imposibles y lo que ha votado el resto del mundo.": "Dilemas impossíveis e o que o resto do mundo votou.",
+ "¿Cuánto durarías?": "Quanto tempo você duraria?",
+ "Zombis, isla desierta o Edad Media: ¿cuántos días sobrevivirías?": "Zumbis, ilha deserta ou Idade Média: quantos dias você sobreviveria?",
+ "¿Qué personaje de terror eres?": "Que personagem de terror você é?",
+ "¿El que muere primero o el listo que sobrevive? Descúbrelo.": "O que morre primeiro ou o esperto que sobrevive? Descubra.",
+ "¿Cuánto es un minuto?": "Quanto dura um minuto?",
+ "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Toque quando achar que passou um minuto, sem relógio."
 });

@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Jeux pour la pause",
  "← Menú": "← Menu",
  "Más temas:": "Plus de thèmes :",
- "Ver los 37 juegos ▸": "Voir les 37 jeux ▸",
+ "Ver los 40 juegos ▸": "Voir les 40 jeux ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Gratuits, sans pub ni inscription. Ils fonctionnent sur mobile et ordinateur, et ton record est enregistré automatiquement.",
  "Más temas": "Plus de thèmes",
  "🔍 Letra grande": "🔍 Gros caractères",
@@ -86,5 +86,11 @@ Idioma.agregar({
  "Edad mental": "Âge mental",
  "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?": "5 tests rapides : quel âge a ton cerveau ?",
  "¿Qué prefieres?": "Tu préfères ? (anglais)",
- "Dilemas imposibles y lo que ha votado el resto del mundo.": "Des dilemmes impossibles et ce que le reste du monde a voté."
+ "Dilemas imposibles y lo que ha votado el resto del mundo.": "Des dilemmes impossibles et ce que le reste du monde a voté.",
+ "¿Cuánto durarías?": "Combien de temps tiendrais-tu ?",
+ "Zombis, isla desierta o Edad Media: ¿cuántos días sobrevivirías?": "Zombies, île déserte ou Moyen Âge : combien de jours survivrais-tu ?",
+ "¿Qué personaje de terror eres?": "Quel personnage d'horreur es-tu ?",
+ "¿El que muere primero o el listo que sobrevive? Descúbrelo.": "Celui qui meurt en premier ou le malin qui survit ? Découvre-le.",
+ "¿Cuánto es un minuto?": "Combien dure une minute ?",
+ "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Appuie quand tu penses qu'une minute est passée, sans montre."
 });

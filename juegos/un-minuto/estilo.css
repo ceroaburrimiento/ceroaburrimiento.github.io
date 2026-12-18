@@ -1,0 +1,13 @@
+/* Estilos solo de ¿Cuánto es un minuto? */
+.marcador { max-width: 200px; }
+.reloj-minuto { position: relative; width: min(80vw, 340px); aspect-ratio: 1; margin: 10px auto 16px; display: grid; place-items: center; }
+.orbita { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--cian) 40%, transparent); box-shadow: 0 0 40px -12px var(--cian) inset; }
+.orbita span { position: absolute; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: var(--rosa); box-shadow: 0 0 16px var(--rosa); left: 50%; top: 0; }
+.boton-minuto { width: 62%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--cian); cursor: pointer; color: #fff;
+  font: 900 clamp(1.4rem, 7vw, 2rem) var(--fuente-juego); text-transform: uppercase;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--cian) 45%, #1a1636), #0b0a1a 70%); box-shadow: 0 0 34px -6px var(--cian), inset 0 -10px 24px rgba(0,0,0,.5); transition: transform .12s; }
+.boton-minuto:active { transform: scale(.95); }
+.boton-minuto.corriendo { border-color: var(--rosa); box-shadow: 0 0 40px -4px var(--rosa), inset 0 -10px 24px rgba(0,0,0,.5); animation: late-m 1.7s ease-in-out infinite;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rosa) 45%, #1a1636), #0b0a1a 70%); }
+@keyframes late-m { 50% { transform: scale(1.04); } }
+.resultado-minuto { text-align: center; animation: entra-dde .5s ease-out; }

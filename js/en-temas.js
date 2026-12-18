@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Games for a break",
  "← Menú": "← Menu",
  "Más temas:": "More topics:",
- "Ver los 37 juegos ▸": "See all 37 games ▸",
+ "Ver los 40 juegos ▸": "See all 40 games ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Free, no ads and no sign-up. They work on phones and computers, and your record is saved automatically.",
  "Más temas": "More topics",
  "🔍 Letra grande": "🔍 Large text",
@@ -86,5 +86,11 @@ Idioma.agregar({
  "Edad mental": "Mental age",
  "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?": "5 quick tests: how old is your brain?",
  "¿Qué prefieres?": "Would you rather?",
- "Dilemas imposibles y lo que ha votado el resto del mundo.": "Impossible dilemmas and what the rest of the world voted."
+ "Dilemas imposibles y lo que ha votado el resto del mundo.": "Impossible dilemmas and what the rest of the world voted.",
+ "¿Cuánto durarías?": "How long would you last?",
+ "Zombis, isla desierta o Edad Media: ¿cuántos días sobrevivirías?": "Zombies, desert island or Middle Ages: how many days would you survive?",
+ "¿Qué personaje de terror eres?": "Which horror character are you?",
+ "¿El que muere primero o el listo que sobrevive? Descúbrelo.": "The one who dies first or the smart survivor? Find out.",
+ "¿Cuánto es un minuto?": "How long is a minute?",
+ "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Tap when you think a minute has passed, no clock."
 });

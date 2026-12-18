@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Jogos para o intervalo",
  "← Menú": "← Menu",
  "Más temas:": "Mais temas:",
- "Ver los 37 juegos ▸": "Ver os 37 jogos ▸",
+ "Ver los 40 juegos ▸": "Ver os 40 jogos ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Grátis, sem anúncios e sem cadastro. Funcionam no celular e no computador, e seu recorde é salvo automaticamente.",
  "Más temas": "Mais temas",
  "🔍 Letra grande": "🔍 Letra grande",
@@ -86,5 +86,11 @@ Idioma.agregar({
  "Edad mental": "Idade mental",
  "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?": "5 testes rápidos: quantos anos tem seu cérebro?",
  "¿Qué prefieres?": "O que você prefere? (espanhol)",
- "Dilemas imposibles y lo que ha votado el resto del mundo.": "Dilemas impossíveis e o que o resto do mundo votou."
+ "Dilemas imposibles y lo que ha votado el resto del mundo.": "Dilemas impossíveis e o que o resto do mundo votou.",
+ "¿Cuánto durarías?": "Quanto tempo você duraria?",
+ "Zombis, isla desierta o Edad Media: ¿cuántos días sobrevivirías?": "Zumbis, ilha deserta ou Idade Média: quantos dias você sobreviveria?",
+ "¿Qué personaje de terror eres?": "Que personagem de terror você é?",
+ "¿El que muere primero o el listo que sobrevive? Descúbrelo.": "O que morre primeiro ou o esperto que sobrevive? Descubra.",
+ "¿Cuánto es un minuto?": "Quanto dura um minuto?",
+ "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Toque quando achar que passou um minuto, sem relógio."
 });

@@ -110,7 +110,7 @@ Idioma.agregar({
 Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Share with a friend",
   "✅ Enlace copiado": "✅ Link copied",
-  "37 minijuegos gratis online sin descargar": "37 free online mini games, no download",
+  "40 minijuegos gratis online sin descargar": "40 free online mini games, no download",
   "Todos los juegos": "All games",
   "Todos los juegos:": "All games:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Free mini games, no ads: snake, chess, dominoes, sudoku and lots more 🎮",
@@ -163,5 +163,11 @@ Idioma.agregar({
  "Edad mental": "Mental age",
  "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?": "5 quick tests: how old is your brain?",
  "¿Qué prefieres?": "Would you rather?",
- "Dilemas imposibles y lo que ha votado el resto del mundo.": "Impossible dilemmas and what the rest of the world voted."
+ "Dilemas imposibles y lo que ha votado el resto del mundo.": "Impossible dilemmas and what the rest of the world voted.",
+ "¿Cuánto durarías?": "How long would you last?",
+ "Zombis, isla desierta o Edad Media: ¿cuántos días sobrevivirías?": "Zombies, desert island or Middle Ages: how many days would you survive?",
+ "¿Qué personaje de terror eres?": "Which horror character are you?",
+ "¿El que muere primero o el listo que sobrevive? Descúbrelo.": "The one who dies first or the smart survivor? Find out.",
+ "¿Cuánto es un minuto?": "How long is a minute?",
+ "Pulsa cuando creas que ha pasado un minuto, sin reloj.": "Tap when you think a minute has passed, no clock."
 });
