@@ -199,3 +199,6 @@ document.getElementById("compartir-web").addEventListener("click", function () {
   a.innerHTML = icono("trofeo") + "<span>" + Idioma.t("Logros") + "</span> <b>" + Logros.total() + "/" + Logros.LISTA.length + "</b>";
   barra.insertBefore(a, barra.firstChild);
 })();
+
+// Buzón de opiniones
+{ const s = document.createElement("script"); s.src = new URL("opinion.js", document.currentScript.src).href; document.head.appendChild(s); }

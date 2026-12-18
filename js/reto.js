@@ -33,6 +33,7 @@
     '<line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>' +
     "<span></span></button><small class=\"reto-aviso\" aria-live=\"polite\"></small>";
   seccion.parentNode.insertBefore(caja, seccion);
+  { const s = document.createElement("script"); s.src = new URL("opinion.js", document.currentScript.src).href; document.head.appendChild(s); }
   const boton = caja.querySelector("button");
   const aviso = caja.querySelector(".reto-aviso");
 
