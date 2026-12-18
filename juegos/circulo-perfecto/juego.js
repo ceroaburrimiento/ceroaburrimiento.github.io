@@ -108,6 +108,7 @@ function mostrar(nota) {
     if (nuevo) { record = nota; localStorage.setItem(CLAVE, nota); recordEl.textContent = fmt(nota) + "%"; }
     Efectos.sonido(nuevo ? "record" : nota >= 75 ? "ganar" : "tic");
     if (nota >= 90) Efectos.confeti(nuevo ? 140 : 70);
+    if (typeof Ranking !== "undefined") Ranking.mostrar("circulo-perfecto", Math.round(nota * 10));
     compartirEl.hidden = false; compartirEl.textContent = document.documentElement.lang === "es" || L === "es" ? "Compartir resultado" : compartirEl.textContent;
     compartirEl.onclick = () => {
       const texto = tx.compartir.replace("$1", fmt(nota)) + "\n" + location.href.split("?")[0];
