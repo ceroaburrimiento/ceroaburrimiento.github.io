@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Jeux pour la pause",
  "← Menú": "← Menu",
  "Más temas:": "Plus de thèmes :",
- "Ver los 32 juegos ▸": "Voir les 32 jeux ▸",
+ "Ver los 34 juegos ▸": "Voir les 34 jeux ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Gratuits, sans pub ni inscription. Ils fonctionnent sur mobile et ordinateur, et ton record est enregistré automatiquement.",
  "Más temas": "Plus de thèmes",
  "🔍 Letra grande": "🔍 Gros caractères",
@@ -76,5 +76,9 @@ Idioma.agregar({
  "Más alto o más bajo": "Plus haut ou plus bas",
  "Adivina el precio de cosas reales, del pan a un avión. ¿Cuánto te acercas?": "Devine le prix de vraies choses, du pain à un avion. Tu t'approches de combien ?",
  "¿Qué país tiene más gente? ¿Qué animal corre más? Haz la racha más larga.": "Quel pays a le plus d'habitants ? Quel animal court le plus vite ? Fais la plus longue série.",
- "Adivina el precio de cosas reales, del pan a un avión. Con ranking mundial.": "Devine le prix de vraies choses, du pain à un avion. Avec classement mondial."
+ "Adivina el precio de cosas reales, del pan a un avión. Con ranking mundial.": "Devine le prix de vraies choses, du pain à un avion. Avec classement mondial.",
+ "¿De dónde eres?": "D'où viens-tu ? (espagnol)",
+ "Dinos cómo dices las cosas y adivinamos de qué país eres.": "Dis-nous comment tu dis les choses en espagnol et on devine ton pays.",
+ "Círculo perfecto": "Cercle parfait",
+ "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Dessine un cercle à la main. À quel point est-il parfait ?"
 });

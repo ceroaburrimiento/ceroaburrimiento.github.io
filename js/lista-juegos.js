@@ -521,4 +521,31 @@ const JUEGOS = [
       return r ? "Racha de " + r : null;
     },
   },
+  {
+    nombre: "¿De dónde eres?",
+    descripcion: "Dinos cómo dices las cosas y adivinamos de qué país eres.",
+    categoria: "pensar",
+    color: "var(--rosa)",
+    enlace: "juegos/de-donde-eres/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c-8 8-8 36 0 44M32 10c8 8 8 36 0 44"/></svg>',
+    record: function () { return null; },
+  },
+  {
+    nombre: "Círculo perfecto",
+    descripcion: "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?",
+    categoria: "arcade",
+    color: "var(--cian)",
+    enlace: "juegos/circulo-perfecto/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><path d="M32 10a22 22 0 1 1-20 12" stroke-dasharray="4 0"/><circle cx="32" cy="32" r="3"/><path d="M8 18l4 5 6-3"/></svg>',
+    record: function () {
+      const r = leerRecord("circulo-record");
+      return r ? r + "%" : null;
+    },
+  },
 ];

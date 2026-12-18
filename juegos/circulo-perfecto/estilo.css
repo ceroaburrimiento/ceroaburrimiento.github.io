@@ -1,0 +1,12 @@
+/* Estilos solo de Círculo perfecto */
+.marcador { max-width: 200px; }
+.lienzo-circulo { position: relative; width: min(92vw, 460px); aspect-ratio: 1; margin: 6px auto 12px; border-radius: 28px;
+  background: radial-gradient(circle at 50% 50%, rgba(94,234,255,.08), transparent 65%), linear-gradient(160deg, #17142f, #0b0a1a);
+  border: 2px solid color-mix(in srgb, var(--cian) 45%, transparent); box-shadow: 0 0 30px -10px var(--cian), inset 0 0 40px rgba(0,0,0,.5); }
+#lienzo { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; border-radius: 28px; }
+.nota-circulo { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  font: 900 clamp(2.6rem, 13vw, 4.2rem) var(--fuente-juego); color: #fff; text-shadow: 0 0 22px rgba(255,255,255,.6); }
+.nota-circulo.n1 { color: var(--verde); text-shadow: 0 0 26px var(--verde); animation: late-c .5s; }
+.nota-circulo.n2 { color: var(--ambar, #ffb020); text-shadow: 0 0 24px var(--ambar, #ffb020); animation: late-c .5s; }
+.nota-circulo.n3, .nota-circulo.mal { color: var(--rosa); text-shadow: 0 0 24px var(--rosa); animation: late-c .5s; }
+@keyframes late-c { 40% { transform: scale(1.18); } }

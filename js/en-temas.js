@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Games for a break",
  "← Menú": "← Menu",
  "Más temas:": "More topics:",
- "Ver los 32 juegos ▸": "See all 32 games ▸",
+ "Ver los 34 juegos ▸": "See all 34 games ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Free, no ads and no sign-up. They work on phones and computers, and your record is saved automatically.",
  "Más temas": "More topics",
  "🔍 Letra grande": "🔍 Large text",
@@ -76,5 +76,9 @@ Idioma.agregar({
  "Más alto o más bajo": "Higher or Lower",
  "Adivina el precio de cosas reales, del pan a un avión. ¿Cuánto te acercas?": "Guess the price of real things, from bread to a plane. How close can you get?",
  "¿Qué país tiene más gente? ¿Qué animal corre más? Haz la racha más larga.": "Which country has more people? Which animal runs faster? Build the longest streak.",
- "Adivina el precio de cosas reales, del pan a un avión. Con ranking mundial.": "Guess the price of real things, from bread to a plane. With a world ranking."
+ "Adivina el precio de cosas reales, del pan a un avión. Con ranking mundial.": "Guess the price of real things, from bread to a plane. With a world ranking.",
+ "¿De dónde eres?": "Where are you from? (Spanish)",
+ "Dinos cómo dices las cosas y adivinamos de qué país eres.": "Tell us how you say things in Spanish and we'll guess your country.",
+ "Círculo perfecto": "Perfect circle",
+ "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Draw a circle by hand. How perfect is it?"
 });

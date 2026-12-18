@@ -1,0 +1,21 @@
+/* Estilos solo de ¿De dónde eres? */
+.barra-progreso { max-width: 460px; height: 8px; margin: 0 auto 14px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.barra-progreso span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cian), var(--rosa)); box-shadow: 0 0 12px var(--cian); transition: width .4s; }
+.pregunta-dde { max-width: 520px; margin: 0 auto; text-align: center; }
+.pregunta-dde.entra { animation: entra-dde .35s ease-out; }
+@keyframes entra-dde { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.emoji-dde { font-size: clamp(4.5rem, 22vw, 6.5rem); line-height: 1.1; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); animation: flota-dde 3s ease-in-out infinite; }
+@keyframes flota-dde { 50% { transform: translateY(-6px) rotate(-3deg); } }
+.enunciado-dde { margin: 8px 0 16px; font-size: 1.3rem; }
+.opciones-dde { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.opcion-dde { width: 100%; font-size: 1rem; padding: 14px 10px; text-transform: none; letter-spacing: 0; }
+.resultado-dde { max-width: 480px; margin: 0 auto; text-align: center; animation: entra-dde .5s ease-out; }
+.sub-dde { opacity: .8; margin: 0; }
+.bandera-dde { font-size: clamp(5rem, 26vw, 7.5rem); line-height: 1.15; animation: salta-dde .8s cubic-bezier(.2,1.6,.4,1); filter: drop-shadow(0 12px 22px rgba(0,0,0,.6)); }
+@keyframes salta-dde { from { transform: scale(0) rotate(-20deg); } }
+.pais-dde { font: 900 clamp(1.6rem, 7vw, 2.2rem) var(--fuente-juego); color: var(--ambar, #ffb020); text-shadow: 0 0 18px rgba(255,176,32,.6); margin-bottom: 14px; }
+.barras-dde { display: grid; gap: 8px; margin-bottom: 16px; text-align: left; }
+.fila-dde { display: grid; grid-template-columns: 8.5em 1fr 3em; align-items: center; gap: 8px; font-size: .95rem; }
+.barra-dde { height: 12px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.barra-dde i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--cian), var(--verde)); transition: width .9s cubic-bezier(.2,.9,.3,1); }
+.fila-dde b { text-align: right; }
