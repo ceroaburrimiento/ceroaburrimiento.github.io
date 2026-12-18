@@ -58,8 +58,18 @@
   cursor: default;
 }
 
-.carta.entra { animation: repartir-carta 0.35s cubic-bezier(0.2, 0.8, 0.3, 1); }
-@keyframes repartir-carta { from { transform: translateY(-50px) rotate(8deg); opacity: 0; } }
+.carta.entra { animation: repartir-carta 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.1) backwards; }
+.carta.entra:nth-child(2) { animation-delay: 0.06s; }
+.carta.entra:nth-child(3) { animation-delay: 0.12s; }
+.carta.entra:nth-child(4) { animation-delay: 0.18s; }
+.carta.entra:nth-child(5) { animation-delay: 0.24s; }
+/* La carta llega por el aire y se da la vuelta */
+@keyframes repartir-carta {
+  0% { transform: perspective(700px) translateY(-60px) rotateY(-180deg) rotateZ(-8deg); opacity: 0; filter: brightness(0.3); }
+  50% { transform: perspective(700px) translateY(-14px) rotateY(-90deg) rotateZ(-3deg); opacity: 1; filter: brightness(0.3); }
+  51% { filter: brightness(1.4); }
+  100% { transform: none; filter: none; }
+}
 
 .carta.guardada { transform: translateY(-10px); box-shadow: 0 0 22px var(--ambar); border-color: var(--ambar); }
 .marca-guardada {

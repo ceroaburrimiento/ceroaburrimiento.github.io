@@ -203,48 +203,112 @@ function crear(tipo, atributos, padre) {
   return el;
 }
 
+// Color más oscuro o más claro (para dar volumen)
+function tono(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map(function (v) {
+    return Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f);
+  });
+  return "#" + c.map(function (v) { return v.toString(16).padStart(2, "0"); }).join("");
+}
+
+function degradados() {
+  const defs = crear("defs", {});
+  function lineal(id, paradas, x2, y2) {
+    const g = crear("linearGradient", { id: id, x1: 0, y1: 0, x2: x2 === undefined ? 0 : x2, y2: y2 === undefined ? 1 : y2 }, defs);
+    paradas.forEach(function (p) { crear("stop", { offset: p[0], "stop-color": p[1], "stop-opacity": p[2] === undefined ? 1 : p[2] }, g); });
+  }
+  function radial(id, paradas, cx, cy, r) {
+    const g = crear("radialGradient", { id: id, cx: cx || 0.5, cy: cy || 0.5, r: r || 0.5 }, defs);
+    paradas.forEach(function (p) { crear("stop", { offset: p[0], "stop-color": p[1], "stop-opacity": p[2] === undefined ? 1 : p[2] }, g); });
+  }
+  lineal("p-base", [[0, "#2a2458"], [1, "#100d28"]]);
+  lineal("p-celda", [[0, "#34306a"], [1, "#1d1a42"]]);
+  lineal("p-seguro", [[0, "#4a4590"], [1, "#2a2660"]]);
+  ORDEN.forEach(function (color) {
+    const h = COLORES[color].hex;
+    radial("p-casa-" + color, [[0, tono(h, 0.15), 0.55], [0.7, h, 0.28], [1, tono(h, -0.4), 0.35]]);
+    lineal("p-pasillo-" + color, [[0, tono(h, 0.25)], [1, tono(h, -0.35)]]);
+    radial("p-ficha-" + color, [[0, tono(h, 0.85)], [0.35, tono(h, 0.15)], [1, tono(h, -0.45)]], 0.35, 0.3, 0.75);
+  });
+  // Relieve: sombra suave debajo de cada casilla
+  const f = crear("filter", { id: "p-relieve", x: "-10%", y: "-10%", width: "120%", height: "130%" }, defs);
+  crear("feDropShadow", { dx: 0, dy: 0.07, stdDeviation: 0.05, "flood-color": "#000", "flood-opacity": 0.7 }, f);
+  const g = crear("filter", { id: "p-brillo", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
+  crear("feGaussianBlur", { stdDeviation: 0.25 }, g);
+}
+
+function estrella(cx, cy, r, padre) {
+  let pts = "";
+  for (let k = 0; k < 10; k++) {
+    const a = -Math.PI / 2 + (k * Math.PI) / 5;
+    const rr = k % 2 ? r * 0.45 : r;
+    pts += (cx + Math.cos(a) * rr).toFixed(3) + "," + (cy + Math.sin(a) * rr).toFixed(3) + " ";
+  }
+  return crear("polygon", { points: pts, class: "marca-seguro" }, padre);
+}
+
 function dibujarTablero() {
   svg.innerHTML = "";
-  // Casas en las esquinas
+  degradados();
+  crear("rect", { x: 0, y: 0, width: 19, height: 19, rx: 0.5, fill: "url(#p-base)" });
+  // Casas en las esquinas, con los huecos donde esperan las fichas
   ORDEN.forEach(function (color) {
     const c = COLORES[color];
     crear("rect", {
-      x: c.casa[0] - 3.7, y: c.casa[1] - 3.7, width: 7.4, height: 7.4, rx: 0.8,
-      class: "casa", fill: c.hex, "fill-opacity": 0.13, stroke: c.hex,
+      x: c.casa[0] - 3.7, y: c.casa[1] - 3.7, width: 7.4, height: 7.4, rx: 0.9,
+      class: "casa", fill: "url(#p-casa-" + color + ")", stroke: c.hex, "stroke-opacity": 0.85,
     });
-    crear("circle", { cx: c.casa[0], cy: c.casa[1], r: 2.4, fill: "none", stroke: c.hex, "stroke-opacity": 0.5, "stroke-width": 0.06 });
+    crear("rect", {
+      x: c.casa[0] - 3.45, y: c.casa[1] - 3.45, width: 6.9, height: 6.9, rx: 0.7,
+      fill: "none", stroke: "#fff", "stroke-opacity": 0.12, "stroke-width": 0.04,
+    });
+    crear("circle", { cx: c.casa[0], cy: c.casa[1], r: 2.3, fill: "#000", "fill-opacity": 0.28, stroke: c.hex, "stroke-opacity": 0.6, "stroke-width": 0.07 });
+    [[-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1]].forEach(function (o) {
+      crear("circle", { cx: c.casa[0] + o[0], cy: c.casa[1] + o[1], r: 0.47, class: "hueco" });
+    });
   });
-  // Circuito
+  // Circuito y pasillos, con relieve
+  const capa = crear("g", { filter: "url(#p-relieve)" });
   CIRCUITO.forEach(function (pos, k) {
     const n = k + 1;
     const salidaDe = ORDEN.find(function (col) { return COLORES[col].salida === n; });
     crear("rect", {
-      x: pos[0] + 0.03, y: pos[1] + 0.03, width: 0.94, height: 0.94, rx: 0.12,
-      class: "celda" + (esSeguro(n) ? " seguro" : ""),
-      style: salidaDe ? "fill:" + COLORES[salidaDe].hex + ";fill-opacity:.35" : "",
-    });
-    if (esSeguro(n)) crear("circle", { cx: pos[0] + 0.5, cy: pos[1] + 0.5, r: 0.33, class: "marca-seguro" });
+      x: pos[0] + 0.05, y: pos[1] + 0.05, width: 0.9, height: 0.9, rx: 0.14,
+      class: "celda",
+      fill: salidaDe ? "url(#p-pasillo-" + salidaDe + ")" : esSeguro(n) ? "url(#p-seguro)" : "url(#p-celda)",
+    }, capa);
   });
-  // Pasillos
   ORDEN.forEach(function (color) {
     for (let p = 1; p <= 7; p++) {
       const pos = casillaPasillo(color, p);
       crear("rect", {
-        x: pos[0] + 0.03, y: pos[1] + 0.03, width: 0.94, height: 0.94, rx: 0.12,
-        fill: COLORES[color].hex, "fill-opacity": 0.12 + p * 0.025, stroke: COLORES[color].hex, "stroke-opacity": 0.5, "stroke-width": 0.04,
-      });
+        x: pos[0] + 0.05, y: pos[1] + 0.05, width: 0.9, height: 0.9, rx: 0.14,
+        class: "celda", fill: "url(#p-pasillo-" + color + ")", "fill-opacity": 0.45 + p * 0.07,
+      }, capa);
     }
   });
-  // Meta: cuatro triángulos en el centro
+  // Seguros: una estrella
+  CIRCUITO.forEach(function (pos, k) {
+    if (esSeguro(k + 1)) estrella(pos[0] + 0.5, pos[1] + 0.5, 0.3);
+  });
+  // Meta: cuatro triángulos que forman una pirámide
   const centro = [9.5, 9.5];
   const esquinas = { amarillo: [[8, 11], [11, 11]], azul: [[11, 11], [11, 8]], rojo: [[11, 8], [8, 8]], verde: [[8, 8], [8, 11]] };
+  const meta = crear("g", { filter: "url(#p-relieve)" });
   ORDEN.forEach(function (color) {
     const e = esquinas[color];
+    const h = COLORES[color].hex;
+    const g = crear("linearGradient", { id: "p-meta-" + color, gradientUnits: "userSpaceOnUse", x1: centro[0], y1: centro[1], x2: (e[0][0] + e[1][0]) / 2, y2: (e[0][1] + e[1][1]) / 2 }, svg.querySelector("defs"));
+    crear("stop", { offset: 0, "stop-color": tono(h, 0.55) }, g);
+    crear("stop", { offset: 1, "stop-color": tono(h, -0.3) }, g);
     crear("polygon", {
       points: centro.join(",") + " " + e[0].join(",") + " " + e[1].join(","),
-      fill: COLORES[color].hex, "fill-opacity": 0.3, stroke: COLORES[color].hex, "stroke-width": 0.05,
-    });
+      fill: "url(#p-meta-" + color + ")", stroke: "#0b0a1e", "stroke-width": 0.04,
+    }, meta);
   });
+  crear("circle", { cx: 9.5, cy: 9.5, r: 0.55, fill: "#fff3c4", opacity: 0.55, filter: "url(#p-brillo)" });
+  estrella(9.5, 9.5, 0.34).setAttribute("class", "estrella-meta");
 }
 
 // Coordenadas (centro) de una ficha
@@ -295,11 +359,15 @@ const fichasEl = {};
 function crearFichas() {
   jugadores.forEach(function (j) {
     fichasEl[j.color] = [0, 1, 2, 3].map(function (i) {
+      const h = COLORES[j.color].hex;
       const g = crear("g", { class: "ficha" });
-      crear("circle", { r: 0.34, class: "cuerpo", fill: COLORES[j.color].hex }, g);
-      crear("circle", { r: 0.17, class: "brillo" }, g);
-      crear("circle", { r: 0.44, class: "aro" }, g);
-      g.style.filter = "drop-shadow(0 0 0.15px " + COLORES[j.color].hex + ")";
+      crear("ellipse", { cx: 0.07, cy: 0.16, rx: 0.36, ry: 0.22, class: "sombra" }, g);
+      const s = crear("g", { class: "salta" }, g);
+      crear("circle", { r: 0.46, class: "aro" }, s);
+      crear("ellipse", { cy: 0.09, rx: 0.37, ry: 0.36, fill: tono(h, -0.55) }, s);
+      crear("circle", { r: 0.36, class: "cuerpo", fill: "url(#p-ficha-" + j.color + ")", stroke: tono(h, -0.5) }, s);
+      crear("circle", { r: 0.21, class: "anillo" }, s);
+      crear("ellipse", { cx: -0.12, cy: -0.15, rx: 0.13, ry: 0.07, class: "reflejo" }, s);
       g.addEventListener("click", function () { elegirFicha(j.color, i); });
       return g;
     });
@@ -320,10 +388,28 @@ function colocarFichas() {
 const dadoEl = document.getElementById("dado");
 const textoDadoEl = document.getElementById("texto-dado");
 const PUNTOS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-for (let k = 0; k < 9; k++) dadoEl.insertAdjacentHTML("beforeend", '<span class="punto"></span>');
+// Un cubo de verdad: 6 caras (delante 1, detrás 6, derecha 3, izquierda 4, arriba 5, abajo 2)
+const CARAS = [[1, "rotateY(0deg)"], [6, "rotateY(180deg)"], [3, "rotateY(90deg)"], [4, "rotateY(-90deg)"], [5, "rotateX(90deg)"], [2, "rotateX(-90deg)"]];
+const GIRO = { 1: [0, 0], 2: [90, 0], 3: [0, -90], 4: [0, 90], 5: [-90, 0], 6: [0, 180] };
+const cuboEl = document.createElement("span");
+cuboEl.className = "cubo-dado";
+CARAS.forEach(function (c) {
+  const cara = document.createElement("span");
+  cara.className = "cara-dado";
+  cara.style.transform = c[1] + " translateZ(var(--medio))";
+  for (let k = 0; k < 9; k++) {
+    const p = document.createElement("span");
+    p.className = "punto" + (PUNTOS[c[0]].indexOf(k) >= 0 ? " ve" : "");
+    cara.appendChild(p);
+  }
+  cuboEl.appendChild(cara);
+});
+dadoEl.appendChild(cuboEl);
+let vueltasX = 0, vueltasY = 0;
 
-function pintarDado(n) {
-  dadoEl.querySelectorAll(".punto").forEach(function (p, k) { p.classList.toggle("ve", PUNTOS[n].indexOf(k) >= 0); });
+function pintarDado(n, rodar) {
+  if (rodar) { vueltasX += 2 + Math.floor(Math.random() * 2); vueltasY += 1 + Math.floor(Math.random() * 2); }
+  cuboEl.style.transform = "rotateX(" + (GIRO[n][0] + 360 * vueltasX) + "deg) rotateY(" + (GIRO[n][1] + 360 * vueltasY) + "deg)";
   dadoEl.setAttribute("aria-label", "Dado: " + n);
 }
 
@@ -369,13 +455,10 @@ async function tirarDado(jugador) {
   dadoEl.classList.remove("listo");
   dadoEl.classList.add("rodando");
   Efectos.sonido("dado");
-  for (let k = 0; k < 9; k++) {
-    pintarDado(1 + Math.floor(Math.random() * 6));
-    await esperar(80);
-  }
-  dadoEl.classList.remove("rodando");
   const n = 1 + Math.floor(Math.random() * 6);
-  pintarDado(n);
+  pintarDado(n, true);
+  await esperar(1000);
+  dadoEl.classList.remove("rodando");
   return n;
 }
 
@@ -416,10 +499,19 @@ async function moverFicha(m) {
       fichas[m.color][m.i] = a;
       const p = coordenadas(m.color, m.i);
       g.style.transform = "translate(" + p[0] + "px," + p[1] + "px)";
+      g.classList.remove("salto");
+      void g.getBoundingClientRect();
+      g.classList.add("salto");
       Efectos.sonido("tic");
       await esperar(m.hasta - m.desde > 12 ? 140 : 230);
     }
-    if (m.come) fichas[m.come.color][m.come.i] = -1;
+    g.classList.remove("salto");
+    if (m.come) {
+      fichas[m.come.color][m.come.i] = -1;
+      const comida = fichasEl[m.come.color][m.come.i];
+      comida.classList.add("a-casa");
+      setTimeout(function () { comida.classList.remove("a-casa"); }, 900);
+    }
     colocarFichas();
     await esperar(250);
   }

@@ -108,7 +108,7 @@
     #11112a;
   border: 1px solid var(--borde);
   overflow: hidden;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1.2), border-color 0.2s, box-shadow 0.2s;
 }
 
 /* Luz de color que asoma desde la esquina */
@@ -127,7 +127,7 @@
 
 a.tarjeta:hover,
 a.tarjeta:focus-visible {
-  transform: translateY(-5px);
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.02);
   border-color: var(--color);
   box-shadow: 0 0 0 1px var(--color), 0 0 28px -4px var(--color);
 }
@@ -611,3 +611,17 @@ a.tarjeta:focus-visible .tarjeta-icono svg {
 
 /* Páginas por tema: si la barra no cabe (botón de letra grande + idiomas), baja de línea */
 .pagina-tema .barra-juego { flex-wrap: wrap; row-gap: 10px; }
+
+/* Las tarjetas entran una detrás de otra al abrir la web */
+@media (prefers-reduced-motion: no-preference) {
+  .rejilla .tarjeta { animation: entrar-tarjeta 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.1) backwards; }
+  .rejilla .tarjeta:nth-child(2) { animation-delay: 0.04s; }
+  .rejilla .tarjeta:nth-child(3) { animation-delay: 0.08s; }
+  .rejilla .tarjeta:nth-child(4) { animation-delay: 0.12s; }
+  .rejilla .tarjeta:nth-child(5) { animation-delay: 0.16s; }
+  .rejilla .tarjeta:nth-child(6) { animation-delay: 0.2s; }
+  .rejilla .tarjeta:nth-child(n+7) { animation-delay: 0.24s; }
+}
+@keyframes entrar-tarjeta {
+  from { opacity: 0; transform: perspective(800px) rotateX(18deg) translateY(30px) scale(0.96); }
+}

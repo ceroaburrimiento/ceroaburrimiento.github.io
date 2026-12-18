@@ -52,6 +52,13 @@ rejilla.addEventListener("pointermove", function (e) {
   const r = t.getBoundingClientRect();
   t.style.setProperty("--mx", e.clientX - r.left + "px");
   t.style.setProperty("--my", e.clientY - r.top + "px");
+  // La tarjeta se inclina hacia el ratón, como si fuera de verdad
+  t.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 14).toFixed(2) + "deg");
+  t.style.setProperty("--rx", ((0.5 - (e.clientY - r.top) / r.height) * 12).toFixed(2) + "deg");
+});
+rejilla.addEventListener("pointerout", function (e) {
+  const t = e.target.closest(".tarjeta");
+  if (t && !t.contains(e.relatedTarget)) { t.style.removeProperty("--rx"); t.style.removeProperty("--ry"); }
 });
 
 /* ---------- Filtro por categoría (opcional: por defecto "Todos") ---------- */

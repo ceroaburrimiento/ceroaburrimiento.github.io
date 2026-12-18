@@ -323,3 +323,121 @@ const Efectos = (function () {
     movimientoReducido: movimientoReducido,
   };
 })();
+
+/* =========================================================
+   AMBIENTES: cada tema tiene su escenario de fondo
+   (casino, estadio, tapete de cartas, mesa de madera, océano,
+   recreativa y pizarra). Solo decoración: no se puede tocar.
+   ========================================================= */
+(function () {
+  const POR_JUEGO = {
+    blackjack: "casino", ruleta: "casino", poker: "casino", tragaperras: "casino",
+    "mini-futbol": "estadio", minigolf: "estadio",
+    "mayor-menor": "cartas", solitario: "cartas", ultima: "cartas", memoria: "cartas",
+    parchis: "madera", domino: "madera", ajedrez: "madera", "tres-en-raya": "madera",
+    "hundir-la-flota": "oceano",
+    snake: "arcade", esquiva: "arcade", reflejos: "arcade", carriles: "arcade", corredor: "arcade",
+    rompebloques: "arcade", encaja: "arcade", paletas: "arcade", clicker: "arcade",
+    "piedra-papel-tijera": "pizarra", buscaminas: "pizarra", ahorcado: "pizarra", sudoku: "pizarra",
+    "puzle-deslizante": "pizarra", palabra: "pizarra",
+  };
+  const POR_PAGINA = {
+    "juegos-de-casino": "casino", "juegos-de-deportes": "estadio", "juegos-de-cartas": "cartas",
+    "juegos-de-mesa": "madera", "juegos-arcade": "arcade", "juegos-de-logica": "pizarra",
+  };
+  const ruta = location.pathname;
+  const j = ruta.match(/\/juegos\/([^/]+)\//);
+  const p = ruta.match(/\/(juegos-[a-z-]+)\//);
+  const tema = j ? POR_JUEGO[j[1]] : p ? POR_PAGINA[p[1]] : null;
+  if (!tema) return;
+
+  // Números "al azar" pero siempre iguales (así no cambia el fondo al recargar)
+  let semilla = 7;
+  function azar(min, max) { semilla = (semilla * 9301 + 49297) % 233280; return min + (semilla / 233280) * (max - min); }
+  function n(x) { return Math.round(x * 100) / 100; }
+  function varios(cuantos, fn) { let s = ""; for (let i = 0; i < cuantos; i++) s += fn(i); return s; }
+  // A los lados, para no tapar el juego
+  function lado(i) { return i % 2 ? azar(78, 97) : azar(1, 20); }
+
+  function ficha(color) {
+    return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="' + color + '"/>' +
+      '<circle cx="50" cy="50" r="43" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="14 19.8"/>' +
+      '<circle cx="50" cy="50" r="31" fill="' + color + '" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="3 3"/>' +
+      '<circle cx="50" cy="50" r="22" fill="rgba(0,0,0,.18)"/>' +
+      '<ellipse cx="38" cy="30" rx="18" ry="9" fill="rgba(255,255,255,.25)"/></svg>';
+  }
+
+  const ESCENAS = {
+    casino: function () {
+      const colores = ["#e8173f", "#1a1a1a", "#1f6fe8", "#13a35b", "#ffb020", "#7b2ff7"];
+      return '<div class="foco foco-i"></div><div class="foco foco-d"></div>' +
+        '<div class="escena"><div class="suelo"></div></div>' +
+        varios(9, function (i) {
+          const s = azar(34, 74);
+          return '<div class="ficha-flota" style="--x:' + n(lado(i)) + '%;--s:' + n(s) + 'px;--t:' + n(azar(16, 28)) + 's;--d:-' + n(azar(0, 28)) + 's;--b:' + (s < 46 ? 2 : 0) + 'px">' + ficha(colores[i % colores.length]) + "</div>";
+        }) +
+        '<div class="bombillas arriba"></div><div class="bombillas izq"></div><div class="bombillas der"></div>';
+    },
+    estadio: function () {
+      return '<div class="cielo-estadio"></div><div class="gradas"></div>' +
+        varios(46, function () {
+          return '<i class="flash" style="left:' + n(azar(0, 100)) + '%;top:' + n(azar(31, 47)) + 'vh;--t:' + n(azar(2.5, 7)) + 's;--d:-' + n(azar(0, 7)) + 's"></i>';
+        }) +
+        '<div class="haz haz-i"></div><div class="haz haz-d"></div>' +
+        '<div class="torre torre-i"></div><div class="torre torre-d"></div>' +
+        '<div class="escena"><div class="suelo"></div></div>';
+    },
+    cartas: function () {
+      const palos = ["♠", "♥", "♦", "♣"];
+      return '<div class="lampara-verde"></div>' +
+        varios(6, function (i) {
+          return '<span class="palo' + (i % 4 === 1 || i % 4 === 2 ? " rojo" : "") + '" style="--x:' + n(lado(i)) + '%;--y:' + n(azar(10, 80)) + '%;--s:' + n(azar(70, 150)) + 'px;--t:' + n(azar(14, 24)) + 's;--d:-' + n(azar(0, 20)) + 's">' + palos[i % 4] + "</span>";
+        }) +
+        varios(4, function (i) {
+          return '<div class="naipe" style="--x:' + n(lado(i + 1)) + '%;--y:' + n(azar(12, 75)) + '%;--t:' + n(azar(10, 16)) + 's;--d:-' + n(azar(0, 16)) + 's;--g:' + n(azar(-25, 25)) + 'deg"><b class="frente">' + palos[i] + '</b><b class="dorso"></b></div>';
+        });
+    },
+    madera: function () {
+      return '<div class="escena"><div class="suelo"></div></div><div class="cono-luz"></div><div class="lampara"></div>' +
+        varios(22, function () {
+          return '<i class="mota" style="left:' + n(azar(30, 70)) + '%;top:' + n(azar(8, 70)) + '%;--t:' + n(azar(9, 18)) + 's;--d:-' + n(azar(0, 18)) + 's;--m:' + n(azar(-40, 40)) + 'px"></i>';
+        });
+    },
+    oceano: function () {
+      return '<div class="radar"><i></i></div><div class="escena"><div class="suelo"></div></div>' +
+        varios(16, function (i) {
+          const s = azar(6, 18);
+          return '<i class="burbuja" style="left:' + n(lado(i)) + '%;--s:' + n(s) + 'px;--t:' + n(azar(9, 17)) + 's;--d:-' + n(azar(0, 17)) + 's"></i>';
+        });
+    },
+    arcade: function () {
+      return varios(60, function () {
+        return '<i class="estrella" style="left:' + n(azar(0, 100)) + '%;top:' + n(azar(0, 48)) + '%;--t:' + n(azar(2, 5)) + 's;--d:-' + n(azar(0, 5)) + 's;--s:' + n(azar(1, 2.6)) + 'px"></i>';
+      }) + '<div class="sol-brillo"></div><div class="sol"></div><div class="montes"><i></i></div>' +
+        '<div class="escena"><div class="suelo"></div></div><div class="scan"></div>';
+    },
+    pizarra: function () {
+      const signos = ["π", "√", "∑", "?", "x²", "∞", "≠", "÷", "%", "Δ"];
+      return '<div class="papel"></div>' +
+        varios(2, function (i) {
+          return '<div class="cubo" style="--x:' + (i ? 88 : 9) + '%;--y:' + (i ? 70 : 24) + '%;--s:' + (i ? 70 : 96) + 'px;--t:' + (i ? 26 : 34) + 's"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+        }) +
+        '<div class="orbita" style="--x:90%;--y:22%"><i></i><i></i></div><div class="orbita o2" style="--x:8%;--y:74%"><i></i><i></i></div>' +
+        varios(10, function (i) {
+          return '<span class="signo" style="--x:' + n(lado(i)) + '%;--y:' + n(azar(6, 90)) + '%;--s:' + n(azar(22, 46)) + 'px;--t:' + n(azar(12, 22)) + 's;--d:-' + n(azar(0, 22)) + 's">' + signos[i] + "</span>";
+        });
+    },
+  };
+
+  function montar() {
+    if (document.querySelector(".decor")) return;
+    document.documentElement.classList.add("amb", "amb-" + tema);
+    const d = document.createElement("div");
+    d.className = "decor";
+    d.setAttribute("aria-hidden", "true");
+    d.innerHTML = ESCENAS[tema]();
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  if (document.body) montar();
+  else document.addEventListener("DOMContentLoaded", montar);
+})();
