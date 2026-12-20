@@ -9,9 +9,12 @@
    ========================================================= */
 const Ranking = (function () {
   const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd6sy_0R5W6bcCzPa2NX39kFhUeoNkiTiqqHoaBbl5jjELsLw/formResponse";
+  // En el servidor local (pruebas) no se envía nada a la hoja de verdad
+  const LOCAL = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname);
+  function mandarAHoja(opciones) { return LOCAL ? Promise.resolve() : fetch(FORM, opciones); }
   const CAMPOS = { juego: "entry.474783488", nombre: "entry.1830180211", puntos: "entry.378339186" };
   const HOJA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZmbK9o9nBcwXrvQnkTWgOlTSgUE4FbmX_jvEPf835lVO8QOFOH66I6LmQfHMT1OtwOg9mEuHtqjY0/pub?output=csv";
-  const MAXIMO = { "cuanto-cuesta": 1000, "mas-alto-mas-bajo": 200, "circulo-perfecto": 999, "un-minuto": 1000 }; // más que esto es trampa
+  const MAXIMO = { "cuanto-cuesta": 1000, "adivina-bandera": 610, "mas-alto-mas-bajo": 200, "circulo-perfecto": 999, "un-minuto": 1000 }; // más que esto es trampa
   const L = typeof Idioma !== "undefined" ? Idioma.codigo : "es";
   const T = {
     es: { titulo: "🏆 Ranking mundial", vacio: "Nadie todavía. ¡Sé el primero!", cargando: "Cargando…", error: "No se ha podido cargar el ranking", apodo: "Tu apodo", subir: "Subir mi puntuación", aviso: "Pon un apodo, no tu nombre real.", malo: "Ese apodo no vale. Prueba con otro.", espera: "Espera un momento antes de volver a subir.", enviado: "¡Subido! Aparecerá para todos en unos minutos.", tu: "tú", tus: "Tus puntos" },
@@ -126,7 +129,7 @@ const Ranking = (function () {
     datos.append(CAMPOS.juego, juegoActual);
     datos.append(CAMPOS.nombre, nombre);
     datos.append(CAMPOS.puntos, String(puntosPendientes));
-    fetch(FORM, { method: "POST", mode: "no-cors", body: datos }).catch(function () {});
+    mandarAHoja({ method: "POST", mode: "no-cors", body: datos }).catch(function () {});
     localStorage.setItem("ranking-mio-" + juegoActual, JSON.stringify({ n: nombre, p: puntosPendientes }));
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "ranking-" + juegoActual, event: true });
     formulario = '<p class="aviso-ranking ok">' + tx.enviado + "</p>";
@@ -161,7 +164,7 @@ const Ranking = (function () {
         localStorage.setItem("paises-ultimo", ahora);
         const datos = new URLSearchParams();
         datos.append(CAMPOS.juego, juego); datos.append(CAMPOS.nombre, mio); datos.append(CAMPOS.puntos, "1");
-        fetch(FORM, { method: "POST", mode: "no-cors", body: datos }).catch(function () {});
+        mandarAHoja({ method: "POST", mode: "no-cors", body: datos }).catch(function () {});
         localStorage.setItem("paises-mio-" + juego, JSON.stringify({ k: mio, t: ahora, antes: (cuentas || {})[mio] || 0 }));
       }
       return pintarPaises(juego, nombres, mio);
@@ -181,7 +184,7 @@ const Ranking = (function () {
   function votar(juego, clave) {
     const datos = new URLSearchParams();
     datos.append(CAMPOS.juego, juego); datos.append(CAMPOS.nombre, clave); datos.append(CAMPOS.puntos, "1");
-    fetch(FORM, { method: "POST", mode: "no-cors", body: datos }).catch(function () {});
+    mandarAHoja({ method: "POST", mode: "no-cors", body: datos }).catch(function () {});
   }
   function contar(juego, cb) {
     fetch(HOJA + "&t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })

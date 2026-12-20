@@ -17,6 +17,7 @@ Idioma.agregar({
   "¡Bien hecho! 👏": "Mandou bem! 👏", "¡Bien! 😄": "Boa! 😄", "¡Por los pelos! 😅": "Por um triz! 😅",
   "ENVIAR": "ENVIAR", "Borrar": "Apagar",
   "Modo libre: palabra al azar": "Modo livre: palavra aleatória",
+  "No está en el diccionario": "Não está no dicionário",
   "Faltan letras": "Faltam letras",
   "¡Último intento! 😬": "Última tentativa! 😬",
   "¡Ya la acertaste hoy! 🎉": "Você já acertou a de hoje! 🎉",

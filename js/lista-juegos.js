@@ -506,6 +506,22 @@ const JUEGOS = [
     },
   },
   {
+    nombre: "Adivina la bandera",
+    descripcion: "¿A qué país pertenece? Empieza fácil y cada vez cuesta más. ¡Tienes 3 vidas!",
+    categoria: "pensar",
+    color: "var(--cian)",
+    enlace: "juegos/adivina-bandera/index.html",
+    disponible: true,
+    nuevo: true,
+    icono:
+      '<svg viewBox="0 0 64 64"><path d="M14 58V8"/><path d="M14 10c8-5 14 5 22 0s12-3 14 0v22c-2-3-6-5-14 0s-14-5-22 0z"/>' +
+      '<path d="M25 11v22M38 10v21" opacity=".45"/></svg>',
+    record: function () {
+      const r = leerRecord("adivina-bandera-record");
+      return r ? r + " puntos" : null;
+    },
+  },
+  {
     nombre: "Más alto o más bajo",
     descripcion: "¿Qué país tiene más gente? ¿Qué animal corre más? Haz la racha más larga.",
     categoria: "pensar",

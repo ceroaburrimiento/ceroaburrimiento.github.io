@@ -17,6 +17,7 @@ Idioma.agregar({
   "¡Bien hecho! 👏": "Well done! 👏", "¡Bien! 😄": "Nice! 😄", "¡Por los pelos! 😅": "Phew, just in time! 😅",
   "ENVIAR": "ENTER", "Borrar": "Delete",
   "Modo libre: palabra al azar": "Free play: random word",
+  "No está en el diccionario": "Not in the dictionary",
   "Faltan letras": "Not enough letters",
   "¡Último intento! 😬": "Last try! 😬",
   "¡Ya la acertaste hoy! 🎉": "You already solved today's! 🎉",

@@ -25,7 +25,8 @@ const CLAVE_DIFICIL = "paletas-victorias-dificil";
 const NIVELES = {
   facil: { vel: 3.1, error: 46, reaccion: 0.45 },
   normal: { vel: 4.6, error: 28, reaccion: 0.3 },
-  dificil: { vel: 6.6, error: 24, reaccion: 0.12 },
+  // error 38: a velocidad máxima falla hasta ~53 px (más que media paleta + bola = 43), así que a veces la pillas
+  dificil: { vel: 6.6, error: 38, reaccion: 0.12 },
 };
 
 const lienzo = document.getElementById("lienzo");

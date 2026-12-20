@@ -17,6 +17,7 @@ Idioma.agregar({
   "¡Bien hecho! 👏": "Bien joué ! 👏", "¡Bien! 😄": "Bien ! 😄", "¡Por los pelos! 😅": "De justesse ! 😅",
   "ENVIAR": "ENTRÉE", "Borrar": "Effacer",
   "Modo libre: palabra al azar": "Mode libre : mot au hasard",
+  "No está en el diccionario": "Pas dans le dictionnaire",
   "Faltan letras": "Il manque des lettres",
   "¡Último intento! 😬": "Dernier essai ! 😬",
   "¡Ya la acertaste hoy! 🎉": "Tu as déjà trouvé celui d'aujourd'hui ! 🎉",

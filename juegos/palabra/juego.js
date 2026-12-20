@@ -198,10 +198,30 @@ function borrar() {
   actual = actual.slice(0, -1);
 }
 
+// Diccionario del idioma (solo palabras reales). Se carga aparte para no pesar de más.
+let validas = null;
+(function () {
+  const sc = document.createElement("script");
+  sc.src = "validas-" + Idioma.codigo + ".js";
+  sc.onload = function () {
+    validas = new Set(String(window.VALIDAS_TXT || "").split(" "));
+    PALABRAS.forEach(function (p) { validas.add(p); });
+  };
+  document.head.appendChild(sc);
+})();
+
+function esValida(p) {
+  return !validas || validas.has(p); // si aún no cargó, no bloquea
+}
+
 function enviar() {
   if (terminado || bloqueado) return;
   if (actual.length < LETRAS) {
     avisar("Faltan letras");
+    return;
+  }
+  if (!esValida(actual)) {
+    avisar("No está en el diccionario");
     return;
   }
   const palabra = actual;
