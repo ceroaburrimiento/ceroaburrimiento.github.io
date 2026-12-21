@@ -11,3 +11,14 @@
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rosa) 45%, #1a1636), #0b0a1a 70%); }
 @keyframes late-m { 50% { transform: scale(1.04); } }
 .resultado-minuto { text-align: center; animation: entra-dde .5s ease-out; }
+
+.boton-minuto:disabled { opacity: .55; cursor: default; animation: none; }
+/* Regla con el resultado: verde en el centro (60 s) */
+.regla-minuto { position: relative; max-width: 340px; height: 12px; margin: 14px auto 34px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--rosa), var(--ambar) 35%, var(--verde) 48%, var(--verde) 52%, var(--ambar) 65%, var(--rosa)); }
+.regla-minuto b { position: absolute; top: 18px; transform: translateX(-50%); font: 800 .8rem var(--fuente-juego); color: var(--texto-suave); }
+.regla-minuto b:nth-child(2) { color: var(--verde); }
+.regla-minuto i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #0b0a1a; border: 2px solid rgba(255,255,255,.55); }
+.regla-minuto i.tuya { width: 24px; height: 24px; margin: -12px; background: #fff; border: 4px solid #0b0a1a; box-shadow: 0 0 0 2px #fff, 0 0 18px #fff; animation: cae-marca .5s cubic-bezier(.2,1.6,.4,1); }
+@keyframes cae-marca { from { transform: translateY(-40px) scale(1.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .regla-minuto i.tuya { animation: none; } }

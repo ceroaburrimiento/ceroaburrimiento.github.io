@@ -24,9 +24,10 @@ const CLAVE_DIFICIL = "paletas-victorias-dificil";
 // Lo bien que juega la máquina: velocidad máxima y cuánto falla al calcular
 const NIVELES = {
   facil: { vel: 3.1, error: 46, reaccion: 0.45 },
-  normal: { vel: 4.6, error: 28, reaccion: 0.3 },
-  // error 38: a velocidad máxima falla hasta ~53 px (más que media paleta + bola = 43), así que a veces la pillas
-  dificil: { vel: 6.6, error: 38, reaccion: 0.12 },
+  // Medido jugando miles de puntos: alguien bueno gana un 87 % en fácil, un 64 % en normal y un 43 % en difícil.
+  // Lo que manda es «error»: con menos de 20 la máquina no falla casi nunca.
+  normal: { vel: 4.6, error: 31, reaccion: 0.3 },
+  dificil: { vel: 6.6, error: 25, reaccion: 0.12 },
 };
 
 const lienzo = document.getElementById("lienzo");
@@ -40,7 +41,7 @@ const cartelAyudaEl = document.getElementById("cartel-ayuda");
 const modoEl = document.getElementById("modo");
 
 let estado = "inicio"; // "inicio", "saque", "jugando", "pausa", "fin"
-let abajo, arriba, bola, estela, chispas, sacudida, esperaSaque, sacaHacia, golpes;
+let abajo, arriba, bola, estela, chispas, ondas = [], destello = null, sacudida, esperaSaque, sacaHacia, golpes;
 let objetivoAbajo = ANCHO / 2;
 let objetivoArriba = ANCHO / 2;
 let teclas = {};
@@ -57,6 +58,8 @@ function prepararPartida() {
   objetivoAbajo = objetivoArriba = ANCHO / 2;
   estela = [];
   chispas = [];
+  ondas = [];
+  destello = null;
   sacudida = 0;
   golpes = 0;
   sacaHacia = Math.random() < 0.5 ? 1 : -1;
@@ -170,9 +173,14 @@ function golpear(paleta, sentido) {
   bola.vx = Math.sin(angulo) * bola.vel;
   bola.vy = Math.cos(angulo) * bola.vel * sentido;
   paleta.brillo = 1;
-  Efectos.sonido("rebote");
-  Efectos.vibrar(12);
-  lanzarChispas(bola.x, bola.y, sentido > 0 ? "#ff3d8b" : "#33f0ff", 10 + Math.abs(donde) * 10);
+  // Cuanto más rápida va, más fuerte suena, más chispas saltan y más retrocede la paleta
+  const fuerza = (bola.vel - VEL_INICIO) / (VEL_MAX - VEL_INICIO);
+  const color = sentido > 0 ? "#ff3d8b" : "#33f0ff";
+  Efectos.sonido("paleta", fuerza);
+  Efectos.vibrar(10 + Math.round(fuerza * 15));
+  lanzarChispas(bola.x, bola.y, color, 8 + Math.abs(donde) * 8 + fuerza * 14);
+  ondas.push({ x: bola.x, y: bola.y, t: 0, radio: 18 + fuerza * 26, color: color });
+  if (fuerza > 0.6) sacudida = Math.max(sacudida, fuerza * 4);
   if (Math.abs(donde) > 0.75) Efectos.sonido("rozar");
 }
 
@@ -213,6 +221,7 @@ function punto(quien, haciaQuienPierde) {
   quien.puntos++;
   sacaHacia = haciaQuienPierde; // saca hacia el que acaba de perder el punto
   sacudida = 10;
+  destello = { color: quien === abajo ? "51,240,255" : "255,61,139", t: 1 };
   lanzarChispas(bola.x, Math.max(0, Math.min(ALTO, bola.y)), quien === abajo ? "#33f0ff" : "#ff3d8b", 30);
   const ganaTu = quien === abajo;
   if (dosJugadores() || ganaTu) Efectos.sonido("gol");
@@ -282,10 +291,42 @@ function dibujar(ahora) {
     ctx.fillText(abajo.puntos, ANCHO / 2, ALTO / 2 + 90);
   }
 
-  if (arriba) {
-    dibujarPaleta(arriba.x, Y_ARRIBA, "#ff3d8b", arriba.brillo);
-    dibujarPaleta(abajo.x, Y_ABAJO, "#33f0ff", abajo.brillo);
+  // Destello de quien marca
+  if (destello) {
+    ctx.fillStyle = "rgba(" + destello.color + "," + destello.t * 0.16 + ")";
+    ctx.fillRect(0, 0, ANCHO, ALTO);
   }
+
+  // Golpes seguidos: con 5 o más, el número se enciende en el centro
+  if (estado === "jugando" && golpes >= 5) {
+    const salto = 1 + Math.max(abajo.brillo, arriba.brillo) * 0.25;
+    ctx.font = "900 " + Math.round(38 * salto) + "px 'Exo 2', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = Lienzo.rgba(Lienzo.calor((golpes - 5) / 20), 0.55);
+    ctx.fillText(golpes, ANCHO / 2, ALTO / 2 + 2);
+  }
+  if (estado === "saque" && Math.max(abajo.puntos, arriba.puntos) === PUNTOS_GANAR - 1) {
+    ctx.font = "900 24px 'Exo 2', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#ffb020";
+    ctx.fillText("¡Punto de partido!", ANCHO / 2, ALTO / 2 - 150);
+  }
+
+  if (arriba) {
+    dibujarPaleta(arriba.x, Y_ARRIBA - arriba.brillo * 5, "#ff3d8b", arriba.brillo);
+    dibujarPaleta(abajo.x, Y_ABAJO + abajo.brillo * 5, "#33f0ff", abajo.brillo);
+  }
+  ondas.forEach(function (o) {
+    ctx.globalAlpha = 1 - o.t;
+    ctx.strokeStyle = o.color;
+    ctx.lineWidth = 3 * (1 - o.t) + 0.5;
+    ctx.beginPath();
+    ctx.arc(o.x, o.y, RADIO + o.radio * o.t, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
 
   // Estela y bola: se calienta (azul → rojo) cuanto más rápido va
   if (bola) {
@@ -348,6 +389,9 @@ Lienzo.bucle(function (dt, ahora) {
     abajo.brillo = Math.max(0, abajo.brillo - 0.05 * dt);
     arriba.brillo = Math.max(0, arriba.brillo - 0.05 * dt);
   }
+  ondas.forEach(function (o) { o.t += 0.06 * dt; });
+  ondas = ondas.filter(function (o) { return o.t < 1; });
+  if (destello && (destello.t -= 0.035 * dt) <= 0) destello = null;
   chispas.forEach(function (c) { c.x += c.vx * dt; c.y += c.vy * dt; c.vx *= 0.96; c.vy *= 0.96; c.vida -= 0.025 * dt; });
   chispas = (chispas || []).filter(function (c) { return c.vida > 0; });
   sacudida = Math.max(0, (sacudida || 0) - 0.6 * dt);

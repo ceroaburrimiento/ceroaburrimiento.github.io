@@ -38,15 +38,19 @@ const MUNDOS = [
   ] },
 ];
 const TX = {
-  es: { elige: "Elige dónde quieres sobrevivir", pregunta: "Situación $1 de $2", sub: "En «$1» durarías…", dias: "$1 días", dia: "1 día", horas: "Unas horas", siempre: "¡Para siempre!", titulos: ["Primera víctima 💀", "Carne de cañón 😬", "Superviviente decente 🙂", "Líder del grupo 💪", "Leyenda viva 👑"], textos: ["Lo siento, no habrías llegado ni a la noche.", "Aguantarías un poco, pero no mucho.", "Te defiendes. Con suerte, llegas lejos.", "Tomas buenas decisiones. El grupo te seguiría.", "Nada puede contigo. Contarán historias sobre ti."], comparte: "En «$1» duraría $2 😅 Soy: $3\n¿Y tú cuánto durarías?", copiar: "Compartir resultado", copiado: "¡Copiado! Pégalo donde quieras" },
-  en: { elige: "Pick where you want to survive", pregunta: "Situation $1 of $2", sub: "In «$1» you'd last…", dias: "$1 days", dia: "1 day", horas: "A few hours", siempre: "Forever!", titulos: ["First victim 💀", "Cannon fodder 😬", "Decent survivor 🙂", "Group leader 💪", "Living legend 👑"], textos: ["Sorry, you wouldn't have made it to nightfall.", "You'd hang on a bit, but not for long.", "You can hold your own. With luck, you'll go far.", "You make good calls. The group would follow you.", "Nothing can stop you. They'll tell stories about you."], comparte: "In «$1» I'd last $2 😅 I'm: $3\nHow long would you last?", copiar: "Share result", copiado: "Copied! Paste it anywhere" },
+  es: { elige: "Elige dónde quieres sobrevivir", pregunta: "Situación $1 de $2", sub: "En «$1» durarías…", dias: "$1 días", dia: "1 día", horas: "Unas horas", siempre: "¡Para siempre!", titulos: ["Primera víctima 💀", "Carne de cañón 😬", "Superviviente decente 🙂", "Líder del grupo 💪", "Leyenda viva 👑"], textos: ["Lo siento, no habrías llegado ni a la noche.", "Aguantarías un poco, pero no mucho.", "Te defiendes. Con suerte, llegas lejos.", "Tomas buenas decisiones. El grupo te seguiría.", "Nada puede contigo. Contarán historias sobre ti."], comparte: "En «$1» duraría $2 😅 Soy: $3\n¿Y tú cuánto durarías?", reaccion: ["💀 Mala idea…", "😬 Arriesgado", "🙂 Bien pensado", "💪 ¡Decisión perfecta!"], mejor: "Tu mejor marca: $1", nuevo: "¡Nueva mejor marca! 🏆", copiar: "Compartir resultado", copiado: "¡Copiado! Pégalo donde quieras" },
+  en: { elige: "Pick where you want to survive", pregunta: "Situation $1 of $2", sub: "In «$1» you'd last…", dias: "$1 days", dia: "1 day", horas: "A few hours", siempre: "Forever!", titulos: ["First victim 💀", "Cannon fodder 😬", "Decent survivor 🙂", "Group leader 💪", "Living legend 👑"], textos: ["Sorry, you wouldn't have made it to nightfall.", "You'd hang on a bit, but not for long.", "You can hold your own. With luck, you'll go far.", "You make good calls. The group would follow you.", "Nothing can stop you. They'll tell stories about you."], comparte: "In «$1» I'd last $2 😅 I'm: $3\nHow long would you last?", reaccion: ["💀 Bad idea…", "😬 Risky", "🙂 Good thinking", "💪 Perfect call!"], mejor: "Your best: $1", nuevo: "New personal best! 🏆", copiar: "Share result", copiado: "Copied! Paste it anywhere" },
 }[VERSION];
+const textoDias = (dias) => (dias === 1 ? TX.dia : TX.dias.replace("$1", dias));
+const diasDe = (pts) => (pts <= 1 ? 0 : Math.round(Math.pow(1.48, pts)));
+const duracion = (pts) => (pts <= 1 ? TX.horas : pts >= 18 ? TX.siempre : textoDias(diasDe(pts)));
+// Mejor marca de cada mundo, en puntos (null si no has jugado)
+const mejorDe = (id) => { const v = localStorage.getItem("durarias-record-" + id); return v === null ? null : Number(v); };
 function resultado(m, valores) {
   const pts = valores.reduce((s, v) => s + v, 0); // de 0 a 18
-  const dias = pts <= 1 ? 0 : Math.round(Math.pow(1.48, pts));
-  const texto = pts <= 1 ? TX.horas : pts >= 18 ? TX.siempre : dias === 1 ? TX.dia : TX.dias.replace("$1", dias);
+  const texto = duracion(pts);
   const n = pts < 5 ? 0 : pts < 9 ? 1 : pts < 13 ? 2 : pts < 16 ? 3 : 4;
-  return { sub: TX.sub.replace("$1", m.nombre[I]), grande: texto, titulo: TX.titulos[n], texto: TX.textos[n], malo: n === 0,
+  return { pts: pts, sub: TX.sub.replace("$1", m.nombre[I]), grande: texto, titulo: TX.titulos[n], texto: TX.textos[n], malo: n === 0,
     comparte: TX.comparte.replace("$1", m.nombre[I]).replace("$2", texto.toLowerCase()).replace("$3", TX.titulos[n]), evento: "durarias-" + m.id + "-" + n };
 }
 
@@ -58,6 +62,7 @@ function inicio() {
   MUNDOS.forEach((m) => {
     const b = document.createElement("button"); b.className = "boton opcion-dde mundo-quiz";
     b.innerHTML = "<b></b><span></span>"; b.querySelector("b").textContent = m.emoji; b.querySelector("span").textContent = m.nombre[I];
+    if (mejorDe(m.id) !== null) { const e = document.createElement("small"); e.textContent = "🏆 " + duracion(mejorDe(m.id)); b.appendChild(e); }
     b.onclick = () => { Efectos.sonido("clic"); elegirMundo(m); };
     caja.appendChild(b);
   });
@@ -71,16 +76,41 @@ function pintar() {
   const caja = $("opciones"); caja.textContent = "";
   mezclar(opciones).forEach(([t, valor]) => {
     const b = document.createElement("button"); b.className = "boton opcion-dde"; b.textContent = t[I];
-    b.onclick = () => { Efectos.sonido("clic"); respuestas.push(valor); paso++; paso < mundo.preguntas.length ? pintar() : final(); };
+    b.onclick = () => responder(b, valor);
     caja.appendChild(b);
   });
   const p = $("pregunta"); p.classList.remove("entra"); void p.offsetWidth; p.classList.add("entra");
+}
+// Tras elegir, un momento para ver si ha sido buena idea
+function responder(boton, valor) {
+  respuestas.push(valor); paso++;
+  $("opciones").querySelectorAll("button").forEach((b) => (b.disabled = true));
+  boton.classList.add("elegida", "nota-" + valor);
+  $("progreso").textContent = TX.reaccion[valor];
+  $("relleno").style.width = (paso / mundo.preguntas.length) * 100 + "%";
+  Efectos.sonido(valor === 0 ? "fallo" : valor === 3 ? "estrella" : "clic");
+  if (valor === 0) Efectos.vibrar(40);
+  setTimeout(() => (paso < mundo.preguntas.length ? pintar() : final()), 850);
+}
+function contarDias(pts) {
+  const meta = diasDe(pts);
+  if (pts >= 18 || meta < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const inicio = performance.now();
+  (function sube() {
+    const f = Math.min(1, (performance.now() - inicio) / 900);
+    $("grande").textContent = textoDias(Math.max(1, Math.round(meta * f * f)));
+    if (f < 1) setTimeout(sube, 16);
+  })();
 }
 function final() {
   const r = resultado(mundo, respuestas); // { sub, grande, emoji?, titulo, texto, comparte, evento }
   $("relleno").style.width = "100%";
   $("pregunta").hidden = true; $("resultado").hidden = false; $("progreso").textContent = mundo.nombre[I];
-  $("sub").textContent = r.sub; $("grande").textContent = r.grande; $("grande").classList.toggle("emoji-grande", !!r.emoji);
+  $("sub").textContent = r.sub; $("grande").textContent = r.grande; $("grande").classList.toggle("emoji-grande", !!r.emoji); $("grande").classList.toggle("largo", r.grande.length > 9);
+  const antes = mejorDe(mundo.id), nuevo = antes === null || r.pts > antes;
+  if (nuevo) localStorage.setItem("durarias-record-" + mundo.id, r.pts);
+  $("marca").textContent = nuevo ? (antes === null ? "" : TX.nuevo) : TX.mejor.replace("$1", duracion(antes));
+  contarDias(r.pts);
   $("titulo").textContent = r.titulo; $("texto").textContent = r.texto;
   Efectos.sonido(r.malo ? "fallo" : "ganar"); if (!r.malo) Efectos.confeti(80);
   $("compartir").textContent = TX.copiar;

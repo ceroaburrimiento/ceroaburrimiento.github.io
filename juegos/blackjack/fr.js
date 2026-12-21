@@ -41,3 +41,4 @@ Idioma.agregar({
   [/^¡BLACKJACK! 🃏(.*)$/, function (r) { return "BLACKJACK ! 🃏" + Idioma.t(r); }],
   [/^(.+) de (corazones|diamantes|picas|treboles)$/, function (c, p) { return c + " de " + Idioma.t(p); }],
 ]);
+Idioma.agregar({}, [[/^Otra mano · (\d+)$/, "Rejouer · $1"]]);

@@ -15,6 +15,8 @@ const CLAVE = "un-minuto-record";
 const $ = (id) => document.getElementById(id);
 const boton = $("boton"), bola = $("bola"), msg = $("mensaje");
 const num = (n, d) => n.toLocaleString(L === "en" ? "en-GB" : L, { minimumFractionDigits: d, maximumFractionDigits: d });
+const TRAMO = 15; // la regla va de 45 a 75 segundos
+const intentos = []; // los de esta visita, para ver si mejoras
 let record = Number(localStorage.getItem(CLAVE)) || 0, t0 = 0, corriendo = false, angulo = 0, ultimo = 0;
 if (record) $("record").textContent = "±" + num((1000 - record) / 100, 2) + " s";
 boton.textContent = T.empezar;
@@ -44,7 +46,38 @@ boton.onclick = () => {
   const nuevo = puntos > record;
   if (nuevo) { record = puntos; localStorage.setItem(CLAVE, puntos); $("record").textContent = "±" + num(abs, 2) + " s"; }
   $("resultado").hidden = false;
-  $("tiempo").textContent = num(s, 2) + " s";
+  $("error").textContent = msg.textContent = "\u00a0"; $("compartir").parentNode.style.visibility = "hidden";
+  pintarRegla(null);
+  boton.disabled = true; // si tocas dos veces sin querer, no empieza otra partida
+  contar(s, () => { boton.disabled = false; $("compartir").parentNode.style.visibility = ""; ensenar(s, err, abs, puntos, nuevo); });
+};
+
+// El tiempo sube hasta pararse en el tuyo: un segundo de intriga
+function contar(s, fin) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { $("tiempo").textContent = num(s, 2) + " s"; return fin(); }
+  const inicio = performance.now(), dura = 1100; let tic = 0;
+  (function paso() {
+    const f = Math.min(1, (performance.now() - inicio) / dura), v = s * (1 - Math.pow(1 - f, 3));
+    $("tiempo").textContent = num(v, 2) + " s";
+    if (Math.floor(v / 6) > tic && f < 1) { tic = Math.floor(v / 6); Efectos.sonido("tic"); }
+    f < 1 ? setTimeout(paso, 16) : fin();
+  })();
+}
+
+// La regla: el 60 en el centro, tu marca, y en gris las de antes
+function pintarRegla(s) {
+  const caja = $("regla"), sitio = (x) => 50 + Math.max(-1, Math.min(1, (x - 60) / TRAMO)) * 47 + "%";
+  caja.textContent = "";
+  [45, 60, 75].forEach((n) => { const b = document.createElement("b"); b.textContent = n; b.style.left = sitio(n); caja.appendChild(b); });
+  intentos.concat(s === null ? [] : [s]).forEach((x, i, l) => {
+    const m = document.createElement("i"); m.style.left = sitio(x);
+    if (s !== null && i === l.length - 1) m.className = "tuya";
+    caja.appendChild(m);
+  });
+}
+
+function ensenar(s, err, abs, puntos, nuevo) {
+  pintarRegla(s); intentos.push(s); if (intentos.length > 6) intentos.shift();
   $("error").textContent = abs < 0.05 ? T.clavado : (err > 0 ? T.te : T.corto).replace("$1", num(abs, 2));
   msg.textContent = T.frases[abs < 1 ? 0 : abs < 3 ? 1 : abs < 7 ? 2 : abs < 15 ? 3 : 4] + (nuevo ? T.record : "");
   Efectos.sonido(abs < 3 ? "ganar" : abs < 7 ? "tic" : "fallo");
@@ -55,4 +88,4 @@ boton.onclick = () => {
     else navigator.clipboard.writeText(texto).then(() => ($("compartir").textContent = T.copiado));
   };
   if (typeof Ranking !== "undefined") Ranking.mostrar("un-minuto", puntos);
-};
+}

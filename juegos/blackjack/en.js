@@ -45,3 +45,4 @@ Idioma.agregar({
   "Acércate a 21 sin pasarte. Las figuras valen 10 y el As vale 1 u 11. Pide carta, plántate o dobla tu apuesta; la banca pide hasta llegar a 17.": "Get as close to 21 as you can without going over. Face cards are worth 10 and the Ace 1 or 11. Hit, stand or double down; the dealer hits until 17.",
   "Se juega con fichas de mentira: empiezas con 1000. Un Blackjack de salida (As y una carta de 10) paga 3 a 2.": "You play with pretend chips: you start with 1000. A natural Blackjack (an Ace and a 10-value card) pays 3 to 2."
 });
+Idioma.agregar({}, [[/^Otra mano · (\d+)$/, "Next hand · $1"]]);

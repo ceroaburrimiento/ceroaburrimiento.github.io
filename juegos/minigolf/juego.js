@@ -60,6 +60,9 @@ let numHoyo = 0;
 let golpes = 0;
 let tarjeta = [];        // tarjeta[jugador][hoyo] = golpes
 let bola, ultimoTiro, apunte, angulos, posMoviles, ondas, tiempo;
+let rastro = [];         // por dónde acaba de pasar la bola
+let rotulo = null;       // «¡Birdie!» en grande sobre el campo
+let haTirado = false;    // hasta el primer tiro se enseña cómo se apunta
 let record = Number(localStorage.getItem(CLAVE_RECORD)) || 0;
 
 function hoyo() {
@@ -85,6 +88,8 @@ function prepararHoyo() {
   golpes = 0;
   apunte = null;
   ondas = [];
+  rastro = [];
+  rotulo = null;
   angulos = (h.molinos || []).map(function () { return 0; });
   posMoviles = (h.moviles || []).map(function (m) { return { x: m.x, sentido: 1 }; });
   estado = "apuntar";
@@ -161,7 +166,10 @@ lienzo.addEventListener("pointerup", function () {
   bola.vx = Math.cos(f.angulo) * f.potencia * VEL_MAX;
   bola.vy = Math.sin(f.angulo) * f.potencia * VEL_MAX;
   golpes++;
+  haTirado = true;
+  rastro = [];
   estado = "rodando";
+  Efectos.vibrar(10 + Math.round(f.potencia * 20));
   Efectos.sonido("golpe", f.potencia);
   pintarMarcador();
 });
@@ -345,6 +353,9 @@ function meterEnHoyo() {
   if (golpes === 1) {
     localStorage.setItem(CLAVE_HOYOS_EN_UNO, (Number(localStorage.getItem(CLAVE_HOYOS_EN_UNO)) || 0) + 1);
   }
+  for (let i = 0; i < 3; i++) ondas.push({ x: h.hoyo[0], y: h.hoyo[1], t: -i * 9, color: "255,255,255" });
+  rotulo = { texto: nombreResultado(golpes, h.par), t: 0, color: golpes < h.par || golpes === 1 ? "#2dfc9b" : golpes === h.par ? "#33f0ff" : "#ffb020" };
+  Efectos.vibrar(40);
   decir(nombreResultado(golpes, h.par) + " · " + golpes + (golpes === 1 ? " golpe" : " golpes"));
   terminarHoyo(golpes);
 }
@@ -571,7 +582,8 @@ function dibujar() {
 
   // Salpicaduras
   ondas.forEach(function (o) {
-    ctx.strokeStyle = "rgba(61,169,255," + (1 - o.t / 40) + ")";
+    if (o.t < 0) return;
+    ctx.strokeStyle = "rgba(" + (o.color || "61,169,255") + "," + (1 - o.t / 40) + ")";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(o.x, o.y, 4 + o.t * 0.8, 0, Math.PI * 2);
@@ -582,21 +594,49 @@ function dibujar() {
   if (apunte && estado === "apuntar") {
     const f = fuerza();
     const color = Lienzo.calor(f.potencia);
-    const largo = 20 + f.potencia * 140;
-    ctx.strokeStyle = Lienzo.rgba(color, 0.9);
-    ctx.lineWidth = 3;
-    ctx.setLineDash([6, 7]);
-    ctx.beginPath();
-    ctx.moveTo(bola.x, bola.y);
-    ctx.lineTo(bola.x + Math.cos(f.angulo) * largo, bola.y + Math.sin(f.angulo) * largo);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    // Barra de fuerza
-    ctx.fillStyle = "rgba(255,255,255,0.12)";
-    ctx.fillRect(ANCHO / 2 - 60, ALTO - BORDE - 14, 120, 6);
+    const largo = 24 + f.potencia * 140;
+    const cos = Math.cos(f.angulo), sen = Math.sin(f.angulo);
+    const px = bola.x + cos * largo, py = bola.y + sen * largo;
+    if (f.potencia >= 0.06) {
+      // Goma del tirachinas, hacia atrás
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(bola.x, bola.y);
+      ctx.lineTo(bola.x - cos * f.potencia * 42, bola.y - sen * f.potencia * 42);
+      ctx.stroke();
+      // Flecha: primero un borde oscuro para que se vea sobre cualquier fondo
+      [["rgba(0,0,0,0.6)", 9], [Lienzo.rgba(color, 1), 5]].forEach(function (c) {
+        ctx.strokeStyle = c[0];
+        ctx.lineWidth = c[1];
+        ctx.lineCap = ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(bola.x + cos * 12, bola.y + sen * 12);
+        ctx.lineTo(px, py);
+        ctx.moveTo(px - Math.cos(f.angulo - 0.6) * 13, py - Math.sin(f.angulo - 0.6) * 13);
+        ctx.lineTo(px, py);
+        ctx.lineTo(px - Math.cos(f.angulo + 0.6) * 13, py - Math.sin(f.angulo + 0.6) * 13);
+        ctx.stroke();
+      });
+      ctx.lineCap = "butt";
+      ctx.lineJoin = "miter";
+    }
+    // Barra de fuerza: arriba, donde no la tapa el dedo
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.fillRect(ANCHO / 2 - 82, BORDE + 8, 164, 14);
     ctx.fillStyle = Lienzo.rgba(color, 1);
-    ctx.fillRect(ANCHO / 2 - 60, ALTO - BORDE - 14, 120 * f.potencia, 6);
+    ctx.fillRect(ANCHO / 2 - 80, BORDE + 10, 160 * f.potencia, 10);
   }
+
+  // Rastro de la bola
+  rastro.forEach(function (p, i) {
+    ctx.globalAlpha = (i / rastro.length) * 0.35;
+    ctx.fillStyle = COLORES[actual];
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, RADIO * (0.3 + 0.6 * i / rastro.length), 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
 
   // Bola
   if (estado !== "dentro" || bola.escala > 0.05) {
@@ -620,6 +660,44 @@ function dibujar() {
     ctx.beginPath();
     ctx.arc(bola.x, bola.y, RADIO + 7 + Math.sin(tiempo / 8) * 2, 0, Math.PI * 2);
     ctx.stroke();
+    // La primera vez, un «dedo» enseña el gesto: hacia atrás y soltar
+    if (!haTirado) {
+      const f = Math.min(1, ((tiempo % 110) / 110) * 1.5);
+      ctx.globalAlpha = f < 1 ? 0.8 : 0.25;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 5]);
+      ctx.beginPath();
+      ctx.moveTo(bola.x, bola.y + 10);
+      ctx.lineTo(bola.x, bola.y + 10 + f * 42);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(255,255,255,0.35)";
+      ctx.beginPath();
+      ctx.arc(bola.x, bola.y + 10 + f * 42, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // Resultado del hoyo, en grande
+  if (rotulo) {
+    const f = Math.min(1, rotulo.t / 14);
+    ctx.save();
+    ctx.translate(ANCHO / 2, ALTO / 2);
+    ctx.scale(0.5 + f * 0.5, 0.5 + f * 0.5);
+    ctx.globalAlpha = f;
+    ctx.font = "900 34px 'Exo 2', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineWidth = 8;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(4,16,12,0.85)";
+    ctx.strokeText(rotulo.texto, 0, 0);
+    ctx.fillStyle = rotulo.color;
+    ctx.fillText(rotulo.texto, 0, 0);
+    ctx.restore();
   }
 }
 
@@ -632,7 +710,12 @@ estado = "inicio";
 Lienzo.bucle(function (dt) {
   tiempo += dt;
   moverObstaculos(dt);
-  if (estado === "rodando") fisica(dt);
+  if (estado === "rodando") {
+    rastro.push({ x: bola.x, y: bola.y });
+    fisica(dt);
+  }
+  if (rastro.length > 16 || (estado !== "rodando" && rastro.length)) rastro.shift();
+  if (rotulo) rotulo.t += dt;
   if (estado === "dentro" && bola.metida) {
     // La bola se cuela en el hoyo
     const h = hoyo();

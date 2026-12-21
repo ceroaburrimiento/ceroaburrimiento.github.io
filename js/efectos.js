@@ -96,6 +96,7 @@ const Efectos = (function () {
       tono(95, 0.45, { tipo: "square", volumen: 0.06, hasta: 40, retraso: 0.03 });
     },
     // Rompebloques: el ladrillo suena más agudo cuantos menos quedan (n = 0…1)
+    paleta: function (f) { tono(300 + (f || 0) * 340, 0.07, { tipo: "square", volumen: 0.05, hasta: 220 + (f || 0) * 240 }); },
     rebote: function () { tono(330, 0.05, { tipo: "square", volumen: 0.04 }); },
     ladrillo: function (n) {
       const f = 520 + (n || 0) * 700;

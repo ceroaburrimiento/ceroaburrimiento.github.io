@@ -38,7 +38,7 @@ const zonaApuesta = document.getElementById("zona-apuesta");
 const zonaJugar = document.getElementById("zona-jugar");
 const botonRepartir = document.getElementById("repartir");
 const botonBorrar = document.getElementById("borrar");
-const botonRepetir = document.getElementById("repetir");
+const veredictoEl = document.getElementById("veredicto");
 const botonPedir = document.getElementById("pedir");
 const botonPlantarse = document.getElementById("plantarse");
 const botonDoblar = document.getElementById("doblar");
@@ -166,9 +166,11 @@ function pintar() {
   botonPedir.disabled = !jugando;
   botonPlantarse.disabled = !jugando;
   botonDoblar.disabled = !jugando || tu.length !== 2 || fichas < apuesta;
-  botonRepartir.disabled = apuesta <= 0;
+  // Sin apuesta puesta, el mismo botón reparte otra mano con la apuesta de antes
+  const otra = !apuesta && ultimaApuesta > 0 && ultimaApuesta <= fichas;
+  botonRepartir.disabled = apuesta <= 0 && !otra;
+  botonRepartir.textContent = otra ? "Otra mano · " + ultimaApuesta : "Repartir";
   botonBorrar.disabled = apuesta <= 0;
-  botonRepetir.disabled = !ultimaApuesta || ultimaApuesta > fichas + apuesta || ultimaApuesta === apuesta;
   document.querySelectorAll(".ficha-boton").forEach(function (b) {
     b.disabled = Number(b.dataset.valor) > fichas;
   });
@@ -210,6 +212,7 @@ function limpiarMesa() {
     manoTuEl.innerHTML = "";
     manoBancaEl.innerHTML = "";
   }
+  veredictoEl.className = "veredicto";
 }
 
 function quitarApuesta() {
@@ -236,6 +239,7 @@ function esperar(ms) {
 }
 
 async function repartir() {
+  if (estado === "apostar" && !apuesta) repetir();
   if (estado !== "apostar" || apuesta <= 0) return;
   limpiarMesa();
   ultimaApuesta = apuesta;
@@ -366,6 +370,8 @@ function terminar(resultado, texto) {
     Efectos.sacudir();
     decir(texto + " (" + ganado + ")");
   }
+  veredictoEl.textContent = ganado > 0 ? "+" + ganado : ganado < 0 ? "−" + -ganado : "=";
+  veredictoEl.className = "veredicto ver " + (ganado > 0 ? "gana" : ganado < 0 ? "pierde" : "igual");
   manoTuEl.classList.add(resultado === "pierdes" ? "perdida" : resultado === "empate" ? "empatada" : "ganada");
 
   // Sin fichas (o sin llegar a la apuesta mínima): empiezas de nuevo
@@ -389,7 +395,6 @@ document.querySelectorAll(".ficha-boton").forEach(function (b) {
 });
 botonRepartir.addEventListener("click", repartir);
 botonBorrar.addEventListener("click", quitarApuesta);
-botonRepetir.addEventListener("click", repetir);
 botonPedir.addEventListener("click", pedir);
 botonPlantarse.addEventListener("click", plantarse);
 botonDoblar.addEventListener("click", doblar);
@@ -400,7 +405,7 @@ document.addEventListener("keydown", function (e) {
   if (k === "p") pedir();
   else if (k === "d") doblar();
   else if (k === " ") { e.preventDefault(); plantarse(); }
-  else if (k === "enter" && estado === "apostar") { e.preventDefault(); if (apuesta) repartir(); else repetir(); }
+  else if (k === "enter" && estado === "apostar") { e.preventDefault(); repartir(); }
 });
 
 mezclar();

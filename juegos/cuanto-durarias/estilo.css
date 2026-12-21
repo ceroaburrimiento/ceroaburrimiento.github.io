@@ -4,3 +4,15 @@
 .mundo-quiz b { font-size: 3rem; line-height: 1; filter: drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
 .texto-quiz { max-width: 440px; margin: 0 auto 16px; opacity: .9; line-height: 1.5; }
 .edad-grande.emoji-grande { font-size: clamp(5rem, 26vw, 7rem); text-shadow: none; filter: drop-shadow(0 12px 22px rgba(0,0,0,.6)); }
+
+/* Solo ¿Cuánto durarías?: el tercer mundo ocupa la fila entera y se ve tu mejor marca */
+@media (max-width: 559px) { .mundos-quiz .mundo-quiz:nth-child(3):last-child { grid-column: 1 / -1; } }
+@media (min-width: 560px) { .mundos-quiz { grid-template-columns: repeat(3, 1fr); } }
+.mundo-quiz small { font: 800 .85rem var(--fuente-juego); color: var(--ambar); }
+.opcion-dde:disabled { opacity: .3; cursor: default; }
+.opcion-dde.elegida { opacity: 1; color: #fff; --nota: var(--ambar); border-color: var(--nota); background: color-mix(in srgb, var(--nota) 30%, #0d0c20); box-shadow: 0 0 22px -4px var(--nota); }
+.opcion-dde.nota-0 { --nota: var(--rojo); }
+.opcion-dde.nota-2, .opcion-dde.nota-3 { --nota: var(--verde); }
+.marca-quiz { margin: 0 0 16px; font: 800 1rem var(--fuente-juego); color: var(--ambar); }
+.marca-quiz:empty { display: none; }
+.edad-grande.largo { font-size: clamp(2.6rem, 13vw, 4.6rem); }

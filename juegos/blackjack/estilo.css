@@ -4,6 +4,7 @@
 
 /* ---------- Mesa de tapete ---------- */
 .mesa-bj {
+  position: relative;
   max-width: 560px;
   margin: 6px auto 0;
   padding: 18px 14px;
@@ -51,7 +52,7 @@
   display: flex;
   justify-content: center;
   min-height: calc(var(--carta) * 1.4);
-  --carta: clamp(58px, 17vw, 82px);
+  --carta: clamp(62px, 20vw, 92px);
   padding-left: calc(var(--carta) * 0.35);
 }
 
@@ -96,11 +97,12 @@
     #120d26;
 }
 
-.carta-bj.entra { animation: repartir-carta 0.4s cubic-bezier(0.2, 0.8, 0.3, 1); }
+/* Llegan volando desde la baraja, arriba a la derecha */
+.carta-bj.entra { animation: repartir-carta 0.5s cubic-bezier(0.2, 0.8, 0.25, 1); }
 .carta-bj.gira { animation: girar-carta 0.45s ease-out; }
 
 @keyframes repartir-carta {
-  from { transform: translate(40px, -60px) rotate(12deg); opacity: 0; }
+  from { transform: translate(150px, -130px) rotate(75deg) scale(0.75); opacity: 0; }
 }
 
 @keyframes girar-carta {
@@ -143,3 +145,33 @@
 .zona-jugar .doblar { color: var(--rosa); }
 .boton:disabled { opacity: 0.35; cursor: default; }
 .carta-bj .esquina.abajo { display: none; }
+
+/* Huecos para las cartas mientras apuestas */
+.mano:empty::before, .mano:empty::after {
+  content: "";
+  width: var(--carta);
+  aspect-ratio: 5 / 7;
+  margin-left: calc(var(--carta) * -0.35);
+  border: 2px dashed rgba(45, 252, 155, 0.22);
+  border-radius: 10px;
+}
+
+/* Botones de la mano: los tres en una fila, fáciles de tocar */
+.zona-jugar:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 440px; margin-inline: auto; gap: 10px; }
+.zona-jugar .boton { min-height: 54px; padding-inline: 6px; }
+.botones-apuesta { flex-wrap: nowrap; }
+.botones-apuesta .boton { min-height: 54px; }
+#borrar:disabled { display: none; }
+
+/* Lo ganado o perdido, en grande sobre la mesa */
+.veredicto { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font: 900 clamp(1.5rem, 8vw, 2.2rem) var(--fuente-juego); opacity: 0; pointer-events: none; }
+.veredicto.ver { opacity: 1; animation: sale-veredicto 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.veredicto.gana { color: var(--verde); text-shadow: 0 0 18px var(--verde); }
+.veredicto.pierde { color: var(--rojo); text-shadow: 0 0 18px var(--rojo); }
+.veredicto.igual { color: var(--ambar); }
+@keyframes sale-veredicto { from { transform: translateY(-50%) scale(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .veredicto.ver, .carta-bj.entra { animation: none; } }
+.veredicto { -webkit-text-stroke: 6px rgba(6, 16, 16, 0.85); paint-order: stroke fill; z-index: 2; }
+/* Con 6 cartas o más, más pequeñas para que quepan */
+.mano:has(> :nth-child(6)) { --carta: clamp(48px, 14.5vw, 76px); }
+.mesa-bj { overflow: clip; } /* las cartas que llegan volando no ensanchan la página */

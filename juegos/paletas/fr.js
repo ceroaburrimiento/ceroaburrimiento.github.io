@@ -23,3 +23,4 @@ Idioma.agregar({
   [/^¡Ganas (\d+) - (\d+)! 🏆$/, "Tu gagnes $1 - $2 ! 🏆"],
   [/^Gana la máquina\n(.+)$/, "L'ordinateur gagne\n$1"],
 ]);
+Idioma.agregar({ "¡Punto de partido!": "Balle de match !" });
