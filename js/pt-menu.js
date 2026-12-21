@@ -79,7 +79,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Mande o site para um amigo",
   "Pásale la web a un amigo": "Mande o site para um amigo",
   "✅ Enlace copiado": "✅ Link copiado",
-  "41 minijuegos gratis online sin descargar": "41 minijogos grátis online sem baixar nada",
+  "42 minijuegos gratis online sin descargar": "42 minijogos grátis online sem baixar nada",
   "Todos los juegos": "Todos os jogos",
   "Todos los juegos:": "Todos os jogos:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Minijogos grátis sem anúncios: snake, xadrez, dominó, sudoku e muito mais 🎮",

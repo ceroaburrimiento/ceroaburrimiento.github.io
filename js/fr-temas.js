@@ -56,7 +56,7 @@ Idioma.agregar({
  "Juegos para un descanso": "Jeux pour la pause",
  "← Menú": "← Menu",
  "Más temas:": "Plus de thèmes :",
- "Ver los 41 juegos ▸": "Voir les 41 jeux ▸",
+ "Ver los 42 juegos ▸": "Voir les 42 jeux ▸",
  "Gratis, sin anuncios y sin registro. Funcionan en el móvil y en el ordenador, y tu récord se guarda solo.": "Gratuits, sans pub ni inscription. Ils fonctionnent sur mobile et ordinateur, et ton record est enregistré automatiquement.",
  "Más temas": "Plus de thèmes",
  "🔍 Letra grande": "🔍 Gros caractères",
