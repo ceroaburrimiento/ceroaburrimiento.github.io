@@ -72,9 +72,11 @@ const traductor = (L, P, WEB) => `(async () => {
   const carpeta = "/" + P.replace(/index\\.html$/, "");
   const aqui = WEB + "/" + L + carpeta;
   doc.documentElement.lang = L;
-  doc.title = document.title;
+  // el título sale del archivo: algunos juegos cambian document.title al arrancar
+  const original0 = doc.title, traducido = titulo(original0);
+  doc.title = traducido !== original0 ? traducido : document.title;
   doc.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach((m) => m.content = t(m.content));
-  doc.querySelectorAll('meta[property="og:title"]').forEach((m) => m.content = document.title);
+  doc.querySelectorAll('meta[property="og:title"]').forEach((m) => m.content = doc.title);
   doc.querySelectorAll('meta[property="og:url"], link[rel="canonical"]').forEach((m) => m[m.tagName === "META" ? "content" : "href"] = aqui);
   // <base>: los archivos (css, js, imágenes) se siguen cogiendo de la página original
   const base = doc.createElement("base"); base.href = carpeta;
