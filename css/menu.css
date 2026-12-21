@@ -661,3 +661,20 @@ a.tarjeta:focus-visible .tarjeta-icono svg {
   100% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .cabecera .logo { animation: none; } }
+
+/* ---------- Navidad y campeones del mundo ---------- */
+.enlace-navidad { display: block; width: fit-content; margin: 14px auto 0; padding: 10px 20px; border-radius: 999px; color: #fff; font-weight: 800; text-decoration: none; background: linear-gradient(90deg, rgba(220, 38, 70, 0.55), rgba(20, 140, 90, 0.55)); border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 0 18px rgba(255, 70, 100, 0.35); }
+.enlace-navidad:hover, .enlace-navidad:focus-visible { box-shadow: 0 0 26px rgba(80, 255, 170, 0.6); }
+.campeones { margin: 16px auto 0; max-width: 1100px; min-width: 0; }
+.campeones[hidden] { display: none; }
+.campeones h2 { margin: 0; text-align: center; font-family: var(--fuente-juego); font-size: 1.05rem; color: #ffb020; text-shadow: 0 0 12px rgba(255, 176, 32, 0.6); }
+.campeones-tira { display: flex; gap: 8px; overflow-x: auto; padding: 6px 4px 8px; scrollbar-width: thin; scrollbar-color: rgba(255, 176, 32, 0.5) transparent; }
+.campeones-tira a { flex: 0 0 auto; min-width: 132px; display: grid; gap: 2px; align-content: start; padding: 7px 12px; border-radius: 12px; text-decoration: none; color: #fff; background: rgba(12, 10, 30, 0.75); border: 1px solid rgba(255, 176, 32, 0.45); }
+.campeones-tira a:hover, .campeones-tira a:focus-visible { border-color: #ffb020; }
+.campeones-tira b { font-size: 0.9rem; }
+.campeones-tira span { font-size: 0.86rem; color: #ffd98a; }
+.campeones-tira small { font-family: var(--fuente-juego); color: #ffb020; min-height: 1.1em; }
+.campeones-tira .libre { border-style: dashed; }
+.campeones-tira .libre span { color: #8ff5c0; }
+.cuenta-navidad { text-align: center; font-weight: 800; font-size: 1.15rem; margin: 10px 0 18px; color: #ffe08a; }
+.nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }

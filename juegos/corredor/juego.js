@@ -232,6 +232,7 @@ function finPartida() {
     Efectos.confeti(150);
   }
   Efectos.ambiente(null, 0.2);
+  if (typeof Ranking !== "undefined") Ranking.mostrar("corredor", final);
   mostrarCartel(texto + "\nToca para correr otra vez");
 }
 

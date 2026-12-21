@@ -96,3 +96,16 @@ Idioma.agregar({
  "¿Qué famoso eres?": "Which celebrity are you?",
  "¿Qué futbolista o cantante eres según tu forma de ser?": "Which footballer or singer are you, based on your personality?"
 });
+
+// Navidad
+Idioma.agregar({
+ "Juegos de Navidad": "Christmas games",
+ "Juegos de Navidad gratis para jugar online": "Free Christmas games to play online",
+ "Juegos de Navidad gratis para jugar online · Cero Aburrimiento": "Free Christmas games to play online · Cero Aburrimiento",
+ "Juegos de Navidad gratis para jugar en el móvil o el ordenador: preguntas, parchís, dominó, cartas y retos para Nochebuena, Navidad y Nochevieja. Sin descargar ni registrarse.": "Free Christmas games for your phone or computer: quizzes, ludo, dominoes, cards and challenges for Christmas Eve, Christmas Day and New Year's Eve. No download, no sign-up.",
+ "Las comidas largas, las sobremesas y los días sin clase dan para jugar mucho. Aquí tienes diez juegos rápidos para estas fiestas: elige uno, pasa el móvil y a ver quién gana.": "Long meals, lazy afternoons and days off leave plenty of time to play. Here are ten quick games for the holidays: pick one, pass the phone around and see who wins.",
+ "Ideas para estas fiestas": "Ideas for the holidays",
+ "Para la sobremesa: ¿Qué prefieres? y ¿Cuánto cuesta? se juegan en voz alta, y todos pueden opinar. Uno sujeta el móvil y los demás responden.": "After dinner: Would you rather? and How much does it cost? work great out loud, and everyone can have a say. One person holds the phone and the others answer.",
+ "Para picarse: haced todos la prueba de Edad mental y comparad el resultado. El que saque más años, recoge la mesa.": "For some rivalry: everyone takes the Mental age test and compares results. Whoever gets the oldest age clears the table.",
+ "Para Nochevieja: en ¿Cuánto es un minuto? hay que parar justo a los 60 segundos sin mirar el reloj. Perfecto para esperar a las doce.": "For New Year's Eve: in How long is a minute? you must stop at exactly 60 seconds without looking at a clock. Perfect while waiting for midnight."
+});

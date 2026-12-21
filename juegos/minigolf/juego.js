@@ -368,6 +368,7 @@ function finPartida() {
       record = t;
       localStorage.setItem(CLAVE_RECORD, record);
     }
+    if (typeof Ranking !== "undefined") Ranking.mostrar("minigolf", 200 - t);
     texto = t + " golpes (par " + par + ")" + (nuevo ? "\n¡Nuevo récord! 🏆" : "");
     Efectos.sonido(nuevo ? "record" : "ganar");
   } else {

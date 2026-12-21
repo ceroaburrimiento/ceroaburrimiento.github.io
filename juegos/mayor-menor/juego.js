@@ -216,6 +216,7 @@ function perder(nueva) {
   } else {
     texto += racha ? "Racha de " + racha + "." : "¡A la próxima!";
   }
+  if (typeof Ranking !== "undefined") Ranking.mostrar("mayor-menor", racha);
   mensajeEl.textContent = texto;
   botonOtra.hidden = false;
   botonOtra.focus();

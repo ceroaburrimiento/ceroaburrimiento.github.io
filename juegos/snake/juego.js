@@ -193,6 +193,7 @@ function finPartida(haGanado) {
     Efectos.sacudir();
     Efectos.vibrar([90, 50, 160]);
   }
+  if (typeof Ranking !== "undefined") Ranking.mostrar("snake", puntos);
   actualizarAmbiente();
   mostrarAviso(texto + "\nPulsa para jugar otra vez");
 }

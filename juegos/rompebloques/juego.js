@@ -470,6 +470,7 @@ function finPartida(ganada) {
     Efectos.sonido("perder");
   }
   Efectos.ambiente(null, 0.15);
+  if (typeof Ranking !== "undefined") Ranking.mostrar("rompebloques", puntos);
   mostrarCartel(texto, "Toca para jugar otra vez");
 }
 

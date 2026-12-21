@@ -169,3 +169,5 @@ Idioma.agregar({
  "¿Qué famoso eres?": "Que famoso você é?",
  "¿Qué futbolista o cantante eres según tu forma de ser?": "Que jogador ou cantor você é, segundo sua personalidade?"
 });
+
+Idioma.agregar({ "Juegos de Navidad": "Jogos de Natal" });

@@ -1326,3 +1326,7 @@ html.comodo .flash, html.comodo .mota, html.comodo .burbuja, html.comodo .ficha-
 .fila-ranking .boton { white-space: nowrap; padding-inline: 14px; }
 .aviso-ranking { display: block; margin-top: 6px; opacity: 0.8; }
 .aviso-ranking.ok { color: var(--verde); opacity: 1; font-weight: 700; text-align: center; }
+
+.ranking-flotante, .ranking-flotante:hover { position: fixed; z-index: 60; top: calc(76px + env(safe-area-inset-top)); font-size: 0.82rem; padding: 10px 14px; color: #1a1030; text-shadow: none; background: linear-gradient(180deg, #ffd166, #ffb020); border-color: #ffe3a0; left: 50%; transform: translateX(-50%); white-space: nowrap; max-width: 94vw; box-shadow: 0 0 24px rgba(255, 176, 32, 0.7); animation: ranking-baja 0.35s ease-out; }
+@keyframes ranking-baja { from { transform: translate(-50%, -140%); } }
+@media (prefers-reduced-motion: reduce) { .ranking-flotante { animation: none; } }

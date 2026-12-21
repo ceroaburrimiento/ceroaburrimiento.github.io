@@ -96,3 +96,16 @@ Idioma.agregar({
  "¿Qué famoso eres?": "Quelle célébrité es-tu ?",
  "¿Qué futbolista o cantante eres según tu forma de ser?": "Quel footballeur ou chanteur es-tu, selon ta personnalité ?"
 });
+
+// Navidad
+Idioma.agregar({
+ "Juegos de Navidad": "Jeux de Noël",
+ "Juegos de Navidad gratis para jugar online": "Jeux de Noël gratuits en ligne",
+ "Juegos de Navidad gratis para jugar online · Cero Aburrimiento": "Jeux de Noël gratuits en ligne · Cero Aburrimiento",
+ "Juegos de Navidad gratis para jugar en el móvil o el ordenador: preguntas, parchís, dominó, cartas y retos para Nochebuena, Navidad y Nochevieja. Sin descargar ni registrarse.": "Jeux de Noël gratuits sur mobile ou ordinateur : questions, petits chevaux, dominos, cartes et défis pour le réveillon, Noël et le Nouvel An. Sans téléchargement ni inscription.",
+ "Las comidas largas, las sobremesas y los días sin clase dan para jugar mucho. Aquí tienes diez juegos rápidos para estas fiestas: elige uno, pasa el móvil y a ver quién gana.": "Les longs repas et les jours sans cours laissent du temps pour jouer. Voici dix jeux rapides pour les fêtes : choisis-en un, fais passer le téléphone et voyez qui gagne.",
+ "Ideas para estas fiestas": "Idées pour les fêtes",
+ "Para la sobremesa: ¿Qué prefieres? y ¿Cuánto cuesta? se juegan en voz alta, y todos pueden opinar. Uno sujeta el móvil y los demás responden.": "Après le repas : Combien ça coûte ? se joue très bien à voix haute, et chacun donne son avis. Une personne tient le téléphone et les autres répondent.",
+ "Para picarse: haced todos la prueba de Edad mental y comparad el resultado. El que saque más años, recoge la mesa.": "Pour se défier : tout le monde fait le test d'Âge mental et compare. Celui qui obtient le plus d'années débarrasse la table.",
+ "Para Nochevieja: en ¿Cuánto es un minuto? hay que parar justo a los 60 segundos sin mirar el reloj. Perfecto para esperar a las doce.": "Pour le Nouvel An : dans Combien dure une minute ? il faut s'arrêter pile à 60 secondes sans regarder l'heure. Parfait en attendant minuit."
+});

@@ -182,6 +182,7 @@ function finPartida() {
     Efectos.confeti(150);
   }
   Efectos.ambiente(null, 0.2);
+  if (typeof Ranking !== "undefined") Ranking.mostrar("carriles", Math.floor(km * 100));
   mostrarCartel(texto + "\nToca para jugar otra vez");
 }
 

@@ -215,6 +215,8 @@ function finalDeRonda() {
   Efectos.ambiente("var(--morado)", 0.1);
   pintarRecords();
   pintarIntentos();
+  // Al ranking solo va el nivel Normal, para que sea justo
+  if (nivelEl.value === "normal" && typeof Ranking !== "undefined") Ranking.mostrar("reflejos", 1000 - media);
 }
 
 /* ---------- Controles ---------- */

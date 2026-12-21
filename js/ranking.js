@@ -14,13 +14,14 @@ const Ranking = (function () {
   function mandarAHoja(opciones) { return LOCAL ? Promise.resolve() : fetch(FORM, opciones); }
   const CAMPOS = { juego: "entry.474783488", nombre: "entry.1830180211", puntos: "entry.378339186" };
   const HOJA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZmbK9o9nBcwXrvQnkTWgOlTSgUE4FbmX_jvEPf835lVO8QOFOH66I6LmQfHMT1OtwOg9mEuHtqjY0/pub?output=csv";
-  const MAXIMO = { "cuanto-cuesta": 1000, "adivina-bandera": 610, "mas-alto-mas-bajo": 200, "circulo-perfecto": 999, "un-minuto": 1000 }; // más que esto es trampa
+  const MAXIMO = { "cuanto-cuesta": 1000, "adivina-bandera": 610, "mas-alto-mas-bajo": 200, "circulo-perfecto": 999, "un-minuto": 1000,
+    snake: 397, esquiva: 50000, reflejos: 890, corredor: 50000, carriles: 50000, rompebloques: 500000, encaja: 1000000, minigolf: 191, "mayor-menor": 60 }; // más que esto es trampa
   const L = typeof Idioma !== "undefined" ? Idioma.codigo : "es";
   const T = {
-    es: { titulo: "🏆 Ranking mundial", vacio: "Nadie todavía. ¡Sé el primero!", cargando: "Cargando…", error: "No se ha podido cargar el ranking", apodo: "Tu apodo", subir: "Subir mi puntuación", aviso: "Pon un apodo, no tu nombre real.", malo: "Ese apodo no vale. Prueba con otro.", espera: "Espera un momento antes de volver a subir.", enviado: "¡Subido! Aparecerá para todos en unos minutos.", tu: "tú", tus: "Tus puntos" },
-    en: { titulo: "🏆 World ranking", vacio: "Nobody yet. Be the first!", cargando: "Loading…", error: "Couldn't load the ranking", apodo: "Your nickname", subir: "Submit my score", aviso: "Use a nickname, not your real name.", malo: "That nickname isn't allowed. Try another.", espera: "Wait a moment before submitting again.", enviado: "Submitted! Everyone will see it in a few minutes.", tu: "you", tus: "Your score" },
-    pt: { titulo: "🏆 Ranking mundial", vacio: "Ninguém ainda. Seja o primeiro!", cargando: "Carregando…", error: "Não foi possível carregar o ranking", apodo: "Seu apelido", subir: "Enviar minha pontuação", aviso: "Use um apelido, não seu nome real.", malo: "Esse apelido não vale. Tente outro.", espera: "Espere um pouco antes de enviar de novo.", enviado: "Enviado! Todos vão ver em alguns minutos.", tu: "você", tus: "Seus pontos" },
-    fr: { titulo: "🏆 Classement mondial", vacio: "Personne pour l'instant. Sois le premier !", cargando: "Chargement…", error: "Impossible de charger le classement", apodo: "Ton pseudo", subir: "Envoyer mon score", aviso: "Mets un pseudo, pas ton vrai nom.", malo: "Ce pseudo n'est pas accepté. Essaie un autre.", espera: "Attends un peu avant de renvoyer.", enviado: "Envoyé ! Tout le monde le verra dans quelques minutes.", tu: "toi", tus: "Ton score" },
+    es: { titulo: "🏆 Ranking mundial", flota: "Sube tu récord al ranking", vacio: "Nadie todavía. ¡Sé el primero!", cargando: "Cargando…", error: "No se ha podido cargar el ranking", apodo: "Tu apodo", subir: "Subir mi puntuación", aviso: "Pon un apodo, no tu nombre real.", malo: "Ese apodo no vale. Prueba con otro.", espera: "Espera un momento antes de volver a subir.", enviado: "¡Subido! Aparecerá para todos en unos minutos.", tu: "tú", tus: "Tus puntos" },
+    en: { titulo: "🏆 World ranking", flota: "Submit your best score", vacio: "Nobody yet. Be the first!", cargando: "Loading…", error: "Couldn't load the ranking", apodo: "Your nickname", subir: "Submit my score", aviso: "Use a nickname, not your real name.", malo: "That nickname isn't allowed. Try another.", espera: "Wait a moment before submitting again.", enviado: "Submitted! Everyone will see it in a few minutes.", tu: "you", tus: "Your score" },
+    pt: { titulo: "🏆 Ranking mundial", flota: "Envie seu recorde", vacio: "Ninguém ainda. Seja o primeiro!", cargando: "Carregando…", error: "Não foi possível carregar o ranking", apodo: "Seu apelido", subir: "Enviar minha pontuação", aviso: "Use um apelido, não seu nome real.", malo: "Esse apelido não vale. Tente outro.", espera: "Espere um pouco antes de enviar de novo.", enviado: "Enviado! Todos vão ver em alguns minutos.", tu: "você", tus: "Seus pontos" },
+    fr: { titulo: "🏆 Classement mondial", flota: "Envoie ton record", vacio: "Personne pour l'instant. Sois le premier !", cargando: "Chargement…", error: "Impossible de charger le classement", apodo: "Ton pseudo", subir: "Envoyer mon score", aviso: "Mets un pseudo, pas ton vrai nom.", malo: "Ce pseudo n'est pas accepté. Essaie un autre.", espera: "Attends un peu avant de renvoyer.", enviado: "Envoyé ! Tout le monde le verra dans quelques minutes.", tu: "toi", tus: "Ton score" },
   }[L] || null;
   const tx = T || {};
   // Cómo se enseñan los puntos de cada juego (el círculo guarda décimas: 943 = 94,3%)
@@ -29,6 +30,15 @@ const Ranking = (function () {
     // un minuto: 1000 = clavado; cada punto menos es una centésima de error
     "un-minuto": function (p) { return "±" + ((1000 - p) / 100).toLocaleString(L === "en" ? "en-GB" : L, { minimumFractionDigits: 2 }) + " s"; },
   };
+  const num = function (x, dec) { return x.toLocaleString(L === "en" ? "en-GB" : L, { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }); };
+  const GOLPES = { es: " golpes", en: " strokes", pt: " tacadas", fr: " coups" }[L] || "";
+  // En estos dos gana el número más bajo: se guardan «al revés» para que el más alto sea el mejor
+  FORMATO.reflejos = function (p) { return (1000 - p) + " ms"; };
+  FORMATO.minigolf = function (p) { return (200 - p) + GOLPES; };
+  FORMATO.carriles = function (p) { return num(p / 100, 2) + " km"; };
+  FORMATO.corredor = function (p) { return num(p) + " m"; };
+  // En los juegos de reintentar rápido no se mueve la pantalla: sale un botón arriba
+  const RAPIDOS = ["snake", "esquiva", "reflejos", "corredor", "carriles", "rompebloques", "encaja", "minigolf", "mayor-menor"];
   const ver = function (j, p) { return FORMATO[j] ? FORMATO[j](p) : p; };
   // Palabras que no se aceptan en un apodo (sin tildes; también con números: p0ll4)
   const PROHIBIDAS = ["puta", "puto", "mierda", "polla", "pene", "cono", "coño", "cabron", "maric", "follar", "folla", "joder", "zorra", "nazi", "hitler", "fuck", "shit", "bitch", "cunt", "nigg", "fag", "dick", "cock", "pussy", "porn", "sex", "rape", "viola", "caralho", "porra", "merda", "buceta", "merde", "pute", "connard", "salope", "encul", "bite", "retrasad", "subnormal", "mongol", "gilipoll", "idiota", "imbecil", "kkk", "isis", "pedo"];
@@ -114,8 +124,30 @@ const Ranking = (function () {
       ? '<form class="subir-ranking"><p class="tus">' + tx.tus + ": <b>" + ver(juego, puntos) + '</b></p><div class="fila-ranking"><input name="apodo" maxlength="14" autocomplete="nickname" placeholder="' + tx.apodo + '" required><button class="boton">' + tx.subir + '</button></div><small class="aviso-ranking">' + tx.aviso + "</small></form>"
       : "";
     pintar(juego, formulario);
+    if (RAPIDOS.indexOf(juego) >= 0) { if (formulario) avisar(juego, puntos); return; }
     caja.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
+  // Botón flotante «Sube tu récord»: se quita solo al volver a jugar
+  let flotante = null;
+  function quitarAviso() { if (flotante) { flotante.remove(); flotante = null; } }
+  function avisar(juego, puntos) {
+    quitarAviso();
+    flotante = document.createElement("button");
+    flotante.type = "button";
+    flotante.className = "boton ranking-flotante";
+    flotante.textContent = "🏆 " + tx.flota + " (" + ver(juego, puntos) + ")";
+    const este = flotante;
+    este.addEventListener("click", function () {
+      quitarAviso();
+      caja.scrollIntoView({ behavior: "smooth", block: "center" });
+      const campo = caja.querySelector("input");
+      if (campo) campo.focus({ preventScroll: true });
+    });
+    document.body.appendChild(este);
+    setTimeout(function () { if (flotante === este) quitarAviso(); }, 12000);
+  }
+  // Al escribir el apodo, las teclas no deben mover el juego
+  if (caja) ["keydown", "keyup"].forEach(function (e) { caja.addEventListener(e, function (ev) { ev.stopPropagation(); }); });
   function enviar(e) {
     e.preventDefault();
     const f = e.target, aviso = f.querySelector(".aviso-ranking");
@@ -196,6 +228,46 @@ const Ranking = (function () {
       })
       .catch(function () { cb(null); });
   }
+
+  // Tira de campeones de la portada: el nº 1 de cada juego
+  const TC = {
+    es: { t: "🏆 Campeones del mundo", libre: "Puesto libre" },
+    en: { t: "🏆 World champions", libre: "Spot open" },
+    pt: { t: "🏆 Campeões do mundo", libre: "Vaga livre" },
+    fr: { t: "🏆 Champions du monde", libre: "Place libre" },
+  }[L];
+  function campeones() {
+    const zona = document.getElementById("campeones");
+    if (!zona || !TC || typeof JUEGOS === "undefined") return;
+    const orden = ["snake", "reflejos", "circulo-perfecto", "adivina-bandera", "minigolf", "un-minuto", "esquiva", "encaja", "rompebloques", "corredor", "carriles", "cuanto-cuesta", "mas-alto-mas-bajo", "mayor-menor"];
+    function poner(datos) {
+      const filasDe = orden.map(function (id) {
+        const j = JUEGOS.find(function (x) { return x.enlace.indexOf("juegos/" + id + "/") === 0; });
+        return j ? { id: id, j: j, uno: datos ? mejores(datos, id)[0] : null } : null;
+      }).filter(Boolean).sort(function (x, y) { return (y.uno ? 1 : 0) - (x.uno ? 1 : 0); }); // primero los que ya tienen campeón
+      zona.innerHTML = '<h2></h2><div class="campeones-tira"></div>';
+      zona.querySelector("h2").textContent = TC.t;
+      const tira = zona.querySelector(".campeones-tira");
+      filasDe.forEach(function (f) {
+        const a = document.createElement("a");
+        a.href = f.j.enlace;
+        const n = document.createElement("b"), q = document.createElement("span"), m = document.createElement("small");
+        n.textContent = typeof Idioma !== "undefined" ? Idioma.t(f.j.nombre) : f.j.nombre;
+        q.textContent = f.uno ? "🥇 " + f.uno.n : "👑 " + TC.libre;
+        m.textContent = f.uno ? ver(f.id, f.uno.p) : "";
+        if (!f.uno) a.className = "libre";
+        a.append(n, q);
+        if (f.uno) a.append(m);
+        tira.appendChild(a);
+      });
+      zona.hidden = false;
+    }
+    fetch(HOJA + "&t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (csv) { poner(filas(csv)); })
+      .catch(function () {}); // sin internet no se enseña
+  }
+  if (document.getElementById("campeones")) window.addEventListener("load", campeones);
 
   return { mostrar: mostrar, valido: valido, paises: paises, votar: votar, contar: contar };
 })();

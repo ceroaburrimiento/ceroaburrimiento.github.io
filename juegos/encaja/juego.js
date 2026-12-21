@@ -157,6 +157,7 @@ function finDePartida() {
     Efectos.sacudir();
   }
   Efectos.vibrar([60, 40, 60]);
+  if (typeof Ranking !== "undefined") Ranking.mostrar("encaja", puntos);
   Efectos.ambiente("var(--cian)", 0);
   cartelTextoEl.textContent = (nuevo && puntos > 0 ? "¡Nuevo récord! 🏆\n" : "¡Se llenó!\n") + puntos + " puntos";
   cartelAyudaEl.textContent = lineas + " líneas · nivel " + nivel + " · Toca para jugar otra vez";

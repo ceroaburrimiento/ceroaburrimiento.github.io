@@ -270,3 +270,9 @@ document.getElementById("compartir-web").addEventListener("click", function () {
   caja.prepend(instalar);
   caja.insertAdjacentElement("afterend", aviso);
 })();
+
+// El enlace de Navidad desaparece solo a partir del 7 de enero de 2027
+(function () {
+  const a = document.getElementById("enlace-navidad");
+  if (a && Date.now() >= new Date(2027, 0, 7).getTime()) a.remove();
+})();
