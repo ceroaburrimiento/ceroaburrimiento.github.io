@@ -646,7 +646,7 @@ const JUEGOS = [
     nombre: "¿Qué famoso eres?",
     descripcion: "¿Qué futbolista o cantante eres según tu forma de ser?",
     categoria: "pensar",
-    color: "var(--amarillo)",
+    color: "var(--ambar)",
     enlace: "juegos/que-famoso-eres/index.html",
     disponible: true,
     nuevo: true,
