@@ -50,7 +50,7 @@ const COSAS = [
 const RONDAS = 10;
 const CLAVE_RECORD = "cuanto-cuesta-record";
 const T = {
-  es: { ronda: "Rodada", de: "de", ok: "¡Comprobar!", sig: "Siguiente ▸", fin: "Ver resultado ▸", otra: "Jugar otra vez", clavado: "¡CLAVADO! 🎯", corto: "Te has quedado corto", pasado: "Te has pasado", cuesta: "Cuesta", tu: "Tú dijiste", escribe: "Escribe un precio", pts: "puntos", total: "Total", record: "¡Nuevo récord! 🏆", copiar: "Compartir resultado", copiado: "¡Copiado! Pégalo donde quieras", compartir: "He sacado $1/1000 en ¿Cuánto cuesta? 💸\n$2\n¿Me superas?" },
+  es: { ronda: "Ronda", de: "de", ok: "¡Comprobar!", sig: "Siguiente ▸", fin: "Ver resultado ▸", otra: "Jugar otra vez", clavado: "¡CLAVADO! 🎯", corto: "Te has quedado corto", pasado: "Te has pasado", cuesta: "Cuesta", tu: "Tú dijiste", escribe: "Escribe un precio", pts: "puntos", total: "Total", record: "¡Nuevo récord! 🏆", copiar: "Compartir resultado", copiado: "¡Copiado! Pégalo donde quieras", compartir: "He sacado $1/1000 en ¿Cuánto cuesta? 💸\n$2\n¿Me superas?" },
   en: { ronda: "Round", de: "of", ok: "Check!", sig: "Next ▸", fin: "See result ▸", otra: "Play again", clavado: "SPOT ON! 🎯", corto: "Too low", pasado: "Too high", cuesta: "It costs", tu: "You said", escribe: "Type a price", pts: "points", total: "Total", record: "New record! 🏆", copiar: "Share result", copiado: "Copied! Paste it anywhere", compartir: "I scored $1/1000 in How much does it cost? 💸\n$2\nCan you beat me?" },
   pt: { ronda: "Rodada", de: "de", ok: "Verificar!", sig: "Seguinte ▸", fin: "Ver resultado ▸", otra: "Jogar outra vez", clavado: "EM CHEIO! 🎯", corto: "Ficou abaixo", pasado: "Passou", cuesta: "Custa", tu: "Você disse", escribe: "Digite um preço", pts: "pontos", total: "Total", record: "Novo recorde! 🏆", copiar: "Compartilhar resultado", copiado: "Copiado! Cole onde quiser", compartir: "Fiz $1/1000 em Quanto custa? 💸\n$2\nVocê consegue me superar?" },
   fr: { ronda: "Manche", de: "sur", ok: "Vérifier !", sig: "Suivant ▸", fin: "Voir le résultat ▸", otra: "Rejouer", clavado: "PILE POIL ! 🎯", corto: "Trop bas", pasado: "Trop haut", cuesta: "Ça coûte", tu: "Tu as dit", escribe: "Écris un prix", pts: "points", total: "Total", record: "Nouveau record ! 🏆", copiar: "Partager le résultat", copiado: "Copié ! Colle-le où tu veux", compartir: "J'ai fait $1/1000 à Combien ça coûte ? 💸\n$2\nTu me bats ?" },
@@ -61,7 +61,7 @@ const $ = (id) => document.getElementById(id);
 const rondaEl = $("ronda"), puntosEl = $("puntos"), recordEl = $("record");
 const emojiEl = $("emoji"), cosaEl = $("cosa"), entrada = $("precio"), vistaEl = $("vista");
 const botonOk = $("comprobar"), resultadoEl = $("resultado"), finEl = $("fin"), juegoEl = $("tablero");
-let partida, ronda, puntos, fase, notas;
+let partida, ronda, puntos, fase, notas, vistoDesde = 0;
 let record = Number(localStorage.getItem(CLAVE_RECORD)) || 0;
 recordEl.textContent = record;
 
@@ -120,11 +120,12 @@ entrada.addEventListener("input", function () {
 });
 
 function comprobar() {
+  if (fase === "ver" && performance.now() - vistoDesde < 700) return; // doble toque: que dé tiempo a ver el precio
   if (fase === "ver") { ronda++; return ronda < RONDAS ? mostrarRonda() : terminar(); }
   const dicho = leerPrecio(entrada.value);
   if (!dicho) { vistaEl.textContent = tx.escribe || "Escribe un precio"; entrada.focus(); Efectos.sonido("fallo"); return; }
   const c = partida[ronda], real = c[5], p = puntuar(dicho, real);
-  fase = "ver"; entrada.disabled = true;
+  fase = "ver"; vistoDesde = performance.now(); entrada.disabled = true;
   puntos += p; notas.push(p);
   juegoEl.classList.add("revelado");
   const lejos = p === 100 ? (tx.clavado || "¡CLAVADO! 🎯") : dicho < real ? (tx.corto || "Te has quedado corto") + " ⬆️" : (tx.pasado || "Te has pasado") + " ⬇️";

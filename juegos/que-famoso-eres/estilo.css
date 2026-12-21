@@ -8,3 +8,4 @@
 .credito-foto { font-size: .72rem; opacity: .55; margin-top: 14px; }
 .credito-foto a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .foto-famoso, .foto-famoso img { animation: none; } }
+.foto-famoso { overflow: clip; } /* al girar no ensancha la página en el móvil */

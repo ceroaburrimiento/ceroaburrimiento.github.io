@@ -13,7 +13,7 @@ const INICIO = new Date(2026, 11, 15); // día 1 de la palabra del día
 // Cada idioma tiene su propia palabra del día
 const SUFIJO = Idioma.codigo === "es" ? "" : "-" + Idioma.codigo;
 const CLAVE_DIA = "palabra-dia" + SUFIJO;
-const CLAVE_RACHA = "palabra-racha";
+const CLAVE_RACHA = "palabra-racha" + SUFIJO;
 const CLAVE_RECORD = "palabra-record";
 const CLAVE_ACERTADAS = "palabra-acertadas";
 const CLAVE_ULTIMO = "palabra-ultimo-dia" + SUFIJO;
@@ -34,6 +34,7 @@ const recordEl = document.getElementById("record");
 const acertadasEl = document.getElementById("acertadas");
 
 let modo = "dia";
+let diaPartida;            // el día de la palabra que estás jugando (por si pasa la medianoche)
 let solucion, intentos, actual, terminado, bloqueado;
 let casillas = [];
 let teclas = {};
@@ -135,6 +136,7 @@ function pintarMarcador() {
 /* ---------- Partidas ---------- */
 
 function cargar(nuevoModo) {
+  if (bloqueado) return; // mientras giran las letras no se cambia de modo
   modo = nuevoModo;
   botonDia.classList.toggle("activa", modo === "dia");
   botonLibre.classList.toggle("activa", modo === "libre");
@@ -149,6 +151,7 @@ function cargar(nuevoModo) {
 
   if (modo === "dia") {
     const dia = hoy();
+    diaPartida = dia;
     solucion = palabraDelDia(dia);
     const guardado = leerDia();
     if (guardado && guardado.dia === dia) {
@@ -178,7 +181,7 @@ function leerDia() {
 
 function guardarDia() {
   if (modo !== "dia") return;
-  localStorage.setItem(CLAVE_DIA, JSON.stringify({ dia: hoy(), intentos: intentos }));
+  localStorage.setItem(CLAVE_DIA, JSON.stringify({ dia: diaPartida, intentos: intentos }));
 }
 
 function escribir(letra) {
@@ -236,6 +239,7 @@ function enviar() {
     const acierto = palabra === solucion;
     if (acierto || intentos.length >= INTENTOS) {
       terminado = true;
+      bloqueado = true; // hasta que salga el resultado
       ganarOPerder(acierto, fila);
     } else {
       const quedan = INTENTOS - intentos.length;
@@ -293,7 +297,7 @@ function ganarOPerder(acierto, fila) {
   if (acierto) {
     acertadas++;
     if (modo === "dia") {
-      const dia = hoy();
+      const dia = diaPartida;
       const ultimo = Number(localStorage.getItem(CLAVE_ULTIMO));
       racha = ultimo === dia - 1 ? racha + 1 : 1;
       localStorage.setItem(CLAVE_ULTIMO, dia);
@@ -320,7 +324,7 @@ function ganarOPerder(acierto, fila) {
     Efectos.sonido("perder");
   }
   Efectos.ambiente("var(--verde)", 0);
-  setTimeout(function () { mostrarFinal(acierto, true); }, acierto ? 700 : 300);
+  setTimeout(function () { bloqueado = false; mostrarFinal(acierto, true); }, acierto ? 700 : 300);
 }
 
 function mostrarFinal(acierto, recien) {
@@ -355,7 +359,7 @@ function textoCompartir() {
     return evaluar(p, solucion).map(function (r) { return r === "verde" ? "🟩" : r === "amarilla" ? "🟨" : "⬛"; }).join("");
   });
   const nota = intentos[intentos.length - 1] === solucion ? intentos.length : "X";
-  return "Palabra del día nº " + (hoy() + 1) + " · " + nota + "/6\n" + lineas.join("\n") + "\nhttps://ceroaburrimiento.github.io/juegos/palabra/";
+  return "Palabra del día nº " + (diaPartida + 1) + " · " + nota + "/6\n" + lineas.join("\n") + "\nhttps://ceroaburrimiento.github.io/juegos/palabra/";
 }
 
 function compartir() {

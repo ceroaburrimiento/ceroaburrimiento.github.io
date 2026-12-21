@@ -440,6 +440,7 @@ function nivelSuperado() {
     return;
   }
   estado = "entreNiveles";
+  finEn = performance.now();
   Efectos.sonido("ganar");
   Efectos.confeti(70);
   Efectos.ambiente("var(--verde)", 0.1);
@@ -453,6 +454,7 @@ function guardarNivel(n) {
 
 function finPartida(ganada) {
   estado = "fin";
+  finEn = performance.now();
   Efectos.alarma(false);
   guardarNivel(nivel + 1);
   let texto = ganada ? "¡Has derribado los 8 muros!\n" + puntos + " puntos" : "Fin de la partida\n" + puntos + " puntos";
@@ -480,7 +482,9 @@ function pausar() {
   mostrarCartel("Pausa", "Toca para seguir");
 }
 
+let finEn = -9999;
 function continuar() {
+  if ((estado === "fin" || estado === "entreNiveles") && performance.now() - finEn < 800) return; // si tocabas rápido al perder, que se vea el resultado
   if (estado === "inicio" || estado === "fin") {
     nuevaPartida();
     ocultarCartel();

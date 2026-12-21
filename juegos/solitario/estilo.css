@@ -149,3 +149,6 @@
 @keyframes saltito {
   to { margin-top: -10px; }
 }
+
+/* La mesa ocupa casi toda la pantalla sin salirse por la derecha */
+.mesa { margin-left: calc(50% - min(48vw, 380px)); }

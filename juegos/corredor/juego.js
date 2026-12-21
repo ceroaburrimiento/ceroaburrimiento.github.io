@@ -65,7 +65,9 @@ function prepararPartida() {
   pintarMarcador();
 }
 
+let finEn = -9999;
 function empezar() {
+  if (estado === "fin" && performance.now() - finEn < 800) return; // si tocabas rápido al perder, que se vea el resultado
   if (estado === "inicio" || estado === "fin") prepararPartida();
   estado = "jugando";
   cartelEl.classList.add("oculto");
@@ -215,6 +217,7 @@ function actualizar(dt) {
 
 function finPartida() {
   estado = "fin";
+  finEn = performance.now();
   Efectos.sonido("choque");
   Efectos.sacudir();
   Efectos.vibrar([90, 50, 160]);

@@ -333,7 +333,7 @@ const Efectos = (function () {
 (function () {
   const POR_JUEGO = {
     blackjack: "casino", ruleta: "casino", poker: "casino", tragaperras: "casino",
-    "cuanto-cuesta": "pizarra", "adivina-bandera": "pizarra", "mas-alto-mas-bajo": "pizarra", "de-donde-eres": "pizarra", "circulo-perfecto": "recreativa", "que-edad-tienes": "pizarra", "edad-mental": "pizarra", "que-prefieres": "pizarra", "cuanto-durarias": "pizarra", "personaje-de-terror": "pizarra", "un-minuto": "recreativa", "que-famoso-eres": "pizarra",
+    "cuanto-cuesta": "pizarra", "adivina-bandera": "pizarra", "mas-alto-mas-bajo": "pizarra", "de-donde-eres": "pizarra", "circulo-perfecto": "arcade", "que-edad-tienes": "pizarra", "edad-mental": "pizarra", "que-prefieres": "pizarra", "cuanto-durarias": "pizarra", "personaje-de-terror": "pizarra", "un-minuto": "arcade", "que-famoso-eres": "pizarra",
     "mini-futbol": "estadio", minigolf: "estadio",
     "mayor-menor": "cartas", solitario: "cartas", ultima: "cartas", memoria: "cartas",
     parchis: "madera", domino: "madera", ajedrez: "madera", "tres-en-raya": "madera",
@@ -483,4 +483,48 @@ const Efectos = (function () {
   };
   if (document.body) poner(tema);
   else document.addEventListener("DOMContentLoaded", function () { poner(tema); });
+})();
+
+/* Las teclas que pulsas en la opinión, el ranking o la barra de arriba son para
+   escribir o pulsar botones: que no le lleguen también al juego. */
+window.addEventListener("keydown", function (e) {
+  const t = e.target;
+  if (e.key === "Escape" || !t || !t.closest) return;
+  if (t.closest(".opinion-fondo, #ranking, .reto-amigo, .barra-juego, .barra-menu")) e.stopImmediatePropagation();
+}, true);
+
+/* ---------- Detalles comunes: títulos que no caben y marcadores que saltan ---------- */
+(function () {
+  function colocarTitulo() {
+    const barra = document.querySelector(".barra-juego");
+    const h1 = barra && barra.querySelector("h1");
+    if (!h1) return;
+    barra.classList.remove("titulo-abajo");
+    if (window.innerWidth > 480) return;
+    h1.style.hyphens = "manual";
+    const renglon = parseFloat(getComputedStyle(h1).fontSize) * 1.5;
+    if (h1.scrollWidth > h1.clientWidth + 1 || h1.offsetHeight > renglon * 1.7) barra.classList.add("titulo-abajo");
+  }
+  function empezar() {
+    colocarTitulo();
+    if (document.fonts) document.fonts.ready.then(colocarTitulo);
+    window.addEventListener("resize", colocarTitulo);
+
+    // El número del marcador da un salto cuando cambia (si cambia sin parar, no)
+    if (typeof MutationObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll(".dato strong").forEach(function (n) {
+      if (!n.animate || /tiempo|reloj/.test(n.id)) return;
+      let ultima = 0;
+      new MutationObserver(function () {
+        const ahora = performance.now();
+        const seguido = ahora - ultima < 350;
+        ultima = ahora;
+        if (seguido || document.documentElement.classList.contains("comodo")) return;
+        n.animate([{ transform: "scale(1)" }, { transform: "scale(1.28)", offset: 0.35 }, { transform: "scale(1)" }], { duration: 320, easing: "ease-out" });
+      }).observe(n, { childList: true, characterData: true, subtree: true });
+    });
+  }
+  // El botón de idiomas y el de sonido se crean al cargar: se mide después
+  if (document.readyState === "complete") empezar();
+  else window.addEventListener("load", empezar);
 })();

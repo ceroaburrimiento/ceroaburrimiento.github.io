@@ -570,3 +570,6 @@
   .rival .nombre { font-size: 0.75rem; }
   .rival .cuantas { font-size: 1rem; }
 }
+
+/* El color que manda se ve siempre, por encima de las cartas */
+.color-actual { z-index: 4; bottom: -10px; white-space: nowrap; }

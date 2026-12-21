@@ -136,6 +136,7 @@ function moverDesde(i) {
   if (!empezado) {
     empezado = true;
     reloj = setInterval(function () {
+      if (document.hidden) return; // si no miras, el reloj se para
       segundos++;
       tiempoEl.textContent = formatoTiempo(segundos);
     }, 1000);

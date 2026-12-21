@@ -9,3 +9,4 @@ Idioma.agregar({
  "Al final te decimos cómo de raro eres: cuántas veces has pensado distinto que la mayoría. Los votos son anónimos y de gente de todo el mundo.": "At the end we tell you how weird you are: how often you disagreed with the majority. Votes are anonymous and come from people all over the world.",
  "Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador.": "Free, no ads, no sign-up. Works on phone and computer."
 });
+Idioma.agregar({ "O": "or" });

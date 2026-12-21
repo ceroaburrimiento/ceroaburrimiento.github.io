@@ -187,7 +187,7 @@ function terminar() {
     Efectos.sonido(nuevoRecord || jugada.paga >= 9 ? "record" : jugada.paga > 1 ? "ganar" : "pareja");
     if (jugada.paga > 1) Efectos.confeti(jugada.paga >= 25 ? 200 : jugada.paga >= 4 ? 100 : 50);
     if (jugada.paga >= 25) { Efectos.sacudir(); Efectos.vibrar(150); }
-    decir(jugada.nombre + "! " + (jugada.paga > 1 ? "+" + (ganado - apuesta) : "Recuperas tu apuesta") + (nuevoRecord ? " · ¡Récord de fichas! 🏆" : ""));
+    decir((Idioma.codigo === "es" ? "¡" : "") + jugada.nombre + "! " + (jugada.paga > 1 ? "+" + (ganado - apuesta) : "Recuperas tu apuesta") + (nuevoRecord ? " · ¡Récord de fichas! 🏆" : ""));
   } else {
     Efectos.sonido("perder");
     decir("Sin jugada. ¿Otra mano?");

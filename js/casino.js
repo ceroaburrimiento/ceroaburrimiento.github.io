@@ -44,3 +44,5 @@ const Casino = (function () {
     huboRegalo: function () { const r = regalo; regalo = false; return r; },
   };
 })();
+// Al volver atrás con el navegador, la página puede tener fichas viejas: se carga de nuevo
+window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });

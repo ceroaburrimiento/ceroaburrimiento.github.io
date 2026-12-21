@@ -204,3 +204,11 @@
     display: none;
   }
 }
+
+/* Manos dentro de un disco de luz y botones con cuerpo */
+.mano { padding: 14px; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, currentColor 38%, #14122e), #0f0d24 72%); border: 3px solid color-mix(in srgb, currentColor 75%, transparent); box-shadow: 0 0 30px -6px currentColor, inset 0 0 22px -8px currentColor; }
+.mano svg { stroke: #fff; stroke-width: 3.4; }
+.opcion { background: linear-gradient(180deg, #2f2a60, #16142f); border: 2px solid rgba(255, 61, 139, 0.45); box-shadow: 0 5px 0 #0b0a1a, inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+.opcion:active:not(:disabled) { transform: translateY(5px); box-shadow: none; }
+.opcion .dibujo svg { stroke: #ffd3e4; }
+.rachas, .pique, .cuenta { width: fit-content; margin-inline: auto; padding: 3px 14px; border-radius: 12px; background: rgba(9, 7, 24, 0.7); }

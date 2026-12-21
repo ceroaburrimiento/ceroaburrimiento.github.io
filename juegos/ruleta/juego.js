@@ -345,6 +345,13 @@ botonRepetir.addEventListener("click", repetir);
 document.addEventListener("keydown", function (e) {
   if (e.key === "Enter" || e.code === "Space") { e.preventDefault(); girar(); }
 });
+// Si te vas sin girar, las fichas puestas en la mesa vuelven a tu montón
+window.addEventListener("pagehide", function () {
+  if (girando || !totalApostado()) return;
+  Casino.poner(Casino.fichas() + totalApostado());
+  apuestas = {};
+  pintar();
+});
 window.addEventListener("resize", function () { if (!girando) prepararLienzo(); });
 
 prepararLienzo();

@@ -153,8 +153,8 @@ function tirar() {
     setTimeout(function () {
       Efectos.sonido("tic");
       Efectos.vibrar(10);
-      if (i === 2) terminar(resultado);
     }, dura);
+    if (i === 2) setTimeout(function () { terminar(resultado); }, dura + 80); // cuando el rodillo ya está quieto
   });
 }
 

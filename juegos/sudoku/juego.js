@@ -162,6 +162,7 @@ function escribir(n) {
   if (terminado || seleccionada < 0) return;
   const i = seleccionada;
   if (fijas[i] || valores[i]) return;
+  if (celdas[i].classList.contains("error")) return; // un doble toque no cuenta dos errores
 
   if (modoNotas) {
     notas[i] ^= 1 << n; // pone o quita la nota
@@ -246,8 +247,10 @@ function borrar() {
   Efectos.sonido("clic");
 }
 
+let ultimaPista = -9999;
 function darPista() {
-  if (terminado || pistasQuedan <= 0) return;
+  if (terminado || pistasQuedan <= 0 || performance.now() - ultimaPista < 600) return; // un doble toque no gasta dos
+  ultimaPista = performance.now();
   let i = seleccionada;
   if (i < 0 || valores[i]) {
     // Si no hay casilla vacía elegida, elige una al azar

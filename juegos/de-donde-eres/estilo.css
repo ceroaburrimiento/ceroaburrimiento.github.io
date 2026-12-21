@@ -19,3 +19,50 @@
 .barra-dde { height: 12px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
 .barra-dde i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--cian), var(--verde)); transition: width .9s cubic-bezier(.2,.9,.3,1); }
 .fila-dde b { text-align: right; }
+/* La respuesta tocada se ilumina un momento */
+.opcion-dde:disabled { opacity: .35; cursor: default; }
+.opcion-dde.elegida { opacity: 1; color: #fff; border-color: var(--cian); background: color-mix(in srgb, var(--cian) 25%, #0d0c20); box-shadow: 0 0 22px -4px var(--cian); }
+/* Con 4 respuestas, siempre 2 y 2 (antes una quedaba sola) */
+.opciones-dde:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+
+/* Respuestas con letra y color propios, como en un concurso */
+.opciones-dde { counter-reset: letra; }
+.opcion-dde:not(.mundo-quiz) {
+  --op: var(--cian);
+  counter-increment: letra;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 62px;
+  padding: 10px 12px 10px 10px;
+  text-align: left;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow: none;
+  border: 2px solid color-mix(in srgb, var(--op) 60%, transparent);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--op) 30%, #05040f), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  animation: entra-dde 0.35s ease-out backwards;
+}
+html .contenedor .opcion-dde.boton:not(.mundo-quiz):not(.elegida) { background: linear-gradient(180deg, color-mix(in srgb, var(--op) 20%, #1c1940), #13112c); }
+.opcion-dde:not(.mundo-quiz)::before {
+  content: counter(letra, upper-alpha);
+  flex: 0 0 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--op);
+  color: #0a0918;
+  font: 900 1rem var(--fuente-juego);
+}
+.opcion-dde:nth-child(2) { --op: var(--rosa); animation-delay: 0.05s; }
+.opcion-dde:nth-child(3) { --op: var(--ambar); animation-delay: 0.1s; }
+.opcion-dde:nth-child(4) { --op: var(--verde); animation-delay: 0.15s; }
+.opcion-dde:nth-child(5) { --op: var(--morado); animation-delay: 0.2s; }
+.opcion-dde:nth-child(6) { --op: var(--azul); animation-delay: 0.25s; }
+.opcion-dde:not(.mundo-quiz):active { transform: translateY(4px); box-shadow: none; }
+.enunciado-dde { width: fit-content; max-width: 100%; margin-inline: auto; padding: 6px 16px; border-radius: 14px; background: rgba(9, 7, 24, 0.72); }
+.barra-progreso { height: 12px; border: 1px solid rgba(255, 255, 255, 0.14); }
+.opciones-dde:not(.mundos-quiz) { grid-template-columns: 1fr 1fr; }
+.opciones-dde:not(.mundos-quiz) > :nth-child(odd):last-child { grid-column: 1 / -1; }
+.opcion-dde:not(.mundo-quiz) { font-family: var(--fuente); font-weight: 800; overflow-wrap: anywhere; min-width: 0; }
+html .contenedor .opcion-dde.elegida { background: color-mix(in srgb, var(--nota, var(--op)) 38%, #0d0c20); border-color: var(--nota, var(--op)); }

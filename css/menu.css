@@ -678,3 +678,173 @@ a.tarjeta:focus-visible .tarjeta-icono svg {
 .campeones-tira .libre span { color: #8ff5c0; }
 .cuenta-navidad { text-align: center; font-weight: 800; font-size: 1.15rem; margin: 10px 0 18px; color: #ffe08a; }
 .nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+/* =========================================================
+   PORTADA NUEVA: tarjetas compactas y barra de filtros pegada
+   ========================================================= */
+
+/* ---------- Tarjetas: un dibujo grande arriba y el nombre debajo ---------- */
+.rejilla {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.tarjeta {
+  padding: 0 0 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color) 9%, #12112c), #0d0c20);
+  border: 1px solid color-mix(in srgb, var(--color) 32%, transparent);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  contain-intrinsic-size: auto 190px;
+}
+.tarjeta::before { display: none; }
+.tarjeta-icono {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  height: 104px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 115%, color-mix(in srgb, var(--color) 62%, transparent), transparent 68%),
+    radial-gradient(circle, color-mix(in srgb, var(--color) 34%, transparent) 1px, transparent 1.5px) 0 0 / 13px 13px,
+    linear-gradient(160deg, color-mix(in srgb, var(--color) 26%, #0d0c20), #0d0c20);
+  border-bottom: 1px solid color-mix(in srgb, var(--color) 40%, transparent);
+}
+/* Un reflejo cruza el dibujo al pasar por encima o al tocar */
+.tarjeta-icono::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.28) 50%, transparent 62%);
+  transform: translateX(-110%);
+}
+a.tarjeta:hover .tarjeta-icono::after,
+a.tarjeta:active .tarjeta-icono::after { transform: translateX(110%); transition: transform 0.6s ease-out; }
+.tarjeta-icono svg {
+  width: 66px;
+  height: 66px;
+  stroke-width: 3.2;
+  stroke: color-mix(in srgb, var(--color) 72%, #fff);
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 0 9px var(--color));
+  transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.tarjeta-icono svg rect:not([fill]),
+.tarjeta-icono svg circle:not([fill]) { fill: color-mix(in srgb, var(--color) 24%, transparent); }
+a.tarjeta:hover .tarjeta-icono svg,
+a.tarjeta:focus-visible .tarjeta-icono svg { transform: scale(1.14) rotate(-4deg); animation: none; }
+.tarjeta h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  margin: 10px 12px 0;
+  overflow-wrap: anywhere;
+}
+.tarjeta p { display: none; }
+.tarjeta-record {
+  flex-grow: 0;
+  align-items: flex-start;
+  margin: 5px 12px 0;
+  font-size: 0.74rem;
+  line-height: 1.3;
+}
+.tarjeta-record svg { width: 13px; height: 13px; flex-shrink: 0; margin-top: 1px; }
+.tarjeta-boton { display: none; }
+.etiqueta-nuevo { top: 8px; right: 8px; font-size: 0.62rem; padding: 2px 8px; }
+
+@media (min-width: 560px) {
+  .rejilla { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+}
+@media (min-width: 900px) {
+  .rejilla { grid-template-columns: repeat(auto-fill, minmax(204px, 1fr)); }
+  .tarjeta { padding: 0 0 14px; contain-intrinsic-size: auto 250px; }
+  .tarjeta-icono { height: 120px; }
+  .tarjeta-icono svg { width: 74px; height: 74px; }
+  .tarjeta h2 { font-size: 0.88rem; margin: 12px 14px 0; }
+  .tarjeta p { display: block; margin: 5px 14px 0; font-size: 0.86rem; }
+  .tarjeta-record { margin: 8px 14px 0; font-size: 0.78rem; }
+}
+
+/* ---------- Barra de filtros: se queda arriba al bajar ---------- */
+.filtro {
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  display: block;
+  margin-top: 16px;
+  border-radius: 18px;
+  background: rgba(13, 11, 32, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 12px 26px -12px #000, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.filtro-tira {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: inherit;
+}
+.filtro-tira::-webkit-scrollbar { display: none; }
+@media (max-width: 899px) { .filtro-tira { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 40px; } }
+.filtro-luz {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 13px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color) 88%, #fff), var(--color));
+  box-shadow: 0 0 18px -3px var(--color), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.38s cubic-bezier(0.2, 1.2, 0.35, 1), width 0.3s, background 0.3s, box-shadow 0.3s;
+  pointer-events: none;
+}
+.filtro-boton,
+.filtro-boton.azar {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  color: #d4d6f2;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s, transform 0.12s;
+}
+.filtro-boton .lucide { color: var(--color); transition: color 0.2s, transform 0.3s; }
+.filtro-boton:active { transform: scale(0.94); }
+.filtro-boton[aria-pressed="true"] { color: #0a0918; text-shadow: none; box-shadow: none; }
+.filtro-boton[aria-pressed="true"] .lucide { color: #0a0918; transform: scale(1.12); }
+.filtro-boton .filtro-numero {
+  margin: 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+}
+.filtro-boton[aria-pressed="true"] .filtro-numero { background: rgba(0, 0, 0, 0.2); }
+.filtro-boton.azar { --color: var(--ambar); color: var(--ambar); background: rgba(255, 176, 32, 0.12); }
+@media (hover: hover) { .filtro-boton[aria-pressed="false"]:hover { background: rgba(255, 255, 255, 0.08); color: #fff; } }
+@media (min-width: 900px) { .filtro { width: fit-content; max-width: 100%; margin-inline: auto; } }
+
+/* ---------- Lo de encima: compacto y con fondo, para que se lea ---------- */
+.lema { width: fit-content; margin: 12px auto 0; padding: 3px 14px; border-radius: 999px; background: rgba(8, 5, 22, 0.72); }
+.reto-dia, .campeones-tira a, .sigue-chip { background-color: #100e26; }
+.sigue-jugando { flex-wrap: nowrap; justify-content: flex-start; width: fit-content; max-width: 100%; margin: 16px auto 0; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.sigue-jugando::-webkit-scrollbar { display: none; }
+.sigue-titulo, .sigue-chip { flex: 0 0 auto; white-space: nowrap; }
+.sigue-titulo { padding: 5px 10px; border-radius: 999px; background: rgba(8, 5, 22, 0.72); }
+.caja-buscador { margin-top: 14px; }
+.buscador { background: #100e26; border-color: rgba(255, 255, 255, 0.16); }
+.pie .todos-los-juegos, .pie > p { padding: 8px 14px; border-radius: 14px; background: rgba(8, 5, 22, 0.72); }
+.pie { opacity: 1; }
+@media (max-width: 480px) {
+  .contenedor-menu { padding-inline: 12px; }
+  .cabecera { padding-top: 12px; }
+  .cabecera .logo { padding: 9px 18px; }
+  .logo-anillo { width: 56px; }
+}

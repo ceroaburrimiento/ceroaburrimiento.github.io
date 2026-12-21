@@ -86,7 +86,9 @@ function ponerManzana() {
 
 /* ---------- Bucle del juego ---------- */
 
+let finEn = -9999;
 function empezar() {
+  if (estado === "fin" && performance.now() - finEn < 800) return; // si tocabas rápido al perder, que se vea el resultado
   if (estado === "fin" || estado === "inicio") prepararPartida();
   estado = "jugando";
   avisoEl.classList.add("oculto");
@@ -178,6 +180,7 @@ function comprobarPeligro() {
 
 function finPartida(haGanado) {
   estado = "fin";
+  finEn = performance.now();
   clearTimeout(temporizador);
   let texto = haGanado ? "¡Has llenado el tablero! 🏆" : "¡Fin! " + puntos + " puntos";
 
@@ -256,16 +259,11 @@ function dibujar(tiempo) {
 
   // Cuadrícula: más visible y con más pulso cuanto más tensión
   const pulso = Math.sin(tiempo / (700 - t * 450)) * 0.5 + 0.5;
-  ctx.strokeStyle = "rgba(" + rgb + "," + (0.07 + t * 0.12 + pulso * t * 0.08) + ")";
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let i = 1; i < CASILLAS; i++) {
-    ctx.moveTo(i * TAM + 0.5, 0);
-    ctx.lineTo(i * TAM + 0.5, lienzo.height);
-    ctx.moveTo(0, i * TAM + 0.5);
-    ctx.lineTo(lienzo.width, i * TAM + 0.5);
+  // (damero suave, como un jardín de noche)
+  ctx.fillStyle = "rgba(" + rgb + "," + (0.1 + t * 0.1 + pulso * t * 0.08) + ")";
+  for (let y = 0; y < CASILLAS; y++) {
+    for (let x = y % 2; x < CASILLAS; x += 2) ctx.fillRect(x * TAM, y * TAM, TAM, TAM);
   }
-  ctx.stroke();
 
   // Estela de luz que deja la cola
   estela.forEach(function (e) {
@@ -359,12 +357,37 @@ function dibujarSerpiente() {
     ctx.stroke();
   }
 
-  // Cabeza
+  // Manchas claras en el lomo
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "rgba(225,255,240,0.4)";
+  for (let i = 2; i < n; i += 2) {
+    const m = centro(serpiente[i]);
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, TAM * (0.13 - (i / n) * 0.05), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Cabeza (con la lengua fuera de vez en cuando)
   const cab = centro(serpiente[0]);
+  const lengua = Math.max(0, Math.sin(performance.now() / 260));
+  if (lengua > 0.35 && estado !== "fin") {
+    const px = cab.x + direccion.x * TAM * (0.4 + lengua * 0.35);
+    const py = cab.y + direccion.y * TAM * (0.4 + lengua * 0.35);
+    ctx.strokeStyle = "#ff5c8a";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(cab.x, cab.y);
+    ctx.lineTo(px, py);
+    [-1, 1].forEach(function (l) {
+      ctx.moveTo(px, py);
+      ctx.lineTo(px + direccion.x * 4 + direccion.y * l * 4, py + direccion.y * 4 + direccion.x * l * 4);
+    });
+    ctx.stroke();
+  }
   ctx.fillStyle = "#b6ffe0";
   ctx.shadowBlur = 16;
   ctx.beginPath();
-  ctx.arc(cab.x, cab.y, TAM * 0.4, 0, Math.PI * 2);
+  ctx.arc(cab.x, cab.y, TAM * 0.46, 0, Math.PI * 2);
   ctx.fill();
 
   // Ojos, mirando hacia donde va

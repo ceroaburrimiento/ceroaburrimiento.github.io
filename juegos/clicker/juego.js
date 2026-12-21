@@ -338,7 +338,7 @@ nucleoEl.addEventListener("pointerdown", function (e) {
   tocar(e);
 });
 nucleoEl.addEventListener("keydown", function (e) {
-  if (e.key === "Enter") tocar();
+  if ((e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); tocar(); }
 });
 document.addEventListener("keydown", function (e) {
   if (e.key === " " && !e.repeat && e.target.tagName !== "BUTTON") {
@@ -359,7 +359,7 @@ document.getElementById("borrar").addEventListener("click", function () {
   if (!confirm(Idioma.t("¿Seguro que quieres empezar de cero? Perderás tus chispas y tus máquinas (el récord total se queda)."))) return;
   const total = partida.total;
   partida = partidaNueva();
-  localStorage.setItem(CLAVE_TOTAL, Math.floor(total));
+  localStorage.setItem(CLAVE_TOTAL, Math.max(Number(localStorage.getItem(CLAVE_TOTAL)) || 0, Math.floor(total)));
   localStorage.setItem(CLAVE_PARTIDA, JSON.stringify(partida));
   firmaMejoras = "";
   decir("Fábrica nueva. ¡A tocar!");

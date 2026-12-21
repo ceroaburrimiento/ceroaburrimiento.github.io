@@ -79,6 +79,8 @@ function pintarCoordenadas() {
 
 function nuevaPartida() {
   clearTimeout(esperaMaquina);
+  esperaMaquina = null; // sin esto, el tablero se quedaba bloqueado
+  tableroEl.classList.remove("pensando");
   e = Ajedrez.inicial();
   historial = [];
   nombres = [];

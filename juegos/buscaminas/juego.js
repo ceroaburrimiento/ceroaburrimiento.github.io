@@ -111,6 +111,7 @@ function colocarMinas(primera) {
   });
   minasColocadas = true;
   reloj = setInterval(function () {
+    if (document.hidden) return; // si no miras, el reloj se para
     segundos++;
     tiempoEl.textContent = segundos;
   }, 1000);

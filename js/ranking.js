@@ -146,6 +146,11 @@ const Ranking = (function () {
     document.body.appendChild(este);
     setTimeout(function () { if (flotante === este) quitarAviso(); }, 12000);
   }
+  // Al tocar el juego otra vez, el aviso se quita: no tapa el marcador
+  document.addEventListener("pointerdown", function (e) {
+    if (flotante && e.target.closest && e.target.closest(".cartel, .aviso, .zona-lienzo, .zona-juego, .botones-tactiles, .cruceta, main button") && !e.target.closest("#ranking")) quitarAviso();
+  });
+  document.addEventListener("keydown", function (e) { if (flotante && (e.key === " " || e.key === "Enter" || e.key.indexOf("Arrow") === 0) && e.target !== flotante) quitarAviso(); });
   // Al escribir el apodo, las teclas no deben mover el juego
   if (caja) ["keydown", "keyup"].forEach(function (e) { caja.addEventListener(e, function (ev) { ev.stopPropagation(); }); });
   function enviar(e) {

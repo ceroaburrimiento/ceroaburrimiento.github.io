@@ -64,6 +64,7 @@ cartasEl.forEach(function (el) { mesaEl.appendChild(el); });
 
 /* ---------- Partida ---------- */
 
+let pasoAuto = null;
 function nuevaPartida() {
   const baraja = Array.from({ length: 52 }, function (_, i) { return i; });
   for (let i = 51; i > 0; i--) {
@@ -85,6 +86,9 @@ function nuevaPartida() {
   empezado = false;
   terminado = false;
   autoEnMarcha = false;
+  clearTimeout(pasoAuto);
+  botonAuto.classList.add("oculto");
+  botonDeshacer.disabled = true;
   clearInterval(reloj);
   tiempoEl.textContent = "0:00";
   movimientosEl.textContent = "0";
@@ -131,6 +135,7 @@ function deshacer() {
   movimientos = e.movimientos;
   movimientosEl.textContent = movimientos;
   botonDeshacer.disabled = !historial.length;
+  botonAuto.classList.add("oculto");
   Efectos.sonido("clic");
   pintar();
 }
@@ -295,7 +300,7 @@ function autocompletar() {
     }
     if (!mejor) { autoEnMarcha = false; return; }
     mover(mejor.id, { pila: "fund", i: mejor.f });
-    setTimeout(paso, 90);
+    pasoAuto = setTimeout(paso, 90);
   })();
 }
 

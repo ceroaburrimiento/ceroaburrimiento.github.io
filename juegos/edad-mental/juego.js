@@ -9,7 +9,9 @@ const L = typeof Idioma !== "undefined" ? Idioma.codigo : "es";
 const T = {
   es: { intro: "5 pruebas rápidas: reflejos, memoria, colores, cálculo y vista", empezar: "Empezar", r1: "Prueba 1 · Reflejos: toca en cuanto se ponga VERDE", espera: "Espera…", toca: "¡TOCA!", pronto: "¡Demasiado pronto! Otra vez", toca0: "Toca para empezar", ms: "$1 ms", m1: "Prueba 2 · Memoria: recuerda el número", escribe: "Escríbelo y pulsa Enter", ok: "OK", c1: "Prueba 3 · Colores: toca el color de la TINTA", colores: [["ROJO", "#ff4d6d"], ["AZUL", "#4dabff"], ["VERDE", "#3dff9a"], ["AMARILLO", "#ffd23d"]], seg: "$1 s", anos: "años", cifras: " cifras", partes: ["⚡ Reflejos", "🧠 Memoria", "🎨 Colores", "➗ Cálculo", "👀 Vista"], k1: "Prueba 4 · Cálculo: elige el resultado correcto", d1: "Prueba 5 · Vista: encuentra el emoji distinto", ronda: "$1 de 6", frase: ["¡Cerebro de niño! 🧒", "¡Cerebro joven! 🔥", "Cerebro en plena forma 💪", "Cerebro con experiencia 🧐", "Cerebro sabio 🦉"], comparte: "Mi edad mental es de $1 años 🧠\n¿Y la tuya?", copiar: "Compartir resultado", copiado: "¡Copiado! Pégalo donde quieras" },
   en: { intro: "5 quick tests: reflexes, memory, colours, maths and eyesight", empezar: "Start", r1: "Test 1 · Reflexes: tap as soon as it turns GREEN", espera: "Wait…", toca: "TAP!", pronto: "Too soon! Try again", toca0: "Tap to start", ms: "$1 ms", m1: "Test 2 · Memory: remember the number", escribe: "Type it and press Enter", ok: "OK", c1: "Test 3 · Colours: tap the colour of the INK", colores: [["RED", "#ff4d6d"], ["BLUE", "#4dabff"], ["GREEN", "#3dff9a"], ["YELLOW", "#ffd23d"]], seg: "$1 s", anos: "years", cifras: " digits", partes: ["⚡ Reflexes", "🧠 Memory", "🎨 Colours", "➗ Maths", "👀 Eyesight"], k1: "Test 4 · Maths: pick the right answer", d1: "Test 5 · Eyesight: find the odd emoji", ronda: "$1 of 6", frase: ["Kid brain! 🧒", "Young brain! 🔥", "Brain in top shape 💪", "Experienced brain 🧐", "Wise brain 🦉"], comparte: "My mental age is $1 🧠\nWhat's yours?", copiar: "Share result", copiado: "Copied! Paste it anywhere" },
-}[L === "en" || L === "fr" ? "en" : "es"];
+  pt: { intro: "5 testes rápidos: reflexos, memória, cores, cálculo e visão", empezar: "Começar", r1: "Teste 1 · Reflexos: toque assim que ficar VERDE", espera: "Espere…", toca: "TOQUE!", pronto: "Cedo demais! De novo", toca0: "Toque para começar", ms: "$1 ms", m1: "Teste 2 · Memória: lembre o número", escribe: "Digite e aperte Enter", ok: "OK", c1: "Teste 3 · Cores: toque na cor da TINTA", colores: [["VERMELHO", "#ff4d6d"], ["AZUL", "#4dabff"], ["VERDE", "#3dff9a"], ["AMARELO", "#ffd23d"]], seg: "$1 s", anos: "anos", cifras: " dígitos", partes: ["⚡ Reflexos", "🧠 Memória", "🎨 Cores", "➗ Cálculo", "👀 Visão"], k1: "Teste 4 · Cálculo: escolha o resultado certo", d1: "Teste 5 · Visão: ache o emoji diferente", ronda: "$1 de 6", frase: ["Cérebro de criança! 🧒", "Cérebro jovem! 🔥", "Cérebro em plena forma 💪", "Cérebro com experiência 🧐", "Cérebro sábio 🦉"], comparte: "Minha idade mental é de $1 anos 🧠\nE a sua?", copiar: "Compartilhar resultado", copiado: "Copiado! Cole onde quiser" },
+  fr: { intro: "5 tests rapides : réflexes, mémoire, couleurs, calcul et vue", empezar: "Commencer", r1: "Test 1 · Réflexes : touche dès que ça devient VERT", espera: "Attends…", toca: "TOUCHE !", pronto: "Trop tôt ! Recommence", toca0: "Touche pour commencer", ms: "$1 ms", m1: "Test 2 · Mémoire : retiens le nombre", escribe: "Écris-le et appuie sur Entrée", ok: "OK", c1: "Test 3 · Couleurs : touche la couleur de l'ENCRE", colores: [["ROUGE", "#ff4d6d"], ["BLEU", "#4dabff"], ["VERT", "#3dff9a"], ["JAUNE", "#ffd23d"]], seg: "$1 s", anos: "ans", cifras: " chiffres", partes: ["⚡ Réflexes", "🧠 Mémoire", "🎨 Couleurs", "➗ Calcul", "👀 Vue"], k1: "Test 4 · Calcul : choisis le bon résultat", d1: "Test 5 · Vue : trouve l'emoji différent", ronda: "$1 sur 6", frase: ["Cerveau d'enfant ! 🧒", "Cerveau jeune ! 🔥", "Cerveau en pleine forme 💪", "Cerveau expérimenté 🧐", "Cerveau sage 🦉"], comparte: "Mon âge mental est de $1 ans 🧠\nEt le tien ?", copiar: "Partager le résultat", copiado: "Copié ! Colle-le où tu veux" },
+}[["en", "pt", "fr"].includes(L) ? L : "es"];
 const CLAVE = "edad-mental-record";
 const $ = (id) => document.getElementById(id);
 const zona = $("zona"), msg = $("mensaje");
@@ -22,6 +24,17 @@ function inicio() {
   msg.textContent = T.intro;
   zona.innerHTML = '<button class="boton" id="vamos"></button>'; $("vamos").textContent = T.empezar;
   $("vamos").onclick = reflejos;
+}
+
+// Pantalla entre pruebas: lee qué toca y empieza cuando quieras
+function preparado(texto, numero, empezar) {
+  msg.textContent = texto; $("fase").textContent = numero + "/5";
+  const [, dato] = notas[notas.length - 1];
+  zona.innerHTML = '<p class="nota-previa"></p><button class="boton" id="vamos"></button>';
+  zona.querySelector(".nota-previa").textContent = "✓ " + T.partes[notas.length - 1] + " · " + dato;
+  $("vamos").textContent = T.empezar;
+  $("vamos").disabled = true; setTimeout(() => { const b = $("vamos"); if (b) b.disabled = false; }, 450); // por si venías tocando rápido
+  $("vamos").onclick = empezar;
 }
 
 // ---------- 1. Reflejos ----------
@@ -46,7 +59,7 @@ function reflejos() {
       if (tiempos.length === 3) {
         const media = tiempos.reduce((s, x) => s + x, 0) / 3;
         notas.push([limitar(20 + (media - 250) / 7), Math.round(media) + " ms"]);
-        setTimeout(memoria, 900);
+        setTimeout(() => preparado(T.m1, 2, memoria), 900);
       } else setTimeout(preparar, 700);
     }
   });
@@ -70,7 +83,7 @@ function memoria() {
         if (hecho) return;
         if ($("resp").value.replace(/\D/g, "") === n) { mejor = largo; largo++; Efectos.sonido("ganar"); }
         else { fallos++; Efectos.sonido("fallo"); }
-        if (fallos >= 2 || largo > 11) { hecho = true; notas.push([limitar(18 + (9 - mejor) * 8), mejor + T.cifras]); return setTimeout(colores, 500); }
+        if (fallos >= 2 || largo > 11) { hecho = true; notas.push([limitar(18 + (9 - mejor) * 8), mejor + T.cifras]); return setTimeout(() => preparado(T.c1, 3, colores), 500); }
         ronda();
       };
     }, 700 + largo * 320);
@@ -102,7 +115,7 @@ function colores() {
     clearInterval(reloj);
     const neto = Math.max(0, bien - mal * 1.5);
     notas.push([limitar(20 + (22 - neto) * 2.5), bien + " ✓ · " + mal + " ✗"]);
-    calculo();
+    preparado(T.k1, 4, calculo);
   }, 50);
   nueva();
 }
@@ -137,7 +150,7 @@ function calculo() {
     clearInterval(reloj);
     const neto = Math.max(0, bien - mal * 1.5);
     notas.push([limitar(20 + (12 - neto) * 3), bien + " ✓ · " + mal + " ✗"]);
-    distinto();
+    preparado(T.d1, 5, distinto);
   }, 50);
   nueva();
 }
@@ -192,7 +205,7 @@ function final() {
   Efectos.sonido("ganar"); Efectos.confeti(90);
   $("compartir").textContent = T.copiar;
   $("compartir").onclick = () => {
-    const texto = T.comparte.replace("$1", edad) + " " + location.href.split("?")[0] + (L === "en" ? "?idioma=en" : "");
+    const texto = T.comparte.replace("$1", edad) + " " + location.href.split("?")[0] + (L === "es" ? "" : "?idioma=" + L);
     if (navigator.share) navigator.share({ text: texto }).catch(function () {});
     else navigator.clipboard.writeText(texto).then(() => ($("compartir").textContent = T.copiado));
   };

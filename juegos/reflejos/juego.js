@@ -40,6 +40,7 @@ let momentoVerde = 0;    // cuándo se puso verde
 let temporizadores = []; // esperas y trampas programadas
 let latido = null;
 let inicioEspera = 0;
+let bloqueadoHasta = 0;  // tras un resultado, ignora un doble toque sin querer
 
 function claveMedia() {
   return "reflejos-record-" + nivelEl.value;
@@ -139,6 +140,7 @@ function ponerVerde() {
 }
 
 function tocar(momento) {
+  if (estado !== "ya" && estado !== "espera" && performance.now() < bloqueadoHasta) return;
   if (estado === "inicio" || estado === "resultado" || estado === "pronto") {
     empezarEspera();
   } else if (estado === "final") {
@@ -155,6 +157,7 @@ function tocar(momento) {
 
 function demasiadoPronto() {
   limpiarTemporizadores();
+  bloqueadoHasta = performance.now() + 400;
   estado = "pronto";
   ponerZona("pronto", "¡Demasiado pronto!", "Este intento no cuenta.<br>Toca para repetirlo.");
   Efectos.sonido("fallo");
@@ -167,6 +170,7 @@ function demasiadoPronto() {
 function registrar(ms) {
   limpiarTemporizadores();
   tiempos.push(ms);
+  bloqueadoHasta = performance.now() + (tiempos.length === INTENTOS_POR_RONDA ? 900 : 350);
   Efectos.vibrar(15);
 
   // ¿Mejor toque de siempre?

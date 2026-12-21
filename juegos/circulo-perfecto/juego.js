@@ -17,7 +17,7 @@ const notaEl = document.getElementById("nota"), mensajeEl = document.getElementB
 const recordEl = document.getElementById("record"), compartirEl = document.getElementById("compartir");
 const fmt = (n) => n.toLocaleString(L === "en" ? "en-GB" : L, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 let record = Number(localStorage.getItem(CLAVE)) || 0;
-let puntos = [], dibujando = false, ultima = 0;
+let puntos = [], dibujando = false, ultima = 0, reloj = null;
 const C = 300; // centro del lienzo
 if (record) recordEl.textContent = fmt(record) + "%";
 
@@ -35,6 +35,13 @@ function colorTramo(d, r) {
 }
 function pintar(final) {
   ctx.clearRect(0, 0, 600, 600);
+  // Diana suave de fondo
+  ctx.shadowBlur = 0; ctx.lineWidth = 1.5;
+  for (let r = 70; r < 300; r += 55) {
+    ctx.strokeStyle = "rgba(94,234,255," + (0.17 - r / 2600) + ")";
+    ctx.beginPath(); ctx.arc(C, C, r, 0, 7); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(C, 30); ctx.lineTo(C, 570); ctx.moveTo(30, C); ctx.lineTo(570, C); ctx.stroke();
   // punto central
   ctx.fillStyle = "#fff"; ctx.shadowColor = "#5ef"; ctx.shadowBlur = 14;
   ctx.beginPath(); ctx.arc(C, C, 6, 0, 7); ctx.fill();
@@ -52,9 +59,24 @@ function pintar(final) {
     ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
   }
 }
+// Mientras no has dibujado nada, un dedo de luz enseña cómo se hace
+function muestra(t) {
+  if (puntos.length) return;
+  requestAnimationFrame(muestra);
+  if (document.hidden) return;
+  pintar();
+  const fin = -Math.PI / 2 + ((t / 2600) % 1.25) * Math.PI * 2;
+  const tope = Math.min(fin, Math.PI * 1.5), R = 190, x = C + Math.cos(tope) * R, y = C + Math.sin(tope) * R;
+  ctx.globalAlpha = Math.max(0, 1 - Math.max(0, fin - Math.PI * 1.5) / 1.5);
+  ctx.lineCap = "round"; ctx.lineWidth = 9; ctx.strokeStyle = "rgba(94,234,255,.55)"; ctx.shadowColor = "#5ef"; ctx.shadowBlur = 18;
+  ctx.beginPath(); ctx.arc(C, C, R, -Math.PI / 2, tope); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 15, 0, 7); ctx.fill();
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+}
 function empezar(e) {
   e.preventDefault();
   lienzo.setPointerCapture(e.pointerId);
+  clearInterval(reloj); // si aún subía la nota del círculo anterior, se para
   dibujando = true; puntos = [posicion(e)];
   notaEl.textContent = ""; notaEl.className = "nota-circulo";
   mensajeEl.textContent = tx.empieza; compartirEl.hidden = true;
@@ -97,7 +119,8 @@ function aviso(texto) {
 }
 function mostrar(nota) {
   const t0 = performance.now();
-  const reloj = setInterval(() => {
+  clearInterval(reloj);
+  reloj = setInterval(() => {
     const q = Math.min(1, (performance.now() - t0) / 900);
     notaEl.textContent = fmt(nota * (1 - Math.pow(1 - q, 3))) + "%";
     if (q < 1) return;
@@ -123,3 +146,4 @@ lienzo.addEventListener("pointerup", soltar);
 lienzo.addEventListener("pointercancel", soltar);
 mensajeEl.textContent = tx.empieza;
 pintar();
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches === false && !document.documentElement.classList.contains("comodo")) requestAnimationFrame(muestra);

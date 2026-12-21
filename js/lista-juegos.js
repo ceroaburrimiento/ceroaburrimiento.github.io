@@ -25,6 +25,12 @@ function leerRecord(clave) {
   return Number(localStorage.getItem(clave)) || 0;
 }
 
+// Tests: cuántos resultados distintos te han salido ya («3/6»)
+function leerVistos(clave, total) {
+  const v = (localStorage.getItem(clave) || "").split(",").filter(Boolean).length;
+  return v ? v + "/" + total : null;
+}
+
 const JUEGOS = [
   {
     nombre: "Tres en raya",
@@ -620,7 +626,7 @@ const JUEGOS = [
     disponible: true,
     nuevo: true,
     icono: '<svg viewBox="0 0 64 64"><path d="M14 54V28a18 18 0 0 1 36 0v26l-6-5-6 5-6-5-6 5-6-5z"/><circle cx="26" cy="28" r="3"/><circle cx="38" cy="28" r="3"/></svg>',
-    record: function () { return null; },
+    record: function () { return leerVistos("terror-vistos", 6); },
   },
   {
     nombre: "¿Cuánto es un minuto?",
@@ -645,6 +651,6 @@ const JUEGOS = [
     disponible: true,
     nuevo: true,
     icono: '<svg viewBox="0 0 64 64"><path d="M32 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 23l16-2z"/></svg>',
-    record: function () { return null; },
+    record: function () { return leerVistos("famoso-vistos", 19); },
   },
 ];

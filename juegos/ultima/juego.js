@@ -51,7 +51,7 @@ let haRobado = false;         // ya robaste en este turno
 let ultimaRobada = null;      // la carta que acabas de robar (la única que puedes jugar)
 let dijoUltima = [];
 let ventanaUltima = false;    // estás a tiempo de pulsar ¡Última!
-let cartaPendiente = -1;      // comodín esperando a que elijas color
+let cartaPendiente = null;      // comodín esperando a que elijas color
 let partida = 0;              // cambia en cada partida nueva (para cancelar esperas)
 let temporizadores = [];
 let rivalesEls = [];
@@ -310,7 +310,7 @@ function tocarCartaTuya(i) {
   }
   if (!c.color) {
     estado = "eligiendo";
-    cartaPendiente = i;
+    cartaPendiente = c;
     elegirColorEl.classList.remove("oculto");
     return;
   }
@@ -322,7 +322,7 @@ function elegirColor(color) {
   elegirColorEl.classList.add("oculto");
   estado = "jugando";
   Efectos.sonido("clic");
-  jugar(0, cartaPendiente, color);
+  jugar(0, manos[0].indexOf(cartaPendiente), color); // la mano puede haberse reordenado
 }
 
 function jugar(j, i, colorElegido) {

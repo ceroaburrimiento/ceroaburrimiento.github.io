@@ -72,3 +72,8 @@
 .cuadros { font-size: 1.3rem; letter-spacing: 2px; margin: 6px 0; word-break: break-all; }
 .aviso-record { color: var(--verde); font-weight: 800; min-height: 1em; }
 html.comodo .marco-bandera { animation: none !important; }
+
+#vidas { font-size: 1.15rem; white-space: nowrap; line-height: 2.1rem; }
+.opcion-ab { background: linear-gradient(180deg, #2a2757, #15132f); border-color: rgba(255, 255, 255, 0.2); box-shadow: 0 4px 0 #0b0a1a; }
+.opcion-ab:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+#vidas { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.85)); }

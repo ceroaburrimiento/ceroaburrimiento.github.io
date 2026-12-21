@@ -229,15 +229,16 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
-document.getElementById("siguiente").addEventListener("click", function () {
+function otraPalabra() {
   Efectos.sonido("clic");
   // Rendirse a mitad de palabra rompe la racha
   if (!terminado && probadas.size > 0) {
     racha = 0;
   }
   nuevaPalabra();
-});
+}
 
-eleccionEl.addEventListener("change", nuevaPalabra);
+document.getElementById("siguiente").addEventListener("click", otraPalabra);
+eleccionEl.addEventListener("change", otraPalabra); // cambiar de categoría a medias también corta la racha
 
 nuevaPalabra();

@@ -22,3 +22,11 @@ body {
 .botones-tactiles .boton-tactil {
   height: 72px;
 }
+
+/* La pista es bajita: el cartel va más apretado para que quepa entero */
+@media (max-width: 700px) {
+  html .cartel { gap: 5px; padding: 8px 14px; }
+  html .cartel::before { width: 54px; }
+  .cartel p { font-size: 1.15rem; }
+  html .cartel small { font-size: 0.74rem; line-height: 1.3; }
+}

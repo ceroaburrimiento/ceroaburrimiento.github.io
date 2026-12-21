@@ -81,11 +81,11 @@ Idioma.agregar({
  "Dinos cómo dices las cosas y adivinamos de qué país eres.": "Diga como você fala as coisas em espanhol e adivinhamos seu país.",
  "Círculo perfecto": "Círculo perfeito",
  "Dibuja un círculo a mano. ¿Cómo de perfecto te sale?": "Desenhe um círculo à mão. Quão perfeito ele fica?",
- "¿Qué edad tienes?": "Quantos anos você tem? (espanhol)",
+ "¿Qué edad tienes?": "Quantos anos você tem?",
  "Adivinamos tu edad por las cosas que recuerdas.": "Adivinhamos sua idade pelo que você lembra.",
  "Edad mental": "Idade mental",
  "5 pruebas rápidas: ¿cuántos años tiene tu cerebro?": "5 testes rápidos: quantos anos tem seu cérebro?",
- "¿Qué prefieres?": "O que você prefere? (espanhol)",
+ "¿Qué prefieres?": "O que você prefere?",
  "Dilemas imposibles y lo que ha votado el resto del mundo.": "Dilemas impossíveis e o que o resto do mundo votou.",
  "¿Cuánto durarías?": "Quanto tempo você duraria?",
  "Zombis, isla desierta o Edad Media: ¿cuántos días sobrevivirías?": "Zumbis, ilha deserta ou Idade Média: quantos dias você sobreviveria?",
@@ -105,7 +105,7 @@ Idioma.agregar({
  "Juegos de Navidad gratis para jugar en el móvil o el ordenador: preguntas, parchís, dominó, cartas y retos para Nochebuena, Navidad y Nochevieja. Sin descargar ni registrarse.": "Jogos de Natal grátis para jogar no celular ou no computador: perguntas, ludo, dominó, cartas e desafios para a véspera de Natal, o Natal e o Ano-Novo. Sem baixar nem se cadastrar.",
  "Las comidas largas, las sobremesas y los días sin clase dan para jugar mucho. Aquí tienes diez juegos rápidos para estas fiestas: elige uno, pasa el móvil y a ver quién gana.": "Almoços longos, tardes tranquilas e dias sem aula dão muito tempo para jogar. Aqui estão dez jogos rápidos para as festas: escolha um, passe o celular e veja quem ganha.",
  "Ideas para estas fiestas": "Ideias para as festas",
- "Para la sobremesa: ¿Qué prefieres? y ¿Cuánto cuesta? se juegan en voz alta, y todos pueden opinar. Uno sujeta el móvil y los demás responden.": "Depois do almoço: Quanto custa? funciona muito bem em voz alta, e todos podem opinar. Uma pessoa segura o celular e as outras respondem.",
+ "Para la sobremesa: ¿Qué prefieres? y ¿Cuánto cuesta? se juegan en voz alta, y todos pueden opinar. Uno sujeta el móvil y los demás responden.": "Depois do almoço: O que você prefere? e Quanto custa? funcionam muito bem em voz alta, e todos podem opinar. Uma pessoa segura o celular e as outras respondem.",
  "Para picarse: haced todos la prueba de Edad mental y comparad el resultado. El que saque más años, recoge la mesa.": "Para competir: todos fazem o teste de Idade mental e comparam o resultado. Quem tirar mais anos arruma a mesa.",
  "Para Nochevieja: en ¿Cuánto es un minuto? hay que parar justo a los 60 segundos sin mirar el reloj. Perfecto para esperar a las doce.": "Para o Ano-Novo: em Quanto dura um minuto? você tem que parar exatamente aos 60 segundos sem olhar o relógio. Perfeito para esperar a meia-noite."
 });

@@ -366,6 +366,7 @@ function marcarGol(quien) {
 
 function finPartido() {
   estado = "fin";
+  finEn = performance.now();
   Efectos.alarma(false);
   const ganaAbajo = goles.abajo > goles.arriba;
   let texto;
@@ -603,7 +604,9 @@ Lienzo.bucle(function (dt) {
   dibujar();
 });
 
+let finEn = -9999;
 function empezar() {
+  if (estado === "fin" && performance.now() - finEn < 800) return; // si tocabas rápido al perder, que se vea el resultado
   if (estado === "fin") nuevoPartido();
   if (estado === "inicio" || estado === "fin") Efectos.sonido("silbato");
   estado = "jugando";

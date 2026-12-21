@@ -128,10 +128,10 @@ const TEMAS = [
 const CLAVE_RECORD = "mas-alto-record";
 const POR_TEMA = 4;
 const T = {
-  es: { mas: "▲ Más", menos: "▼ Menos", tiene: "tiene", q1: "¿Tiene más o menos", q2: "?", fallo: "¡Fallaste! Racha de $1", record: "¡Nuevo récord! 🏆", otra: "Jugar otra vez", copiar: "Compartir resultado", copiado: "¡Copiado! Pégalo donde quieras", compartir: "He hecho una racha de $1 en Más alto o más bajo 📈📉\n¿Llegas tú más lejos?", tema: "Nuevo tema:", acierto: "¡Bien! 🔥" },
-  en: { mas: "▲ Higher", menos: "▼ Lower", tiene: "has", q1: "Higher or lower", q2: "?", fallo: "Wrong! Streak of $1", record: "New record! 🏆", otra: "Play again", copiar: "Share result", copiado: "Copied! Paste it anywhere", compartir: "I got a streak of $1 in Higher or Lower 📈📉\nCan you go further?", tema: "New topic:", acierto: "Nice! 🔥" },
-  pt: { mas: "▲ Mais", menos: "▼ Menos", tiene: "tem", q1: "Tem mais ou menos", q2: "?", fallo: "Errou! Sequência de $1", record: "Novo recorde! 🏆", otra: "Jogar outra vez", copiar: "Compartilhar resultado", copiado: "Copiado! Cole onde quiser", compartir: "Fiz uma sequência de $1 em Mais alto ou mais baixo 📈📉\nVocê chega mais longe?", tema: "Novo tema:", acierto: "Boa! 🔥" },
-  fr: { mas: "▲ Plus", menos: "▼ Moins", tiene: "a", q1: "Plus ou moins de", q2: " ?", fallo: "Raté ! Série de $1", record: "Nouveau record ! 🏆", otra: "Rejouer", copiar: "Partager le résultat", copiado: "Copié ! Colle-le où tu veux", compartir: "J'ai fait une série de $1 à Plus haut ou plus bas 📈📉\nTu fais mieux ?", tema: "Nouveau thème :", acierto: "Bien ! 🔥" },
+  es: { mas: "▲ Más", menos: "▼ Menos", tiene: "tiene", q1: "¿Tiene más o menos", q2: "?", falta: "te faltan $1 para superar tu récord", fallo: "¡Fallaste! Racha de $1", record: "¡Nuevo récord! 🏆", otra: "Jugar otra vez", copiar: "Compartir resultado", copiado: "¡Copiado! Pégalo donde quieras", compartir: "He hecho una racha de $1 en Más alto o más bajo 📈📉\n¿Llegas tú más lejos?", tema: "Nuevo tema:", acierto: "¡Bien! 🔥" },
+  en: { mas: "▲ Higher", menos: "▼ Lower", tiene: "has", q1: "Higher or lower", q2: "?", falta: "$1 more to beat your record", fallo: "Wrong! Streak of $1", record: "New record! 🏆", otra: "Play again", copiar: "Share result", copiado: "Copied! Paste it anywhere", compartir: "I got a streak of $1 in Higher or Lower 📈📉\nCan you go further?", tema: "New topic:", acierto: "Nice! 🔥" },
+  pt: { mas: "▲ Mais", menos: "▼ Menos", tiene: "tem", q1: "Tem mais ou menos", q2: "?", falta: "faltam $1 para superar seu recorde", fallo: "Errou! Sequência de $1", record: "Novo recorde! 🏆", otra: "Jogar outra vez", copiar: "Compartilhar resultado", copiado: "Copiado! Cole onde quiser", compartir: "Fiz uma sequência de $1 em Mais alto ou mais baixo 📈📉\nVocê chega mais longe?", tema: "Novo tema:", acierto: "Boa! 🔥" },
+  fr: { mas: "▲ Plus", menos: "▼ Moins", tiene: "a", q1: "Plus ou moins de", q2: " ?", falta: "encore $1 pour battre ton record", fallo: "Raté ! Série de $1", record: "Nouveau record ! 🏆", otra: "Rejouer", copiar: "Partager le résultat", copiado: "Copié ! Colle-le où tu veux", compartir: "J'ai fait une série de $1 à Plus haut ou plus bas 📈📉\nTu fais mieux ?", tema: "Nouveau thème :", acierto: "Bien ! 🔥" },
 }[L];
 
 const $ = (id) => document.getElementById(id);
@@ -229,7 +229,7 @@ function fallo() {
   Efectos.vibrar([60, 40, 60]);
   const nuevo = racha > record;
   if (nuevo) { record = racha; localStorage.setItem(CLAVE_RECORD, record); recordEl.textContent = record; }
-  mensajeEl.textContent = T.fallo.replace("$1", racha) + (nuevo ? " · " + T.record : "");
+  mensajeEl.textContent = T.fallo.replace("$1", racha) + (nuevo ? " · " + T.record : record > racha ? " · " + T.falta.replace("$1", record - racha + 1) : "");
   if (nuevo && racha >= 3) Efectos.confeti(120);
   botonesEl.hidden = true;
   setTimeout(function () {

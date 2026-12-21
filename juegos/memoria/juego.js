@@ -212,6 +212,7 @@ function mostrarCombo(texto) {
 /* ---------- Reloj y tensión ---------- */
 
 function pasaUnSegundo() {
+  if (document.hidden) return; // si no miras, el reloj se para
   if (!esContrarreloj()) {
     segundos++;
     tiempoEl.textContent = formatoTiempo(segundos);

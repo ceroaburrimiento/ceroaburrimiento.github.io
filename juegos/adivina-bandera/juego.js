@@ -116,6 +116,7 @@ function mostrarRonda() {
   tiempoEl.className = ""; tiempoEl.style.transform = "scaleX(1)";
   clearInterval(reloj);
   reloj = setInterval(function () {
+    if (document.hidden) return;
     const q = Math.max(0, 1 - (performance.now() - inicio) / limite);
     tiempoEl.style.transform = "scaleX(" + q + ")";
     tiempoEl.className = q < 0.3 ? "poco" : "";
@@ -171,6 +172,13 @@ function terminar() {
   if (puntos >= 300) Efectos.confeti(nuevo ? 160 : 80);
   if (typeof Ranking !== "undefined") Ranking.mostrar("adivina-bandera", puntos);
 }
+
+// Si cambias de pestaña, el tiempo se para
+let ocultoEn = 0;
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) ocultoEn = performance.now();
+  else if (ocultoEn) { if (!bloqueado) inicio += performance.now() - ocultoEn; ocultoEn = 0; }
+});
 
 document.addEventListener("keydown", function (e) {
   if (bloqueado || !actual || tableroEl.hidden || e.ctrlKey || e.metaKey || e.altKey) return;

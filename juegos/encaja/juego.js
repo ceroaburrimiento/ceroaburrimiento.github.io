@@ -128,7 +128,9 @@ function velocidad() {
   return Math.max(55, 800 * Math.pow(0.84, nivel - 1));
 }
 
+let finEn = -9999;
 function empezar() {
+  if (estado === "fin" && performance.now() - finEn < 800) return; // si tocabas rápido al perder, que se vea el resultado
   if (estado === "inicio" || estado === "fin") prepararPartida();
   estado = "jugando";
   cartelEl.classList.add("oculto");
@@ -145,6 +147,7 @@ function pausar() {
 
 function finDePartida() {
   estado = "fin";
+  finEn = performance.now();
   const nuevo = puntos > record;
   if (nuevo) {
     record = puntos;
@@ -161,7 +164,7 @@ function finDePartida() {
   Efectos.ambiente("var(--cian)", 0);
   cartelTextoEl.textContent = (nuevo && puntos > 0 ? "¡Nuevo récord! 🏆\n" : "¡Se llenó!\n") + puntos + " puntos";
   cartelAyudaEl.textContent = lineas + " líneas · nivel " + nivel + " · Toca para jugar otra vez";
-  setTimeout(function () { cartelEl.classList.remove("oculto"); }, 400);
+  setTimeout(function () { if (estado === "fin") cartelEl.classList.remove("oculto"); }, 400);
 }
 
 function pintarMarcador() {

@@ -165,6 +165,7 @@ function resolver(apuesta, nueva) {
   const acierto = (apuesta === "mayor") === (nueva.valor > actual.valor);
   if (acierto) {
     racha++;
+    if (racha > record) localStorage.setItem(CLAVE_RECORD, racha); // por si cierras la web con la racha en marcha
     siguienteEl.classList.add("acierto");
     pintarMarcador();
     if (racha % 5 === 0) {

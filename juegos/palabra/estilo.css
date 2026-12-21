@@ -232,3 +232,5 @@
   .tecla { height: 48px; font-size: 0.95rem; }
   .teclado .fila-teclas { gap: 4px; }
 }
+
+.casilla:not(.llena):not(.verde):not(.amarilla):not(.gris) { background: linear-gradient(180deg, #14122c, #1f1c42); }

@@ -293,6 +293,7 @@ mioEl.addEventListener("pointerleave", function () {
   if (fase === "colocar") pintarColocacion();
 });
 
+let puestoEn = -9999;
 mioEl.addEventListener("click", function (e) {
   if (fase !== "colocar") return;
   const el = e.target.closest(".casilla");
@@ -302,6 +303,7 @@ mioEl.addEventListener("click", function (e) {
   // Tocar un barco ya puesto lo quita
   const puesto = colocados.findIndex(function (c) { return c && c.indexOf(i) >= 0; });
   if (puesto >= 0) {
+    if (performance.now() - puestoEn < 450) return; // un doble toque no quita el barco recién puesto
     colocados[puesto] = null;
     Efectos.sonido("clic");
     return pintarColocacion();
@@ -312,6 +314,7 @@ mioEl.addEventListener("click", function (e) {
   const casillas = casillasBarco(i, BARCOS[n].largo, horizontal);
   if (cabe(mapaColocados(-1), casillas)) {
     colocados[n] = casillas;
+    puestoEn = performance.now();
     Efectos.sonido("carta");
     pintarColocacion();
   } else {

@@ -38,7 +38,10 @@
   const aviso = caja.querySelector(".reto-aviso");
 
   function leerRecord() {
-    try { return juego.record ? juego.record() : null; } catch (e) { return null; }
+    try {
+      const r = juego.record ? juego.record() : null;
+      return /^\d+\/\d+$/.test(r) ? null : r; // «3/6» de los tests es una colección, no un récord que superar
+    } catch (e) { return null; }
   }
 
   // El texto del botón cambia según tengas récord o no

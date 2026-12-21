@@ -85,7 +85,9 @@ function sacar() {
   Efectos.sonido("tic");
 }
 
+let finEn = -9999;
 function empezar() {
+  if (estado === "fin" && performance.now() - finEn < 800) return; // si tocabas rápido al perder, que se vea el resultado
   if (estado === "inicio" || estado === "fin") prepararPartida();
   else if (estado === "pausa") estado = bola.vx || bola.vy ? "jugando" : "saque";
   cartelEl.classList.add("oculto");
@@ -234,6 +236,7 @@ function punto(quien, haciaQuienPierde) {
 
 function fin(ganador) {
   estado = "fin";
+  finEn = performance.now();
   let texto;
   if (dosJugadores()) {
     texto = (ganador === abajo ? "¡Gana el de abajo!" : "¡Gana el de arriba!") + "\n" + abajo.puntos + " - " + arriba.puntos;
