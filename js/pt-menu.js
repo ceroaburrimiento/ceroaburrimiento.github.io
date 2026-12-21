@@ -38,6 +38,8 @@ Idioma.agregar({
   "Buscaminas": "Campo minado",
   "Destapa todo el campo sin pisar ninguna mina.": "Revele todo o campo sem pisar em nenhuma mina.",
   "Ahorcado": "Forca",
+  "Adivina la bandera": "Adivinhe a bandeira",
+  "¿A qué país pertenece? Empieza fácil y cada vez cuesta más. ¡Tienes 3 vidas!": "De que país é? Começa fácil e fica cada vez mais difícil. Você tem 3 vidas!",
   "Adivina la palabra letra a letra antes de que sea tarde.": "Adivinhe a palavra letra por letra antes que seja tarde.",
   "Sudoku": "Sudoku",
   "Del 1 al 9 sin repetir. Con notas, pistas y tres niveles.": "Do 1 ao 9 sem repetir. Com notas, dicas e três níveis.",

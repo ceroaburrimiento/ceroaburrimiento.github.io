@@ -1308,9 +1308,16 @@ html.comodo .flash, html.comodo .mota, html.comodo .burbuja, html.comodo .ficha-
 @media (max-width: 700px) { .luna { display: none; } }
 
 /* ---------- Ranking mundial (js/ranking.js) ---------- */
-.ranking-online { max-width: 440px; margin: 22px auto 10px; padding: 16px 18px; border-radius: 18px; background: rgba(12, 10, 30, 0.72); border: 1px solid rgba(255, 176, 32, 0.45); box-shadow: 0 0 26px -10px rgba(255, 176, 32, 0.7); }
+.ranking-online { max-width: 440px; margin: 22px auto 10px; padding: 16px 18px; border-radius: 18px; background: linear-gradient(180deg, #1c1636, #100e26); border: 1px solid rgba(255, 176, 32, 0.45); box-shadow: 0 0 26px -10px rgba(255, 176, 32, 0.7); }
 .ranking-online:empty { display: none; }
 .ranking-online h2 { margin: 0 0 10px; text-align: center; font-family: var(--fuente-juego); font-size: 1.1rem; color: #ffb020; text-shadow: 0 0 12px rgba(255, 176, 32, 0.6); }
+.ranking-vistas { display: flex; gap: 4px; width: fit-content; margin: 0 auto 10px; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 176, 32, 0.3); }
+.ranking-vistas button { padding: 8px 16px; border: 0; border-radius: 999px; background: none; color: #d9d3f5; font: 700 0.88rem var(--fuente); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.ranking-vistas button[aria-pressed="true"] { background: linear-gradient(180deg, #ffd166, #ffb020); color: #1a1030; }
+.ranking-vistas button:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; }
+.ranking-batir, .ranking-pasada, .ranking-quedan { margin: 8px 0 0; text-align: center; font-size: 0.9rem; }
+.ranking-batir b { font-family: var(--fuente-juego); color: var(--verde); font-size: 1.05rem; }
+.ranking-quedan { color: #b9b3dc; font-size: 0.82rem; }
 .ranking-online ol { list-style: none; margin: 0; padding: 0; }
 .ranking-online li { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; }
 .ranking-online li:nth-child(odd) { background: rgba(255, 255, 255, 0.04); }

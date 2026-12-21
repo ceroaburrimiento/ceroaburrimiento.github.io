@@ -5,6 +5,8 @@
    - Solo apodos: se filtran palabrotas y nombres raros.
    - La hoja publicada tarda unos minutos en actualizarse: mientras,
      tu puntuación se enseña igual en tu ranking.
+   - Dos listas: «Esta semana» (empieza de cero cada lunes, hora de
+     España) y «Siempre». La semana sale de la fecha de cada fila.
    Uso: <section id="ranking"> en la página y Ranking.mostrar(juego, puntos)
    ========================================================= */
 const Ranking = (function () {
@@ -24,6 +26,26 @@ const Ranking = (function () {
     fr: { titulo: "🏆 Classement mondial", flota: "Envoie ton record", vacio: "Personne pour l'instant. Sois le premier !", cargando: "Chargement…", error: "Impossible de charger le classement", apodo: "Ton pseudo", subir: "Envoyer mon score", aviso: "Mets un pseudo, pas ton vrai nom.", malo: "Ce pseudo n'est pas accepté. Essaie un autre.", espera: "Attends un peu avant de renvoyer.", enviado: "Envoyé ! Tout le monde le verra dans quelques minutes.", tu: "toi", tus: "Ton score" },
   }[L] || null;
   const tx = T || {};
+  const S = {
+    es: { sem: "Esta semana", siempre: "Siempre", vacio: "Nadie esta semana. ¡El nº 1 está libre!", batir: "Marca a batir esta semana:", primero: "¡Vas primero esta semana! 🔥", quedan: "Empieza de cero en $1 días", manana: "Último día: mañana empieza de cero", pasada: "Campeón de la semana pasada:", campeones: "🏆 Campeones de la semana", libre: "Nº 1 libre", record: "Récord:" },
+    en: { sem: "This week", siempre: "All time", vacio: "Nobody this week. The top spot is open!", batir: "Score to beat this week:", primero: "You're first this week! 🔥", quedan: "Resets in $1 days", manana: "Last day: it resets tomorrow", pasada: "Last week's champion:", campeones: "🏆 Champions of the week", libre: "Top spot open", record: "Record:" },
+    pt: { sem: "Esta semana", siempre: "Sempre", vacio: "Ninguém esta semana. O 1º lugar está livre!", batir: "Marca a bater esta semana:", primero: "Você está em primeiro esta semana! 🔥", quedan: "Recomeça em $1 dias", manana: "Último dia: amanhã recomeça", pasada: "Campeão da semana passada:", campeones: "🏆 Campeões da semana", libre: "1º lugar livre", record: "Recorde:" },
+    fr: { sem: "Cette semaine", siempre: "Toujours", vacio: "Personne cette semaine. La 1re place est libre !", batir: "Score à battre cette semaine :", primero: "Tu es en tête cette semaine ! 🔥", quedan: "Remise à zéro dans $1 jours", manana: "Dernier jour : remise à zéro demain", pasada: "Champion de la semaine dernière :", campeones: "🏆 Champions de la semaine", libre: "1re place libre", record: "Record :" },
+  }[L] || {};
+  // Semanas: cada una se llama por su lunes. La hoja usa la hora de España.
+  const DIA = 864e5;
+  function lunes(a, m, d) { const t = Date.UTC(a, m - 1, d); return t - ((new Date(t).getUTCDay() + 6) % 7) * DIA; }
+  function hoy() {
+    try {
+      const f = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-").map(Number);
+      if (f.length === 3 && f[0] > 2000) return f;
+    } catch (e) {}
+    const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()];
+  }
+  function estaSemana() { const h = hoy(); return lunes(h[0], h[1], h[2]); }
+  function diasQuedan() { const h = hoy(); return 7 - Math.round((Date.UTC(h[0], h[1] - 1, h[2]) - estaSemana()) / DIA); }
+  // «21/12/2026 2:21:16» → el lunes de esa semana
+  function semanaDe(texto) { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(texto || ""); return m ? lunes(+m[3], +m[2], +m[1]) : 0; }
   // Cómo se enseñan los puntos de cada juego (el círculo guarda décimas: 943 = 94,3%)
   const FORMATO = {
     "circulo-perfecto": function (p) { return (p / 10).toLocaleString(L === "en" ? "en-GB" : L, { minimumFractionDigits: 1 }) + "%"; },
@@ -63,11 +85,11 @@ const Ranking = (function () {
     if (campo || fila.length) { fila.push(campo); out.push(fila); }
     return out;
   }
-  // Mejor puntuación de cada apodo, de mayor a menor
-  function mejores(datos, juego) {
+  // Mejor puntuación de cada apodo, de mayor a menor (con «semana», solo las de esa semana)
+  function mejores(datos, juego, semana) {
     const max = MAXIMO[juego] || 1e9, porNombre = {};
     datos.slice(1).forEach(function (f) {
-      if (f[1] !== juego) return;
+      if (f[1] !== juego || (semana && semanaDe(f[0]) !== semana)) return;
       const nombre = (f[2] || "").trim(), p = Math.floor(Number(f[3]));
       if (!valido(nombre) || !(p >= 0) || p > max) return;
       const k = nombre.toLowerCase();
@@ -77,13 +99,16 @@ const Ranking = (function () {
   }
 
   const caja = document.getElementById("ranking");
-  let lista = null, juegoActual = null;
+  let lista = null, listaSemana = null, campeonPasado = null, juegoActual = null, vista = "sem";
   const guardado = function (j) { try { return JSON.parse(localStorage.getItem("ranking-mio-" + j)) || null; } catch (e) { return null; } };
+  // Lo mejor que has subido esta semana (el lunes deja de contar)
+  const guardadoSemana = function (j) { try { const g = JSON.parse(localStorage.getItem("ranking-sem-" + j)); return g && g.s === estaSemana() ? g : null; } catch (e) { return null; } };
 
   function pintar(juego, extra) {
     if (!caja) return;
-    let datos = (lista || []).slice();
-    const mio = guardado(juego);
+    const semanal = vista === "sem";
+    let datos = ((semanal ? listaSemana : lista) || []).slice();
+    const mio = semanal ? guardadoSemana(juego) : guardado(juego);
     // Lo que acabas de subir todavía no está en la hoja publicada: se añade aquí
     if (mio && !datos.some(function (d) { return d.n.toLowerCase() === mio.n.toLowerCase() && d.p >= mio.p; })) {
       datos = datos.filter(function (d) { return d.n.toLowerCase() !== mio.n.toLowerCase(); }).concat([mio]).sort(function (a, b) { return b.p - a.p; });
@@ -92,10 +117,31 @@ const Ranking = (function () {
     const ol = top.length
       ? "<ol>" + top.map(function (d, i) {
           const yo = mio && d.n.toLowerCase() === mio.n.toLowerCase();
-          return '<li class="' + (yo ? "yo" : "") + '"><span class="pos">' + (i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1) + '</span><span class="nom"></span><b>' + ver(juego, d.p) + "</b></li>";
+          return '<li class="' + (yo ? "yo" : "") + '"><span class="pos">' + (i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1) + '</span><span class="nom" translate="no"></span><b>' + ver(juego, d.p) + "</b></li>";
         }).join("") + "</ol>"
-      : '<p class="vacio">' + (lista ? tx.vacio : lista === false ? tx.error : tx.cargando) + "</p>";
-    caja.innerHTML = "<h2>" + tx.titulo + "</h2>" + ol + (extra || "");
+      : '<p class="vacio">' + (lista ? (semanal ? S.vacio : tx.vacio) : lista === false ? tx.error : tx.cargando) + "</p>";
+    // Pestañas, marca a batir, campeón de la semana pasada y días que quedan
+    const pestanas = '<div class="ranking-vistas">' + [["sem", S.sem], ["todo", S.siempre]].map(function (v) {
+      return '<button type="button" data-vista="' + v[0] + '" aria-pressed="' + (vista === v[0]) + '">' + v[1] + "</button>";
+    }).join("") + "</div>";
+    let pie = "";
+    if (semanal && lista) {
+      const voyPrimero = mio && top.length && top[0].n.toLowerCase() === mio.n.toLowerCase();
+      if (top.length) pie += '<p class="ranking-batir">' + (voyPrimero ? S.primero : S.batir + " <b>" + ver(juego, top[0].p) + "</b>") + "</p>";
+      if (campeonPasado) pie += '<p class="ranking-pasada">👑 ' + S.pasada + " <b translate=\"no\"></b></p>";
+      const q = diasQuedan();
+      pie += '<p class="ranking-quedan">' + (q > 1 ? S.quedan.replace("$1", q) : S.manana) + "</p>";
+    }
+    caja.innerHTML = "<h2>" + tx.titulo + "</h2>" + pestanas + ol + pie + (extra || "");
+    const pasada = caja.querySelector(".ranking-pasada b");
+    if (pasada) pasada.textContent = campeonPasado.n;
+    caja.querySelectorAll("[data-vista]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        vista = b.dataset.vista;
+        pintar(juego, extra);
+        caja.querySelector('[data-vista="' + vista + '"]').focus({ preventScroll: true });
+      });
+    });
     // Los apodos se ponen como texto (nunca como HTML)
     caja.querySelectorAll("li .nom").forEach(function (el, i) { el.textContent = top[i].n + (mio && top[i].n.toLowerCase() === mio.n.toLowerCase() ? " (" + tx.tu + ")" : ""); });
     const f = caja.querySelector("form");
@@ -111,7 +157,13 @@ const Ranking = (function () {
     pintar(juego);
     fetch(HOJA + "&t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
       .then(function (r) { return r.text(); })
-      .then(function (csv) { lista = mejores(filas(csv), juego); pintar(juego, formulario); })
+      .then(function (csv) {
+        const datos = filas(csv);
+        lista = mejores(datos, juego);
+        listaSemana = mejores(datos, juego, estaSemana());
+        campeonPasado = mejores(datos, juego, estaSemana() - 7 * DIA)[0] || null;
+        pintar(juego, formulario);
+      })
       .catch(function () { lista = false; pintar(juego, formulario); });
   }
 
@@ -119,7 +171,8 @@ const Ranking = (function () {
   function mostrar(juego, puntos) {
     if (!caja || !T) return;
     puntosPendientes = puntos;
-    const mio = guardado(juego);
+    // Se puede subir si mejora lo tuyo de esta semana, aunque no sea tu récord de siempre
+    const mio = guardadoSemana(juego);
     formulario = puntos > 0 && (!mio || puntos > mio.p)
       ? '<form class="subir-ranking"><p class="tus">' + tx.tus + ": <b>" + ver(juego, puntos) + '</b></p><div class="fila-ranking"><input name="apodo" maxlength="14" autocomplete="nickname" placeholder="' + tx.apodo + '" required><button class="boton">' + tx.subir + '</button></div><small class="aviso-ranking">' + tx.aviso + "</small></form>"
       : "";
@@ -167,7 +220,10 @@ const Ranking = (function () {
     datos.append(CAMPOS.nombre, nombre);
     datos.append(CAMPOS.puntos, String(puntosPendientes));
     mandarAHoja({ method: "POST", mode: "no-cors", body: datos }).catch(function () {});
-    localStorage.setItem("ranking-mio-" + juegoActual, JSON.stringify({ n: nombre, p: puntosPendientes }));
+    const siempre = guardado(juegoActual);
+    if (!siempre || puntosPendientes > siempre.p) localStorage.setItem("ranking-mio-" + juegoActual, JSON.stringify({ n: nombre, p: puntosPendientes }));
+    localStorage.setItem("ranking-sem-" + juegoActual, JSON.stringify({ n: nombre, p: puntosPendientes, s: estaSemana() }));
+    vista = "sem";
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "ranking-" + juegoActual, event: true });
     formulario = '<p class="aviso-ranking ok">' + tx.enviado + "</p>";
     pintar(juegoActual, formulario);
@@ -234,35 +290,32 @@ const Ranking = (function () {
       .catch(function () { cb(null); });
   }
 
-  // Tira de campeones de la portada: el nº 1 de cada juego
-  const TC = {
-    es: { t: "🏆 Campeones del mundo", libre: "Puesto libre" },
-    en: { t: "🏆 World champions", libre: "Spot open" },
-    pt: { t: "🏆 Campeões do mundo", libre: "Vaga livre" },
-    fr: { t: "🏆 Champions du monde", libre: "Place libre" },
-  }[L];
+  // Tira de la portada: el nº 1 de esta semana en cada juego (o el récord a batir)
   function campeones() {
     const zona = document.getElementById("campeones");
-    if (!zona || !TC || typeof JUEGOS === "undefined") return;
+    if (!zona || !T || typeof JUEGOS === "undefined") return;
     const orden = ["snake", "reflejos", "circulo-perfecto", "adivina-bandera", "minigolf", "un-minuto", "esquiva", "encaja", "rompebloques", "corredor", "carriles", "cuanto-cuesta", "mas-alto-mas-bajo", "mayor-menor"];
     function poner(datos) {
       const filasDe = orden.map(function (id) {
         const j = JUEGOS.find(function (x) { return x.enlace.indexOf("juegos/" + id + "/") === 0; });
-        return j ? { id: id, j: j, uno: datos ? mejores(datos, id)[0] : null } : null;
-      }).filter(Boolean).sort(function (x, y) { return (y.uno ? 1 : 0) - (x.uno ? 1 : 0); }); // primero los que ya tienen campeón
-      zona.innerHTML = '<h2></h2><div class="campeones-tira"></div>';
-      zona.querySelector("h2").textContent = TC.t;
+        return j ? { id: id, j: j, uno: mejores(datos, id, estaSemana())[0], record: mejores(datos, id)[0] } : null;
+      }).filter(Boolean).sort(function (x, y) { return (y.uno ? 2 : y.record ? 1 : 0) - (x.uno ? 2 : x.record ? 1 : 0); }); // primero los que ya tienen campeón
+      zona.innerHTML = '<h2></h2><p class="campeones-quedan"></p><div class="campeones-tira"></div>';
+      zona.querySelector("h2").textContent = S.campeones;
+      const q = diasQuedan();
+      zona.querySelector("p").textContent = q > 1 ? S.quedan.replace("$1", q) : S.manana;
       const tira = zona.querySelector(".campeones-tira");
       filasDe.forEach(function (f) {
         const a = document.createElement("a");
         a.href = f.j.enlace;
         const n = document.createElement("b"), q = document.createElement("span"), m = document.createElement("small");
         n.textContent = typeof Idioma !== "undefined" ? Idioma.t(f.j.nombre) : f.j.nombre;
-        q.textContent = f.uno ? "🥇 " + f.uno.n : "👑 " + TC.libre;
-        m.textContent = f.uno ? ver(f.id, f.uno.p) : "";
+        q.setAttribute("translate", "no");
+        q.textContent = f.uno ? "🥇 " + f.uno.n : "👑 " + S.libre;
+        m.textContent = f.uno ? ver(f.id, f.uno.p) : f.record ? S.record + " " + ver(f.id, f.record.p) : "";
         if (!f.uno) a.className = "libre";
         a.append(n, q);
-        if (f.uno) a.append(m);
+        if (m.textContent) a.append(m);
         tira.appendChild(a);
       });
       zona.hidden = false;

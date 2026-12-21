@@ -134,4 +134,6 @@ for (const l of TODAS) for (const p of enMapa) {
     TODAS.map((o) => `<xhtml:link rel="alternate" hreflang="${o}" href="${WEB}${o === "es" ? "" : "/" + o}${c}"/>`).join("") + "</url>\n";
 }
 writeFileSync(join(RAIZ, "sitemap.xml"), mapa + "</urlset>\n");
+// Lo mismo en lista simple: Google no conseguía leer el .xml (dic 2026) y así tiene otra vía
+writeFileSync(join(RAIZ, "sitemap.txt"), [...mapa.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).join("\n") + "\n");
 console.log(`Hecho: ${hechas} páginas traducidas y sitemap con ${enMapa.length * TODAS.length} direcciones.`);

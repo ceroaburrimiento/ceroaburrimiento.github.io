@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ceroaburrimiento.github.io/sitemap.xml
+Sitemap: https://ceroaburrimiento.github.io/sitemap.txt

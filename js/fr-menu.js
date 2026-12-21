@@ -38,6 +38,8 @@ Idioma.agregar({
   "Buscaminas": "Démineur",
   "Destapa todo el campo sin pisar ninguna mina.": "Découvre tout le terrain sans marcher sur une mine.",
   "Ahorcado": "Pendu",
+  "Adivina la bandera": "Devine le drapeau",
+  "¿A qué país pertenece? Empieza fácil y cada vez cuesta más. ¡Tienes 3 vidas!": "À quel pays appartient-il ? Ça commence facile et ça se corse. Tu as 3 vies !",
   "Adivina la palabra letra a letra antes de que sea tarde.": "Devine le mot lettre par lettre avant qu'il ne soit trop tard.",
   "Sudoku": "Sudoku",
   "Del 1 al 9 sin repetir. Con notas, pistas y tres niveles.": "De 1 à 9 sans répéter. Avec notes, indices et trois niveaux.",

@@ -38,6 +38,8 @@ Idioma.agregar({
   "Buscaminas": "Minesweeper",
   "Destapa todo el campo sin pisar ninguna mina.": "Clear the whole field without stepping on a mine.",
   "Ahorcado": "Hangman",
+  "Adivina la bandera": "Guess the flag",
+  "¿A qué país pertenece? Empieza fácil y cada vez cuesta más. ¡Tienes 3 vidas!": "Which country does it belong to? It starts easy and gets harder. You have 3 lives!",
   "Adivina la palabra letra a letra antes de que sea tarde.": "Guess the word letter by letter before it's too late.",
   "Sudoku": "Sudoku",
   "Del 1 al 9 sin repetir. Con notas, pistas y tres niveles.": "1 to 9 with no repeats. With notes, hints and three levels.",

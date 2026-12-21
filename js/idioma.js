@@ -158,12 +158,13 @@ const Idioma = (function () {
     if (nodo.nodeType === 3) {
       const p = nodo.parentNode;
       if (p && (p.nodeName === "SCRIPT" || p.nodeName === "STYLE")) return;
+      if (p && p.closest && p.closest("[translate=no]")) return; // apodos: se dejan como son
       const nuevo = t(nodo.data);
       if (nuevo !== nodo.data) nodo.data = nuevo;
       return;
     }
     if (nodo.nodeType !== 1 || nodo.nodeName === "SCRIPT" || nodo.nodeName === "STYLE") return;
-    if (nodo.closest && nodo.closest(".boton-idioma")) return; // los nombres de los idiomas no se traducen
+    if (nodo.closest && nodo.closest(".boton-idioma, [translate=no]")) return; // los nombres de los idiomas no se traducen
     ATRIBUTOS.forEach(function (a) {
       const v = nodo.getAttribute(a);
       if (v) {
