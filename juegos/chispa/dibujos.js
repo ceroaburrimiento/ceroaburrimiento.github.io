@@ -81,13 +81,23 @@ const Chispa = (function () {
     else { c.arc(0, by - r * 0.1, r * 0.19, Math.PI * 0.12, Math.PI * 0.88); c.stroke(); }
   }
 
+  // Ropa del armario: se gana completando el reto de hoy
+  const ROPA = {
+    capa: function (c, r, t, f) { const w = Math.sin(t * 5) * r * 0.14; c.fillStyle = m([226, 38, 86], f); c.strokeStyle = TINTA; c.lineWidth = r * 0.12; c.lineJoin = "round"; c.beginPath(); c.moveTo(-r * 0.6, -r * 0.35); c.quadraticCurveTo(-r * 1.5, r * 0.5, -r * 1.3 + w, r * 1.4); c.quadraticCurveTo(-r * 0.75, r * 1.15 + w, -r * 0.3, r * 1.42); c.quadraticCurveTo(r * 0.2, r * 1.15 - w, r * 0.62, r * 1.42); c.quadraticCurveTo(r * 0.95, r * 1.2, r * 1.3 + w, r * 1.4); c.quadraticCurveTo(r * 1.5, r * 0.5, r * 0.6, -r * 0.35); c.closePath(); c.fill(); c.stroke(); },
+    bufanda: function (c, r, t, f) { const w = Math.sin(t * 6) * r * 0.12, rojo = m([64, 160, 255], f), claro = m([255, 255, 255], 1); c.strokeStyle = TINTA; c.lineWidth = r * 0.07; c.lineJoin = "round"; c.fillStyle = rojo; c.save(); c.translate(r * 0.5, r * 0.72); c.rotate(-0.3 + w / r); caja(c, -r * 0.17, 0, r * 0.36, r * 0.78, r * 0.1, rojo, r * 0.08); c.fillStyle = claro; c.fillRect(-r * 0.13, r * 0.38, r * 0.28, r * 0.13); c.restore(); c.beginPath(); c.moveTo(-r * 0.86, r * 0.42); c.quadraticCurveTo(0, r * 1.02, r * 0.86, r * 0.42); c.lineTo(r * 0.78, r * 0.76); c.quadraticCurveTo(0, r * 1.36, -r * 0.78, r * 0.76); c.closePath(); c.fillStyle = rojo; c.fill(); c.stroke(); },
+    gafas: function (c, r) { c.strokeStyle = TINTA; c.lineCap = "round"; c.lineWidth = r * 0.1; c.beginPath(); c.moveTo(-r * 0.86, -r * 0.2); c.lineTo(r * 0.86, -r * 0.2); c.stroke(); [-1, 1].forEach(function (s) { const x = s * r * 0.35; caja(c, x - r * 0.3, -r * 0.33, r * 0.6, r * 0.46, r * 0.17, "#1b1140", r * 0.07); c.strokeStyle = "rgba(125,240,255,.9)"; c.lineWidth = r * 0.07; c.beginPath(); c.moveTo(x - r * 0.14, r * 0.0); c.lineTo(x + r * 0.04, -r * 0.21); c.stroke(); }); },
+    chistera: function (c, r, t, f) { c.save(); c.translate(r * 0.06, -r * 0.92); c.rotate(0.1); caja(c, -r * 0.44, -r * 0.92, r * 0.88, r * 0.95, r * 0.1, m([92, 52, 190], f), r * 0.09); c.fillStyle = m([255, 208, 60], f); c.fillRect(-r * 0.4, -r * 0.3, r * 0.8, r * 0.18); caja(c, -r * 0.8, -r * 0.12, r * 1.6, r * 0.24, r * 0.12, m([92, 52, 190], f), r * 0.09); c.restore(); },
+  };
+
   return {
+    ropa: "", // lo que lleva puesto
     pintar: function (c, x, y, r, o) {
-      o = o || {};
+      o = o || {}; const ropa = o.ropa === undefined ? (r >= 20 ? this.ropa : "") : o.ropa;
       const t = Vida.reducido ? 0.5 : o.t || 0, f = o.color === undefined ? 1 : o.color, tipo = o.cara || "normal";
       if (f > 0.15) Vida.luz(c, x, y, r * 2.5, "255,190,70", 0.6 * f);
       c.save(); c.translate(x, y); if (o.giro) c.rotate(o.giro); c.scale(o.sx || 1, o.sy || 1);
       const piel = m([255, 196, 46], f), manga = m([255, 122, 40], f);
+      if (ropa === "capa") ROPA.capa(c, r, t, f);
       if (o.pies !== false) {
         const paso = o.corre ? Math.sin(t * 22) * r * 0.42 : 0;
         [-1, 1].forEach(function (s) { const px = s * r * 0.42 + paso * s, py = r * 1.55 - (o.corre ? Math.max(0, Math.cos(t * 22) * s) * r * 0.25 : 0); linea(c, [s * r * 0.36, r * 0.8, s * r * 0.45, r * 1.2, px, py], r * 0.24, TINTA); linea(c, [s * r * 0.36, r * 0.8, s * r * 0.45, r * 1.2, px, py], r * 0.12, manga); c.fillStyle = m([255, 60, 120], f); c.strokeStyle = TINTA; c.lineWidth = r * 0.08; c.beginPath(); c.ellipse(px + r * 0.1, py + r * 0.04, r * 0.27, r * 0.17, 0, 0, TAU); c.fill(); c.stroke(); });
@@ -103,7 +113,8 @@ const Chispa = (function () {
       c.lineJoin = "round"; c.lineWidth = r * 0.17; c.strokeStyle = TINTA; c.stroke(d); c.fillStyle = g; c.fill(d);
       c.fillStyle = "rgba(255,255,255,.6)"; c.beginPath(); c.ellipse(-r * 0.42, -r * 0.55, r * 0.2, r * 0.09, -0.7, 0, TAU); c.fill();
       cara(c, r, tipo, t, o.mira);
-      if (o.corona) Corona(c, r * 0.05, -r * 1.12, r * 0.5, 0.08);
+      if (ropa && ropa !== "capa") ROPA[ropa](c, r, t, f);
+      if (o.corona && ropa !== "chistera") Corona(c, r * 0.05, -r * 1.12, r * 0.5, 0.08);
       if (o.sudor) { c.fillStyle = "#7fe3ff"; c.strokeStyle = TINTA; c.lineWidth = r * 0.05; const sy = ((t * 1.6) % 1) * r * 0.5; c.beginPath(); c.moveTo(r * 0.85, -r * 0.95 + sy); c.quadraticCurveTo(r * 1.08, -r * 0.6 + sy, r * 0.85, -r * 0.55 + sy); c.quadraticCurveTo(r * 0.62, -r * 0.6 + sy, r * 0.85, -r * 0.95 + sy); c.fill(); c.stroke(); }
       c.restore();
     },

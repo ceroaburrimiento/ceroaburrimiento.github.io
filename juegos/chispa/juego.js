@@ -8,6 +8,9 @@
      corona. Después se sigue sin fin, a por el récord.
    - Pegatinas: supera 3 veces una prueba y es tuya. Tocando una
      pegatina se entrena esa prueba (sin puntos ni récord).
+   - Reto de hoy: las 12 pruebas y el jefe, iguales para todo el mundo
+     (salen de la fecha). Un intento al día; los fallos no te echan.
+     Tiene su ranking, y completar retos da ropa para Chispa.
    Dibujos en dibujos.js · pruebas en pruebas.js
    ========================================================= */
 
@@ -22,6 +25,18 @@ let P = null, J = null, S = null, id = null, ft = 0, reloj = 0, finEn = 0, ultim
 let record = Number(localStorage.getItem(CLAVE_RECORD)) || 0;
 let corona = Number(localStorage.getItem(CLAVE_CORONA)) || 0; // cuántas veces has llegado al final
 let pegatinas = {}; try { pegatinas = JSON.parse(localStorage.getItem(CLAVE_PEGATINAS)) || {}; } catch (e) {}
+// Reto de hoy: { dia, marcas: "110…" (1 bien, 0 mal), puntos, racha, mejor, seguidos, ultimo }
+const CLAVE_RETO = "chispa-reto", CLAVE_RETOS = "chispa-retos", CLAVE_ROPA = "chispa-ropa", PASOS = IDS.length + 1, PRIMER_RETO = Date.UTC(2026, 11, 22) / 864e5;
+const PRENDAS = [["bufanda", "Bufanda", 1], ["gafas", "Gafas de sol", 3], ["capa", "Capa", 7], ["chistera", "Chistera", 14]];
+let retos = Number(localStorage.getItem(CLAVE_RETOS)) || 0, reto = null, ultimaNormal = 0;
+function diaHoy() { if (typeof Ranking !== "undefined") { const h = Ranking.hoy(); return Date.UTC(h[0], h[1] - 1, h[2]) / 864e5; } const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; }
+function retoDeHoy() {
+  if (!reto) { try { reto = JSON.parse(localStorage.getItem(CLAVE_RETO)); } catch (e) {} if (!reto || typeof reto !== "object") reto = {}; }
+  const hoy = diaHoy(); if (reto.dia !== hoy || !/^[01]{0,13}$/.test(reto.marcas)) reto = { dia: hoy, marcas: "", puntos: 0, racha: 0, mejor: 0, seguidos: reto.ultimo >= hoy - 1 ? reto.seguidos || 0 : 0, ultimo: reto.ultimo || 0 };
+  return reto;
+}
+const bien = function (m) { return m.split("1").length - 1; };
+Chispa.ropa = (function () { const r = PRENDAS.find(function (p) { return p[0] === localStorage.getItem(CLAVE_ROPA) && retos >= p[2]; }); return r ? r[0] : ""; })();
 const teclas = { x: 0, y: 0, izq: 0, der: 0, arr: 0, aba: 0 };
 
 /* ---------- Música: bajo, ritmo y melodía hechos con código ---------- */
@@ -43,15 +58,41 @@ const Musica = (function () {
 })();
 
 /* ---------- Partida ---------- */
-function empezar(entreno) {
+function empezar(entreno, esReto) {
+  const r = esReto ? retoDeHoy() : null; if (r && r.marcas.length >= PASOS) return;
   P = { n: 0, vidas: 3, puntos: 0, racha: 0, mejor: 0, superadas: 0, color: 0, veo: 0, dia: 0, bolsa: [], vistas: {}, fallos: {}, entreno: entreno || null, v: 1, nuevas: [] };
   Vida.quitarFinal(cartel); cartel.classList.remove("portada"); cartel.classList.add("oculto");
   fx.p.vaciar(); fx.t.vaciar(); estado = "jugando"; Musica.empezar(); Efectos.sonido("ya"); Efectos.ambiente("#ffb52e", 0.2);
-  P.mundo = Mundo.crear(0); P.aviso = entreno ? "¡A entrenar!" : "¡Devuelve el color!"; P.gesto = "normal"; irA("mundo", 1.5);
+  P.mundo = Mundo.crear(0); P.aviso = entreno ? "¡A entrenar!" : "¡Devuelve el color!"; P.gesto = "normal";
+  if (r) { P.reto = r.dia; P.n = r.marcas.length; P.puntos = r.puntos; P.racha = r.racha; P.mejor = r.mejor; P.superadas = bien(r.marcas); P.color = P.veo = P.superadas * 0.075; P.orden = conDado(Dado(r.dia), function () { return mezclar(IDS); }); P.mundo = Mundo.crear(r.dia % 3); P.aviso = "¡Reto de hoy!"; }
+  if (typeof Ranking !== "undefined" && !entreno) verRanking(r ? "reto" : "normal", true);
+  irA("mundo", 1.5);
 }
 function irA(f, dura) { fase = f; ft = 0; P.hasta = dura; }
 
+// En el reto cada prueba lleva sus propios dados: sale igual en todos los móviles
+function crearPrueba(nivel, v) {
+  if (!P.reto) return J.crear(nivel, v);
+  const dado = Dado(P.reto * 100 + P.n), s = conDado(dado, function () { return J.crear(nivel, v); }); s.dado = dado; s.dadoRayo = Dado(P.reto * 100 + 77); return s;
+}
+function siguienteReto() {
+  const p = P, nivel = Math.floor(p.n / 4); p.n++; p.v = 1 + nivel * 0.13; p.jefe = p.n === PASOS; id = p.jefe ? "jefe" : p.orden[p.n - 1]; J = p.jefe ? JEFE : PRUEBAS[id];
+  S = crearPrueba(nivel, p.v); if (p.jefe) { p.vidas = 3; irA("orden", 1.8); Efectos.alarma(true); Efectos.sonido("jaque"); return; }
+  irA("orden", 1.2 / Math.sqrt(p.v)); Efectos.sonido("carta");
+}
+// Se guarda prueba a prueba: si se cierra la página, se sigue donde estaba
+function anotar(ok) {
+  const p = P, r = reto; if (!p.reto || r.dia !== p.reto || r.marcas.length >= PASOS) return;
+  r.marcas += ok ? "1" : "0"; r.puntos = p.puntos; r.racha = p.racha; r.mejor = p.mejor;
+  if (r.marcas.length === PASOS) {
+    r.seguidos = r.ultimo === r.dia - 1 ? (r.seguidos || 0) + 1 : 1; r.ultimo = r.dia; retos++; localStorage.setItem(CLAVE_RETOS, retos);
+    const nueva = PRENDAS.find(function (q) { return q[2] === retos; }); if (nueva) { p.premio = nueva; ponerse(nueva[0]); }
+  }
+  localStorage.setItem(CLAVE_RETO, JSON.stringify(r));
+}
+
 function siguiente() {
+  if (P.reto) { siguienteReto(); return; }
   const p = P; p.n++; const nivel = Math.floor((p.n - 1) / 5); p.v = Math.min(2.1, 1 + nivel * 0.13); p.jefe = !p.entreno && p.n % 10 === 0;
   if (p.jefe) { id = "jefe"; J = JEFE; S = J.crear(nivel, p.v); irA("orden", p.dia ? 1.1 : 1.8); Efectos.alarma(true); Efectos.sonido("jaque"); return; }
   if (p.entreno) id = p.entreno;
@@ -65,19 +106,24 @@ function acabar(ok) {
   const p = P, queda = S.aguantar || S.sinBarra ? 0 : tope(1 - S.t / S.dura, 0, 1); S.ok = ok; Efectos.alarma(false);
   if (ok) {
     p.superadas++; p.racha++; p.mejor = Math.max(p.mejor, p.racha);
-    const perfecta = queda > 0.5; let gana = (p.jefe ? 500 : 100 + Math.round(queda * 50) + Math.min(50, (p.racha - 1) * 10)); p.puntos += gana; p.gana = gana;
+    const perfecta = queda > 0.5; let gana = (p.jefe ? (p.reto ? 200 + 100 * p.vidas : 500) : 100 + Math.round(queda * 50) + Math.min(50, (p.racha - 1) * 10)); p.puntos += gana; p.gana = gana;
     p.dice = p.jefe ? "¡DESPIERTO!" : S.nota || (perfecta ? "¡PERFECTO!" : uno(["¡BIEN!", "¡TOMA!", "¡GENIAL!", "¡ESO ES!"])); p.gesto = "celebra";
-    if (!p.jefe) { p.sube = p.color; p.color = Math.min(0.9, p.color + 0.1); const c = (pegatinas[id] || 0) + 1; pegatinas[id] = c; localStorage.setItem(CLAVE_PEGATINAS, JSON.stringify(pegatinas)); if (c === PARA_PEGATINA) p.nuevas.push(id); if (c <= PARA_PEGATINA) pintarPegatina(id); }
+    if (!p.jefe) { p.sube = p.color; p.color = Math.min(0.9, p.color + (p.reto ? 0.075 : 0.1)); const c = (pegatinas[id] || 0) + 1; pegatinas[id] = c; localStorage.setItem(CLAVE_PEGATINAS, JSON.stringify(pegatinas)); if (c === PARA_PEGATINA) p.nuevas.push(id); if (c <= PARA_PEGATINA) pintarPegatina(id); }
     Efectos.sonido(p.jefe ? "ganar" : p.racha % 5 === 0 ? "combo" : perfecta ? "estrella" : "pareja", 2); Efectos.vibrar(25); irA("resultado", p.jefe ? 1.5 : 0.75);
   } else {
     p.racha = 0; if (!p.jefe) p.fallos[id] = (p.fallos[id] || 0) + 1; p.dice = S.porque || "¡Se acabó el tiempo!"; p.gesto = "triste";
-    Efectos.sonido("fallo"); perderVida(); irA("resultado", 1.25);
+    Efectos.sonido("fallo"); if (p.reto) Efectos.vibrar([60, 40, 60]); else perderVida(); irA("resultado", 1.25);
   }
+  anotar(ok);
 }
 function perderVida() { P.vidas--; ultimaVida = reloj; Efectos.vibrar([60, 40, 60]); }
 
 function trasResultado() {
   const p = P, rapido = Math.sqrt(p.v);
+  if (p.reto && p.vidas > 0) {
+    if (p.jefe) { p.color = p.colorFinal = 1; p.salvado = p.cierra = true; p.aviso = "¡Pueblo salvado!"; Efectos.confeti(120); irA("mundo", 2.4); return; }
+    p.aviso = p.n + 1 === PASOS ? "¡Viene el jefe!" : p.n % 4 === 0 ? "¡MÁS RÁPIDO!" : ""; if (p.aviso) Efectos.sonido("poder"); irA("mundo", p.aviso ? 1.6 / rapido : 1.1 / rapido); return;
+  }
   if (p.vidas <= 0) { p.gesto = "ko"; p.colorFinal = p.color; irA("adios", 1.7); Efectos.sonido("perder"); return; }
   if (p.jefe && S.ok) { p.color = 1; p.salvado = true; p.aviso = "¡Pueblo salvado!"; if (p.vidas < 3) { p.vidas++; p.aviso2 = "+1 vida"; } if (p.dia === PUEBLOS - 1) { corona++; p.corona = true; p.coronaNueva = corona === 1; localStorage.setItem(CLAVE_CORONA, corona); irA("amigos", 1e9); Efectos.sonido("record"); Efectos.confeti(160); return; } Efectos.confeti(90); irA("mundo", 2.8); return; }
   const acelera = p.n % 5 === 0; p.aviso = acelera ? "¡MÁS RÁPIDO!" : p.entreno ? "" : p.n + 1 === PUEBLOS * 10 ? "¡El último bostezo!" : (p.n + 1) % 10 === 0 ? "¡Viene el jefe!" : ""; if (acelera) Efectos.sonido("poder");
@@ -86,13 +132,14 @@ function trasResultado() {
 // Final del juego: se toca para seguir jugando sin fin
 function seguir2() { if (ft < 6) return; P.salvado = true; trasMundo(); }
 function trasMundo() {
-  const p = P; p.aviso2 = "";
+  const p = P; p.aviso2 = ""; if (p.cierra) { terminar(); return; }
   if (p.salvado) { p.salvado = false; p.dia++; p.color = p.veo = 0; p.mundo = Mundo.crear(p.dia); p.aviso = p.dia === PUEBLOS ? "¡Quiere la revancha!" : "¡Ha vuelto, y más gris!"; p.gesto = "normal"; Efectos.sonido("maquina"); irA("mundo", 1.7); return; }
   siguiente();
 }
 
 function terminar() {
   const p = P; estado = "fin"; finEn = performance.now(); Efectos.alarma(false); Efectos.ambiente("#8a83c4", 0); cartel.classList.remove("oculto"); let nota;
+  if (p.reto) { terminarReto(); return; }
   const peor = Object.keys(p.fallos).sort(function (a, b) { return p.fallos[b] - p.fallos[a]; })[0], falta = record - p.puntos;
   if (p.entreno) { cartelTexto.textContent = "Fin del entrenamiento"; nota = pegatinas[p.entreno] >= PARA_PEGATINA ? "¡Ya dominas esta prueba!" : "Supérala " + (PARA_PEGATINA - (pegatinas[p.entreno] || 0)) + " veces más y la pegatina es tuya"; }
   else {
@@ -102,7 +149,17 @@ function terminar() {
   }
   const color = p.dia * 100 + Math.round(p.colorFinal * 100);
   Vida.final(cartel, { datos: p.entreno ? [["Superadas", p.superadas], ["Mejor racha", p.mejor]] : [["Puntos", p.puntos], ["Color devuelto", color + " %"], ["Mejor racha", p.mejor]], nota: nota, boton: "¡Otra vez!", alPulsar: function () { empezar(p.entreno); } });
-  if (p.entreno) { const b = document.createElement("button"); b.type = "button"; b.className = "boton secundario vida-nota volver"; b.textContent = "Jugar la partida normal"; b.addEventListener("click", function (e) { e.stopPropagation(); empezar(); }); cartel.appendChild(b); }
+  if (p.entreno) { const b = document.createElement("button"); b.type = "button"; b.className = "boton secundario vida-nota volver"; b.textContent = "Jugar la partida normal"; b.addEventListener("click", function (e) { e.stopPropagation(); empezar(); }); cartel.appendChild(b); return; }
+  if (retoDeHoy().marcas.length < PASOS) botonFinal(reto.marcas ? "☀️ Seguir el reto" : "☀️ Reto de hoy", function () { empezar(null, true); });
+  ultimaNormal = p.puntos; if (typeof Ranking !== "undefined" && p.puntos) { verRanking("normal", true); Ranking.mostrar("chispa", p.puntos); }
+}
+function botonFinal(texto, f) { const b = document.createElement("button"); b.type = "button"; b.className = "boton secundario vida-nota volver"; b.textContent = texto; b.addEventListener("click", function (e) { e.stopPropagation(); f(); }); cartel.appendChild(b); }
+function terminarReto() {
+  const p = P; p.esRecord = !!S.ok; if (p.premio || p.superadas === PASOS) { Efectos.sonido("record"); Efectos.confeti(120); }
+  cartelTexto.textContent = p.superadas === PASOS ? "¡Reto perfecto!" : "¡Reto completado!";
+  const sig = PRENDAS.find(function (q) { return q[2] > retos; }), faltan = sig ? sig[2] - retos : 0;
+  Vida.final(cartel, { datos: [["Puntos", p.puntos], ["Superadas", p.superadas + "/" + PASOS], ["Días seguidos", reto.seguidos]], nota: p.premio ? "¡Premio para Chispa: " + T(p.premio[1]) + "!" : faltan === 1 ? "Mañana, ropa nueva para Chispa" : "Mañana sale otro reto", boton: "Jugar la partida normal", alPulsar: function () { empezar(); } });
+  pintarReto(); if (typeof Ranking !== "undefined") { verRanking("reto", true); Ranking.mostrar("chispa-dia-" + p.reto, p.puntos); }
 }
 
 /* ---------- Pausa ---------- */
@@ -155,7 +212,7 @@ function mover(dt) {
   if (S.ok === undefined && J.pulsa) J.pulsa(S, dt, teclas);
   J.mover(S, dt);
   if (fase === "prueba") {
-    if (S.tocado) { S.tocado = false; Efectos.sonido("choque"); fx.temblor.dar(11); p.racha = 0; perderVida(); if (p.vidas <= 0) { S.porque = "¡Qué sueño!"; S.ok = false; irA("resultado", 1.2); p.dice = S.porque; Efectos.alarma(false); return; } }
+    if (S.tocado) { S.tocado = false; Efectos.sonido("choque"); fx.temblor.dar(11); p.racha = 0; perderVida(); if (p.vidas <= 0) { S.porque = "¡Qué sueño!"; S.ok = false; anotar(false); irA("resultado", 1.2); p.dice = S.porque; Efectos.alarma(false); return; } }
     if (S.ok === undefined && S.t >= S.dura) S.ok = !!S.aguantar;
     if (S.ok !== undefined) { acabar(S.ok); return; }
     const q = 1 - S.t / S.dura; if (!S.sinBarra && q < 0.4) { p.tic -= dt; if (p.tic <= 0) { p.tic = 0.14 + q * 0.5; Efectos.sonido("tic"); } }
@@ -163,6 +220,11 @@ function mover(dt) {
 }
 
 function vidas(c, x, y, r, sep) { for (let i = 0; i < 3; i++) { const viva = i < P.vidas, cae = i === P.vidas && reloj - ultimaVida < 0.6 && ultimaVida ? (reloj - ultimaVida) / 0.6 : 0; if (cae) { c.save(); c.globalAlpha = 1 - cae; Chispa.pintar(c, x + i * sep, y + cae * 40, r * (1 + cae), { t: 0.5, color: 0.2, cara: "ko", pies: false, brazos: false }); c.restore(); } else { if (!viva) c.globalAlpha = 0.45; Chispa.pintar(c, x + i * sep, y, r, { t: viva ? reloj + i : 0.5, color: viva ? 1 : 0, cara: viva ? "normal" : "duerme", pies: false, brazos: false }); c.globalAlpha = 1; } } }
+
+// Las 13 pruebas del reto: verde, rojo o por hacer (la redonda es el jefe)
+function marcas(c, x, y, sep, r, porFila) {
+  for (let i = 0; i < PASOS; i++) { const m = reto.marcas[i], a = x + (i % porFila) * sep, b = y + Math.floor(i / porFila) * sep, ahora = i === reto.marcas.length; caja(c, a - r, b - r, r * 2, r * 2, i === PASOS - 1 ? r : r * 0.45, m === "1" ? "#3ddc7a" : m === "0" ? "#ff4f6d" : ahora ? "#ffe23f" : "#5a4f8c", r > 7 ? 4 : 3); }
+}
 
 function barra(c) {
   if (S.sinBarra) return; const q = tope(1 - S.t / S.dura, 0, 1), y = 580, x0 = 24, x = lerp(x0, 376, q), mal = q < 0.35; c.lineCap = "round";
@@ -193,7 +255,8 @@ function pintarMundo(c, t) {
   const salta = bien ? Math.abs(Math.sin(ft * 8)) * 34 : 0; sombra(c, 200, 545, 34 * (1 - salta / 120));
   Chispa.pintar(c, 200, 492 - salta, 34, { t: t, cara: p.gesto, color: 0.4 + 0.2 * p.vidas, corona: corona > 0 });
   if (p.aviso) { const e = Vida.reducido ? 1 : 1 + Math.sin(Math.min(1, ft * 4) * Math.PI) * 0.25; c.save(); c.translate(200, 322); c.scale(e * k, e * k); c.rotate(-0.04); Letra(c, T(p.aviso), 0, 0, 44, "#ffe23f", 360); if (p.aviso2) Letra(c, T(p.aviso2), 0, 48, 32, "#7dff9a", 300); c.restore(); }
-  else { Letra(c, T("Prueba"), 200, 292, 24, "#fff"); Letra(c, String(p.n + 1), 200, 338, 62 * (0.7 + 0.3 * k), "#ffe23f"); }
+  else { Letra(c, T("Prueba"), 200, 292, 24, "#fff"); Letra(c, String(p.n + 1) + (p.reto ? "/" + PASOS : ""), 200, 338, 62 * (0.7 + 0.3 * k), "#ffe23f"); }
+  if (p.reto) { Letra(c, T("Reto de hoy"), 90, 32, 21, "#fff", 150); marcas(c, 200 - 6 * 25, 577, 25, 9, 13); return; }
   if (!p.entreno) Letra(c, p.dia >= PUEBLOS ? T("Sin fin") : T("Pueblo") + " " + (p.dia + 1) + "/" + PUEBLOS, 90, 32, 21, "#fff", 150);
   vidas(c, 140, 590 - 14, 13, 60);
 }
@@ -232,7 +295,7 @@ function pintar(c, t, dt) {
     if (fase === "orden") {
       const r = Vida.reducido ? 1 : tope(ft / 0.24, 0, 1); if (r < 1) { pintarMundo(c, t); c.save(); c.beginPath(); c.arc(200, 480, 20 + r * r * 560, 0, TAU); c.clip(); pintarOrden(c, t); c.restore(); c.lineWidth = 12; c.strokeStyle = "#ffe23f"; c.beginPath(); c.arc(200, 480, 20 + r * r * 560, 0, TAU); c.stroke(); } else pintarOrden(c, t);
     } else J.pintar(S, c, t);
-    vidas(c, 30, 32, 12, 34); Letra(c, P.entreno ? T("Entreno") : String(P.puntos), 208, 32, 27, "#fff", 150); barra(c);
+    if (P.reto && !P.jefe) marcas(c, 20, 24, 15, 5.5, 7); else vidas(c, 30, 32, 12, 34); Letra(c, P.entreno ? T("Entreno") : String(P.puntos), 208, 32, 27, "#fff", 150); barra(c);
     if (fase === "resultado") { const k = tope(ft / 0.14, 0, 1), ok = S.ok; if (!ok) { c.fillStyle = "rgba(150,10,50," + 0.28 * (1 - tope(ft / 0.5, 0, 1)) + ")"; c.fillRect(0, 0, W, H); } c.save(); c.translate(200, ok ? 250 : 232); c.rotate(ok ? -0.06 : 0.04); c.scale(Vida.reducido ? 1 : 1.8 - 0.8 * suave(k), Vida.reducido ? 1 : 1.8 - 0.8 * suave(k)); c.globalAlpha = k; Letra(c, T(P.dice), 0, 0, 58, ok ? "#7dff9a" : "#ff8a9d", 370); if (ok && !P.entreno) Letra(c, "+" + P.gana, 0, 52, 34, "#ffe23f"); c.restore(); }
   }
   fx.p.dibujar(c); fx.t.dibujar(c, W); c.restore();
@@ -256,6 +319,36 @@ let pendientes = IDS.slice();
   const f = FOTO[n], s = PRUEBAS[n].crear(0, 1), g = Vida.dibujo(W, H, function (c) { for (let t = 0; t < f[3]; t += 1 / 60) { if (n === "esquiva") s.x = s.meta = 200; const antes = s.ok; PRUEBAS[n].mover(s, 1 / 60); s.ok = antes; } if (n === "rapido") { s.n = 6; s.lleno = 0.6; } PRUEBAS[n].pintar(s, c, 0.5); }, 1);
   const c = album.querySelector('[data-id="' + n + '"] canvas').getContext("2d"); c.drawImage(g.c, f[0], f[1], f[2], f[2], 0, 0, 132, 132); pintarPegatina(n); setTimeout(una, 30);
 })();
+
+/* ---------- Panel del reto, armario y qué ranking se ve ---------- */
+const irReto = document.getElementById("ir-reto"), retoJugar = document.getElementById("reto-jugar"), armario = document.getElementById("ropa"), cual = document.getElementById("cual-ranking");
+function pintarReto() {
+  const r = retoDeHoy(), hecho = r.marcas.length >= PASOS; document.getElementById("reto-num").textContent = "nº " + Math.max(1, r.dia - PRIMER_RETO + 1);
+  document.getElementById("reto-marcas").innerHTML = IDS.concat("jefe").map(function (x, i) { return '<i class="' + (x === "jefe" ? "jefe " : "") + (r.marcas[i] === "1" ? "bien" : r.marcas[i] === "0" ? "mal" : "") + '"></i>'; }).join("");
+  document.getElementById("reto-estado").textContent = hecho ? "Hoy: " + r.puntos + " puntos. ¡Mañana hay otro!" : r.seguidos ? "Días seguidos: " + r.seguidos + ". ¡No lo dejes hoy!" : "";
+  irReto.hidden = retoJugar.hidden = hecho; irReto.textContent = r.marcas ? "☀️ Seguir el reto" : "☀️ Reto de hoy"; retoJugar.textContent = r.marcas ? "Seguir el reto" : "Jugar el reto";
+  PRENDAS.forEach(function (q) { const b = armario.querySelector('[data-ropa="' + q[0] + '"]'), mia = retos >= q[2], puesta = Chispa.ropa === q[0]; b.disabled = !mia; b.classList.toggle("mia", mia); b.classList.toggle("puesta", puesta); b.setAttribute("aria-pressed", puesta); b.querySelector("small").textContent = puesta ? "Puesta" : mia ? "Ponérsela" : "Retos: " + retos + "/" + q[2]; });
+}
+function ponerse(q) { Chispa.ropa = q; localStorage.setItem(CLAVE_ROPA, q); }
+PRENDAS.forEach(function (q) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "pegatina"; b.dataset.ropa = q[0]; b.innerHTML = '<canvas width="132" height="132"></canvas><span></span><small></small>'; b.querySelector("span").textContent = q[1];
+  const c = b.querySelector("canvas").getContext("2d"); c.fillStyle = "#3a2a78"; c.fillRect(0, 0, 132, 132); Chispa.pintar(c, 66, q[0] === "chistera" ? 80 : 64, 32, { t: 0.5, ropa: q[0] });
+  b.addEventListener("click", function () { ponerse(Chispa.ropa === q[0] ? "" : q[0]); Efectos.sonido("clic"); pintarReto(); }); armario.appendChild(b);
+});
+function jugarReto(e) { e.stopPropagation(); if (estado === "jugando") return; document.querySelector(".zona-lienzo").scrollIntoView({ block: "center", behavior: Vida.reducido ? "auto" : "smooth" }); this.blur(); empezar(null, true); }
+irReto.addEventListener("click", jugarReto); retoJugar.addEventListener("click", jugarReto);
+function verRanking(q, alJugar) {
+  if (typeof Ranking === "undefined") return; const r = alJugar && reto ? reto : retoDeHoy(), esReto = q === "reto";
+  cual.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cual === q); });
+  Ranking.elegir(esReto ? "chispa-dia-" + r.dia : "chispa", T(esReto ? "Reto de hoy" : "Partida normal"));
+  if (alJugar) return; // si queda una puntuación sin subir, se puede subir aquí
+  if (esReto && r.marcas.length >= PASOS && r.puntos) Ranking.mostrar("chispa-dia-" + r.dia, r.puntos, true); else if (!esReto && ultimaNormal) Ranking.mostrar("chispa", ultimaNormal, true);
+}
+cual.addEventListener("click", function (e) { const b = e.target.closest("button"); if (b) verRanking(b.dataset.cual); });
+// Los rankings de días pasados ya no hacen falta
+Object.keys(localStorage).forEach(function (k) { const m = /^ranking-(?:mio|sem)-chispa-dia-(\d+)$/.exec(k); if (m && +m[1] < diaHoy()) localStorage.removeItem(k); });
+document.addEventListener("visibilitychange", function () { if (!document.hidden && estado !== "jugando" && estado !== "pausa" && reto && reto.dia !== diaHoy()) { pintarReto(); verRanking("reto"); } });
+pintarReto(); verRanking("reto");
 
 document.getElementById("record").textContent = record;
 Lienzo.bucle(function (dt) {

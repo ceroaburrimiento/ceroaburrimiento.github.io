@@ -17,7 +17,9 @@ const Ranking = (function () {
   const CAMPOS = { juego: "entry.474783488", nombre: "entry.1830180211", puntos: "entry.378339186" };
   const HOJA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZmbK9o9nBcwXrvQnkTWgOlTSgUE4FbmX_jvEPf835lVO8QOFOH66I6LmQfHMT1OtwOg9mEuHtqjY0/pub?output=csv";
   const MAXIMO = { "cuanto-cuesta": 1000, "adivina-bandera": 610, "mas-alto-mas-bajo": 200, "circulo-perfecto": 999, "un-minuto": 1000,
-    snake: 397, esquiva: 50000, reflejos: 890, corredor: 50000, carriles: 50000, rompebloques: 500000, encaja: 1000000, minigolf: 191, "minigolf-cosmico": 191, "mayor-menor": 60 }; // más que esto es trampa
+    snake: 397, esquiva: 50000, reflejos: 890, corredor: 50000, carriles: 50000, rompebloques: 500000, encaja: 1000000, minigolf: 191, "minigolf-cosmico": 191, "mayor-menor": 60, chispa: 200000 }; // más que esto es trampa
+  // Rankings de un solo día (el reto de hoy de Chispa): «chispa-dia-20810»
+  const deUnDia = function (j) { return /^chispa-dia-\d+$/.test(j || ""); };
   const L = typeof Idioma !== "undefined" ? Idioma.codigo : "es";
   const T = {
     es: { titulo: "🏆 Ranking mundial", flota: "Sube tu récord al ranking", vacio: "Nadie todavía. ¡Sé el primero!", cargando: "Cargando…", error: "No se ha podido cargar el ranking", apodo: "Tu apodo", subir: "Subir mi puntuación", aviso: "Pon un apodo, no tu nombre real.", malo: "Ese apodo no vale. Prueba con otro.", espera: "Espera un momento antes de volver a subir.", enviado: "¡Subido! Aparecerá para todos en unos minutos.", tu: "tú", tus: "Tus puntos" },
@@ -27,10 +29,10 @@ const Ranking = (function () {
   }[L] || null;
   const tx = T || {};
   const S = {
-    es: { sem: "Esta semana", siempre: "Siempre", vacio: "Nadie esta semana. ¡El nº 1 está libre!", batir: "Marca a batir esta semana:", primero: "¡Vas primero esta semana! 🔥", quedan: "Empieza de cero en $1 días", manana: "Último día: mañana empieza de cero", pasada: "Campeón de la semana pasada:", campeones: "🏆 Campeones de la semana", libre: "Nº 1 libre", record: "Récord:" },
-    en: { sem: "This week", siempre: "All time", vacio: "Nobody this week. The top spot is open!", batir: "Score to beat this week:", primero: "You're first this week! 🔥", quedan: "Resets in $1 days", manana: "Last day: it resets tomorrow", pasada: "Last week's champion:", campeones: "🏆 Champions of the week", libre: "Top spot open", record: "Record:" },
-    pt: { sem: "Esta semana", siempre: "Sempre", vacio: "Ninguém esta semana. O 1º lugar está livre!", batir: "Marca a bater esta semana:", primero: "Você está em primeiro esta semana! 🔥", quedan: "Recomeça em $1 dias", manana: "Último dia: amanhã recomeça", pasada: "Campeão da semana passada:", campeones: "🏆 Campeões da semana", libre: "1º lugar livre", record: "Recorde:" },
-    fr: { sem: "Cette semaine", siempre: "Toujours", vacio: "Personne cette semaine. La 1re place est libre !", batir: "Score à battre cette semaine :", primero: "Tu es en tête cette semaine ! 🔥", quedan: "Remise à zéro dans $1 jours", manana: "Dernier jour : remise à zéro demain", pasada: "Champion de la semaine dernière :", campeones: "🏆 Champions de la semaine", libre: "1re place libre", record: "Record :" },
+    es: { sem: "Esta semana", siempre: "Siempre", vacio: "Nadie esta semana. ¡El nº 1 está libre!", batir: "Marca a batir esta semana:", primero: "¡Vas primero esta semana! 🔥", quedan: "Empieza de cero en $1 días", manana: "Último día: mañana empieza de cero", pasada: "Campeón de la semana pasada:", campeones: "🏆 Campeones de la semana", libre: "Nº 1 libre", record: "Récord:", batirHoy: "Marca a batir hoy:", primeroHoy: "¡Vas primero hoy! 🔥", otroHoy: "Mañana sale otro reto y empieza de cero" },
+    en: { sem: "This week", siempre: "All time", vacio: "Nobody this week. The top spot is open!", batir: "Score to beat this week:", primero: "You're first this week! 🔥", quedan: "Resets in $1 days", manana: "Last day: it resets tomorrow", pasada: "Last week's champion:", campeones: "🏆 Champions of the week", libre: "Top spot open", record: "Record:", batirHoy: "Score to beat today:", primeroHoy: "You're first today! 🔥", otroHoy: "Tomorrow there's a new challenge and it resets" },
+    pt: { sem: "Esta semana", siempre: "Sempre", vacio: "Ninguém esta semana. O 1º lugar está livre!", batir: "Marca a bater esta semana:", primero: "Você está em primeiro esta semana! 🔥", quedan: "Recomeça em $1 dias", manana: "Último dia: amanhã recomeça", pasada: "Campeão da semana passada:", campeones: "🏆 Campeões da semana", libre: "1º lugar livre", record: "Recorde:", batirHoy: "Marca a bater hoje:", primeroHoy: "Você está em primeiro hoje! 🔥", otroHoy: "Amanhã tem outro desafio e recomeça do zero" },
+    fr: { sem: "Cette semaine", siempre: "Toujours", vacio: "Personne cette semaine. La 1re place est libre !", batir: "Score à battre cette semaine :", primero: "Tu es en tête cette semaine ! 🔥", quedan: "Remise à zéro dans $1 jours", manana: "Dernier jour : remise à zéro demain", pasada: "Champion de la semaine dernière :", campeones: "🏆 Champions de la semaine", libre: "1re place libre", record: "Record :", batirHoy: "Score à battre aujourd'hui :", primeroHoy: "Tu es en tête aujourd'hui ! 🔥", otroHoy: "Demain, nouveau défi et remise à zéro" },
   }[L] || {};
   // Semanas: cada una se llama por su lunes. La hoja usa la hora de España.
   const DIA = 864e5;
@@ -61,7 +63,7 @@ const Ranking = (function () {
   FORMATO.carriles = function (p) { return num(p / 100, 2) + " km"; };
   FORMATO.corredor = function (p) { return num(p) + " m"; };
   // En los juegos de reintentar rápido no se mueve la pantalla: sale un botón arriba
-  const RAPIDOS = ["snake", "esquiva", "reflejos", "corredor", "carriles", "rompebloques", "encaja", "minigolf", "minigolf-cosmico", "mayor-menor"];
+  const RAPIDOS = ["snake", "esquiva", "reflejos", "corredor", "carriles", "rompebloques", "encaja", "minigolf", "minigolf-cosmico", "mayor-menor", "chispa"];
   const ver = function (j, p) { return FORMATO[j] ? FORMATO[j](p) : p; };
   // Palabras que no se aceptan en un apodo (sin tildes; también con números: p0ll4)
   const PROHIBIDAS = ["puta", "puto", "mierda", "polla", "pene", "cono", "coño", "cabron", "maric", "follar", "folla", "joder", "zorra", "nazi", "hitler", "fuck", "shit", "bitch", "cunt", "nigg", "fag", "dick", "cock", "pussy", "porn", "sex", "rape", "viola", "caralho", "porra", "merda", "buceta", "merde", "pute", "connard", "salope", "encul", "bite", "retrasad", "subnormal", "mongol", "gilipoll", "idiota", "imbecil", "kkk", "isis", "pedo"];
@@ -88,7 +90,7 @@ const Ranking = (function () {
   }
   // Mejor puntuación de cada apodo, de mayor a menor (con «semana», solo las de esa semana)
   function mejores(datos, juego, semana) {
-    const max = MAXIMO[juego] || 1e9, porNombre = {};
+    const max = deUnDia(juego) ? 2750 : MAXIMO[juego] || 1e9, porNombre = {};
     datos.slice(1).forEach(function (f) {
       if (f[1] !== juego || (semana && semanaDe(f[0]) !== semana)) return;
       const nombre = (f[2] || "").trim(), p = Math.floor(Number(f[3]));
@@ -107,7 +109,7 @@ const Ranking = (function () {
 
   function pintar(juego, extra) {
     if (!caja) return;
-    const semanal = vista === "sem";
+    const diario = deUnDia(juego), semanal = vista === "sem" && !diario;
     let datos = ((semanal ? listaSemana : lista) || []).slice();
     const mio = semanal ? guardadoSemana(juego) : guardado(juego);
     // Lo que acabas de subir todavía no está en la hoja publicada: se añade aquí
@@ -122,7 +124,7 @@ const Ranking = (function () {
         }).join("") + "</ol>"
       : '<p class="vacio">' + (lista ? (semanal ? S.vacio : tx.vacio) : lista === false ? tx.error : tx.cargando) + "</p>";
     // Pestañas, marca a batir, campeón de la semana pasada y días que quedan
-    const pestanas = '<div class="ranking-vistas">' + [["sem", S.sem], ["todo", S.siempre]].map(function (v) {
+    const pestanas = diario ? "" : '<div class="ranking-vistas">' + [["sem", S.sem], ["todo", S.siempre]].map(function (v) {
       return '<button type="button" data-vista="' + v[0] + '" aria-pressed="' + (vista === v[0]) + '">' + v[1] + "</button>";
     }).join("") + "</div>";
     let pie = "";
@@ -133,6 +135,7 @@ const Ranking = (function () {
       const q = diasQuedan();
       pie += '<p class="ranking-quedan">' + (q > 1 ? S.quedan.replace("$1", q) : S.manana) + "</p>";
     }
+    if (diario && lista) pie = (top.length ? '<p class="ranking-batir">' + (mio && top[0].n.toLowerCase() === mio.n.toLowerCase() ? S.primeroHoy : S.batirHoy + " <b>" + ver(juego, top[0].p) + "</b>") + "</p>" : "") + '<p class="ranking-quedan">' + S.otroHoy + "</p>";
     caja.innerHTML = "<h2>" + tx.titulo + (etiqueta ? " · " + etiqueta : "") + "</h2>" + pestanas + ol + pie + (extra || "");
     const pasada = caja.querySelector(".ranking-pasada b");
     if (pasada) pasada.textContent = campeonPasado.n;
@@ -180,7 +183,7 @@ const Ranking = (function () {
   }
 
   let formulario = "", puntosPendientes = null;
-  function mostrar(juego, puntos) {
+  function mostrar(juego, puntos, callado) { // callado: solo el formulario, sin aviso ni mover la página
     if (!caja || !T) return;
     puntosPendientes = puntos;
     // Se puede subir si mejora lo tuyo de esta semana, aunque no sea tu récord de siempre
@@ -189,7 +192,8 @@ const Ranking = (function () {
       ? '<form class="subir-ranking"><p class="tus">' + tx.tus + ": <b>" + ver(juego, puntos) + '</b></p><div class="fila-ranking"><input name="apodo" maxlength="14" autocomplete="nickname" placeholder="' + tx.apodo + '" required><button class="boton">' + tx.subir + '</button></div><small class="aviso-ranking">' + tx.aviso + "</small></form>"
       : "";
     pintar(juego, formulario);
-    if (RAPIDOS.indexOf(juego) >= 0) { if (formulario) avisar(juego, puntos); return; }
+    if (callado) return;
+    if (deUnDia(juego) || RAPIDOS.indexOf(juego) >= 0) { if (formulario) avisar(juego, puntos); return; }
     caja.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   // Botón flotante «Sube tu récord»: se quita solo al volver a jugar
@@ -244,7 +248,7 @@ const Ranking = (function () {
 
   // Al abrir la página ya se ve el ranking
   const carpeta = (location.pathname.split("/juegos/")[1] || "").split("/")[0];
-  if (caja && T && MAXIMO[carpeta]) cargar(carpeta);
+  if (caja && T && MAXIMO[carpeta] && carpeta !== "chispa") cargar(carpeta);
 
   // Ranking de países: cuántas partidas ha dado cada país (sin apodos)
   const TP = { es: "🌍 Países que más juegan", en: "🌍 Countries playing the most", pt: "🌍 Países que mais jogam", fr: "🌍 Pays qui jouent le plus" }[L] || "🌍";
@@ -306,7 +310,7 @@ const Ranking = (function () {
   function campeones() {
     const zona = document.getElementById("campeones");
     if (!zona || !T || typeof JUEGOS === "undefined") return;
-    const orden = ["snake", "reflejos", "circulo-perfecto", "adivina-bandera", "minigolf", "un-minuto", "esquiva", "encaja", "rompebloques", "corredor", "carriles", "cuanto-cuesta", "mas-alto-mas-bajo", "mayor-menor"];
+    const orden = ["chispa", "snake", "reflejos", "circulo-perfecto", "adivina-bandera", "minigolf", "un-minuto", "esquiva", "encaja", "rompebloques", "corredor", "carriles", "cuanto-cuesta", "mas-alto-mas-bajo", "mayor-menor"];
     function poner(datos) {
       const filasDe = orden.map(function (id) {
         const j = JUEGOS.find(function (x) { return x.enlace.indexOf("juegos/" + id + "/") === 0; });
@@ -339,5 +343,5 @@ const Ranking = (function () {
   }
   if (document.getElementById("campeones")) window.addEventListener("load", campeones);
 
-  return { mostrar: mostrar, elegir: elegir, valido: valido, paises: paises, votar: votar, contar: contar };
+  return { hoy: hoy, mostrar: mostrar, elegir: elegir, valido: valido, paises: paises, votar: votar, contar: contar };
 })();

@@ -49,21 +49,40 @@
       <div id="cartel" class="cartel portada">
         <p id="cartel-texto">Toca para empezar</p>
         <small>Lee la orden y hazla antes de que se acabe la mecha</small>
+        <button id="ir-reto" class="boton" type="button">☀️ Reto de hoy</button>
       </div>
     </div>
 
     <p class="ayuda-controles">Récord: <strong id="record">0</strong> · Tienes 3 vidas. En ordenador: ratón, o flechas y espacio.</p>
 
+    <section class="album reto-hoy">
+      <h2>☀️ Reto de hoy <span id="reto-num"></span></h2>
+      <p>12 pruebas y el jefe, iguales para todo el mundo. Un intento al día, y aunque falles sigues hasta el final.</p>
+      <div id="reto-marcas" aria-hidden="true"></div>
+      <p id="reto-estado"></p>
+      <button id="reto-jugar" class="boton" type="button">Jugar el reto</button>
+      <h3>El armario de Chispa</h3>
+      <p>Completa retos y gana ropa. Toca una prenda para ponérsela.</p>
+      <div id="ropa" class="rejilla"></div>
+    </section>
+
+    <div id="cual-ranking" class="ranking-vistas" role="group" aria-label="Ranking">
+      <button type="button" data-cual="reto" aria-pressed="true">Reto de hoy</button>
+      <button type="button" data-cual="normal" aria-pressed="false">Partida normal</button>
+    </div>
+    <section id="ranking" class="ranking-online" aria-live="polite"></section>
+
     <section class="album">
       <h2>Tus pegatinas <span id="cuantas">0/12</span></h2>
       <p>Supera 3 veces una prueba y su pegatina es tuya. Toca una para entrenarla.</p>
-      <div id="pegatinas"></div>
+      <div id="pegatinas" class="rejilla"></div>
     </section>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>El Aburrimiento ha dejado el mundo gris. Sale una orden de una palabra y tienes unos 5 segundos para cumplirla: parar un penalti, espantar una mosca, saltar… Cada prueba superada le devuelve color al pueblo.</p>
       <p>Cada 5 pruebas todo va más rápido, y en la número 10 te espera el jefe: coge los rayos y esquiva sus bostezos hasta despertarlo. Si salvas 3 pueblos llegas al final y ganas una corona; después puedes seguir sin fin.</p>
+      <p>Cada día hay un reto nuevo, el mismo para todos: gana quien sume más puntos ese día. Cuanto antes cumplas la orden, más puntos.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -71,6 +90,7 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/ranking.js"></script>
   <script src="../../js/lienzo.js"></script>
   <script src="../../js/vida.js"></script>
   <script src="dibujos.js"></script>

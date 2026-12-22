@@ -144,3 +144,35 @@ Idioma.agregar({
   [/^Supérala 1 veces más y la pegatina es tuya$/, "Beat it once more and the sticker is yours"],
   [/^Supérala (\d+) veces más y la pegatina es tuya$/, "Beat it $1 more times and the sticker is yours"],
 ]);
+
+// Reto de hoy (dic 2026)
+Idioma.agregar({
+  "Reto de hoy": "Today's challenge",
+  "☀️ Reto de hoy": "☀️ Today's challenge",
+  "¡Reto de hoy!": "Today's challenge!",
+  "Partida normal": "Normal game",
+  "Jugar el reto": "Play the challenge",
+  "Seguir el reto": "Resume the challenge",
+  "☀️ Seguir el reto": "☀️ Resume the challenge",
+  "12 pruebas y el jefe, iguales para todo el mundo. Un intento al día, y aunque falles sigues hasta el final.": "12 challenges and the boss, the same for everyone. One try a day, and even if you fail you play on to the end.",
+  "El armario de Chispa": "Spark's wardrobe",
+  "Completa retos y gana ropa. Toca una prenda para ponérsela.": "Complete daily challenges to win clothes. Tap an item to put it on.",
+  "Cada día hay un reto nuevo, el mismo para todos: gana quien sume más puntos ese día. Cuanto antes cumplas la orden, más puntos.": "There's a new challenge every day, the same for everyone: whoever scores the most points that day wins. The faster you follow the order, the more points.",
+  "Bufanda": "Scarf",
+  "Gafas de sol": "Sunglasses",
+  "Capa": "Cape",
+  "Chistera": "Top hat",
+  "Puesta": "Wearing it",
+  "Ponérsela": "Put it on",
+  "Días seguidos": "Days in a row",
+  "¡Reto perfecto!": "Perfect challenge!",
+  "¡Reto completado!": "Challenge complete!",
+  "Mañana, ropa nueva para Chispa": "New clothes for Spark tomorrow",
+  "Mañana sale otro reto": "A new challenge arrives tomorrow",
+}, [
+  [/^¡Premio para Chispa: (.+)!$/, "Prize for Spark: $1!"],
+  [/^Retos: (\d+)\/(\d+)$/, "Challenges: $1/$2"],
+  [/^Hoy: (\d+) puntos\. ¡Mañana hay otro!$/, "Today: $1 points. There's another one tomorrow!"],
+  [/^Días seguidos: (\d+)\. ¡No lo dejes hoy!$/, "Days in a row: $1. Don't stop today!"],
+  [/^nº (\d+)$/, "no. $1"],
+]);

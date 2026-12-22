@@ -48,21 +48,40 @@
       <div id="cartel" class="cartel portada">
         <p id="cartel-texto">Toque para começar</p>
         <small>Leia a ordem e cumpra antes que o pavio acabe</small>
+        <button id="ir-reto" class="boton" type="button">☀️ Desafio de hoje</button>
       </div>
     </div>
 
     <p class="ayuda-controles">Recorde: <strong id="record">0</strong> · Você tem 3 vidas. No computador: mouse, ou setas e espaço.</p>
 
+    <section class="album reto-hoy">
+      <h2>☀️ Desafio de hoje <span id="reto-num"></span></h2>
+      <p>12 provas e o chefe, iguais para todo mundo. Uma tentativa por dia, e mesmo errando você vai até o fim.</p>
+      <div id="reto-marcas" aria-hidden="true"></div>
+      <p id="reto-estado"></p>
+      <button id="reto-jugar" class="boton" type="button">Jogar o desafio</button>
+      <h3>O armário de Faísca</h3>
+      <p>Complete desafios e ganhe roupas. Toque em uma peça para vestir.</p>
+      <div id="ropa" class="rejilla"></div>
+    </section>
+
+    <div id="cual-ranking" class="ranking-vistas" role="group" aria-label="Ranking">
+      <button type="button" data-cual="reto" aria-pressed="true">Desafio de hoje</button>
+      <button type="button" data-cual="normal" aria-pressed="false">Partida normal</button>
+    </div>
+    <section id="ranking" class="ranking-online" aria-live="polite"></section>
+
     <section class="album">
       <h2>Seus adesivos <span id="cuantas">0/12</span></h2>
       <p>Vença um desafio 3 vezes e o adesivo é seu. Toque em um para treinar.</p>
-      <div id="pegatinas"></div>
+      <div id="pegatinas" class="rejilla"></div>
     </section>
 
     <section class="como-se-juega">
       <h2>Como jogar</h2>
       <p>O Tédio deixou o mundo cinza. Aparece uma ordem de uma palavra e você tem uns 5 segundos para cumprir: defender um pênalti, espantar uma mosca, pular… Cada desafio vencido devolve cor à vila.</p>
       <p>A cada 5 desafios tudo fica mais rápido, e no número 10 o chefe espera por você: pegue os raios e desvie dos bocejos até acordá-lo. Se salvar 3 vilas, você chega ao final e ganha uma coroa; depois pode continuar sem fim.</p>
+      <p>Todo dia tem um desafio novo, igual para todos: ganha quem somar mais pontos no dia. Quanto antes cumprir a ordem, mais pontos.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -70,6 +89,7 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/ranking.js"></script>
   <script src="../../js/lienzo.js"></script>
   <script src="../../js/vida.js"></script>
   <script src="dibujos.js"></script>

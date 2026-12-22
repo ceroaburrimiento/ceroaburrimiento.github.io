@@ -14,9 +14,13 @@
 const W = 400, H = 600;
 const fx = { p: Vida.particulas(240), t: Vida.textos(), temblor: Vida.temblor() };
 const T = function (s) { return typeof Idioma !== "undefined" ? Idioma.t(s) : s; };
-const al = function (a, b) { return a + Math.random() * (b - a); };
-const uno = function (q) { return q[Math.floor(Math.random() * q.length)]; };
-const mezclar = function (q) { q = q.slice(); for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const z = q[i]; q[i] = q[j]; q[j] = z; } return q; };
+// Los dados: normales o, en el reto de hoy, iguales para todo el mundo (salen de la fecha)
+let azar = function () { return Math.random(); };
+const Dado = function (n) { n = Math.imul(n ^ 0x5bd1e995, 2654435761) | 0; return function () { n = (n + 0x6d2b79f5) | 0; let q = Math.imul(n ^ (n >>> 15), 1 | n); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; }; };
+const conDado = function (dado, f) { if (!dado) return f(); const antes = azar; azar = dado; try { return f(); } finally { azar = antes; } };
+const al = function (a, b) { return a + azar() * (b - a); };
+const uno = function (q) { return q[Math.floor(azar() * q.length)]; };
+const mezclar = function (q) { q = q.slice(); for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); const z = q[i]; q[i] = q[j]; q[j] = z; } return q; };
 const tope = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
 const lerp = function (a, b, k) { return a + (b - a) * k; };
 const suave = function (k) { k = tope(k, 0, 1); return k * k * (3 - 2 * k); };
@@ -163,7 +167,7 @@ const PRUEBAS = {
     crear: function (d, v) { return { x: 200, meta: 200, t: 0, prox: 0.1, cada: Math.max(0.34, 0.54 - d * 0.03) / Math.sqrt(v), vel: 250 * Math.pow(v, 0.7), caen: [], aguantar: true, dura: 4.4 / Math.pow(v, 0.55) }; },
     mover: function (s, dt) {
       s.t += dt; if (s.golpe) return; s.x += (s.meta - s.x) * Math.min(1, dt * 20); s.prox -= dt;
-      if (s.prox < 0 && s.ok === undefined) { s.prox = s.cada; s.n = (s.n || 0) + 1; s.caen.push({ x: s.n % 4 === 0 ? tope(s.x + al(-25, 25), 35, 365) : al(35, 365), y: -40, r: al(19, 28), g: al(-0.4, 0.4), v: s.vel * al(0.85, 1.15) }); }
+      if (s.prox < 0 && s.ok === undefined) { s.prox = s.cada; s.n = (s.n || 0) + 1; s.caen.push(conDado(s.dado, function () { return { x: s.n % 4 === 0 ? tope(s.x + al(-25, 25), 35, 365) : al(35, 365), y: -40, r: al(19, 28), g: al(-0.4, 0.4), v: s.vel * al(0.85, 1.15) }; })); }
       s.caen.forEach(function (q) { q.y += q.v * dt; if (s.ok === undefined && Math.hypot(q.x - s.x, q.y - 490) < q.r + 13) { s.ok = false; s.porque = "¡Te ha dado!"; s.golpe = s.t; Efectos.sonido("choque"); fx.temblor.dar(9); } });
       s.caen = s.caen.filter(function (q) { return q.y < 660; });
     },
@@ -235,7 +239,7 @@ const PRUEBAS = {
   /* ---------- 8. Reflejos ---------- */
   ahora: {
     orden: "¡AHORA!", pista: "Espera al verde y toca", nombre: "El semáforo", icono: "🚦",
-    crear: function (d, v) { const g = al(1.1, 2.3) / Math.sqrt(v); return { t: 0, verde: g, dura: g + Math.max(0.6, 1.05 / v), sinBarra: true, trampa: d && Math.random() < 0.7 ? g * al(0.4, 0.65) : 0, x: 95 }; },
+    crear: function (d, v) { const g = al(1.1, 2.3) / Math.sqrt(v); return { t: 0, verde: g, dura: g + Math.max(0.6, 1.05 / v), sinBarra: true, trampa: d && azar() < 0.7 ? g * al(0.4, 0.65) : 0, x: 95 }; },
     mover: function (s, dt) { s.t += dt; if (s.t > s.verde && !s.son) { s.son = true; Efectos.sonido("ya"); } if (s.ok) s.x += dt * 900; if (s.ok === undefined && s.t >= s.dura) { s.ok = false; s.porque = "¡Tarde!"; } },
     pintar: function (s, c, t) {
       const v = s.t > s.verde, amb = s.trampa && s.t > s.trampa && s.t < s.trampa + 0.28;
@@ -254,7 +258,7 @@ const PRUEBAS = {
   /* ---------- 9. Piedra, papel o tijera ---------- */
   ganale: {
     orden: "¡GÁNALE!", pista: "Elige lo que gana a su jugada", nombre: "El duelo", icono: "✊",
-    crear: function (d, v) { const pierde = d >= 2 && Math.random() < 0.45, el = Math.floor(al(0, 3)); return { el: el, pierde: pierde, orden: pierde ? "¡PIERDE!" : "", pista: pierde ? "Esta vez, elige lo que pierde" : "", bien: (el + (pierde ? 2 : 1)) % 3, orden3: d ? mezclar([0, 1, 2]) : [0, 1, 2], dura: 4 / v, t: 0 }; },
+    crear: function (d, v) { const pierde = d >= 2 && azar() < 0.45, el = Math.floor(al(0, 3)); return { el: el, pierde: pierde, orden: pierde ? "¡PIERDE!" : "", pista: pierde ? "Esta vez, elige lo que pierde" : "", bien: (el + (pierde ? 2 : 1)) % 3, orden3: d ? mezclar([0, 1, 2]) : [0, 1, 2], dura: 4 / v, t: 0 }; },
     mover: function (s, dt) { s.t += dt; if (s.ok !== undefined) s.va = Math.min(1, (s.va || 0) + dt * 5); },
     elegir: function (s, i) { if (s.ok !== undefined) return; s.eleg = i; s.ok = s.orden3[i] === s.bien; if (!s.ok) s.porque = s.orden3[i] === s.el ? "¡Empate!" : s.pierde ? "¡Has ganado!" : "¡Has perdido!"; Efectos.sonido("tambor"); fx.temblor.dar(6); if (s.ok) fx.p.explotar(200, 320, 20, "255,240,150", 7); },
     pintar: function (s, c, t) {
@@ -342,7 +346,7 @@ const PRUEBAS = {
       for (let i = 0; i < s.faltan; i++) bola(c, 200 + (i - (s.faltan - 1) / 2) * 26, 118, 9, "#ff4f6d", TINTA, 4);
     },
     abajo: function (s, e) { if (s.ok !== undefined || Math.hypot(e.x - s.m[0], e.y - s.m[1]) > 54) return; this.dar(s); },
-    dar: function (s) { s.faltan--; s.zas = 1; s.de = s.m.slice(); s.k = 0; Efectos.sonido("duro"); fx.p.explotar(s.m[0], s.m[1], 9, "255,255,255", 5); if (!s.faltan) { s.ok = true; return; } let n; do { n = Math.floor(al(0, 8)); } while (n === s.a || Math.hypot(this.SITIOS[n][0] - s.m[0], this.SITIOS[n][1] - s.m[1]) < 90); s.a = n; },
+    dar: function (s) { s.faltan--; s.zas = 1; s.de = s.m.slice(); s.k = 0; Efectos.sonido("duro"); fx.p.explotar(s.m[0], s.m[1], 9, "255,255,255", 5); if (!s.faltan) { s.ok = true; return; } let n; do { n = Math.floor(conDado(s.dado, function () { return al(0, 8); })); } while (n === s.a || Math.hypot(this.SITIOS[n][0] - s.m[0], this.SITIOS[n][1] - s.m[1]) < 90); s.a = n; },
     tecla: function (s, k) { if (k === "ok" && s.k >= 1 && s.ok === undefined) this.dar(s); },
   },
 };
@@ -354,8 +358,8 @@ const JEFE = {
   mover: function (s, dt) {
     s.t += dt; s.x += (s.meta - s.x) * Math.min(1, dt * 20); s.dolor = Math.max(0, s.dolor - dt); s.boca = Math.max(0, s.boca - dt); s.intocable = Math.max(0, s.intocable - dt);
     if (s.ok) { s.huye = (s.huye || 0) + dt; return; } s.nx = 200 + Math.sin(s.t * 0.9) * 70;
-    if ((s.proxZ -= dt) < 0) { s.proxZ = s.cada; s.boca = 0.5; const a = Math.atan2(500 - 245, s.x - s.nx) + al(-0.45, 0.45); s.zz.push({ x: s.nx, y: 245, vx: Math.cos(a) * s.vz, vy: Math.sin(a) * s.vz, r: al(17, 23), f: al(0, 6) }); if (s.n = (s.n || 0) + 1, s.n % 5 === 0) Efectos.sonido("agachar"); }
-    if (!s.rayo && !s.tiros.length && (s.proxR -= dt) < 0) { let x; do { x = al(45, 355); } while (Math.abs(x - s.x) < 90); s.rayo = { x: x, y: -20, t: 0 }; s.proxR = 0.5; }
+    if ((s.proxZ -= dt) < 0) { s.proxZ = s.cada; s.boca = 0.5; const a = Math.atan2(500 - 245, s.x - s.nx) + conDado(s.dado, function () { return al(-0.45, 0.45); }); s.zz.push({ x: s.nx, y: 245, vx: Math.cos(a) * s.vz, vy: Math.sin(a) * s.vz, r: conDado(s.dado, function () { return al(17, 23); }), f: conDado(s.dado, function () { return al(0, 6); }) }); if (s.n = (s.n || 0) + 1, s.n % 5 === 0) Efectos.sonido("agachar"); }
+    if (!s.rayo && !s.tiros.length && (s.proxR -= dt) < 0) { let x; do { x = conDado(s.dadoRayo, function () { return al(45, 355); }); } while (Math.abs(x - s.x) < 90); s.rayo = { x: x, y: -20, t: 0 }; s.proxR = 0.5; }
     if (s.rayo) { const r = s.rayo; r.t += dt; if (r.y < 500) r.y = Math.min(500, r.y + dt * 420); if (Math.abs(r.x - s.x) < 40 && r.y > 455) { s.tiros.push({ x: r.x, y: 480, k: 0, dx: r.x }); s.rayo = null; Efectos.sonido("poder"); fx.p.explotar(r.x, 480, 14, "255,240,120", 6); } else if (r.t > 5) { s.rayo = null; s.proxR = 0.2; } }
     s.tiros.forEach(function (b) { b.k += dt * 2.6; b.x = lerp(b.dx, s.nx, b.k); b.y = lerp(480, 200, b.k); fx.p.lanzar({ tipo: "luz", x: b.x, y: b.y, color: "255,230,90", tam: 18, vida: 14 }); if (b.k >= 1) { b.fin = true; s.g--; s.dolor = 0.7; Efectos.sonido("tocado"); fx.temblor.dar(13); fx.p.explotar(s.nx, 200, 30, "255,240,130", 10); if (s.g <= 0) { s.ok = true; s.zz.forEach(function (z) { fx.p.explotar(z.x, z.y, 6, "200,180,255", 4); }); s.zz = []; } } });
     s.tiros = s.tiros.filter(function (b) { return !b.fin; });

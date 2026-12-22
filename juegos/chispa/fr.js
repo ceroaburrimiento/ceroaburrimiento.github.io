@@ -144,3 +144,35 @@ Idioma.agregar({
   [/^Supérala 1 veces más y la pegatina es tuya$/, "Réussis-le encore 1 fois et l'autocollant est à toi"],
   [/^Supérala (\d+) veces más y la pegatina es tuya$/, "Réussis-le encore $1 fois et l'autocollant est à toi"],
 ]);
+
+// Reto de hoy (dic 2026)
+Idioma.agregar({
+  "Reto de hoy": "Défi du jour",
+  "☀️ Reto de hoy": "☀️ Défi du jour",
+  "¡Reto de hoy!": "Défi du jour !",
+  "Partida normal": "Partie normale",
+  "Jugar el reto": "Jouer le défi",
+  "Seguir el reto": "Reprendre le défi",
+  "☀️ Seguir el reto": "☀️ Reprendre le défi",
+  "12 pruebas y el jefe, iguales para todo el mundo. Un intento al día, y aunque falles sigues hasta el final.": "12 épreuves et le boss, les mêmes pour tout le monde. Un essai par jour, et même si tu rates, tu vas jusqu'au bout.",
+  "El armario de Chispa": "L'armoire d'Étincelle",
+  "Completa retos y gana ropa. Toca una prenda para ponérsela.": "Termine des défis et gagne des vêtements. Touche un vêtement pour l'enfiler.",
+  "Cada día hay un reto nuevo, el mismo para todos: gana quien sume más puntos ese día. Cuanto antes cumplas la orden, más puntos.": "Chaque jour, un nouveau défi, le même pour tous : celui qui marque le plus de points ce jour-là gagne. Plus tu obéis vite à l'ordre, plus tu marques de points.",
+  "Bufanda": "Écharpe",
+  "Gafas de sol": "Lunettes de soleil",
+  "Capa": "Cape",
+  "Chistera": "Haut-de-forme",
+  "Puesta": "Portée",
+  "Ponérsela": "Enfiler",
+  "Días seguidos": "Jours d'affilée",
+  "¡Reto perfecto!": "Défi parfait !",
+  "¡Reto completado!": "Défi terminé !",
+  "Mañana, ropa nueva para Chispa": "Demain, un nouveau vêtement pour Étincelle",
+  "Mañana sale otro reto": "Un nouveau défi arrive demain",
+}, [
+  [/^¡Premio para Chispa: (.+)!$/, "Cadeau pour Étincelle : $1 !"],
+  [/^Retos: (\d+)\/(\d+)$/, "Défis : $1/$2"],
+  [/^Hoy: (\d+) puntos\. ¡Mañana hay otro!$/, "Aujourd'hui : $1 points. Il y en a un autre demain !"],
+  [/^Días seguidos: (\d+)\. ¡No lo dejes hoy!$/, "Jours d'affilée : $1. N'arrête pas aujourd'hui !"],
+  [/^nº (\d+)$/, "n° $1"],
+]);

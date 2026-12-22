@@ -144,3 +144,35 @@ Idioma.agregar({
   [/^Supérala 1 veces más y la pegatina es tuya$/, "Vença mais 1 vez e o adesivo é seu"],
   [/^Supérala (\d+) veces más y la pegatina es tuya$/, "Vença mais $1 vezes e o adesivo é seu"],
 ]);
+
+// Reto de hoy (dic 2026)
+Idioma.agregar({
+  "Reto de hoy": "Desafio de hoje",
+  "☀️ Reto de hoy": "☀️ Desafio de hoje",
+  "¡Reto de hoy!": "Desafio de hoje!",
+  "Partida normal": "Partida normal",
+  "Jugar el reto": "Jogar o desafio",
+  "Seguir el reto": "Continuar o desafio",
+  "☀️ Seguir el reto": "☀️ Continuar o desafio",
+  "12 pruebas y el jefe, iguales para todo el mundo. Un intento al día, y aunque falles sigues hasta el final.": "12 provas e o chefe, iguais para todo mundo. Uma tentativa por dia, e mesmo errando você vai até o fim.",
+  "El armario de Chispa": "O armário de Faísca",
+  "Completa retos y gana ropa. Toca una prenda para ponérsela.": "Complete desafios e ganhe roupas. Toque em uma peça para vestir.",
+  "Cada día hay un reto nuevo, el mismo para todos: gana quien sume más puntos ese día. Cuanto antes cumplas la orden, más puntos.": "Todo dia tem um desafio novo, igual para todos: ganha quem somar mais pontos no dia. Quanto antes cumprir a ordem, mais pontos.",
+  "Bufanda": "Cachecol",
+  "Gafas de sol": "Óculos de sol",
+  "Capa": "Capa",
+  "Chistera": "Cartola",
+  "Puesta": "Vestida",
+  "Ponérsela": "Vestir",
+  "Días seguidos": "Dias seguidos",
+  "¡Reto perfecto!": "Desafio perfeito!",
+  "¡Reto completado!": "Desafio completo!",
+  "Mañana, ropa nueva para Chispa": "Amanhã, roupa nova para Faísca",
+  "Mañana sale otro reto": "Amanhã tem outro desafio",
+}, [
+  [/^¡Premio para Chispa: (.+)!$/, "Prêmio para Faísca: $1!"],
+  [/^Retos: (\d+)\/(\d+)$/, "Desafios: $1/$2"],
+  [/^Hoy: (\d+) puntos\. ¡Mañana hay otro!$/, "Hoje: $1 pontos. Amanhã tem outro!"],
+  [/^Días seguidos: (\d+)\. ¡No lo dejes hoy!$/, "Dias seguidos: $1. Não pare hoje!"],
+  [/^nº (\d+)$/, "nº $1"],
+]);

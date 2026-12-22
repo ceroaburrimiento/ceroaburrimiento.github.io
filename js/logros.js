@@ -59,6 +59,7 @@ const Logros = (function () {
     { id: "hoyo1", icono: "⛳", nombre: "Hoyo en uno", como: "Mete la bola de un solo golpe en Minigolf", ok: function () { return leer("minigolf-hoyos-en-uno") > 0; } },
     { id: "golf", icono: "🏌️", nombre: "Bajo par", como: "Termina el campo Clásico de Minigolf en 28 golpes o menos", ok: function () { const r = leer("minigolf-record"); return r > 0 && r <= 28; } },
     { id: "chispa", icono: "👑", nombre: "Amigos para siempre", como: "Salva los 3 pueblos en Chispa", ok: function () { return leer("chispa-corona") > 0; } },
+    { id: "chispa7", icono: "☀️", nombre: "Una cita diaria", como: "Completa 7 retos de hoy en Chispa", meta: 7, valor: function () { return leer("chispa-retos"); } },
     { id: "reto1", icono: "🎯", nombre: "Retador", como: "Cumple 3 retos del día seguidos", meta: 3, valor: function () { return leer("reto-mejor-racha"); } },
     { id: "reto7", icono: "🔥", nombre: "Imparable", como: "Cumple 7 retos del día seguidos", meta: 7, valor: function () { return leer("reto-mejor-racha"); } },
   ];
@@ -161,6 +162,7 @@ Idioma.agregar({
   "Fiel": "Loyal", "Juega 7 días distintos": "Play on 7 different days",
   "Serpiente larga": "Long snake", "Haz 100 puntos en Snake": "Score 100 in Snake",
   "Amigos para siempre": "Friends forever", "Salva los 3 pueblos en Chispa": "Save all 3 towns in Spark",
+  "Una cita diaria": "A daily date", "Completa 7 retos de hoy en Chispa": "Complete 7 of today's challenges in Spark",
   "Piloto": "Pilot", "Haz 500 puntos en Esquiva": "Score 500 in Dodge",
   "Rayo": "Lightning", "Media de menos de 300 ms en Reflejos (Normal)": "Average under 300 ms in Reflexes (Normal)",
   "Derribador": "Wrecker", "Llega al nivel 3 en Rompebloques": "Reach level 3 in Brick Breaker",

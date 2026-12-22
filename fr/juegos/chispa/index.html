@@ -48,21 +48,40 @@
       <div id="cartel" class="cartel portada">
         <p id="cartel-texto">Touche pour commencer</p>
         <small>Lis l'ordre et exécute-le avant la fin de la mèche</small>
+        <button id="ir-reto" class="boton" type="button">☀️ Défi du jour</button>
       </div>
     </div>
 
     <p class="ayuda-controles">Record: <strong id="record">0</strong> · Tu as 3 vies. Sur ordinateur : souris, ou flèches et espace.</p>
 
+    <section class="album reto-hoy">
+      <h2>☀️ Défi du jour <span id="reto-num"></span></h2>
+      <p>12 épreuves et le boss, les mêmes pour tout le monde. Un essai par jour, et même si tu rates, tu vas jusqu'au bout.</p>
+      <div id="reto-marcas" aria-hidden="true"></div>
+      <p id="reto-estado"></p>
+      <button id="reto-jugar" class="boton" type="button">Jouer le défi</button>
+      <h3>L'armoire d'Étincelle</h3>
+      <p>Termine des défis et gagne des vêtements. Touche un vêtement pour l'enfiler.</p>
+      <div id="ropa" class="rejilla"></div>
+    </section>
+
+    <div id="cual-ranking" class="ranking-vistas" role="group" aria-label="Ranking">
+      <button type="button" data-cual="reto" aria-pressed="true">Défi du jour</button>
+      <button type="button" data-cual="normal" aria-pressed="false">Partie normale</button>
+    </div>
+    <section id="ranking" class="ranking-online" aria-live="polite"></section>
+
     <section class="album">
       <h2>Tes autocollants <span id="cuantas">0/12</span></h2>
       <p>Réussis un défi 3 fois et son autocollant est à toi. Touches-en un pour t'entraîner.</p>
-      <div id="pegatinas"></div>
+      <div id="pegatinas" class="rejilla"></div>
     </section>
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
       <p>L'Ennui a rendu le monde gris. Un ordre d'un mot apparaît et tu as environ 5 secondes pour l'exécuter : arrêter un penalty, chasser une mouche, sauter… Chaque défi réussi rend des couleurs au village.</p>
       <p>Tous les 5 défis, tout s'accélère, et au numéro 10 le boss t'attend : attrape les éclairs et évite ses bâillements jusqu'à le réveiller. Sauve 3 villages pour atteindre la fin et gagner une couronne ; ensuite, tu peux continuer sans fin.</p>
+      <p>Chaque jour, un nouveau défi, le même pour tous : celui qui marque le plus de points ce jour-là gagne. Plus tu obéis vite à l'ordre, plus tu marques de points.</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -70,6 +89,7 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/ranking.js"></script>
   <script src="../../js/lienzo.js"></script>
   <script src="../../js/vida.js"></script>
   <script src="dibujos.js"></script>
