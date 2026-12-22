@@ -19,7 +19,10 @@ const Ranking = (function () {
   const MAXIMO = { "cuanto-cuesta": 1000, "adivina-bandera": 610, "mas-alto-mas-bajo": 200, "circulo-perfecto": 999, "un-minuto": 1000,
     snake: 397, esquiva: 50000, reflejos: 890, corredor: 50000, carriles: 50000, rompebloques: 500000, encaja: 1000000, minigolf: 191, "minigolf-cosmico": 191, "mayor-menor": 60, chispa: 200000 }; // más que esto es trampa
   // Rankings de un solo día (el reto de hoy de Chispa): «chispa-dia-20810»
-  const deUnDia = function (j) { return /^chispa-dia-\d+$/.test(j || ""); };
+  const deUnDia = function (j) { return /^(chispa|karts)-dia-\d+$/.test(j || ""); };
+  // Karts guarda tiempos «al revés» (60000 menos las centésimas): menos tiempo, más puntos. Más rápido que esto es trampa
+  const KARTS = { ciudad: 80, minigolf: 85, mesa: 72, espacio: 85 };
+  function topeKarts(j) { const m = /^karts-([a-z]+)/.exec(j || ""); return m ? 60000 - (KARTS[m[1]] || 72) * 100 : 0; }
   const L = typeof Idioma !== "undefined" ? Idioma.codigo : "es";
   const T = {
     es: { titulo: "🏆 Ranking mundial", flota: "Sube tu récord al ranking", vacio: "Nadie todavía. ¡Sé el primero!", cargando: "Cargando…", error: "No se ha podido cargar el ranking", apodo: "Tu apodo", subir: "Subir mi puntuación", aviso: "Pon un apodo, no tu nombre real.", malo: "Ese apodo no vale. Prueba con otro.", espera: "Espera un momento antes de volver a subir.", enviado: "¡Subido! Aparecerá para todos en unos minutos.", tu: "tú", tus: "Tus puntos" },
@@ -64,7 +67,10 @@ const Ranking = (function () {
   FORMATO.corredor = function (p) { return num(p) + " m"; };
   // En los juegos de reintentar rápido no se mueve la pantalla: sale un botón arriba
   const RAPIDOS = ["snake", "esquiva", "reflejos", "corredor", "carriles", "rompebloques", "encaja", "minigolf", "minigolf-cosmico", "mayor-menor", "chispa"];
-  const ver = function (j, p) { return FORMATO[j] ? FORMATO[j](p) : p; };
+  const ver = function (j, p) {
+    if (/^karts-/.test(j)) { const c = 60000 - p; return Math.floor(c / 6000) + ":" + (c % 6000 / 100).toFixed(2).padStart(5, "0"); }
+    return FORMATO[j] ? FORMATO[j](p) : p;
+  };
   // Palabras que no se aceptan en un apodo (sin tildes; también con números: p0ll4)
   const PROHIBIDAS = ["puta", "puto", "mierda", "polla", "pene", "cono", "coño", "cabron", "maric", "follar", "folla", "joder", "zorra", "nazi", "hitler", "fuck", "shit", "bitch", "cunt", "nigg", "fag", "dick", "cock", "pussy", "porn", "sex", "rape", "viola", "caralho", "porra", "merda", "buceta", "merde", "pute", "connard", "salope", "encul", "bite", "retrasad", "subnormal", "mongol", "gilipoll", "idiota", "imbecil", "kkk", "isis", "pedo"];
   function limpio(nombre) {
@@ -90,7 +96,7 @@ const Ranking = (function () {
   }
   // Mejor puntuación de cada apodo, de mayor a menor (con «semana», solo las de esa semana)
   function mejores(datos, juego, semana) {
-    const max = deUnDia(juego) ? 2750 : MAXIMO[juego] || 1e9, porNombre = {};
+    const max = topeKarts(juego) || (deUnDia(juego) ? 2750 : MAXIMO[juego] || 1e9), porNombre = {};
     datos.slice(1).forEach(function (f) {
       if (f[1] !== juego || (semana && semanaDe(f[0]) !== semana)) return;
       const nombre = (f[2] || "").trim(), p = Math.floor(Number(f[3]));
@@ -310,10 +316,10 @@ const Ranking = (function () {
   function campeones() {
     const zona = document.getElementById("campeones");
     if (!zona || !T || typeof JUEGOS === "undefined") return;
-    const orden = ["chispa", "snake", "reflejos", "circulo-perfecto", "adivina-bandera", "minigolf", "un-minuto", "esquiva", "encaja", "rompebloques", "corredor", "carriles", "cuanto-cuesta", "mas-alto-mas-bajo", "mayor-menor"];
+    const orden = ["karts-ciudad", "chispa", "snake", "reflejos", "circulo-perfecto", "adivina-bandera", "minigolf", "un-minuto", "esquiva", "encaja", "rompebloques", "corredor", "carriles", "cuanto-cuesta", "mas-alto-mas-bajo", "mayor-menor"];
     function poner(datos) {
       const filasDe = orden.map(function (id) {
-        const j = JUEGOS.find(function (x) { return x.enlace.indexOf("juegos/" + id + "/") === 0; });
+        const j = JUEGOS.find(function (x) { return x.enlace.indexOf("juegos/" + id.replace(/^karts-.*/, "karts") + "/") === 0; });
         return j ? { id: id, j: j, uno: mejores(datos, id, estaSemana())[0], record: mejores(datos, id)[0] } : null;
       }).filter(Boolean).sort(function (x, y) { return (y.uno ? 2 : y.record ? 1 : 0) - (x.uno ? 2 : x.record ? 1 : 0); }); // primero los que ya tienen campeón
       zona.innerHTML = '<h2></h2><p class="campeones-quedan"></p><div class="campeones-tira"></div>';
