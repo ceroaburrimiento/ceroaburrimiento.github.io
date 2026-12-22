@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Mini foot","alternateName":"Mini foot 1 contre 1 gratuit","description":"Mini foot néon en 1 contre 1 : joue contre l'ordinateur ou contre un ami sur le même écran. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/mini-futbol/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Deportes","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -52,7 +53,7 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Terrain de Mini foot"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Touche pour donner le coup d'envoi</p>
-        <small id="cartel-ayuda">Fais glisser ton joueur (le rose, en bas) et frappe le ballon. Le premier à 5 buts ou celui qui mène après 90 secondes gagne.</small>
+        <small id="cartel-ayuda">Glisse le doigt pour déplacer le rose et frappe le ballon. Le premier à 5 buts ou celui qui mène après 90 secondes gagne.</small>
       </div>
     </div>
 
@@ -63,6 +64,7 @@
           <option value="facil">Contre l'ordinateur · Facile</option>
           <option value="normal" selected="">Contre l'ordinateur · Normal</option>
           <option value="dificil">Contre l'ordinateur · Difficile</option>
+          <option value="copa">🏆 Coupe · 4 rivaux</option>
           <option value="amigos">2 joueurs · même écran</option>
         </select>
       </label>
@@ -72,8 +74,8 @@
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
-      <p>Un match de foot vu du dessus. Fais glisser ton joueur et frappe le ballon : plus tu le bouges vite, plus le tir est fort.</p>
-      <p>Joue contre l'ordinateur ou contre un ami sur le même écran. Le premier à 5 buts ou celui qui mène après 90 secondes gagne ; en cas d'égalité, but en or !</p>
+      <p>Un match de foot vu du dessus. Fais glisser ton joueur et frappe le ballon : plus tu le bouges vite, plus le tir est fort. Frappé sur le côté, il prend de l'effet.</p>
+      <p>Joue contre l'ordinateur, gagne la coupe face à 4 rivaux ou défie un ami sur le même écran. Le premier à 5 buts ou celui qui mène après 90 secondes gagne ; en cas d'égalité, but en or !</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -82,6 +84,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

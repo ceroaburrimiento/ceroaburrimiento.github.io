@@ -1,18 +1,22 @@
 /* =========================================================
    MINI FÚTBOL 1 CONTRA 1
    - Campo visto desde arriba. Tú eres el jugador rosa (abajo).
-   - Arrastras tu jugador por tu mitad y golpeas el balón:
-     cuanto más rápido lo muevas, más fuerte sale.
+   - Arrastras el dedo por donde quieras (así no tapas al jugador) y
+     golpeas el balón: cuanto más rápido, más fuerte sale. Si le das de
+     lado, sale con efecto y hace curva.
    - Contra la máquina (3 niveles) o contra un amigo en la misma
      pantalla (cada uno en su mitad, cada uno con su dedo).
    - Gana quien llegue a 5 goles, o quien vaya ganando a los 90 segundos.
      Si hay empate al final: ¡gol de oro!
+   - Copa: 4 rivales seguidos, cada uno mejor que el anterior
+     (a 3 goles o 60 segundos). Se guarda por qué rival vas.
    - Tensión: último medio minuto, bola de partido y gol de oro.
+   Los dibujos están en dibujos.js.
    ========================================================= */
 
 const ANCHO = 360;
-const ALTO = 560;
-const BORDE = 22;                       // espacio para las porterías
+const ALTO = 584;
+const BORDE = 34;                       // espacio para las porterías
 const CAMPO_ARRIBA = BORDE;
 const CAMPO_ABAJO = ALTO - BORDE;
 const MITAD = ALTO / 2;
@@ -26,6 +30,18 @@ const VEL_MAX_DEDO = 15;                // lo rápido que puede ir tu jugador
 const GOLES_PARA_GANAR = 5;
 const DURACION = 90;                    // segundos que dura el partido
 const CLAVE_VICTORIAS = "mini-futbol-victorias";
+const CLAVE_RACHA = "mini-futbol-racha";
+const CLAVE_RONDA = "mini-futbol-copa-ronda";
+const CLAVE_COPAS = "mini-futbol-copas";
+const D = FutbolDibujos;
+
+// Rivales de la copa: cada uno juega mejor que el anterior
+const COPA = [
+  { nombre: "Los Novatos", rgb: "52,211,120", numero: "3", cara: 2, velocidad: 3, error: 54, reaccion: 16, anticipa: 0, adivinaTiros: false },
+  { nombre: "Los Rayos", rgb: "255,196,40", numero: "9", cara: 3, velocidad: 4.2, error: 42, reaccion: 11, anticipa: 2, adivinaTiros: false },
+  { nombre: "Los Titanes", rgb: "255,120,50", numero: "5", cara: 4, velocidad: 5.6, error: 30, reaccion: 6, anticipa: 6, adivinaTiros: true },
+  { nombre: "Los Invencibles", rgb: "168,100,255", numero: "1", cara: 1, velocidad: 7.9, error: 8, reaccion: 2, anticipa: 11, adivinaTiros: true },
+];
 
 // Cómo juega la máquina en cada nivel
 const NIVELES_IA = {
@@ -36,7 +52,7 @@ const NIVELES_IA = {
 
 // Elementos de la página
 const lienzo = document.getElementById("lienzo");
-const ctx = Lienzo.preparar(lienzo, ANCHO, ALTO);
+const ctx = Vida.lienzo(lienzo, ANCHO, ALTO);
 const golesArribaEl = document.getElementById("goles-arriba");
 const golesAbajoEl = document.getElementById("goles-abajo");
 const nombreArribaEl = document.getElementById("nombre-arriba");
@@ -46,6 +62,14 @@ const cartelEl = document.getElementById("cartel");
 const cartelTextoEl = document.getElementById("cartel-texto");
 const cartelAyudaEl = document.getElementById("cartel-ayuda");
 const modoEl = document.getElementById("modo");
+const MEDIDAS = { ancho: ANCHO, alto: ALTO, borde: BORDE, posteIzq: POSTE_IZQ, posteDer: POSTE_DER };
+const cesped = D.campo(MEDIDAS);
+const particulas = Vida.particulas(200);
+const temblor = Vida.temblor();
+const TUYO = D.equipo("255,61,139", "10", 0);
+let ronda = Math.min(3, Number(localStorage.getItem(CLAVE_RONDA)) || 0); // por qué rival de la copa vas
+let reloj = 0, destello = 0, tiros = 0;
+const redes = { arriba: { x: ANCHO / 2, f: 0, v: 0 }, abajo: { x: ANCHO / 2, f: 0, v: 0 } };
 
 // Estado
 // "inicio", "jugando", "gol" (pausa tras un gol), "pausa", "fin"
@@ -62,17 +86,25 @@ function contraMaquina() {
   return modoEl.value !== "amigos";
 }
 
+function esCopa() { return modoEl.value === "copa"; }
+function nivelIA() { return esCopa() ? COPA[ronda] : NIVELES_IA[modoEl.value]; }
+function golesParaGanar() { return esCopa() ? 3 : GOLES_PARA_GANAR; }
+function equipoRival() { return esCopa() ? D.equipo(COPA[ronda].rgb, COPA[ronda].numero, COPA[ronda].cara) : D.equipo("38,190,235", "7", 1); }
+
 function crearJugador(esAbajo) {
   const y = esAbajo ? CAMPO_ABAJO - 70 : CAMPO_ARRIBA + 70;
-  return { x: ANCHO / 2, y: y, vx: 0, vy: 0, objX: ANCHO / 2, objY: y, abajo: esAbajo };
+  return { x: ANCHO / 2, y: y, vx: 0, vy: 0, objX: ANCHO / 2, objY: y, abajo: esAbajo, ang: esAbajo ? 0 : Math.PI, fase: 0, prisa: 0, patada: 0 };
 }
 
 function nuevoPartido() {
   goles = { arriba: 0, abajo: 0 };
-  tiempo = DURACION;
+  tiempo = esCopa() ? 60 : DURACION;
+  tiros = 0;
   golDeOro = false;
   ultimoTic = 0;
-  nombreArribaEl.textContent = contraMaquina() ? "Máquina" : "Azul";
+  nombreArribaEl.textContent = esCopa() ? COPA[ronda].nombre : contraMaquina() ? "Máquina" : "Azul";
+  golesArribaEl.style.color = golesArribaEl.style.textShadow = "";
+  if (esCopa()) { golesArribaEl.style.color = "rgb(" + COPA[ronda].rgb + ")"; golesArribaEl.style.textShadow = "0 0 10px rgb(" + COPA[ronda].rgb + ")"; }
   nombreAbajoEl.textContent = contraMaquina() ? "Tú" : "Rosa";
   colocar(0);
   pintarMarcador();
@@ -82,7 +114,7 @@ function nuevoPartido() {
 function colocar(lado) {
   abajo = crearJugador(true);
   arriba = crearJugador(false);
-  balon = { x: ANCHO / 2, y: MITAD + lado * 50, vx: 0, vy: 0 };
+  balon = { x: ANCHO / 2, y: MITAD + lado * 50, vx: 0, vy: 0, efecto: 0 };
   rastro = [];
   textoGrande = null;
   tiro = null;
@@ -90,10 +122,11 @@ function colocar(lado) {
 }
 
 function pintarMarcador() {
-  golesArribaEl.textContent = goles.arriba;
-  golesAbajoEl.textContent = goles.abajo;
+  if (golesArribaEl.textContent !== String(goles.arriba)) golesArribaEl.textContent = goles.arriba;
+  if (golesAbajoEl.textContent !== String(goles.abajo)) golesAbajoEl.textContent = goles.abajo;
   const t = Math.max(0, Math.ceil(tiempo));
-  tiempoEl.textContent = golDeOro ? "ORO" : Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  const reloj = golDeOro ? "ORO" : Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  if (tiempoEl.dataset.v !== reloj) { tiempoEl.dataset.v = reloj; tiempoEl.textContent = reloj; }
   tiempoEl.classList.toggle("urgente", golDeOro || tiempo <= 30);
 }
 
@@ -126,6 +159,17 @@ function moverJugador(j, velMax, dt) {
   }
   j.vx = (j.x - antesX) / dt;
   j.vy = (j.y - antesY) / dt;
+
+  // Animación: zancada según lo que corre; mira hacia donde va o hacia el balón
+  const v = Math.hypot(j.vx, j.vy);
+  j.fase += Math.min(0.55, v * 0.06) * dt;
+  j.prisa += (Math.min(1, v / 5) - j.prisa) * Math.min(1, 0.2 * dt);
+  j.patada = Math.max(0, j.patada - 0.09 * dt);
+  const haciaBalon = Math.hypot(balon.x - j.x, balon.y - j.y) < 130 || v < 1.2;
+  const destino = haciaBalon ? Math.atan2(balon.x - j.x, -(balon.y - j.y)) : Math.atan2(j.vx, -j.vy);
+  let giro = ((destino - j.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  j.ang += giro * Math.min(1, 0.22 * dt);
+  if (v > 7 && Math.random() < 0.3 * dt) particulas.lanzar({ tipo: "trozo", x: j.x, y: j.y + 8, vx: -j.vx * 0.15 + Math.random() - 0.5, vy: -j.vy * 0.15 + Math.random() - 0.5, tam: 2, vida: 18, color: "70,170,90" });
 }
 
 function moverConTeclas(j, teclas) {
@@ -144,8 +188,10 @@ function moverConTeclas(j, teclas) {
 // Tiro en marcha: dirección fija y hasta cuándo dura
 let tiro = null;
 
+let cuadroIA = 0, oroDesde = 0; // reloj de la máquina, en cuadros
 function pensarIA() {
-  const nivel = NIVELES_IA[modoEl.value];
+  const nivel = nivelIA();
+  cuadroIA++;
   contadorIA--;
   if (contadorIA > 0) return; // en fácil tarda más en reaccionar
   contadorIA = nivel.reaccion;
@@ -153,7 +199,8 @@ function pensarIA() {
   // Dónde estará el balón dentro de un momento
   const bx = balon.x + balon.vx * nivel.anticipa;
   const by = balon.y + balon.vy * nivel.anticipa;
-  const error = (Math.random() - 0.5) * nivel.error;
+  // En el gol de oro se va cansando: cada vez falla más, para que el partido se decida
+  const error = (Math.random() - 0.5) * (nivel.error + (golDeOro ? Math.min(90, (cuadroIA - oroDesde) / 20) : 0));
   const contacto = R_JUGADOR + R_BALON;
 
   // ¿Le viene un tiro? Calcula por dónde llegará el balón a su portería y se pone delante
@@ -183,7 +230,7 @@ function pensarIA() {
   }
 
   // Si está tirando, atraviesa el balón en línea recta hacia tu portería
-  if (tiro && performance.now() < tiro.hasta && balon.y > arriba.y) {
+  if (tiro && cuadroIA < tiro.hasta && balon.y > arriba.y) {
     arriba.objX = balon.x + tiro.ux * 40;
     arriba.objY = balon.y + tiro.uy * 40;
     return;
@@ -192,8 +239,14 @@ function pensarIA() {
 
   // Dirección de tiro: hacia el lado de tu portería que dejas libre
   const huecoX = ANCHO / 2 + (abajo.x > ANCHO / 2 ? -1 : 1) * (PORTERIA / 2 - 24);
-  const dx = huecoX + error * 1.5 - bx;
-  const dy = ALTO - by;
+  // Si le tapas el camino, los buenos tiran a la banda para que rebote hacia dentro
+  let miraX = huecoX;
+  if (nivel.adivinaTiros) {
+    const cruce = bx + (huecoX - bx) * ((abajo.y - by) / (CAMPO_ABAJO - by || 1));
+    if (abajo.y > by + 40 && Math.abs(cruce - abajo.x) < contacto + 4) miraX = abajo.x > ANCHO / 2 ? 2 * R_BALON - huecoX : 2 * (ANCHO - R_BALON) - huecoX;
+  }
+  const dx = miraX + error * 1.5 - bx;
+  const dy = CAMPO_ABAJO - by;
   const d = Math.hypot(dx, dy) || 1;
   const ux = dx / d;
   const uy = dy / d;
@@ -213,7 +266,7 @@ function pensarIA() {
     arriba.objY = by;
   } else if (lejosCarrerilla < 12 + nivel.error * 0.2) {
     // Bien colocada: ¡tira!
-    tiro = { ux: ux, uy: uy, hasta: performance.now() + 450 };
+    tiro = { ux: ux, uy: uy, hasta: cuadroIA + 27 };
     arriba.objX = bx + ux * 40;
     arriba.objY = by + uy * 40;
   } else if (relY < -contacto) {
@@ -233,6 +286,14 @@ function pensarIA() {
 /* ---------- El balón ---------- */
 
 function moverBalon(dt) {
+  // Efecto: el balón va girando su camino un poco, y se le pasa enseguida
+  if (Math.abs(balon.efecto) > 0.0005) {
+    const a = balon.efecto * dt, c = Math.cos(a), s = Math.sin(a), vx = balon.vx;
+    balon.vx = vx * c - balon.vy * s;
+    balon.vy = vx * s + balon.vy * c;
+    balon.efecto *= Math.pow(0.965, dt);
+  }
+  D.rodar(balon.vx * dt, balon.vy * dt, R_BALON);
   const pasos = 4;
   for (let p = 0; p < pasos; p++) {
     balon.x += (balon.vx * dt) / pasos;
@@ -274,6 +335,7 @@ function moverBalon(dt) {
           balon.vx -= 1.8 * vn * nx;
           balon.vy -= 1.8 * vn * ny;
           Efectos.sonido("poste");
+          if (vn < -3) { temblor.dar(6); particulas.explotar(poste[0], poste[1], 9, "255,255,255", 4); }
         }
       }
     });
@@ -284,7 +346,7 @@ function moverBalon(dt) {
   }
 
   // Rozamiento con el césped
-  const roce = Math.pow(0.991, dt);
+  const roce = Math.pow(golDeOro ? 0.995 : 0.991, dt); // en el gol de oro el balón corre más
   balon.vx *= roce;
   balon.vy *= roce;
 
@@ -302,7 +364,7 @@ function moverBalon(dt) {
   }
 
   rastro.push({ x: balon.x, y: balon.y });
-  if (rastro.length > 10) rastro.shift();
+  if (rastro.length > 14) rastro.shift();
 }
 
 function choqueJugador(j) {
@@ -329,13 +391,46 @@ function choqueJugador(j) {
       balon.vy *= VEL_MAX_BALON / v;
     }
     const fuerza = Math.min(1, -vn / 14);
+    // Si le pegas de lado, sale con efecto
+    const lado = relX * -ny + relY * nx;
+    balon.efecto = fuerza > 0.25 ? Math.max(-0.022, Math.min(0.022, lado * 0.0022)) : 0;
+    if (fuerza > 0.12) j.patada = Math.max(j.patada, 0.5 + fuerza * 0.5);
+    if (j.abajo && fuerza > 0.35 && balon.vy < -4) tiros++;
     Efectos.sonido("golpe", fuerza);
-    if (fuerza > 0.6) Efectos.vibrar(12);
+    const px = j.x + nx * R_JUGADOR, py = j.y + ny * R_JUGADOR;
+    particulas.explotar(px, py, Math.round(fuerza * 9), "80,190,100", 1.5 + fuerza * 3, "trozo", { tam: 2.4 });
+    if (fuerza > 0.6) {
+      Efectos.vibrar(12);
+      temblor.dar(fuerza * 5);
+      particulas.explotar(px, py, 7, "255,255,220", 5);
+    }
   }
 }
 
 function rebotePared() {
-  if (Math.hypot(balon.vx, balon.vy) > 3) Efectos.sonido("rebote");
+  balon.efecto = 0;
+  if (Math.hypot(balon.vx, balon.vy) > 3) {
+    Efectos.sonido("rebote");
+    particulas.explotar(balon.x, balon.y, 4, "190,240,255", 2.4);
+  }
+}
+
+// El balón se queda en la red, que se estira y vuelve
+function balonEnRed(dt) {
+  const arribaDelTodo = balon.y < MITAD;
+  const red = arribaDelTodo ? redes.arriba : redes.abajo;
+  const fondo = arribaDelTodo ? 14 : ALTO - 14;
+  balon.x += balon.vx * dt;
+  balon.y += balon.vy * dt;
+  D.rodar(balon.vx * dt, balon.vy * dt, R_BALON);
+  if (arribaDelTodo ? balon.y < fondo : balon.y > fondo) {
+    balon.y = fondo;
+    if (Math.abs(balon.vy) > 1.5) { red.x = balon.x; red.v = Math.min(9, Math.abs(balon.vy) * 0.8); }
+    balon.vy *= -0.14;
+  }
+  if (balon.x < POSTE_IZQ + R_BALON || balon.x > POSTE_DER - R_BALON) { balon.x = Math.max(POSTE_IZQ + R_BALON, Math.min(POSTE_DER - R_BALON, balon.x)); balon.vx *= -0.4; }
+  balon.vx *= Math.pow(0.9, dt);
+  balon.vy *= Math.pow(0.95, dt);
 }
 
 /* ---------- Goles y final ---------- */
@@ -351,10 +446,13 @@ function marcarGol(quien) {
     Efectos.sacudir();
     Efectos.vibrar([60, 40, 60]);
   }
+  destello = 1;
+  temblor.dar(11);
+  particulas.explotar(balon.x, balon.y, 26, quien === "abajo" ? "255,120,180" : equipoRival().rgb, 8);
   const nombre = quien === "abajo" ? nombreAbajoEl.textContent : nombreArribaEl.textContent;
-  textoGrande = { texto: "¡GOOOL!", sub: contraMaquina() ? (quien === "abajo" ? "¡Golazo tuyo!" : "Gol de la máquina") : "Gol de " + nombre, color: quien === "abajo" ? "#ff3d8b" : "#33f0ff" };
+  textoGrande = { texto: "¡GOOOL!", sub: contraMaquina() ? (quien === "abajo" ? "¡Golazo tuyo!" : esCopa() ? "Gol del rival" : "Gol de la máquina") : "Gol de " + nombre, color: quien === "abajo" ? "#ff5a9d" : equipoRival().css, t: 0 };
 
-  if (golDeOro || goles[quien] >= GOLES_PARA_GANAR) {
+  if (golDeOro || goles[quien] >= golesParaGanar()) {
     finPartido();
     return;
   }
@@ -369,17 +467,38 @@ function finPartido() {
   finEn = performance.now();
   Efectos.alarma(false);
   const ganaAbajo = goles.abajo > goles.arriba;
-  let texto;
+  let texto, datos, nota = "", boton = "Otro partido";
   if (contraMaquina()) {
+    let racha = Number(localStorage.getItem(CLAVE_RACHA)) || 0;
+    const antes = Number(localStorage.getItem(CLAVE_VICTORIAS)) || 0;
     if (ganaAbajo) {
-      const victorias = (Number(localStorage.getItem(CLAVE_VICTORIAS)) || 0) + 1;
-      localStorage.setItem(CLAVE_VICTORIAS, victorias);
+      racha++;
+      localStorage.setItem(CLAVE_VICTORIAS, antes + 1);
       texto = "¡Has ganado " + goles.abajo + "-" + goles.arriba + "! 🏆";
       Efectos.sonido("record");
       Efectos.confeti(200);
     } else {
-      texto = "Ha ganado la máquina " + goles.arriba + "-" + goles.abajo;
+      racha = 0;
+      texto = (esCopa() ? "Ha ganado el rival " : "Ha ganado la máquina ") + goles.arriba + "-" + goles.abajo;
       Efectos.sonido("perder");
+    }
+    localStorage.setItem(CLAVE_RACHA, racha);
+    datos = [["Tiros", tiros], ["Racha", racha], ["Victorias", antes + (ganaAbajo ? 1 : 0)]];
+    if (esCopa()) {
+      if (ganaAbajo && ronda === COPA.length - 1) {
+        const copas = (Number(localStorage.getItem(CLAVE_COPAS)) || 0) + 1;
+        localStorage.setItem(CLAVE_COPAS, copas);
+        ronda = 0;
+        texto = "¡Campeón de la copa! 🏆";
+        datos = [["Tiros", tiros], ["Racha", racha], ["Copas", copas]];
+        boton = "Otra copa";
+        setTimeout(function () { Efectos.confeti(260); }, 900);
+      } else if (ganaAbajo) {
+        ronda++;
+        nota = "Siguiente rival: " + COPA[ronda].nombre;
+        boton = "Siguiente partido";
+      } else boton = "Revancha";
+      localStorage.setItem(CLAVE_RONDA, ronda);
     }
   } else {
     texto = "¡Gana " + (ganaAbajo ? "Rosa" : "Azul") + "! " + Math.max(goles.abajo, goles.arriba) + "-" + Math.min(goles.abajo, goles.arriba);
@@ -388,8 +507,10 @@ function finPartido() {
   }
   Efectos.ambiente("var(--verde)", 0.1);
   setTimeout(function () {
-    if (estado === "fin") mostrarCartel(texto, "Toca para jugar otro partido");
-  }, 900);
+    if (estado !== "fin") return;
+    Vida.final(cartelEl, { datos: datos, nota: nota, boton: boton, alPulsar: empezar });
+    mostrarCartel(texto, "");
+  }, 1300);
 }
 
 function seAcabaElTiempo() {
@@ -398,8 +519,9 @@ function seAcabaElTiempo() {
     finPartido();
   } else {
     golDeOro = true;
+    oroDesde = cuadroIA;
     Efectos.sonido("silbato");
-    textoGrande = { texto: "¡GOL DE ORO!", sub: "El próximo gol gana", color: "#ffb020" };
+    textoGrande = { texto: "¡GOL DE ORO!", sub: "El próximo gol gana", color: "#ffb020", t: 0 };
     estado = "gol";
     pausaGol = 1.8;
     balonQueSaca = 0;
@@ -412,6 +534,7 @@ function seAcabaElTiempo() {
 function actualizar(dt) {
   if (estado === "gol") {
     pausaGol -= dt / 60;
+    if (balon.y < CAMPO_ARRIBA || balon.y > CAMPO_ABAJO) balonEnRed(dt);
     if (pausaGol <= 0) {
       colocar(balonQueSaca);
       estado = "jugando";
@@ -438,7 +561,7 @@ function actualizar(dt) {
   moverConTeclas(abajo, teclasAbajo);
   if (contraMaquina()) {
     pensarIA();
-    moverJugador(arriba, NIVELES_IA[modoEl.value].velocidad, dt);
+    moverJugador(arriba, nivelIA().velocidad * (tiro ? 1.75 : 1), dt); // al tirar, da un acelerón
   } else {
     moverConTeclas(arriba, teclasArriba);
     moverJugador(arriba, VEL_MAX_DEDO, dt);
@@ -450,7 +573,7 @@ function actualizar(dt) {
 }
 
 function actualizarAmbiente() {
-  const bolaDePartido = goles.abajo === GOLES_PARA_GANAR - 1 || goles.arriba === GOLES_PARA_GANAR - 1;
+  const bolaDePartido = goles.abajo === golesParaGanar() - 1 || goles.arriba === golesParaGanar() - 1;
   let tension = 0.1;
   if (tiempo <= 30) tension += 0.25;
   if (bolaDePartido) tension += 0.2;
@@ -464,133 +587,77 @@ function actualizarAmbiente() {
 
 /* ---------- Dibujar ---------- */
 
-function dibujar() {
-  // Césped oscuro con franjas
-  ctx.fillStyle = "#08140f";
-  ctx.fillRect(0, 0, ANCHO, ALTO);
-  for (let i = 0; i < 8; i++) {
-    if (i % 2) continue;
-    ctx.fillStyle = "rgba(45,252,155,0.035)";
-    ctx.fillRect(0, CAMPO_ARRIBA + i * ((CAMPO_ABAJO - CAMPO_ARRIBA) / 8), ANCHO, (CAMPO_ABAJO - CAMPO_ARRIBA) / 8);
-  }
-
-  // Líneas del campo
+function dibujar(dt) {
   ctx.save();
-  ctx.strokeStyle = "rgba(45,252,155,0.55)";
-  ctx.shadowColor = "#2dfc9b";
-  ctx.shadowBlur = 8;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(2, CAMPO_ARRIBA, ANCHO - 4, CAMPO_ABAJO - CAMPO_ARRIBA);
-  ctx.beginPath();
-  ctx.moveTo(2, MITAD);
-  ctx.lineTo(ANCHO - 2, MITAD);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(ANCHO / 2, MITAD, 46, 0, Math.PI * 2);
-  ctx.stroke();
-  // Áreas
-  ctx.beginPath();
-  ctx.arc(ANCHO / 2, CAMPO_ARRIBA, 80, 0, Math.PI);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(ANCHO / 2, CAMPO_ABAJO, 80, Math.PI, Math.PI * 2);
-  ctx.stroke();
-  ctx.restore();
+  temblor.aplicar(ctx, dt);
+  ctx.drawImage(cesped.c, 0, 0, ANCHO, ALTO);
 
-  // Porterías
-  dibujarPorteria(CAMPO_ARRIBA, -1, "#33f0ff");
-  dibujarPorteria(CAMPO_ABAJO, 1, "#ff3d8b");
-
-  // Estela del balón cuando va rápido
-  const v = Math.hypot(balon.vx, balon.vy);
-  if (v > 8) {
-    rastro.forEach(function (r, i) {
-      ctx.fillStyle = "rgba(255,255,255," + (i / rastro.length) * 0.25 + ")";
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, R_BALON * (0.4 + (i / rastro.length) * 0.5), 0, Math.PI * 2);
-      ctx.fill();
-    });
-  }
-
-  dibujarJugador(arriba, "#33f0ff");
-  dibujarJugador(abajo, "#ff3d8b");
-
-  // Balón
-  ctx.save();
-  ctx.shadowColor = "#ffffff";
-  ctx.shadowBlur = 14;
-  ctx.fillStyle = "#f4f4ff";
-  ctx.beginPath();
-  ctx.arc(balon.x, balon.y, R_BALON, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "#0b0b1d";
-  ctx.beginPath(); // pentágono del centro
-  for (let i = 0; i < 5; i++) {
-    const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
-    ctx.lineTo(balon.x + Math.cos(a) * 4.5, balon.y + Math.sin(a) * 4.5);
-  }
-  ctx.fill();
-  ctx.restore();
-
-  // Texto grande de gol
-  if (textoGrande && (estado === "gol" || estado === "fin")) {
+  // Vallas con luces que van pasando, a los lados de las porterías
+  const corre = Vida.reducido ? 0 : (reloj * 0.5) % D.FRASE;
+  [CAMPO_ARRIBA - 22, CAMPO_ABAJO + 6].forEach(function (y, n) {
     ctx.save();
-    ctx.textAlign = "center";
-    ctx.fillStyle = textoGrande.color;
-    ctx.shadowColor = textoGrande.color;
-    ctx.shadowBlur = 20;
-    ctx.font = "900 44px 'Exo 2', sans-serif";
-    ctx.fillText(textoGrande.texto, ANCHO / 2, MITAD - 4);
-    ctx.font = "800 17px 'Exo 2', sans-serif";
-    ctx.shadowBlur = 8;
-    ctx.fillText(textoGrande.sub, ANCHO / 2, MITAD + 26);
+    ctx.beginPath(); ctx.rect(0, y, POSTE_IZQ - 10, 16); ctx.rect(POSTE_DER + 10, y, ANCHO - POSTE_DER - 10, 16); ctx.clip();
+    for (let x = n ? corre - D.FRASE : -corre; x < ANCHO; x += D.FRASE) ctx.drawImage(D.tira.c, x, y, D.FRASE, 16);
+    if (destello > 0) { ctx.fillStyle = "rgba(255,255,255," + (Math.sin(reloj * 0.8) * 0.3 + 0.3) * destello + ")"; ctx.fillRect(0, y, ANCHO, 16); }
     ctx.restore();
-  }
-}
-
-function dibujarPorteria(y, direccion, color) {
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.shadowColor = color;
-  ctx.shadowBlur = 14;
-  ctx.lineWidth = 3;
-  ctx.fillStyle = color;
-  ctx.globalAlpha = 0.18;
-  ctx.fillRect(POSTE_IZQ, direccion < 0 ? 0 : y, PORTERIA, BORDE);
-  ctx.globalAlpha = 1;
-  ctx.beginPath();
-  ctx.moveTo(POSTE_IZQ, y);
-  ctx.lineTo(POSTE_IZQ, y + direccion * BORDE);
-  ctx.lineTo(POSTE_DER, y + direccion * BORDE);
-  ctx.lineTo(POSTE_DER, y);
-  ctx.stroke();
-  // Postes
-  ctx.fillStyle = "#fff";
-  [POSTE_IZQ, POSTE_DER].forEach(function (x) {
-    ctx.beginPath();
-    ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-    ctx.fill();
   });
+
+  const rival = equipoRival();
+  // La red vuelve a su sitio como un muelle
+  [redes.arriba, redes.abajo].forEach(function (r) { r.v += -r.f * 0.13 * dt; r.v *= Math.pow(0.86, dt); r.f += r.v * dt; });
+  D.porteria(ctx, MEDIDAS, CAMPO_ARRIBA, -1, rival.rgb, redes.arriba);
+  D.porteria(ctx, MEDIDAS, CAMPO_ABAJO, 1, TUYO.rgb, redes.abajo);
+
+  // Estela del balón cuando va rápido (se ve la curva del efecto)
+  const v = Math.hypot(balon.vx, balon.vy);
+  if (v > 7 && rastro.length > 2) {
+    ctx.lineCap = "round";
+    for (let i = 1; i < rastro.length; i++) {
+      const f = i / rastro.length;
+      ctx.strokeStyle = "rgba(" + (v > 14 ? "255,205,110," : "255,255,255,") + f * 0.42 + ")";
+      ctx.lineWidth = R_BALON * 1.5 * f;
+      ctx.beginPath(); ctx.moveTo(rastro[i - 1].x, rastro[i - 1].y); ctx.lineTo(rastro[i].x, rastro[i].y); ctx.stroke();
+    }
+    if (v > 14) Vida.luz(ctx, balon.x, balon.y, 34, "255,190,90", 0.7);
+  }
+
+  // El jugador que está más arriba se pinta antes
+  D.jugador(ctx, arriba, rival, R_JUGADOR);
+  D.jugador(ctx, abajo, TUYO, R_JUGADOR);
+  D.balon(ctx, balon.x, balon.y, R_BALON);
+  particulas.dibujar(ctx);
+
+  // Fotos de la grada cuando hay gol
+  if (destello > 0) {
+    ctx.fillStyle = "rgba(255,255,255," + destello * 0.22 + ")"; ctx.fillRect(0, 0, ANCHO, ALTO);
+    if (!Vida.reducido) for (let i = 0; i < 3; i++) Vida.luz(ctx, Math.random() * ANCHO, Math.random() < 0.5 ? 4 : ALTO - 4, 30, "255,255,255", destello);
+    destello = Math.max(0, destello - 0.014 * dt);
+  }
+  dibujarTexto(dt);
   ctx.restore();
 }
 
-function dibujarJugador(j, color) {
+// ¡GOOOL! entra de golpe y con rebote
+function dibujarTexto(dt) {
+  if (!textoGrande || (estado !== "gol" && estado !== "fin")) return;
+  const t = textoGrande;
+  t.t += dt;
+  const f = Math.min(1, t.t / 16);
+  const e = Vida.reducido ? 1 : 0.3 + 0.7 * (1 + 2.7 * Math.pow(f - 1, 3) + 1.7 * Math.pow(f - 1, 2));
   ctx.save();
-  ctx.shadowColor = color;
-  ctx.shadowBlur = 18;
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color + "33";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.arc(j.x, j.y, R_JUGADOR, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(j.x, j.y, R_JUGADOR * 0.45, 0, Math.PI * 2);
-  ctx.fillStyle = color;
-  ctx.globalAlpha = 0.8;
-  ctx.fill();
+  ctx.fillStyle = "rgba(6,8,24," + 0.5 * f + ")"; ctx.fillRect(0, MITAD - 48, ANCHO, 92);
+  ctx.fillStyle = t.color; ctx.fillRect(0, MITAD - 48, ANCHO * f, 2.5); ctx.fillRect(ANCHO * (1 - f), MITAD + 42, ANCHO * f, 2.5);
+  ctx.translate(ANCHO / 2, MITAD);
+  ctx.scale(e, e);
+  ctx.textAlign = "center"; ctx.lineJoin = "round";
+  ctx.font = "900 46px 'Exo 2', sans-serif";
+  const cabe = Math.min(1, (ANCHO - 24) / ctx.measureText(t.texto).width);
+  ctx.save(); ctx.scale(cabe, cabe);
+  ctx.strokeStyle = "rgba(6,8,24,.9)"; ctx.lineWidth = 9; ctx.strokeText(t.texto, 0, 4);
+  ctx.fillStyle = "#fff"; ctx.fillText(t.texto, 0, 1.5);
+  ctx.fillStyle = t.color; ctx.fillText(t.texto, 0, 4);
+  ctx.restore();
+  ctx.font = "800 17px 'Exo 2', sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText(t.sub, 0, 31);
   ctx.restore();
 }
 
@@ -600,16 +667,23 @@ nuevoPartido();
 Efectos.ambiente("var(--verde)", 0.08);
 
 Lienzo.bucle(function (dt) {
-  if (estado === "jugando" || estado === "gol") actualizar(dt);
-  dibujar();
+  if (estado !== "pausa") {
+    reloj += dt;
+    particulas.actualizar(dt);
+  }
+  if (estado === "jugando" || estado === "gol") { actualizar(dt); Vida.medir(dt); }
+  else if (estado === "fin" && (balon.y < CAMPO_ARRIBA || balon.y > CAMPO_ABAJO)) balonEnRed(dt);
+  dibujar(dt);
 });
 
 let finEn = -9999;
 function empezar() {
-  if (estado === "fin" && performance.now() - finEn < 800) return; // si tocabas rápido al perder, que se vea el resultado
+  if (estado === "fin" && performance.now() - finEn < 1700) return; // si tocabas rápido al perder, que se vea el resultado
   if (estado === "fin") nuevoPartido();
   if (estado === "inicio" || estado === "fin") Efectos.sonido("silbato");
+  if (estado === "jugando" || estado === "gol") return;
   estado = "jugando";
+  Vida.quitarFinal(cartelEl);
   cartelEl.classList.add("oculto");
 }
 
@@ -628,24 +702,36 @@ function jugadorDeToque(y) {
   return y > MITAD ? abajo : arriba;
 }
 
-lienzo.addEventListener("pointerdown", function (e) {
+// Con el dedo, el jugador se mueve lo que mueves tú (un poco más) desde donde esté:
+// así el dedo no lo tapa. Con el ratón va directo a donde apuntas.
+function agarrar(e, tocaMitad) {
   const p = Lienzo.aLogico(lienzo, ANCHO, ALTO, e.clientX, e.clientY);
-  const j = jugadorDeToque(p.y);
-  dedos[e.pointerId] = j.abajo ? "abajo" : "arriba";
-  j.objX = p.x;
-  j.objY = p.y;
+  const j = tocaMitad ? jugadorDeToque(p.y) : abajo;
+  dedos[e.pointerId] = { quien: j.abajo ? "abajo" : "arriba", x: p.x, y: p.y };
+  if (e.pointerType === "mouse") { j.objX = p.x; j.objY = p.y; }
   try { lienzo.setPointerCapture(e.pointerId); } catch (err) { /* no pasa nada */ }
-});
+}
+
+lienzo.addEventListener("pointerdown", function (e) { agarrar(e, true); });
 
 lienzo.addEventListener("pointermove", function (e) {
   const p = Lienzo.aLogico(lienzo, ANCHO, ALTO, e.clientX, e.clientY);
-  let quien = dedos[e.pointerId];
-  // Con ratón contra la máquina no hace falta mantener pulsado
-  if (!quien && e.pointerType === "mouse" && contraMaquina()) quien = "abajo";
-  if (!quien) return;
-  const j = quien === "abajo" ? abajo : arriba;
-  j.objX = p.x;
-  j.objY = p.y;
+  const d = dedos[e.pointerId];
+  if (e.pointerType === "mouse") {
+    // Con ratón contra la máquina no hace falta mantener pulsado
+    if (!d && !contraMaquina()) return;
+    const j = d && d.quien === "arriba" ? arriba : abajo;
+    j.objX = p.x;
+    j.objY = p.y;
+    return;
+  }
+  if (!d) return;
+  const j = d.quien === "abajo" ? abajo : arriba;
+  j.objX += (p.x - d.x) * 1.35;
+  j.objY += (p.y - d.y) * 1.35;
+  d.x = p.x;
+  d.y = p.y;
+  limitarAMitad(j);
 });
 
 ["pointerup", "pointercancel"].forEach(function (evento) {
@@ -657,14 +743,23 @@ lienzo.addEventListener("pointermove", function (e) {
 cartelEl.addEventListener("pointerdown", function (e) {
   e.preventDefault();
   if (estado === "inicio" || estado === "fin" || estado === "pausa") empezar();
+  if (estado === "jugando" && contraMaquina()) agarrar(e, false); // se puede arrastrar ya sin levantar el dedo
 });
+
+Vida.botonPausa(pausar);
+
+function ponerInicio() {
+  Vida.quitarFinal(cartelEl);
+  if (esCopa()) mostrarCartel("Copa · Partido " + (ronda + 1) + " de 4", "Rival: " + COPA[ronda].nombre + ". A 3 goles o 60 segundos.");
+  else mostrarCartel("Toca para sacar", contraMaquina() ? "Tú eres el rosa (abajo). ¡A por ellos!" : "Rosa abajo, Azul arriba. Cada uno con su dedo en su mitad.");
+}
 
 document.getElementById("reiniciar").addEventListener("click", function () {
   Efectos.sonido("clic");
   nuevoPartido();
   estado = "inicio";
   Efectos.alarma(false);
-  mostrarCartel("Toca para sacar", contraMaquina() ? "Tú eres el rosa (abajo). ¡A por ellos!" : "Rosa abajo, Azul arriba. Cada uno con su dedo en su mitad.");
+  ponerInicio();
 });
 
 modoEl.addEventListener("change", function () {
@@ -676,13 +771,14 @@ const TECLAS_ARRIBA = { w: "arriba", s: "abajo", a: "izquierda", d: "derecha" };
 
 document.addEventListener("keydown", function (e) {
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (document.activeElement.tagName === "SELECT") return; // las flechas cambian de modo
   if (TECLAS_ABAJO[k]) {
     e.preventDefault();
     teclasAbajo[TECLAS_ABAJO[k]] = true;
   } else if (TECLAS_ARRIBA[k]) {
     // Contra la máquina, W A S D también mueven a tu jugador
     (contraMaquina() ? teclasAbajo : teclasArriba)[TECLAS_ARRIBA[k]] = true;
-  } else if ((e.key === " " || e.key === "Enter") && document.activeElement.tagName !== "SELECT" && document.activeElement.tagName !== "BUTTON") {
+  } else if ((e.key === " " || e.key === "Enter") && (document.activeElement.tagName !== "BUTTON" || document.activeElement.closest(".cartel"))) {
     e.preventDefault();
     if (estado === "jugando") pausar();
     else if (estado !== "gol") empezar();

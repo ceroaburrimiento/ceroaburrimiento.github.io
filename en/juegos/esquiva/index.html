@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Dodge","alternateName":"Dodge the meteors · free space game","description":"Dodge: fly a neon ship through a meteor shower. Just one life. Free, on phone and computer.","url":"https://ceroaburrimiento.github.io/en/juegos/esquiva/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/en/"}}</script>
 </head>
@@ -52,18 +53,18 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Dodge play area"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Tap to start</p>
-        <small>Phone: drag your finger · Computer: mouse, arrows or A/D</small>
+        <small>Drag your finger anywhere to fly · Computer: mouse or arrows</small>
       </div>
     </div>
 
-    <p class="ayuda-controles">Grab the ⭐ for points. Skim past a meteor to earn more.</p>
+    <p class="ayuda-controles">Grab ⭐ and power-ups. Skim past meteors to chain points.</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>How to play</h2>
       <p>Fly a ship and dodge the meteor shower. You score points for every second you survive, every star you collect and every close call.</p>
-      <p>You only have one life, and they fall faster, in zigzags or bigger over time. Play by dragging your finger, with the mouse or with the arrow keys.</p>
+      <p>You only have one life, but there are power-ups: shield, magnet and shockwave. Every 30 seconds you reach a new sector, and the meteors fall faster, in zigzags or bigger. Play by dragging your finger, with the mouse or with the arrow keys.</p>
       <p class="extra">Free, no ads, no sign-up. Works on phone and computer, and your best score is saved automatically.</p>
       <a class="mas-juegos" href="/en/index.html">More free games ▸</a>
     </section>
@@ -72,6 +73,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

@@ -1,0 +1,59 @@
+/* Estilos de js/vida.js: botón de pausa y pantalla final de los juegos «revividos» */
+
+.vida-pausa {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(10, 8, 28, 0.55);
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.vida-pausa svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
+.vida-pausa:hover { background: rgba(10, 8, 28, 0.8); }
+.vida-pausa:active { transform: scale(0.92); }
+/* Con el cartel puesto no hace falta (y sería raro pausar antes de empezar) */
+.zona-lienzo:has(.cartel:not(.oculto)) .vida-pausa { display: none; }
+
+/* Pantalla final */
+html .cartel.vida-final { gap: 10px; padding: 14px; background: radial-gradient(ellipse 100% 75% at 50% 50%, rgba(8, 6, 24, 0.94) 45%, rgba(8, 6, 24, 0.55) 100%); }
+html .cartel.vida-final::before { display: none; }
+.cartel.vida-final small { display: none; }
+.cartel.vida-final p { animation: none; line-height: 1.15; }
+.vida-datos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; width: min(100%, 330px); }
+.vida-datos > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.vida-datos strong { font-family: var(--fuente-juego); font-size: 1.25rem; font-weight: 900; color: #fff; }
+.vida-datos span { font-size: 0.7rem; font-weight: 700; color: #ccd0f0; line-height: 1.15; }
+.vida-nota { color: #ffd98a; font-weight: 800; font-size: 0.9rem; max-width: 300px; }
+.vida-otra {
+  min-height: 48px;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--fuente-juego);
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #0a0918;
+  cursor: pointer;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-juego, var(--cian)) 60%, #fff), var(--color-juego, var(--cian)));
+  box-shadow: 0 0 26px -4px var(--color-juego, var(--cian)), inset 0 -4px 0 rgba(0, 0, 0, 0.18);
+}
+.vida-otra:active { transform: scale(0.95); }
+.vida-otra:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

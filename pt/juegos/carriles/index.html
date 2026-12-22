@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pistas","alternateName":"Pistas · jogo de carros grátis","description":"Pistas: mude de pista e desvie do trânsito numa estrada neon sem fim. Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/carriles/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -52,18 +53,18 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Estrada do Pistas"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Toque para arrancar</p>
-        <small>Celular: deslize ou toque de um lado · Computador: setas ou A/D</small>
+        <small>Deslize ou toque de um lado para mudar de pista · Computador: setas ou A/D</small>
       </div>
     </div>
 
-    <p class="ayuda-controles">Ultrapasse bem perto de um carro para ganhar metros extras.</p>
+    <p class="ayuda-controles">Pegue moedas e passe raspando para encher o turbo.</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>Como jogar</h2>
       <p>Seu carro anda sozinho por uma estrada de três pistas. Mude de pista para não bater no trânsito; sempre há um espaço livre.</p>
-      <p>A velocidade não para de subir e você só tem uma vida. Desviar de um carro no último momento dá metros extras.</p>
+      <p>A velocidade não para de subir e você só tem uma vida. Desviar de um carro no último momento dá metros extras. Com o turbo cheio, você tira os carros do caminho.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -72,6 +73,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

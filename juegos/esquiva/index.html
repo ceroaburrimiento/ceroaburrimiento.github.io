@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Esquiva", "alternateName": "Esquiva meteoros · juego de naves gratis", "description": "Esquiva: pilota una nave de neón entre una lluvia de meteoros. Una sola vida. Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/esquiva/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Arcade", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -53,18 +54,18 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Zona de juego de Esquiva"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Toca para empezar</p>
-        <small>Móvil: arrastra el dedo · Ordenador: ratón, flechas o A/D</small>
+        <small>Arrastra el dedo por cualquier sitio y vuela · Ordenador: ratón o flechas</small>
       </div>
     </div>
 
-    <p class="ayuda-controles">Recoge las ⭐ para sumar puntos. Pasa rozando un meteoro para ganar más.</p>
+    <p class="ayuda-controles">Coge ⭐ y ayudas. Pasa rozando los meteoros para encadenar puntos.</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Pilota una nave y esquiva la lluvia de meteoros. Ganas puntos por cada segundo que aguantas, por cada estrella que recoges y por pasar rozando un meteoro.</p>
-      <p>Solo tienes una vida y cada vez caen más rápido, en zigzag o más grandes. Se juega arrastrando el dedo, con el ratón o con las flechas.</p>
+      <p>Solo tienes una vida, pero hay ayudas: escudo, imán y onda. Cada 30 segundos llegas a un sector nuevo, y los meteoros caen más rápido, en zigzag o más grandes. Se juega arrastrando el dedo, con el ratón o con las flechas.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -73,6 +74,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

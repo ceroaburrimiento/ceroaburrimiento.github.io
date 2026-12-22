@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Carriles", "alternateName": "Carriles · juego de coches gratis", "description": "Carriles: cambia de carril y esquiva el tráfico en una carretera de neón sin fin. Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/carriles/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Arcade", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -53,18 +54,18 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Carretera de Carriles"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Toca para arrancar</p>
-        <small>Móvil: desliza o toca a un lado · Ordenador: flechas o A/D</small>
+        <small>Desliza o toca a un lado para cambiar de carril · Ordenador: flechas o A/D</small>
       </div>
     </div>
 
-    <p class="ayuda-controles">Adelanta muy cerca de un coche para ganar metros extra.</p>
+    <p class="ayuda-controles">Coge monedas y pasa rozando para llenar el turbo.</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Tu coche avanza solo por una carretera de tres carriles. Cambia de carril para no chocar con el tráfico; siempre hay un hueco libre.</p>
-      <p>La velocidad no para de subir y solo tienes una vida. Esquivar un coche en el último momento da metros extra.</p>
+      <p>La velocidad no para de subir y solo tienes una vida. Esquivar un coche en el último momento da metros extra. Con el turbo lleno, apartas a los coches de tu camino.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -73,6 +74,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

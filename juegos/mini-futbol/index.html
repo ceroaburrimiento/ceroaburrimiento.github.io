@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Mini fútbol", "alternateName": "Mini fútbol 1 contra 1 gratis", "description": "Mini fútbol 1 contra 1 de neón: juega contra la máquina o contra un amigo en la misma pantalla. Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/mini-futbol/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Deportes", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -53,7 +54,7 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Campo de Mini fútbol"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Toca para sacar</p>
-        <small id="cartel-ayuda">Arrastra tu jugador (el rosa, abajo) y golpea el balón. Gana quien llegue a 5 goles o vaya ganando a los 90 segundos.</small>
+        <small id="cartel-ayuda">Arrastra el dedo para mover al rosa y golpea el balón. Gana quien llegue a 5 goles o vaya ganando a los 90 segundos.</small>
       </div>
     </div>
 
@@ -64,6 +65,7 @@
           <option value="facil">Contra la máquina · Fácil</option>
           <option value="normal" selected>Contra la máquina · Normal</option>
           <option value="dificil">Contra la máquina · Difícil</option>
+          <option value="copa">🏆 Copa · 4 rivales</option>
           <option value="amigos">2 jugadores · misma pantalla</option>
         </select>
       </label>
@@ -73,8 +75,8 @@
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
-      <p>Un partido de fútbol visto desde arriba. Arrastra a tu jugador y golpea el balón: cuanto más rápido lo muevas, más fuerte sale el disparo.</p>
-      <p>Juega contra la máquina o contra un amigo en la misma pantalla. Gana quien marque 5 goles o quien vaya ganando a los 90 segundos; si hay empate, ¡gol de oro!</p>
+      <p>Un partido de fútbol visto desde arriba. Arrastra a tu jugador y golpea el balón: cuanto más rápido lo muevas, más fuerte sale el disparo. Si le das de lado, hace curva.</p>
+      <p>Juega contra la máquina, gana la copa contra 4 rivales o reta a un amigo en la misma pantalla. Gana quien marque 5 goles o quien vaya ganando a los 90 segundos; si hay empate, ¡gol de oro!</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -83,6 +85,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

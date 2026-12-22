@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Voies","alternateName":"Voies · jeu de voitures gratuit","description":"Voies : change de voie et évite la circulation sur une route néon sans fin. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/carriles/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -52,18 +53,18 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Route de Voies"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Touche pour démarrer</p>
-        <small>Mobile : glisse ou touche un côté · Ordinateur : flèches ou A/D</small>
+        <small>Glisse ou touche un côté pour changer de voie · Ordinateur : flèches ou A/D</small>
       </div>
     </div>
 
-    <p class="ayuda-controles">Double une voiture de très près pour gagner des mètres en plus.</p>
+    <p class="ayuda-controles">Prends les pièces et frôle les voitures pour remplir le turbo.</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
       <p>Ta voiture avance seule sur une route à trois voies. Change de voie pour éviter la circulation ; il y a toujours un espace libre.</p>
-      <p>La vitesse ne cesse d'augmenter et tu n'as qu'une vie. Éviter une voiture au dernier moment donne des mètres en plus.</p>
+      <p>La vitesse ne cesse d'augmenter et tu n'as qu'une vie. Éviter une voiture au dernier moment donne des mètres en plus. Avec le turbo plein, tu écartes les voitures de ton chemin.</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -72,6 +73,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

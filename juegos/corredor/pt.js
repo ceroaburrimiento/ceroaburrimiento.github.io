@@ -10,8 +10,21 @@ Idioma.agregar({
   "¡Justo! +5 m": "Na hora! +5 m",
   "¡Plaf!": "Plaft!",
   "¡Nuevo récord!": "Novo recorde!",
-  "Toca para correr otra vez": "Toque para correr de novo",
   "Corredor · juego de saltar obstáculos gratis": "Corredor · jogo de pular obstáculos grátis",
-  "Un cubo de neón corre solo por una ciudad de noche. Salta los pinchos y los muros y agáchate para pasar por debajo de los drones.": "Um cubo neon corre sozinho por uma cidade à noite. Pule os espinhos e os muros e abaixe para passar por baixo dos drones.",
-  "Toca o pulsa espacio para saltar (mantén para saltar más alto) y desliza hacia abajo para agacharte. Cada vez va más rápido.": "Toque ou aperte espaço para pular (segure para pular mais alto) e deslize para baixo para abaixar. Fica cada vez mais rápido.",
 });
+
+// Corredor revivido (dic 2026): chispas, escudo y pantalla final
+Idioma.agregar({
+  "Tu corredor cruza solo una ciudad de noche. Salta los pinchos, las cajas y las barreras, y agáchate para pasar por debajo de los drones.": "Seu corredor atravessa sozinho uma cidade à noite. Pule os espinhos, as caixas e as barreiras, e abaixe para passar por baixo dos drones.",
+  "Toca o pulsa espacio para saltar (mantén para saltar más alto) y desliza hacia abajo para agacharte. Con 20 chispas ganas un escudo que aguanta un golpe. Cada vez va más rápido.": "Toque ou aperte espaço para pular (segure para pular mais alto) e deslize para baixo para abaixar. Com 20 faíscas você ganha um escudo que aguenta um golpe. Fica cada vez mais rápido.",
+  "Coge 20 chispas y ganas un escudo que aguanta un golpe.": "Pegue 20 faíscas e ganhe um escudo que aguenta um golpe.",
+  "¡Récord superado!": "Recorde batido!",
+  "¡Escudo!": "Escudo!",
+  "¡Uf! Sin escudo": "Ufa! Sem escudo",
+  "Escudo listo": "Escudo pronto",
+  "Chispas": "Faíscas",
+  "Saltos justos": "Pulos na hora",
+  "Récord (m)": "Recorde (m)"
+}, [
+  [/^¡Casi! Te han faltado (\d+) m$/, "Quase! Faltaram $1 m"],
+]);

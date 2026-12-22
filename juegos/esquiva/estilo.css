@@ -16,7 +16,7 @@ body {
 
 .zona-lienzo {
   /* Vertical: cabe entero en el móvil sin hacer scroll */
-  --ancho-lienzo: min(400px, 46vh);
+  --ancho-lienzo: min(420px, 47vh);
 }
 
 .lienzo-juego {

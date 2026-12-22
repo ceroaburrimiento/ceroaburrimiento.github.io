@@ -2,7 +2,6 @@ Idioma.agregar({
   "Mini fútbol": "Mini foot",
   "Campo de Mini fútbol": "Terrain de Mini foot",
   "Toca para sacar": "Touche pour donner le coup d'envoi",
-  "Arrastra tu jugador (el rosa, abajo) y golpea el balón. Gana quien llegue a 5 goles o vaya ganando a los 90 segundos.": "Fais glisser ton joueur (le rose, en bas) et frappe le ballon. Le premier à 5 buts ou celui qui mène après 90 secondes gagne.",
   "Contra la máquina · Fácil": "Contre l'ordinateur · Facile",
   "Contra la máquina · Normal": "Contre l'ordinateur · Normal",
   "Contra la máquina · Difícil": "Contre l'ordinateur · Difficile",
@@ -13,17 +12,40 @@ Idioma.agregar({
   "¡GOOOL!": "BUUUT !",
   "¡Golazo tuyo!": "Quel but !",
   "Gol de la máquina": "But de l'ordinateur",
-  "Toca para jugar otro partido": "Touche pour rejouer un match",
   "¡GOL DE ORO!": "BUT EN OR !",
   "El próximo gol gana": "Le prochain but gagne",
   "Tú eres el rosa (abajo). ¡A por ellos!": "Tu es le rose (en bas). À l'attaque !",
   "Rosa abajo, Azul arriba. Cada uno con su dedo en su mitad.": "Rose en bas, Bleu en haut. Chacun son doigt sur sa moitié.",
   "Mini fútbol 1 contra 1 gratis": "Mini foot 1 contre 1 gratuit",
-  "Un partido de fútbol visto desde arriba. Arrastra a tu jugador y golpea el balón: cuanto más rápido lo muevas, más fuerte sale el disparo.": "Un match de foot vu du dessus. Fais glisser ton joueur et frappe le ballon : plus tu le bouges vite, plus le tir est fort.",
-  "Juega contra la máquina o contra un amigo en la misma pantalla. Gana quien marque 5 goles o quien vaya ganando a los 90 segundos; si hay empate, ¡gol de oro!": "Joue contre l'ordinateur ou contre un ami sur le même écran. Le premier à 5 buts ou celui qui mène après 90 secondes gagne ; en cas d'égalité, but en or !",
 }, [
   [/^Gol de (\S+)$/, "But du $1"],
   [/^¡Has ganado (\d+-\d+)! 🏆$/, "Tu as gagné $1 ! 🏆"],
   [/^Ha ganado la máquina (\d+-\d+)$/, "L'ordinateur a gagné $1"],
   [/^¡Gana (\S+)! (\d+-\d+)$/, "Le $1 gagne ! $2"],
+]);
+
+// Mini fútbol revivido (dic 2026): copa, efecto y pantalla final
+Idioma.agregar({
+  "Arrastra el dedo para mover al rosa y golpea el balón. Gana quien llegue a 5 goles o vaya ganando a los 90 segundos.": "Glisse le doigt pour déplacer le rose et frappe le ballon. Le premier à 5 buts ou celui qui mène après 90 secondes gagne.",
+  "Un partido de fútbol visto desde arriba. Arrastra a tu jugador y golpea el balón: cuanto más rápido lo muevas, más fuerte sale el disparo. Si le das de lado, hace curva.": "Un match de foot vu du dessus. Fais glisser ton joueur et frappe le ballon : plus tu le bouges vite, plus le tir est fort. Frappé sur le côté, il prend de l'effet.",
+  "Juega contra la máquina, gana la copa contra 4 rivales o reta a un amigo en la misma pantalla. Gana quien marque 5 goles o quien vaya ganando a los 90 segundos; si hay empate, ¡gol de oro!": "Joue contre l'ordinateur, gagne la coupe face à 4 rivaux ou défie un ami sur le même écran. Le premier à 5 buts ou celui qui mène après 90 secondes gagne ; en cas d'égalité, but en or !",
+  "★ MINI FÚTBOL ★": "★ MINI FOOT ★",
+  "🏆 Copa · 4 rivales": "🏆 Coupe · 4 rivaux",
+  "Los Novatos": "Les Débutants",
+  "Los Rayos": "Les Éclairs",
+  "Los Titanes": "Les Titans",
+  "Los Invencibles": "Les Invincibles",
+  "Gol del rival": "But du rival",
+  "¡Campeón de la copa! 🏆": "Champion de la coupe ! 🏆",
+  "Otra copa": "Autre coupe",
+  "Siguiente partido": "Match suivant",
+  "Revancha": "Revanche",
+  "Otro partido": "Autre match",
+  "Tiros": "Tirs",
+  "Copas": "Coupes"
+}, [
+  [/^Ha ganado el rival (\d+-\d+)$/, "Le rival a gagné $1"],
+  [/^Siguiente rival: (.+)$/, "Prochain rival : $1"],
+  [/^Copa · Partido (\d) de 4$/, "Coupe · Match $1 sur 4"],
+  [/^Rival: (.+)\. A 3 goles o 60 segundos\.$/, "Rival : $1. 3 buts ou 60 secondes."],
 ]);

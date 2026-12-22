@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Desvie","alternateName":"Desvie dos meteoros · jogo de nave grátis","description":"Desvie: pilote uma nave neon numa chuva de meteoros. Uma vida só. Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/esquiva/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -52,18 +53,18 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Área de jogo do Desvie"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Toque para começar</p>
-        <small>Celular: arraste o dedo · Computador: mouse, setas ou A/D</small>
+        <small>Arraste o dedo em qualquer lugar para voar · Computador: mouse ou setas</small>
       </div>
     </div>
 
-    <p class="ayuda-controles">Pegue as ⭐ para somar pontos. Passe raspando num meteoro para ganhar mais.</p>
+    <p class="ayuda-controles">Pegue ⭐ e ajudas. Passe raspando nos meteoros para encadear pontos.</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>Como jogar</h2>
       <p>Pilote uma nave e desvie da chuva de meteoros. Você ganha pontos por cada segundo que aguenta, por cada estrela que pega e por passar raspando num meteoro.</p>
-      <p>Você só tem uma vida e eles caem cada vez mais rápido, em zigue-zague ou maiores. Joga-se arrastando o dedo, com o mouse ou com as setas.</p>
+      <p>Você só tem uma vida, mas há ajudas: escudo, ímã e onda. A cada 30 segundos você chega a um novo setor, e os meteoros caem mais rápido, em zigue-zague ou maiores. Joga-se arrastando o dedo, com o mouse ou com as setas.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -72,6 +73,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>
