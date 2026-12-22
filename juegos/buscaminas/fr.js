@@ -24,3 +24,24 @@ Idioma.agregar({
   "Destapa todas las casillas que no tienen mina. Cada número te dice cuántas minas hay en las 8 casillas de alrededor.": "Découvre toutes les cases sans mine. Chaque nombre indique combien de mines se trouvent dans les 8 cases autour.",
   "El primer toque siempre es seguro. Pon una bandera con clic derecho o manteniendo pulsado donde creas que hay una mina.": "Le premier clic est toujours sûr. Pose un drapeau d'un clic droit ou d'un appui long là où tu penses qu'il y a une mine.",
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Cavar": "Creuser",
+  "Limpia el campo para la primera estrella": "Déminé le terrain pour ta première étoile",
+  "¡Nivel dominado!": "Niveau maîtrisé !",
+  "💥 ¡Boom!": "💥 Boum !",
+  "Limpiado": "Déminé",
+  "Mejor tiempo": "Meilleur temps",
+  "¡Qué rabia! Solo te quedaba 1 casilla": "Rageant ! Il ne restait qu'une case",
+  "Fíjate en los números: siempre dan la pista": "Regarde les nombres : ils donnent toujours l'indice",
+  "¡Campo limpio!": "Terrain déminé !",
+  "¡Tres estrellas! Eres de los buenos": "Trois étoiles ! Tu fais partie des bons",
+  "¡Tres estrellas! Prueba un campo más grande": "Trois étoiles ! Essaie un terrain plus grand",
+  "El primer toque siempre es seguro y todos los campos se pueden resolver pensando, sin adivinar. Pon una bandera con clic derecho o manteniendo pulsado donde creas que hay una mina.": "Le premier clic est toujours sûr et tous les terrains se résolvent par la logique, sans deviner. Pose un drapeau d'un clic droit ou d'un appui long là où tu penses qu'il y a une mine.",
+}, [
+  [/^Bájalo a (\d+) s para otra estrella$/, "Descends à $1 s pour une autre étoile"],
+  [/^¡Casi! Solo te quedaban (\d+) casillas$/, "Presque ! Il ne restait que $1 cases"],
+  [/^Adiós a tu racha de (\d+)$/, "Adieu à ta série de $1"],
+  [/^Te han sobrado (\d+) s para otra estrella$/, "$1 s de trop pour une autre étoile"],
+]);

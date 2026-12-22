@@ -23,3 +23,23 @@ Idioma.agregar({
   [/^¡Pero has hecho récord: (\d+)! 🏆$/, "Mas é um novo recorde: $1! 🏆"],
   [/^(\S+) de (\w+)$/, "$1 de $2"],
 ]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Bronce": "Bronze",
+  "Plata": "Prata",
+  "Oro": "Ouro",
+  "Diamante": "Diamante",
+  "También puedes deslizar la carta hacia arriba o hacia abajo.": "Você também pode deslizar a carta para cima ou para baixo.",
+  "¡Todas las medallas! Ahora, a por el récord": "Todas as medalhas! Agora, rumo ao recorde",
+  "¡Buena racha!": "Boa sequência!",
+  "Fin de la racha": "Fim da sequência",
+  "¡Has igualado tu récord!": "Você igualou seu recorde!",
+}, [
+  [/^Uno más y llegas a (\S+)$/, function (a) { return "Falta só 1 para " + Idioma.t(a); }],
+  [/^Te faltan (\d+) para (\S+)$/, function (a, b) { return "Faltam " + a + " para " + Idioma.t(b); }],
+  [/^Te faltaban (\d+) para (\S+)$/, function (a, b) { return "Faltavam " + a + " para " + Idioma.t(b); }],
+  [/^¡Qué rabia! Te faltaba 1 para (\S+)$/, function (a) { return "Que raiva! Faltava 1 para " + Idioma.t(a); }],
+  [/^¡Casi! A (\d+) de tu récord$/, "Quase! A $1 do seu recorde"],
+  [/^(\S+) ¡Medalla de (\S+)!$/, function (a, b) { return a + " Medalha de " + Idioma.t(b) + "!"; }],
+]);

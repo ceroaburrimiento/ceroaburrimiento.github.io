@@ -1,159 +1,180 @@
-/* Estilos solo de Buscaminas */
+/* Estilos solo de Buscaminas (las texturas las pinta dibujos.js) */
 
-.marcador {
-  max-width: 400px;
+.marcador { max-width: 400px; }
+.mensaje { margin: 12px 0 8px; }
+
+/* ---------- Campo ---------- */
+
+.campo {
+  position: relative;
+  width: max-content;
+  margin: 0;
+  left: 50%;
+  transform: translateX(-50%); /* en móvil el campo puede ser más ancho que el texto */
 }
 
 .tablero {
   --columnas: 9;
-  --lado: min(calc((90vw - 12px - (var(--columnas) - 1) * 2px) / var(--columnas)), calc((58vh - 8px) / var(--filas, 9)), 40px);
+  --filas: 9;
+  /* Lo más grande que quepa a lo ancho; a lo alto, sin bajar de 28 px para poder tocar bien */
+  --lado: min(calc((97vw - 14px) / var(--columnas)), max(calc((100svh - 300px) / var(--filas)), 28px), 46px);
   display: grid;
   grid-template-columns: repeat(var(--columnas), var(--lado));
   grid-auto-rows: var(--lado);
-  gap: 2px;
   width: max-content;
-  margin: 14px auto 6px;
-  padding: 4px;
-  border-radius: 12px;
-  border: 2px solid var(--ambiente);
-  box-shadow: 0 0 calc(12px + var(--tension) * 30px) -4px var(--ambiente);
-  background: #0b0b1d;
-  transition: border-color 0.6s, box-shadow 0.6s;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--tierra) center / 320px #3c2a20;
+  box-shadow: 0 0 0 2px var(--ambiente), 0 0 calc(14px + var(--tension) * 30px) 0 var(--ambiente), inset 0 0 26px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.6s;
   touch-action: manipulation;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
 }
 
+.polvo { position: absolute; left: -40px; top: -40px; pointer-events: none; z-index: 3; }
+
 .casilla {
-  border: none;
+  position: relative;
+  border: 0;
   padding: 0;
-  border-radius: 5px;
-  background: linear-gradient(145deg, #23234a, #191936);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  margin: 0;
+  background: none;
   font-family: var(--fuente-juego);
   font-weight: 900;
-  font-size: calc(var(--lado) * 0.55);
+  font-size: calc(var(--lado) * 0.62);
   line-height: 1;
-  color: var(--texto);
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: background 0.12s;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.casilla:hover:not(.destapada) {
-  background: linear-gradient(145deg, #2d2d5c, #21214a);
+/* Losa tapada */
+.casilla:not(.destapada)::before {
+  content: "";
+  position: absolute;
+  inset: 0.5px;
+  border-radius: 14%;
+  background: center / cover;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+  transition: filter 0.12s, transform 0.08s;
 }
+.losa-1::before { background-image: var(--losa-1) !important; }
+.losa-2::before { background-image: var(--losa-2) !important; }
+.losa-3::before { background-image: var(--losa-3) !important; }
+.losa-4::before { background-image: var(--losa-4) !important; }
+@media (hover: hover) { .casilla:hover:not(.destapada)::before { filter: brightness(1.28); } }
+.casilla:active:not(.destapada)::before { transform: scale(0.92); filter: brightness(0.85); }
+.casilla:focus-visible { outline: 3px solid #fff; outline-offset: -3px; border-radius: 6px; z-index: 1; }
+.casilla.mira::before { animation: mira 0.5s ease-out; }
+@keyframes mira { 40% { filter: brightness(1.7); transform: scale(0.94); } }
 
+/* Hueco destapado: la losa salta y se ve la tierra */
 .casilla.destapada {
-  background: #0f0f24;
-  box-shadow: none;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 220, 190, 0.09), inset 0 3px 5px -2px rgba(0, 0, 0, 0.6);
   cursor: default;
-  animation: destapar 0.18s ease-out;
 }
-
-@keyframes destapar {
-  from { transform: scale(0.7); opacity: 0.3; }
+.casilla.destapada::before {
+  content: "";
+  position: absolute;
+  inset: 0.5px;
+  border-radius: 14%;
+  background: center / cover;
+  pointer-events: none;
+  animation: saltar-losa 0.3s ease-in var(--ola, 0s) both;
+  z-index: 1;
 }
-
-.casilla svg {
-  width: 70%;
-  height: 70%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+@keyframes saltar-losa {
+  0% { transform: none; opacity: 1; }
+  100% { transform: translateY(-45%) rotate(16deg) scale(0.75); opacity: 0; }
 }
-
-/* Colores de los números */
-.n1 { color: var(--cian); text-shadow: 0 0 6px var(--cian); }
-.n2 { color: var(--verde); text-shadow: 0 0 6px var(--verde); }
-.n3 { color: var(--rosa); text-shadow: 0 0 6px var(--rosa); }
-.n4 { color: var(--morado); text-shadow: 0 0 6px var(--morado); }
-.n5 { color: var(--ambar); text-shadow: 0 0 6px var(--ambar); }
-.n6 { color: var(--azul); text-shadow: 0 0 6px var(--azul); }
-.n7 { color: var(--rojo); text-shadow: 0 0 6px var(--rojo); }
-.n8 { color: #fff; text-shadow: 0 0 6px #fff; }
-
-.casilla.bandera {
-  color: var(--ambar);
+.casilla b {
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.75), 0 0 5px rgba(0, 0, 0, 0.7);
+  animation: numero 0.28s cubic-bezier(0.2, 1.5, 0.4, 1) calc(var(--ola, 0s) + 0.08s) backwards;
 }
+@keyframes numero { from { transform: scale(0.2); opacity: 0; } }
+.casilla.hecho b { opacity: 0.42; }
 
-.casilla.bandera svg {
-  filter: drop-shadow(0 0 4px var(--ambar));
+.n1 { color: #62d6ff; }
+.n2 { color: #5dff9a; }
+.n3 { color: #ff7daf; }
+.n4 { color: #cfa0ff; }
+.n5 { color: #ffc23e; }
+.n6 { color: #7ef0e4; }
+.n7 { color: #ff8a6b; }
+.n8 { color: #fff; }
+
+/* Bandera, mina, cráter y flores */
+.casilla.bandera::after, .casilla.mina::after, .casilla[class*="flor-"]::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  background: center / contain no-repeat;
+  z-index: 1;
 }
+.casilla.bandera::after { background-image: var(--bandera); animation: clavar 0.26s cubic-bezier(0.2, 1.5, 0.4, 1); }
+@keyframes clavar { from { transform: translateY(-75%) scale(1.35) rotate(-12deg); opacity: 0; } }
+.casilla.mina::before { display: none; }
+.casilla.mina::after { background-image: var(--mina); }
+.casilla.mina.explotada::after { inset: -8%; background-image: var(--crater); animation: crater 0.25s ease-out; }
+@keyframes crater { from { transform: scale(0.3); filter: brightness(4); } }
+.casilla.error::after { opacity: 0.55; filter: grayscale(0.8); animation: none; }
+.casilla.error { background: linear-gradient(45deg, transparent 44%, #ff3b4e 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, #ff3b4e 44% 56%, transparent 56%); z-index: 2; }
+.casilla.flor-1::after { background-image: var(--flor-1); }
+.casilla.flor-2::after { background-image: var(--flor-2); }
+.casilla.flor-3::after { background-image: var(--flor-3); }
+.casilla[class*="flor-"]::after { transform-origin: 50% 95%; animation: brotar 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) var(--ola, 0s) backwards; }
+@keyframes brotar { from { transform: scale(0); } }
+.tablero.ganado .casilla b { opacity: 0.5; }
 
-.casilla.mina {
-  color: var(--rojo);
-  background: rgba(255, 59, 78, 0.12);
-}
+/* ---------- Debajo del campo ---------- */
 
-.casilla.mina svg {
-  filter: drop-shadow(0 0 4px var(--rojo));
-}
+.bajo-campo { min-height: 58px; margin-top: 12px; }
+.manejo:not([hidden]) { display: flex; justify-content: center; gap: 10px; }
 
-.casilla.explotada {
-  background: var(--rojo);
-  color: #fff;
-  box-shadow: 0 0 18px 2px var(--rojo);
-  animation: explotar 0.5s ease-out;
-}
-
-@keyframes explotar {
-  0% { transform: scale(1.5); }
-}
-
-.casilla.error {
-  color: var(--texto-suave);
-  text-decoration: line-through;
-}
-
-.casilla.error svg {
-  opacity: 0.4;
-}
-
-.tablero.ganado .casilla.destapada {
-  background: rgba(45, 252, 155, 0.08);
-}
-
-/* Botón de modo bandera (sobre todo para el móvil) */
+/* Interruptor cavar / bandera */
 .modo-bandera {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(74vw, 280px);
+  height: 54px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: #100e26;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.modo-bandera span {
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  border-radius: 12px;
+  color: #b9bde0;
+  font-family: var(--fuente-juego);
+  font-size: 0.98rem;
+  transition: background 0.15s, color 0.15s;
 }
-
-.modo-bandera svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.modo-bandera i { width: 26px; height: 26px; background: center / contain no-repeat; }
+.modo-bandera .cavar i { background-image: var(--pala); }
+.modo-bandera .marcar i { background-image: var(--bandera); }
+.modo-bandera[aria-pressed="false"] .cavar,
+.modo-bandera[aria-pressed="true"] .marcar {
+  color: #fff;
+  background: linear-gradient(180deg, #6a63c8, #413b92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.5);
 }
+.modo-bandera[aria-pressed="true"] .marcar { background: linear-gradient(180deg, #ff6a5c, #b8243f); }
+.tablero.con-bandera { cursor: crosshair; }
 
-.modo-bandera[aria-pressed="true"] {
-  color: var(--ambar);
-  border-color: var(--ambar);
-  box-shadow: 0 0 14px -3px var(--ambar);
+.metas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 12px 0 0; color: #ccd0f0; font-weight: 700; font-size: 0.92rem; }
+.controles { margin-top: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .casilla.destapada::before { display: none; }
 }
-
-.controles {
-  flex-wrap: wrap;
-}
-
-/* Casillas con relieve, en damero, y la bandera que se clava */
-.tablero { background: #080716; }
-.casilla:not(.destapada) { background: linear-gradient(145deg, #5a55b8, #34307c); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 0 rgba(0, 0, 0, 0.34); }
-.casilla:not(.destapada):nth-child(odd) { background: linear-gradient(145deg, #514ca8, #2d2a6e); }
-.casilla:hover:not(.destapada) { background: linear-gradient(145deg, #7a74e0, #4a45a4); }
-.casilla:active:not(.destapada) { transform: scale(0.92); }
-.casilla.destapada { background: #14122e; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
-.casilla.bandera { color: #ffd166; }
-.casilla.bandera svg { animation: clavar 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
-@keyframes clavar { from { transform: translateY(-70%) scale(1.3); opacity: 0; } }
-.casilla.mina:not(.explotada) { background: rgba(255, 59, 78, 0.2); }
-.casilla.explotada { background: var(--rojo); }

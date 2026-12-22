@@ -12,6 +12,10 @@
      Vida.temblor()                       → sacudida de cámara
      Vida.botonPausa(fn)                  → botón ⏸ encima del tablero
      Vida.final(cartel, {…}) / Vida.quitarFinal(cartel) → resultado con datos y botón
+     Vida.textura(ancho, alto, fn)        → dibujo listo para usar de fondo en CSS: url(…)
+     Vida.estrellas(el, cuantas, total)   → ★★☆
+     Vida.aLaVista(el)                    → baja la página si el resultado no se ve entero
+     Vida.reloj(boton, cartel, cada)      → segundos con botón de pausa (tecla P)
    Necesita efectos.js antes. Estilos en css/vida.css.
    ========================================================= */
 
@@ -290,7 +294,64 @@ const Vida = (function () {
     cartel.appendChild(b);
   }
 
+  function textura(ancho, alto, fn, escala) { return "url(" + dibujo(ancho, alto, fn, escala).c.toDataURL("image/png") + ")"; }
+
+  function estrellas(el, cuantas, total) {
+    el.classList.add("vida-estrellas");
+    el.innerHTML = "";
+    for (let i = 0; i < (total || 3); i++) {
+      const e = document.createElement("i");
+      e.textContent = "★";
+      if (i < cuantas) e.className = "si";
+      e.style.setProperty("--orden", i);
+      el.appendChild(e);
+    }
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", cuantas + "/" + (total || 3) + " ★");
+  }
+
+  // Si el resultado no cabe en la pantalla, se baja hasta él
+  function aLaVista(el) {
+    const c = el.getBoundingClientRect();
+    if (c.bottom > innerHeight || c.top < 0) el.scrollIntoView({ block: "end", behavior: reducido ? "auto" : "smooth" });
+  }
+
+  /* ---------- Reloj con pausa ---------- */
+  // Mientras está en pausa el cartel tapa el tablero (así no se puede pensar con el reloj parado)
+  function reloj(boton, cartel, cada) {
+    let id = null, pausado = false;
+    cartel.classList.add("cartel", "vida-parado", "oculto");
+    cartel.innerHTML = "<p>Pausa</p><small>Toca para seguir</small>";
+    function pintar() {
+      boton.disabled = id === null && !pausado;
+      boton.setAttribute("aria-pressed", pausado);
+      cartel.classList.toggle("oculto", !pausado);
+    }
+    function parar() { clearInterval(id); id = null; }
+    function andar() { parar(); id = setInterval(function () { if (!document.hidden) cada(); }, 1000); } // si no miras, se para
+    function cambiar() {
+      if (pausado) { pausado = false; andar(); }
+      else if (id !== null) { parar(); pausado = true; }
+      else return;
+      Efectos.sonido("clic");
+      pintar();
+    }
+    boton.addEventListener("click", function () { boton.blur(); cambiar(); });
+    cartel.addEventListener("click", cambiar);
+    document.addEventListener("keydown", function (e) {
+      if (e.key.toLowerCase() === "p" && !e.ctrlKey && !e.metaKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) cambiar();
+    });
+    pintar();
+    return {
+      empezar: function () { if (id === null && !pausado) { andar(); pintar(); } },
+      parar: function () { parar(); pausado = false; pintar(); },
+      get pausado() { return pausado; },
+      get andando() { return id !== null; },
+    };
+  }
+
   return {
+    textura: textura, estrellas: estrellas, aLaVista: aLaVista, reloj: reloj,
     lienzo: lienzo, dibujo: dibujo, poner: poner, luz: luz, grano: grano, azar: azar, redondo: redondo, tono: tono, css: css,
     particulas: particulas, textos: textos, temblor: temblor, botonPausa: botonPausa, final: final, quitarFinal: quitarFinal,
     medir: medir, reducido: reducido,

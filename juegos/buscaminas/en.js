@@ -28,3 +28,24 @@ Idioma.agregar({
   "Destapa todas las casillas que no tienen mina. Cada número te dice cuántas minas hay en las 8 casillas de alrededor.": "Uncover every square that doesn't hide a mine. Each number tells you how many mines are in the 8 surrounding squares.",
   "El primer toque siempre es seguro. Pon una bandera con clic derecho o manteniendo pulsado donde creas que hay una mina.": "Your first tap is always safe. Place a flag with right-click or a long press where you think there's a mine."
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Cavar": "Dig",
+  "Limpia el campo para la primera estrella": "Clear the field for your first star",
+  "¡Nivel dominado!": "Level mastered!",
+  "💥 ¡Boom!": "💥 Boom!",
+  "Limpiado": "Cleared",
+  "Mejor tiempo": "Best time",
+  "¡Qué rabia! Solo te quedaba 1 casilla": "So close! Only 1 square left",
+  "Fíjate en los números: siempre dan la pista": "Watch the numbers: they always give the clue",
+  "¡Campo limpio!": "Field cleared!",
+  "¡Tres estrellas! Eres de los buenos": "Three stars! You're one of the best",
+  "¡Tres estrellas! Prueba un campo más grande": "Three stars! Try a bigger field",
+  "El primer toque siempre es seguro y todos los campos se pueden resolver pensando, sin adivinar. Pon una bandera con clic derecho o manteniendo pulsado donde creas que hay una mina.": "Your first tap is always safe, and every field can be solved by thinking, with no guessing. Place a flag with right-click or a long press where you think there's a mine.",
+}, [
+  [/^Bájalo a (\d+) s para otra estrella$/, "Get it down to $1 s for another star"],
+  [/^¡Casi! Solo te quedaban (\d+) casillas$/, "So close! Only $1 squares left"],
+  [/^Adiós a tu racha de (\d+)$/, "Goodbye to your streak of $1"],
+  [/^Te han sobrado (\d+) s para otra estrella$/, "$1 s too slow for another star"],
+]);

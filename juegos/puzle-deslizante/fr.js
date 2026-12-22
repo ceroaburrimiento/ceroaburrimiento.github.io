@@ -17,3 +17,30 @@ Idioma.agregar({
   "Ordena los números deslizando las fichas hacia el hueco. Si tocas una ficha de la misma fila o columna que el hueco, se mueven todas las de en medio.": "Range les nombres en faisant glisser les pièces vers la case vide. Si tu touches une pièce de la même ligne ou colonne que la case vide, toutes celles du milieu bougent.",
   "Hay tableros de 3×3, 4×4 y 5×5, y siempre tienen solución. Las fichas que ya están en su sitio brillan.": "Il y a des grilles de 3×3, 4×4 et 5×5, toujours solubles. Les pièces déjà bien placées brillent.",
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Arrastra con el dedo, toca una ficha o usa las flechas del teclado.": "Glisse avec le doigt, touche une pièce ou utilise les flèches du clavier.",
+  "Tus cuadros": "Tes tableaux",
+  "Cuadro por descubrir": "Tableau à découvrir",
+  "Atardecer en la montaña": "Coucher de soleil en montagne",
+  "El faro": "Le phare",
+  "Ciudad de neón": "Ville de néon",
+  "Desierto de otro planeta": "Désert d'une autre planète",
+  "Bosque de luciérnagas": "Forêt de lucioles",
+  "Aurora boreal": "Aurore boréale",
+  "Resuélvelo para la primera estrella": "Résous-le pour ta première étoile",
+  "🖼️ ¡Cuadro nuevo!": "🖼️ Nouveau tableau !",
+  "¡Resuelto!": "Résolu !",
+  "Lo mínimo posible": "Le minimum possible",
+  "Otra estrella con 1 movimiento menos": "Une autre étoile avec 1 coup de moins",
+  "¡Perfecto! Te quedan cuadros por descubrir": "Parfait ! Il reste des tableaux à découvrir",
+  "¡Perfecto! Prueba un tablero más grande": "Parfait ! Essaie une grille plus grande",
+  "¡Perfecto! Eres de los mejores": "Parfait ! Tu es parmi les meilleurs",
+  "Hay tableros de 3×3, 4×4 y 5×5, y siempre tienen solución. Las fichas que ya están en su sitio tienen el marco dorado, y al terminar descubres un cuadro para tu colección.": "Il y a des grilles de 3×3, 4×4 et 5×5, toujours solubles. Les pièces bien placées ont un cadre doré et, à la fin, tu découvres un tableau pour ta collection.",
+}, [
+  [/^Tus cuadros: (\d+) de (\d+)$/, "Tes tableaux : $1 sur $2"],
+  [/^Dos estrellas: (\d+) movimientos o menos$/, "Deux étoiles : $1 coups ou moins"],
+  [/^Tres estrellas: (\d+) movimientos o menos$/, "Trois étoiles : $1 coups ou moins"],
+  [/^Otra estrella con (\d+) movimientos menos$/, "Une autre étoile avec $1 coups de moins"],
+]);

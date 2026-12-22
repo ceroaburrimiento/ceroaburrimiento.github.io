@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Taquin","alternateName":"Taquin de nombres gratuit","description":"Taquin de nombres en néon : remets les pièces dans l'ordre en les faisant glisser vers la case vide. Grilles 3×3, 4×4 et 5×5. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/puzle-deslizante/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -50,9 +51,15 @@
 
     <p id="mensaje" class="mensaje">Range les nombres de 1 jusqu'à la fin</p>
 
-    <div id="tablero" class="tablero" aria-label="Plateau du taquin"></div>
+    <div class="caja">
+      <div id="tablero" class="tablero" aria-label="Plateau du taquin"></div>
+      <div id="cartel"></div>
+    </div>
 
-    <div class="controles">
+    <p class="metas"><span id="estrellas"></span> <span id="meta"></span></p>
+    <div id="resultado" class="vida-panel" hidden=""></div>
+
+    <div id="controles" class="controles">
       <label class="nivel">
         Taille :
         <select id="tamano">
@@ -61,14 +68,22 @@
           <option value="5">5×5 · Difficile</option>
         </select>
       </label>
+      <button id="pausa" class="boton secundario boton-pausa" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg></button>
       <button id="nuevo" class="boton">Mélanger</button>
     </div>
-    <p class="ayuda-controles">Touche une pièce de la même ligne ou colonne que la case vide et elles glissent toutes d'un coup.<br>Tu peux aussi glisser le doigt ou utiliser les flèches du clavier.</p>
+
+    <!-- Los cuadros que vas descubriendo (los pinta juego.js) -->
+    <section class="album">
+      <h2 id="album-titulo">Tes tableaux</h2>
+      <div id="album" class="album-fila"></div>
+    </section>
+
+    <p class="ayuda-controles">Touche une pièce de la même ligne ou colonne que la case vide et elles glissent toutes d'un coup.<br>Glisse avec le doigt, touche une pièce ou utilise les flèches du clavier.</p>
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
       <p>Range les nombres en faisant glisser les pièces vers la case vide. Si tu touches une pièce de la même ligne ou colonne que la case vide, toutes celles du milieu bougent.</p>
-      <p>Il y a des grilles de 3×3, 4×4 et 5×5, toujours solubles. Les pièces déjà bien placées brillent.</p>
+      <p>Il y a des grilles de 3×3, 4×4 et 5×5, toujours solubles. Les pièces bien placées ont un cadre doré et, à la fin, tu découvres un tableau pour ta collection.</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -76,6 +91,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

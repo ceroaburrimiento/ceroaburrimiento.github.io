@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Démineur","alternateName":"Démineur en ligne gratuit","description":"Démineur néon : découvre le terrain sans marcher sur une mine. Trois tailles, premier clic toujours sûr. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/buscaminas/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -50,13 +51,27 @@
 
     <p id="mensaje" class="mensaje">Le premier clic est toujours sûr</p>
 
-    <div id="tablero" class="tablero" role="grid" aria-label="Champ de mines"></div>
+    <!-- Las casillas las crea juego.js; encima, el lienzo de tierra y explosiones -->
+    <div class="campo">
+      <div id="tablero" class="tablero" role="grid" aria-label="Champ de mines"></div>
+      <canvas id="polvo" class="polvo" aria-hidden="true"></canvas>
+      <div id="cartel"></div>
+    </div>
+
+    <div class="bajo-campo">
+      <div id="manejo" class="manejo">
+        <button id="modo-bandera" class="modo-bandera" aria-pressed="false">
+          <span class="cavar"><i aria-hidden="true"></i><b>Creuser</b></span>
+          <span class="marcar"><i aria-hidden="true"></i><b>Drapeau</b></span>
+        </button>
+        <button id="pausa" class="boton secundario boton-pausa" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg></button>
+      </div>
+      <div id="resultado" class="vida-panel" hidden=""></div>
+    </div>
+
+    <p class="metas"><span id="estrellas"></span> <span id="meta"></span></p>
 
     <div class="controles">
-      <button id="modo-bandera" class="boton secundario modo-bandera" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-3 4 3 4H6"></path></svg>
-        <span>Drapeau : non</span>
-      </button>
       <label class="nivel">
         Niveau :
         <select id="nivel">
@@ -72,7 +87,7 @@
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
       <p>Découvre toutes les cases sans mine. Chaque nombre indique combien de mines se trouvent dans les 8 cases autour.</p>
-      <p>Le premier clic est toujours sûr. Pose un drapeau d'un clic droit ou d'un appui long là où tu penses qu'il y a une mine.</p>
+      <p>Le premier clic est toujours sûr et tous les terrains se résolvent par la logique, sans deviner. Pose un drapeau d'un clic droit ou d'un appui long là où tu penses qu'il y a une mine.</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -80,6 +95,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

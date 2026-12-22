@@ -22,3 +22,26 @@ Idioma.agregar({
   "Da la vuelta a dos cartas. Si son iguales, se quedan boca arriba; si no, se vuelven a girar. Encuentra todas las parejas con los menos movimientos posibles.": "Retourne deux cartes. Si elles sont identiques, elles restent visibles ; sinon, elles se retournent. Trouve toutes les paires en un minimum de coups.",
   "En Fácil juegas sin reloj. En Normal y Difícil juegas contrarreloj: cada pareja te da un segundo más y los combos, todavía más.": "En Facile, tu joues sans chrono. En Normal et Difficile, tu joues contre la montre : chaque paire te donne une seconde de plus, et les combos encore plus.",
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Toca una carta para empezar": "Touche une carte pour commencer",
+  "Experto · contrarreloj": "Expert · contre la montre",
+  "ancla": "ancre",
+  "seta": "champignon",
+  "Encuentra todas para la primera estrella": "Trouve-les toutes pour ta première étoile",
+  "¡Nivel dominado!": "Niveau maîtrisé !",
+  "¡Todas las parejas!": "Toutes les paires !",
+  "Mejor combo": "Meilleur combo",
+  "Parejas": "Paires",
+  "Te ha sobrado 1 movimiento para otra estrella": "1 coup de trop pour une autre étoile",
+  "¡Tres estrellas! Memoria de elefante 🐘": "Trois étoiles ! Mémoire d'éléphant 🐘",
+  "¡Tres estrellas! Prueba un nivel más": "Trois étoiles ! Essaie le niveau suivant",
+  "¡Qué rabia! Solo te faltaba 1 pareja": "Rageant ! Il ne manquait qu'une paire",
+  "Truco: los combos te dan más segundos": "Astuce : les combos donnent plus de secondes",
+  "En Fácil juegas sin reloj. En los demás niveles juegas contrarreloj: cada pareja te da un segundo más y los combos, todavía más. Cuantos menos movimientos, más estrellas.": "En Facile, tu joues sans chrono. Aux autres niveaux, tu joues contre la montre : chaque paire te donne une seconde de plus, et les combos encore plus. Moins tu fais de coups, plus tu gagnes d'étoiles.",
+}, [
+  [/^Hazlo en (\d+) movimientos para otra estrella$/, "Fais-le en $1 coups pour une autre étoile"],
+  [/^Te han sobrado (\d+) movimientos para otra estrella$/, "$1 coups de trop pour une autre étoile"],
+  [/^¡Casi! Solo te faltaban (\d+) parejas$/, "Presque ! Il ne manquait que $1 paires"],
+]);

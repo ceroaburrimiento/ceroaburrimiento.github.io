@@ -24,3 +24,24 @@ Idioma.agregar({
   "Destapa todas las casillas que no tienen mina. Cada número te dice cuántas minas hay en las 8 casillas de alrededor.": "Revele todas as casas que não têm mina. Cada número diz quantas minas há nas 8 casas em volta.",
   "El primer toque siempre es seguro. Pon una bandera con clic derecho o manteniendo pulsado donde creas que hay una mina.": "O primeiro toque é sempre seguro. Coloque uma bandeira com o clique direito ou segurando onde achar que há uma mina.",
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Cavar": "Cavar",
+  "Limpia el campo para la primera estrella": "Limpe o campo para a primeira estrela",
+  "¡Nivel dominado!": "Nível dominado!",
+  "💥 ¡Boom!": "💥 Bum!",
+  "Limpiado": "Limpo",
+  "Mejor tiempo": "Melhor tempo",
+  "¡Qué rabia! Solo te quedaba 1 casilla": "Que raiva! Só faltava 1 casa",
+  "Fíjate en los números: siempre dan la pista": "Olhe os números: eles sempre dão a pista",
+  "¡Campo limpio!": "Campo limpo!",
+  "¡Tres estrellas! Eres de los buenos": "Três estrelas! Você é dos bons",
+  "¡Tres estrellas! Prueba un campo más grande": "Três estrelas! Tente um campo maior",
+  "El primer toque siempre es seguro y todos los campos se pueden resolver pensando, sin adivinar. Pon una bandera con clic derecho o manteniendo pulsado donde creas que hay una mina.": "O primeiro toque é sempre seguro e todos os campos podem ser resolvidos pensando, sem adivinhar. Coloque uma bandeira com o clique direito ou segurando onde achar que há uma mina.",
+}, [
+  [/^Bájalo a (\d+) s para otra estrella$/, "Baixe para $1 s e ganhe outra estrela"],
+  [/^¡Casi! Solo te quedaban (\d+) casillas$/, "Quase! Só faltavam $1 casas"],
+  [/^Adiós a tu racha de (\d+)$/, "Adeus à sua sequência de $1"],
+  [/^Te han sobrado (\d+) s para otra estrella$/, "Passou $1 s do tempo de outra estrela"],
+]);

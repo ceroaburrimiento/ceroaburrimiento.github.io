@@ -22,3 +22,26 @@ Idioma.agregar({
   "Da la vuelta a dos cartas. Si son iguales, se quedan boca arriba; si no, se vuelven a girar. Encuentra todas las parejas con los menos movimientos posibles.": "Vire duas cartas. Se forem iguais, ficam viradas para cima; se não, voltam a virar. Encontre todos os pares com o menor número de movimentos.",
   "En Fácil juegas sin reloj. En Normal y Difícil juegas contrarreloj: cada pareja te da un segundo más y los combos, todavía más.": "No Fácil você joga sem relógio. No Normal e no Difícil você joga contra o relógio: cada par dá um segundo a mais e os combos, mais ainda.",
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Toca una carta para empezar": "Toque em uma carta para começar",
+  "Experto · contrarreloj": "Especialista · contra o relógio",
+  "ancla": "âncora",
+  "seta": "cogumelo",
+  "Encuentra todas para la primera estrella": "Encontre todos para a primeira estrela",
+  "¡Nivel dominado!": "Nível dominado!",
+  "¡Todas las parejas!": "Todos os pares!",
+  "Mejor combo": "Melhor combo",
+  "Parejas": "Pares",
+  "Te ha sobrado 1 movimiento para otra estrella": "1 movimento a mais para outra estrela",
+  "¡Tres estrellas! Memoria de elefante 🐘": "Três estrelas! Memória de elefante 🐘",
+  "¡Tres estrellas! Prueba un nivel más": "Três estrelas! Tente o próximo nível",
+  "¡Qué rabia! Solo te faltaba 1 pareja": "Que raiva! Só faltava 1 par",
+  "Truco: los combos te dan más segundos": "Dica: os combos dão mais segundos",
+  "En Fácil juegas sin reloj. En los demás niveles juegas contrarreloj: cada pareja te da un segundo más y los combos, todavía más. Cuantos menos movimientos, más estrellas.": "No Fácil você joga sem relógio. Nos outros níveis você joga contra o relógio: cada par dá um segundo a mais e os combos, mais ainda. Quanto menos movimentos, mais estrelas.",
+}, [
+  [/^Hazlo en (\d+) movimientos para otra estrella$/, "Faça em $1 movimentos para outra estrela"],
+  [/^Te han sobrado (\d+) movimientos para otra estrella$/, "$1 movimentos a mais para outra estrela"],
+  [/^¡Casi! Solo te faltaban (\d+) parejas$/, "Quase! Só faltavam $1 pares"],
+]);

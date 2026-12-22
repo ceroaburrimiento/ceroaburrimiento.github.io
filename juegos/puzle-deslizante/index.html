@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Puzle deslizante", "alternateName": "Puzle deslizante de números gratis", "description": "Puzle deslizante de números en neón: ordena las fichas deslizándolas por el hueco. Tableros de 3×3, 4×4 y 5×5. Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/puzle-deslizante/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Puzle", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -51,9 +52,15 @@
 
     <p id="mensaje" class="mensaje">Ordena los números del 1 al final</p>
 
-    <div id="tablero" class="tablero" aria-label="Tablero del puzle"></div>
+    <div class="caja">
+      <div id="tablero" class="tablero" aria-label="Tablero del puzle"></div>
+      <div id="cartel"></div>
+    </div>
 
-    <div class="controles">
+    <p class="metas"><span id="estrellas"></span> <span id="meta"></span></p>
+    <div id="resultado" class="vida-panel" hidden></div>
+
+    <div id="controles" class="controles">
       <label class="nivel">
         Tamaño:
         <select id="tamano">
@@ -62,14 +69,22 @@
           <option value="5">5×5 · Difícil</option>
         </select>
       </label>
+      <button id="pausa" class="boton secundario boton-pausa" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
       <button id="nuevo" class="boton">Mezclar</button>
     </div>
-    <p class="ayuda-controles">Toca una ficha de la misma fila o columna que el hueco y se deslizan todas de golpe.<br>También puedes deslizar el dedo o usar las flechas del teclado.</p>
+
+    <!-- Los cuadros que vas descubriendo (los pinta juego.js) -->
+    <section class="album">
+      <h2 id="album-titulo">Tus cuadros</h2>
+      <div id="album" class="album-fila"></div>
+    </section>
+
+    <p class="ayuda-controles">Toca una ficha de la misma fila o columna que el hueco y se deslizan todas de golpe.<br>Arrastra con el dedo, toca una ficha o usa las flechas del teclado.</p>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Ordena los números deslizando las fichas hacia el hueco. Si tocas una ficha de la misma fila o columna que el hueco, se mueven todas las de en medio.</p>
-      <p>Hay tableros de 3×3, 4×4 y 5×5, y siempre tienen solución. Las fichas que ya están en su sitio brillan.</p>
+      <p>Hay tableros de 3×3, 4×4 y 5×5, y siempre tienen solución. Las fichas que ya están en su sitio tienen el marco dorado, y al terminar descubres un cuadro para tu colección.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -77,6 +92,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

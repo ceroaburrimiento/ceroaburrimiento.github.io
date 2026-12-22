@@ -1,246 +1,185 @@
-/* Estilos solo de Mayor o menor */
+/* Estilos solo de Mayor o menor (las cartas las pinta js/baraja.js) */
 
-.marcador {
-  max-width: 400px;
-}
+.marcador { max-width: 400px; }
+.barra-juego h1 { font-size: clamp(0.9rem, 4.4vw, 1.5rem); }
+.mensaje { margin: 12px 0 10px; }
+#racha { transform-origin: 50% 60%; }
+#racha.salta { animation: salta 0.35s cubic-bezier(0.2, 1.5, 0.4, 1); }
+@keyframes salta { from { transform: scale(1.6); color: var(--verde); } }
 
-/* ---------- Mesa con las dos cartas ---------- */
+/* ---------- Tapete con las dos cartas ---------- */
 
 .mesa {
+  --ancho: clamp(112px, 35vw, 168px);
+  --quedan: 51;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 4vw, 28px);
-  margin: 18px auto 22px;
+  gap: clamp(8px, 3vw, 26px);
+  width: min(94vw, 500px);
+  margin: 0 0 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 22px 8px 30px;
+  border-radius: 26px;
+  border: 9px solid #6b3b1c;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 35%, rgba(255, 255, 255, 0.2), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 4px),
+    #14704a;
+  box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 214, 140, 0.35), 0 0 0 2px #2c1508, 0 0 calc(16px + var(--tension) * 44px) 2px var(--ambiente), 0 14px 26px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.5s;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.flecha {
-  font-family: var(--fuente-juego);
-  font-size: 2rem;
-  font-weight: 900;
-  color: var(--ambiente);
-  text-shadow: 0 0 12px var(--ambiente);
-  transition: color 0.6s;
+.monton { position: relative; width: var(--ancho); aspect-ratio: 5 / 7; }
+/* Cartas que ya han salido, debajo de la que ves */
+.monton:not(.mazo)::before, .monton:not(.mazo)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 7.5% / 5.4%;
+  background: linear-gradient(135deg, #fbf4e4, #dccba8);
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.4);
+  transform: rotate(-5deg) translate(-3px, 3px);
+}
+.monton:not(.mazo)::after { transform: rotate(3.5deg) translate(3px, 2px); z-index: 0; }
+/* Grosor del mazo: rayitas de papel, según las cartas que quedan */
+.mazo::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  bottom: calc(var(--quedan) * -0.28px - 1px);
+  border-radius: 0 0 7.5% 7.5% / 0 0 11% 11%;
+  background: repeating-linear-gradient(0deg, #a8956c 0 1px, #f3e9d2 1px 2.5px);
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.55);
+  transition: bottom 0.3s;
 }
 
 .carta {
-  --c: var(--cian);
   position: relative;
-  width: clamp(120px, 34vw, 160px);
-  aspect-ratio: 5 / 7;
-  border-radius: 14px;
-  background: #0f0f26;
-  border: 2px solid var(--c);
-  box-shadow: 0 0 18px -4px var(--c), inset 0 0 22px -10px var(--c);
-  color: var(--c);
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 7.5% / 5.4%;
+  background: center / 100% 100% no-repeat;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+}
+
+.signo {
+  width: 1.2em;
+  text-align: center;
   font-family: var(--fuente-juego);
+  font-size: clamp(1.5rem, 7vw, 2.2rem);
   font-weight: 900;
+  color: #ffe9a8;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
 }
-
-.carta.roja {
-  --c: var(--rosa);
-}
-
-.esquina {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1;
-  font-size: clamp(1.1rem, 4.5vw, 1.45rem);
-  text-shadow: 0 0 8px var(--c);
-}
-
-.esquina svg {
-  width: 0.8em;
-  height: 0.8em;
-  margin-top: 3px;
-}
-
-.esquina.arriba { top: 8px; left: 10px; }
-.esquina.abajo { bottom: 8px; right: 10px; transform: rotate(180deg); }
-
-.palo-grande {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 48%;
-  height: 48%;
-  filter: drop-shadow(0 0 10px var(--c));
-}
-
-.carta svg path {
-  fill: currentColor;
-}
-
-.carta.entra {
-  animation: entrar 0.35s ease-out;
-}
-
-@keyframes entrar {
-  from { transform: translateX(40%) scale(0.9); opacity: 0; }
-}
+.signo.mayor { color: #6dffb0; animation: sube 0.35s ease-out; }
+.signo.menor { color: #ff9ac0; animation: baja 0.35s ease-out; }
+@keyframes sube { from { transform: translateY(60%); opacity: 0; } }
+@keyframes baja { from { transform: translateY(-60%); opacity: 0; } }
 
 /* ---------- La carta que se da la vuelta ---------- */
 
-.volteable {
-  background: none;
-  border: none;
-  box-shadow: none;
-  perspective: 800px;
-}
-
+.volteable { box-shadow: none; perspective: 900px; transition: transform 0.23s cubic-bezier(0.4, 0, 0.3, 1); z-index: 2; }
 .volteable .cara {
   position: absolute;
   inset: 0;
-  border-radius: 14px;
+  border-radius: 7.5% / 5.4%;
+  background: center / 100% 100% no-repeat;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transition: transform 0.45s ease;
+  transition: transform 0.33s cubic-bezier(0.35, 0.1, 0.3, 1.1);
 }
+.volteable .frente { transform: translateY(0) rotateY(180deg); }
+.volteable.girada .dorso { transform: translateY(-5%) rotateY(-180deg); }
+.volteable.girada .frente { transform: translateY(-5%) rotateY(0); }
+/* Vuela al montón de la izquierda */
+.volteable.vuela { transform: translate(calc(-1 * (var(--ancho) + clamp(8px, 3vw, 26px) * 2 + clamp(1.5rem, 7vw, 2.2rem) * 1.2)), 5%) rotate(-2deg); }
+.volteable.sin-animacion, .volteable.sin-animacion .cara { transition: none; }
 
-.volteable .dorso {
-  border: 2px solid var(--morado);
-  background:
-    repeating-linear-gradient(45deg, rgba(163, 92, 255, 0.18) 0 6px, transparent 6px 14px),
-    #120d26;
-  box-shadow: 0 0 18px -4px var(--morado);
-}
-
-.volteable .dorso::after {
-  content: "?";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 3rem;
-  color: var(--morado);
-  text-shadow: 0 0 14px var(--morado);
-}
-
-.volteable .frente {
-  transform: rotateY(180deg);
-}
-
-.volteable.girada .dorso {
-  transform: rotateY(-180deg);
-}
-
-.volteable.girada .frente {
-  transform: rotateY(0);
-}
-
-.volteable.sin-animacion .cara {
-  transition: none;
-}
-
-/* Suspense: la carta tiembla antes de darse la vuelta */
-.volteable.suspense .dorso {
-  animation: temblar 0.12s linear infinite;
-}
-
+/* Suspense: la carta se levanta y tiembla antes de girarse */
+.volteable.suspense .dorso { animation: temblar 0.14s linear infinite; box-shadow: 0 16px 26px rgba(0, 0, 0, 0.5), 0 0 24px var(--ambiente); }
 @keyframes temblar {
-  25% { transform: translateX(-2px) rotate(-1deg); }
-  75% { transform: translateX(2px) rotate(1deg); }
+  0%, 100% { transform: translateY(-4%) scale(1.03) rotate(-1.2deg); }
+  50% { transform: translateY(-4%) scale(1.03) rotate(1.2deg); }
 }
 
-.carta.acierto,
-.volteable.acierto .frente {
-  box-shadow: 0 0 30px 0 var(--verde);
-  border-color: var(--verde);
-}
-
-.volteable.fallo .frente {
-  box-shadow: 0 0 30px 0 var(--rojo);
-  border-color: var(--rojo);
-}
+.volteable.acierto .frente { box-shadow: 0 0 0 4px var(--verde), 0 0 32px 4px var(--verde); }
+.volteable.fallo .frente { box-shadow: 0 0 0 4px var(--rojo), 0 0 32px 4px var(--rojo); }
 
 /* ---------- Botones ---------- */
 
-.botones-eleccion {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-}
-
+.mandos { min-height: 74px; }
+.botones-eleccion:not([hidden]) { display: flex; justify-content: center; gap: 12px; width: min(100%, 440px); margin: 0 auto; }
+.botones-eleccion[hidden] { display: none; }
 .eleccion {
+  --tono: 45, 252, 155;
   flex: 1;
-  max-width: 170px;
-  height: 64px;
+  height: 68px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 1rem;
+  border: 0;
+  border-radius: 20px;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: #04190f;
+  background: linear-gradient(180deg, #a5ffd2, #22d684);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 6px 0 #0c7a48, 0 12px 20px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.07s, box-shadow 0.07s, filter 0.15s;
 }
+.eleccion.menor { color: #2a0214; background: linear-gradient(180deg, #ffc0da, #ff5a9d); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 6px 0 #9c1f56, 0 12px 20px rgba(0, 0, 0, 0.45); }
+.eleccion:active { transform: translateY(5px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 1px 0 #0c7a48; }
+.eleccion.menor:active { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 1px 0 #9c1f56; }
+.eleccion:disabled { filter: saturate(0.55) brightness(0.75); cursor: default; }
+.eleccion:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.eleccion svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 
-.eleccion svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* ---------- Medallas ---------- */
 
-.eleccion.mayor {
-  --color-boton: var(--verde);
-  color: var(--verde);
-  border-color: var(--verde);
-  box-shadow: 0 0 14px -4px var(--verde);
-}
+.medallas { width: min(100%, 420px); margin: 22px auto 0; text-align: center; }
+.medallas ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0; padding: 0; }
+.medallas li { --lleno: 0; position: relative; padding-bottom: 12px; font-size: 1.55rem; line-height: 1.2; filter: grayscale(1) brightness(0.6); }
+.medallas li.ya { filter: none; opacity: 0.75; }
+.medallas li.si { filter: drop-shadow(0 0 8px rgba(255, 210, 90, 0.9)); }
+.medallas li::before, .medallas li::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 7px; border-radius: 9px; background: rgba(255, 255, 255, 0.22); }
+.medallas li::after { background: linear-gradient(180deg, #fff0a8, #ffb020); transform: scaleX(var(--lleno)); transform-origin: 0 50%; transition: transform 0.3s; }
+.medallas li:not(.si):not(.ya) { filter: none; color: transparent; text-shadow: 0 0 0 rgba(190, 195, 230, 0.55); }
+.medallas p { margin: 7px 0 0; color: #ccd0f0; font-weight: 700; font-size: 0.92rem; }
 
-.eleccion.menor {
-  color: var(--rosa);
-  border-color: var(--rosa);
-  box-shadow: 0 0 14px -4px var(--rosa);
-}
+/* ---------- Historial: cartas pequeñas ---------- */
 
-.eleccion:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.otra {
-  display: block;
-  margin: 0 auto;
-  height: 56px;
-  min-width: 220px;
-}
-
-/* ---------- Historial ---------- */
-
-.historial {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 20px auto 0;
-  padding: 0;
-  max-width: 420px;
-  min-height: 34px;
-}
-
+.historial { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; margin: 16px auto 0; padding: 0; max-width: 420px; min-height: 36px; }
 .historial li {
   min-width: 34px;
-  padding: 4px 6px;
-  border-radius: 8px;
-  border: 1px solid var(--borde);
-  background: var(--panel);
+  padding: 6px 4px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #fffdf6, #e6d7b8);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.45);
   font-family: var(--fuente-juego);
-  font-weight: 800;
-  font-size: 0.85rem;
+  font-weight: 900;
+  font-size: 0.9rem;
+  line-height: 1.1;
   text-align: center;
-  color: var(--cian);
+  color: #1e2042;
 }
+.historial li.roja { color: #c81c3e; }
+.historial li:last-child { animation: vida-sube 0.25s ease-out; }
 
-.historial li.roja {
-  color: var(--rosa);
-}
-
-/* Título largo: un poco más pequeño en el móvil */
-.barra-juego h1 {
-  font-size: clamp(0.9rem, 4.4vw, 1.5rem);
+/* Pantallas bajitas: que quepan las cartas y los botones a la vez */
+@media (max-height: 640px) {
+  .mesa { --ancho: 98px; padding: 14px 8px 24px; border-width: 7px; }
+  .mensaje { font-size: 1rem; margin: 8px 0; }
+  .eleccion { height: 58px; }
 }

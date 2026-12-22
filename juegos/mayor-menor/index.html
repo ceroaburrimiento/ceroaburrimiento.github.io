@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Mayor o menor", "alternateName": "Mayor o menor · juego de cartas gratis", "description": "Mayor o menor: adivina si la siguiente carta será más alta o más baja y encadena la racha más larga. Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/mayor-menor/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Juego de mesa", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -51,29 +52,40 @@
 
     <p id="mensaje" class="mensaje">¿La siguiente será mayor o menor?</p>
 
-    <!-- La carta que ves y la siguiente, boca abajo -->
-    <div class="mesa">
-      <div id="actual" class="carta"></div>
-      <div class="flecha" aria-hidden="true">?</div>
-      <div id="siguiente" class="carta volteable">
-        <div class="cara dorso"></div>
-        <div class="cara frente" id="siguiente-frente"></div>
+    <!-- La carta que ves y el mazo; las cartas las pinta js/baraja.js -->
+    <div id="mesa" class="mesa">
+      <div class="monton">
+        <div id="actual" class="carta"></div>
+      </div>
+      <div id="flecha" class="signo" aria-hidden="true">?</div>
+      <div class="monton mazo">
+        <div id="siguiente" class="carta volteable">
+          <div class="cara dorso"></div>
+          <div class="cara frente" id="siguiente-frente"></div>
+        </div>
       </div>
     </div>
 
-    <div class="botones-eleccion">
-      <button id="mayor" class="boton eleccion mayor">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg> Mayor
-      </button>
-      <button id="menor" class="boton eleccion menor">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg> Menor
-      </button>
+    <div class="mandos">
+      <div id="eleccion" class="botones-eleccion">
+        <button id="mayor" class="eleccion mayor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg> <span>Mayor</span>
+        </button>
+        <button id="menor" class="eleccion menor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg> <span>Menor</span>
+        </button>
+      </div>
+      <div id="resultado" class="vida-panel" hidden></div>
     </div>
-    <button id="otra" class="boton otra" hidden>Jugar otra vez</button>
+
+    <div class="medallas">
+      <ol id="medallas" aria-hidden="true"></ol>
+      <p id="meta"></p>
+    </div>
 
     <ol id="historial" class="historial" aria-label="Últimas cartas"></ol>
 
-    <p class="ayuda-controles">El As es la carta más alta. Si sale igual, te salvas pero no sumas.<br>Teclado: ↑ mayor · ↓ menor</p>
+    <p class="ayuda-controles">El As es la carta más alta. Si sale igual, te salvas pero no sumas.<br>También puedes deslizar la carta hacia arriba o hacia abajo.<br>Teclado: ↑ mayor · ↓ menor</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
@@ -88,6 +100,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

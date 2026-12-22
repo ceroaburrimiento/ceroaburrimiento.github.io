@@ -1,75 +1,146 @@
-/* Estilos solo del Puzle deslizante */
+/* Estilos solo del Puzle deslizante (madera y cuadros: dibujos.js) */
 
-.marcador {
-  max-width: 420px;
+.marcador { max-width: 420px; }
+.barra-juego h1 { font-size: clamp(0.9rem, 4.4vw, 1.5rem); }
+.mensaje { margin: 12px 0 10px; }
+
+/* ---------- Caja de madera ---------- */
+
+.caja {
+  --lado: min(calc(94vw - 26px), 450px, max(calc(100svh - 330px), 250px));
+  position: relative;
+  width: max-content;
+  margin: 0 auto;
+  padding: 13px;
+  border-radius: 20px;
+  background: var(--caja) center / cover #6b3d1f;
+  box-shadow: inset 0 2px 1px rgba(255, 220, 170, 0.5), inset 0 -4px 5px rgba(0, 0, 0, 0.5), 0 0 0 2px var(--ambiente), 0 0 calc(14px + var(--tension) * 34px) 0 var(--ambiente), 0 16px 30px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.6s;
 }
-
-.barra-juego h1 {
-  font-size: clamp(0.9rem, 4.4vw, 1.5rem);
-}
-
 .tablero {
   --tam: 3;
-  --lado: min(90vw, 420px, 56vh);
   position: relative;
   width: var(--lado);
   height: var(--lado);
-  margin: 14px auto 16px;
-  border-radius: 16px;
-  border: 2px solid var(--ambiente);
-  background: #0b0b1d;
-  box-shadow: 0 0 calc(14px + var(--tension) * 30px) -4px var(--ambiente);
+  border-radius: 9px;
+  background: var(--fondo-caja) center / cover #1d0f08;
+  box-shadow: 0 0 0 2px rgba(20, 8, 2, 0.8), 0 1px 0 3px rgba(255, 215, 165, 0.25);
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
-  transition: border-color 0.6s, box-shadow 0.6s;
+}
+.tablero::after { /* sombra que hace la caja sobre el fondo */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
 }
 
+/* ---------- Fichas ---------- */
+
 .ficha {
-  --hueco: 5px;
   position: absolute;
   top: 0;
   left: 0;
   width: calc(var(--lado) / var(--tam));
   height: calc(var(--lado) / var(--tam));
-  padding: var(--hueco);
+  padding: 1.5px;
   box-sizing: border-box;
-  transition: transform 0.14s ease-out;
-  cursor: pointer;
+  transition: transform 0.13s ease-out;
+  cursor: grab;
+  will-change: transform;
 }
-
+.ficha.cogida { transition: none; z-index: 1; cursor: grabbing; }
 .ficha span {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
-  border-radius: 10px;
-  border: 2px solid var(--verde);
-  background: linear-gradient(145deg, rgba(45, 252, 155, 0.16), rgba(45, 252, 155, 0.04));
-  color: var(--texto);
+  border-radius: 11%;
+  background: var(--cuadro) var(--cx) var(--cy) / calc(var(--tam) * 100%) calc(var(--tam) * 100%);
+  box-shadow: 0 5px 7px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.12s, border-radius 0.5s;
+}
+.ficha.cogida span { box-shadow: 0 9px 13px rgba(0, 0, 0, 0.65); }
+.ficha span::before, .ficha span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--marco) center / 100% 100%;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.ficha span::after { background-image: var(--marco-oro); opacity: 0; }
+.ficha.en-sitio span::after { opacity: 1; }
+.ficha.encaja span { animation: encajar 0.35s ease-out; }
+@keyframes encajar { 45% { filter: brightness(1.5); } }
+.ficha span.no { animation: no 0.28s; }
+@keyframes no { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+.ficha b {
+  position: relative;
+  z-index: 1;
   font-family: var(--fuente-juego);
   font-weight: 900;
-  font-size: calc(var(--lado) / var(--tam) * 0.38);
-  box-shadow: 0 0 12px -4px var(--verde);
-  transition: border-color 0.3s, box-shadow 0.3s, color 0.3s;
+  font-size: calc(var(--lado) / var(--tam) * 0.45);
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: calc(var(--lado) / var(--tam) * 0.07) rgba(20, 8, 30, 0.88);
+  paint-order: stroke fill;
+  text-shadow: 0 3px 5px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.6s;
 }
+.ficha.en-sitio b { color: #ffe9a3; }
 
-/* Ficha que ya está en su sitio */
-.ficha.en-sitio span {
-  border-color: var(--cian);
-  color: var(--cian);
-  text-shadow: 0 0 10px var(--cian);
-  box-shadow: 0 0 16px -3px var(--cian);
+/* Resuelto: los marcos y los números se funden y queda el cuadro */
+.tablero.resuelto { overflow: hidden; background: var(--cuadro) center / 100% 100%; }
+.tablero.resuelto .ficha { padding: 0; cursor: default; }
+.tablero.resuelto .ficha span { border-radius: 0; box-shadow: none; animation: none; }
+.tablero.resuelto .ficha span::before, .tablero.resuelto .ficha span::after { opacity: 0; transition: opacity 0.7s 0.25s; }
+.tablero.resuelto .ficha b { opacity: 0; transition: opacity 0.7s 0.25s; }
+.tablero.resuelto::before { /* reflejo que cruza el cuadro terminado */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.6) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%;
+  animation: reflejo 1s ease-in-out 0.7s both;
+  pointer-events: none;
 }
+@keyframes reflejo { from { background-position: 130% 0; } to { background-position: -60% 0; } }
 
-.tablero.resuelto .ficha span {
-  animation: celebrar 0.9s ease-out both;
-}
+/* ---------- Metas y colección ---------- */
 
-@keyframes celebrar {
-  40% {
-    transform: scale(1.1);
-    background: rgba(45, 252, 155, 0.45);
-    color: #fff;
-  }
+.metas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 14px 0 12px; color: #ccd0f0; font-weight: 700; font-size: 0.92rem; text-align: center; }
+.controles { margin-top: 0; }
+.controles[hidden] { display: none; }
+
+.album { margin: 20px auto 0; text-align: center; }
+.album h2 { margin: 0 0 8px; font-family: var(--fuente-juego); font-size: 1rem; font-weight: 800; color: #eef0ff; }
+.album-fila { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: min(100%, 420px); margin: 0 auto; }
+.mini-cuadro {
+  aspect-ratio: 1;
+  min-width: 44px;
+  padding: 0;
+  border: 4px solid;
+  border-image: none;
+  border-color: #e0a868 #8a5226 #6b3b18 #c58a4c;
+  border-radius: 8px;
+  background: #1a1024 center / cover;
+  color: #8f86b8;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 1.2rem;
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
 }
+.mini-cuadro:disabled { cursor: default; opacity: 0.75; }
+.mini-cuadro.nuevo { border-color: #ffe48a #d08a1c #a8690c #ffd23f; animation: cuadro-nuevo 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) 0.4s backwards; }
+@keyframes cuadro-nuevo { from { transform: scale(0) rotate(-25deg); } }
+@media (hover: hover) { .mini-cuadro:not(:disabled):hover { transform: scale(1.08); } }
+
+#record { white-space: nowrap; font-size: clamp(1rem, 4.4vw, 1.4rem); line-height: 1.7; }

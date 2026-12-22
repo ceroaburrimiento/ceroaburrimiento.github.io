@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Buscaminas", "alternateName": "Buscaminas online gratis", "description": "Buscaminas de neón: destapa el campo sin pisar ninguna mina. Tres tamaños, primer toque siempre seguro. Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/buscaminas/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Puzle", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -51,13 +52,27 @@
 
     <p id="mensaje" class="mensaje">El primer toque siempre es seguro</p>
 
-    <div id="tablero" class="tablero" role="grid" aria-label="Campo de minas"></div>
+    <!-- Las casillas las crea juego.js; encima, el lienzo de tierra y explosiones -->
+    <div class="campo">
+      <div id="tablero" class="tablero" role="grid" aria-label="Campo de minas"></div>
+      <canvas id="polvo" class="polvo" aria-hidden="true"></canvas>
+      <div id="cartel"></div>
+    </div>
+
+    <div class="bajo-campo">
+      <div id="manejo" class="manejo">
+        <button id="modo-bandera" class="modo-bandera" aria-pressed="false">
+          <span class="cavar"><i aria-hidden="true"></i><b>Cavar</b></span>
+          <span class="marcar"><i aria-hidden="true"></i><b>Bandera</b></span>
+        </button>
+        <button id="pausa" class="boton secundario boton-pausa" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+      </div>
+      <div id="resultado" class="vida-panel" hidden></div>
+    </div>
+
+    <p class="metas"><span id="estrellas"></span> <span id="meta"></span></p>
 
     <div class="controles">
-      <button id="modo-bandera" class="boton secundario modo-bandera" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-3 4 3 4H6"/></svg>
-        <span>Bandera: no</span>
-      </button>
       <label class="nivel">
         Nivel:
         <select id="nivel">
@@ -73,7 +88,7 @@
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Destapa todas las casillas que no tienen mina. Cada número te dice cuántas minas hay en las 8 casillas de alrededor.</p>
-      <p>El primer toque siempre es seguro. Pon una bandera con clic derecho o manteniendo pulsado donde creas que hay una mina.</p>
+      <p>El primer toque siempre es seguro y todos los campos se pueden resolver pensando, sin adivinar. Pon una bandera con clic derecho o manteniendo pulsado donde creas que hay una mina.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -81,6 +96,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

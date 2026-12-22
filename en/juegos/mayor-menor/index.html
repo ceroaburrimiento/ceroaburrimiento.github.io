@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Higher or Lower","alternateName":"Higher or Lower · free card game","description":"Higher or Lower: guess whether the next card is higher or lower and build the longest streak. Free, on phone and computer.","url":"https://ceroaburrimiento.github.io/en/juegos/mayor-menor/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/en/"}}</script>
 </head>
@@ -50,29 +51,40 @@
 
     <p id="mensaje" class="mensaje">Will the next one be higher or lower?</p>
 
-    <!-- La carta que ves y la siguiente, boca abajo -->
-    <div class="mesa">
-      <div id="actual" class="carta"></div>
-      <div class="flecha" aria-hidden="true">?</div>
-      <div id="siguiente" class="carta volteable">
-        <div class="cara dorso"></div>
-        <div class="cara frente" id="siguiente-frente"></div>
+    <!-- La carta que ves y el mazo; las cartas las pinta js/baraja.js -->
+    <div id="mesa" class="mesa">
+      <div class="monton">
+        <div id="actual" class="carta"></div>
+      </div>
+      <div id="flecha" class="signo" aria-hidden="true">?</div>
+      <div class="monton mazo">
+        <div id="siguiente" class="carta volteable">
+          <div class="cara dorso"></div>
+          <div class="cara frente" id="siguiente-frente"></div>
+        </div>
       </div>
     </div>
 
-    <div class="botones-eleccion">
-      <button id="mayor" class="boton eleccion mayor">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"></path></svg> Higher
-      </button>
-      <button id="menor" class="boton eleccion menor">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg> Lower
-      </button>
+    <div class="mandos">
+      <div id="eleccion" class="botones-eleccion">
+        <button id="mayor" class="eleccion mayor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"></path></svg> <span>Higher</span>
+        </button>
+        <button id="menor" class="eleccion menor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg> <span>Lower</span>
+        </button>
+      </div>
+      <div id="resultado" class="vida-panel" hidden=""></div>
     </div>
-    <button id="otra" class="boton otra" hidden="">Play again</button>
+
+    <div class="medallas">
+      <ol id="medallas" aria-hidden="true"></ol>
+      <p id="meta"></p>
+    </div>
 
     <ol id="historial" class="historial" aria-label="Last cards"></ol>
 
-    <p class="ayuda-controles">The Ace is the highest card. If it's the same, you're safe but don't score.<br>Keyboard: ↑ higher · ↓ lower</p>
+    <p class="ayuda-controles">The Ace is the highest card. If it's the same, you're safe but don't score.<br>You can also swipe the card up or down.<br>Keyboard: ↑ higher · ↓ lower</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
@@ -87,6 +99,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

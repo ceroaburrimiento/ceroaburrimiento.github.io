@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Quebra-cabeça deslizante","alternateName":"Quebra-cabeça deslizante de números grátis","description":"Quebra-cabeça deslizante de números neon: ordene as peças deslizando-as pelo espaço vazio. Tabuleiros 3×3, 4×4 e 5×5. Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/puzle-deslizante/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -50,9 +51,15 @@
 
     <p id="mensaje" class="mensaje">Ordene os números do 1 até o fim</p>
 
-    <div id="tablero" class="tablero" aria-label="Tabuleiro do quebra-cabeça"></div>
+    <div class="caja">
+      <div id="tablero" class="tablero" aria-label="Tabuleiro do quebra-cabeça"></div>
+      <div id="cartel"></div>
+    </div>
 
-    <div class="controles">
+    <p class="metas"><span id="estrellas"></span> <span id="meta"></span></p>
+    <div id="resultado" class="vida-panel" hidden=""></div>
+
+    <div id="controles" class="controles">
       <label class="nivel">
         Tamanho:
         <select id="tamano">
@@ -61,14 +68,22 @@
           <option value="5">5×5 · Difícil</option>
         </select>
       </label>
+      <button id="pausa" class="boton secundario boton-pausa" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg></button>
       <button id="nuevo" class="boton">Embaralhar</button>
     </div>
-    <p class="ayuda-controles">Toque uma peça da mesma linha ou coluna do espaço vazio e todas deslizam de uma vez.<br>Você também pode deslizar o dedo ou usar as setas do teclado.</p>
+
+    <!-- Los cuadros que vas descubriendo (los pinta juego.js) -->
+    <section class="album">
+      <h2 id="album-titulo">Seus quadros</h2>
+      <div id="album" class="album-fila"></div>
+    </section>
+
+    <p class="ayuda-controles">Toque uma peça da mesma linha ou coluna do espaço vazio e todas deslizam de uma vez.<br>Arraste com o dedo, toque em uma peça ou use as setas do teclado.</p>
 
     <section class="como-se-juega">
       <h2>Como jogar</h2>
       <p>Ordene os números deslizando as peças para o espaço vazio. Se você tocar uma peça da mesma linha ou coluna do espaço, todas as do meio se movem.</p>
-      <p>Há tabuleiros de 3×3, 4×4 e 5×5, e sempre têm solução. As peças que já estão no lugar brilham.</p>
+      <p>Há tabuleiros de 3×3, 4×4 e 5×5, e sempre têm solução. As peças que já estão no lugar ficam com a moldura dourada e, ao terminar, você descobre um quadro para a sua coleção.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -76,6 +91,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>
