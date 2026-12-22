@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="../../css/comun.css">
   <link rel="stylesheet" href="../de-donde-eres/estilo.css">
   <link rel="stylesheet" href="../que-edad-tienes/estilo.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Âge mental","alternateName":"¿Cuántos años tiene tu cerebro?","description":"Cinq tests rapides de réflexes, mémoire, couleurs, calcul et vue pour calculer ton âge mental. Ton cerveau est-il plus jeune que toi ? Gratuit, sans inscription.","url":"https://ceroaburrimiento.github.io/fr/juegos/edad-mental/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Preguntas","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -51,12 +52,18 @@
 
     <p id="mensaje" class="mensaje">5 pruebas rápidas: reflejos, memoria, colores, cálculo y vista</p>
 
-    <section id="zona" class="zona-mental" aria-live="polite"></section>
+    <div id="labo" class="labo">
+      <ol id="pasos" class="pasos" aria-hidden="true"></ol>
+      <canvas id="escena" aria-hidden="true"></canvas>
+      <section id="zona" class="zona-mental" aria-live="polite"></section>
+    </div>
 
     <section id="resultado" class="resultado-dde" hidden="" aria-live="polite">
       <p class="sub-dde">Ton âge mental est…</p>
       <div id="edad" class="edad-grande"></div>
+      <p id="compara" class="compara"></p>
       <div id="partes" class="barras-dde"></div>
+      <p id="consejo" class="consejo"></p>
       <div class="controles">
         <button id="compartir" class="boton secundario">Partager le résultat</button>
         <button id="otra" class="boton">Rejouer</button>
@@ -74,6 +81,9 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

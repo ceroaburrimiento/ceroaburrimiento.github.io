@@ -1,125 +1,107 @@
 /* Estilos solo de Ruleta */
 .marcador { max-width: 440px; }
+.mensaje { min-height: 1.6em; }
 
-.rueda-caja {
-  max-width: 320px;
-  margin: 4px auto 0;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  box-shadow: 0 0 40px -8px var(--ambar);
-}
+/* ---------- Rueda ---------- */
+.hueco-rueda { width: min(100%, 350px); aspect-ratio: 1; margin: 4px auto 0; }
+.rueda-caja { position: relative; display: grid; place-items: center; width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#rueda { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.6), 0 0 50px -10px var(--ambar); }
+.premio { position: absolute; left: 50%; top: 74%; transform: translateX(-50%); padding: 2px 18px; border-radius: 999px; background: linear-gradient(180deg, #fff0a8, #ffae20); box-shadow: 0 4px 0 #94600a, 0 10px 20px rgba(0, 0, 0, 0.5); color: #2b1600; font: 900 1.7rem var(--fuente-juego); animation: vida-sube 0.35s; }
+.premio:empty { display: none; }
+/* En el móvil, mientras gira se pone delante de todo */
+.rueda-caja.delante { position: fixed; inset: 0; z-index: 60; width: auto; height: auto; background: radial-gradient(circle, rgba(8, 6, 28, 0.72), rgba(4, 3, 16, 0.94)); animation: entra-rueda 0.25s; }
+.rueda-caja.delante #rueda { width: min(94vw, 82svh, 460px); }
+.rueda-caja.delante .premio { top: calc(50% + min(47vw, 41svh, 230px) * 0.52); font-size: 2.2rem; }
+@keyframes entra-rueda { from { opacity: 0; } }
 
-#rueda { width: 100%; height: 100%; display: block; }
+.historial { display: flex; justify-content: center; gap: 5px; min-height: 30px; margin: 12px 0 6px; }
+.bolita { width: 29px; height: 29px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 900 0.84rem var(--fuente-juego); background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 55%); box-shadow: 0 3px 5px rgba(0, 0, 0, 0.5); }
+.bolita:first-child { outline: 2px solid var(--cian); outline-offset: 1px; }
+.rojo { --c: #cf1a34; } .negro { --c: #22212f; } .verde { --c: #10934f; }
 
-.historial {
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-  min-height: 26px;
-  margin: 10px 0 4px;
-  flex-wrap: wrap;
-}
-
-.bolita {
-  min-width: 26px;
-  height: 26px;
-  padding: 0 4px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font: 800 0.75rem var(--fuente-juego);
-}
-
-.bolita:first-child { outline: 2px solid var(--cian); }
-
+/* ---------- Tapete de fieltro ---------- */
 .mesa-ruleta {
-  max-width: 560px;
+  max-width: 660px;
   margin: 8px auto 0;
   padding: 12px;
-  border-radius: 22px;
-  border: 2px solid rgba(45, 252, 155, 0.35);
-  background: radial-gradient(ellipse at 50% 30%, rgba(45, 252, 155, 0.1), transparent 70%), #0c1a1c;
+  border-radius: 20px;
+  border: 9px solid #6f3b18;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.055) 1px, transparent 1.6px) 0 0 / 5px 5px, radial-gradient(circle, rgba(0, 0, 0, 0.12) 1px, transparent 1.6px) 2px 3px / 7px 7px, radial-gradient(ellipse at 50% 20%, #1c9a5d, #0a5533);
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 214, 120, 0.55), 0 7px 0 #3f1f0b, 0 18px 28px rgba(0, 0, 0, 0.5);
 }
-
-.tapete {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-auto-flow: column;
-  grid-template-rows: repeat(3, 1fr);
-  gap: 3px;
-}
-
-.tapete .cero { grid-row: 1 / 4; grid-column: auto; }
-.tapete { grid-template-columns: 1.2fr repeat(12, 1fr); }
+#tapete { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.tapete { display: grid; grid-template-columns: 1.15fr repeat(12, 1fr); grid-template-rows: repeat(3, 50px); grid-auto-flow: column; gap: 4px; }
+.tapete .cero { grid-row: 1 / 4; border-radius: 26px 8px 8px 26px; }
 
 .casilla {
   position: relative;
-  min-height: 38px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
   color: #fff;
-  font: 800 clamp(0.62rem, 2.6vw, 0.9rem) var(--fuente-juego);
+  font: 900 1.15rem var(--fuente-juego);
   cursor: pointer;
   padding: 0;
-  transition: transform 0.1s, box-shadow 0.2s;
+  touch-action: manipulation;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c, #17764a) 78%, #fff), var(--c, #17764a) 45%);
+  box-shadow: inset 0 0 0 2px rgba(255, 244, 210, 0.75), 0 3px 0 rgba(0, 0, 0, 0.4);
+  transition: transform 0.08s, filter 0.15s;
 }
-
-.casilla:active { transform: scale(0.94); }
-.casilla.rojo, .bolita.rojo { background: #c8246a; }
-.casilla.negro, .bolita.negro { background: #1b1a33; }
-.casilla.verde, .bolita.verde { background: #1a9e64; }
-.bolita { color: #fff; }
-
-/* La tabla cambia de orden para que los números queden como en una mesa real:
-   columna 1 arriba = 3, 6, 9… */
-.casilla.ganadora { box-shadow: 0 0 0 3px var(--ambar), 0 0 18px var(--ambar); z-index: 1; }
+.casilla:hover { filter: brightness(1.18); }
+.casilla:active { transform: translateY(2px) scale(0.97); }
+.casilla:focus-visible { outline: 3px solid #fff; outline-offset: 2px; z-index: 2; }
+.casilla span { text-shadow: 0 2px 2px rgba(0, 0, 0, 0.5); }
+.casilla.estrella::after { content: "★"; position: absolute; left: 4px; bottom: 1px; font-size: 0.72rem; color: #ffe07a; text-shadow: 0 1px 1px #000; }
+.casilla.ganadora { box-shadow: 0 0 0 4px #fff, 0 0 22px 6px var(--ambar); z-index: 1; }
+.casilla.cobra { animation: cobra 0.5s 8 alternate; z-index: 1; }
+@keyframes cobra { to { box-shadow: 0 0 0 4px #ffe07a, 0 0 24px 6px #ffb020; transform: scale(1.05); } }
 
 .ficha-puesta {
   position: absolute;
-  right: -4px;
-  top: -6px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 3px;
-  border-radius: 999px;
-  background: var(--ambar);
-  color: #1a1000;
-  font: 900 0.6rem/20px var(--fuente-juego);
-  font-style: normal;
-  box-shadow: 0 0 8px var(--ambar);
-  display: none;
-}
-
-.con-ficha .ficha-puesta { display: block; }
-
-.fuera {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  margin-top: 6px;
-}
-
-.fuera .casilla { background: rgba(255, 255, 255, 0.05); min-height: 40px; }
-.fuera .fuera-rojo { background: #c8246a; }
-.fuera .fuera-negro { background: #1b1a33; }
-
-.fichas-botones { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
-.ficha-boton {
-  --c: var(--cian);
-  width: 54px;
-  height: 54px;
+  left: 50%;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  margin: -21px 0 0 -19px;
   border-radius: 50%;
-  border: 3px dashed var(--c);
-  background: radial-gradient(circle, #1a1838 55%, transparent 56%), color-mix(in srgb, var(--c) 30%, #111);
-  color: var(--texto);
-  font: 900 0.95rem var(--fuente-juego);
-  box-shadow: 0 0 14px -4px var(--c);
-  cursor: pointer;
-  transition: transform 0.12s, opacity 0.2s;
+  background: center / 100% 100% no-repeat;
+  color: #fff;
+  font: 900 0.78rem/38px var(--fuente-juego);
+  text-align: center;
+  text-shadow: 0 1px 3px #000, 0 0 3px #000;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5), 0 7px 9px rgba(0, 0, 0, 0.5);
+  display: none;
+  pointer-events: none;
 }
-.ficha-boton[data-valor="25"] { --c: var(--verde); }
-.ficha-boton[data-valor="50"] { --c: var(--rosa); }
-.ficha-boton[data-valor="100"] { --c: var(--ambar); }
-.ficha-boton.elegida { transform: translateY(-4px) scale(1.08); box-shadow: 0 0 24px var(--c); border-style: solid; }
-.ficha-boton:disabled { opacity: 0.3; cursor: default; }
-.boton:disabled { opacity: 0.35; cursor: default; }
+.con-ficha .ficha-puesta { display: block; animation: cae-ficha 0.2s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes cae-ficha { from { transform: translateY(-26px) scale(1.5); opacity: 0; } }
+
+.fuera { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 9px; }
+.fuera .fuera-rojo { --c: #cf1a34; }
+.fuera .fuera-negro { --c: #22212f; }
+.fuera .casilla { font-size: 1rem; }
+.fuera .fuera-d1, .fuera .fuera-d2, .fuera .fuera-d3 { grid-column: span 2; order: -1; }
+.fuera .ficha-puesta { left: auto; right: -5px; top: -9px; margin: 0; width: 34px; height: 34px; line-height: 34px; font-size: 0.72rem; }
+
+/* ---------- Mando: fichas y botones siempre a mano ---------- */
+.mando { position: sticky; bottom: 0; z-index: 5; max-width: 660px; margin: 12px auto 0; padding: 10px 6px 12px; border-radius: 22px 22px 0 0; background: linear-gradient(180deg, rgba(24, 18, 58, 0.94), rgba(12, 9, 34, 0.98)); box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.mando .fichas-fila { margin-top: 0; }
+.mando .ficha-boton { width: 56px; height: 56px; }
+.mando .ficha-boton.elegida { transform: translateY(-5px) scale(1.08); outline: 3px solid #ffe07a; outline-offset: 2px; }
+.mando .controles { margin: 13px 0 0; gap: 8px; flex-wrap: nowrap; }
+.mando .controles .boton { padding: 10px 12px; font-size: 0.78rem; }
+.mando .controles .boton-gordo { min-width: 124px; min-height: 50px; font-size: 1.25rem; }
+.mando button:disabled { opacity: 0.4; cursor: default; }
+#coleccion b { color: #ffe07a; }
+
+/* Móvil: números en filas de 6, bien grandes para el dedo */
+@media (max-width: 620px) {
+  .mesa-ruleta { padding: 8px; border-width: 7px; }
+  .tapete { grid-template-columns: repeat(6, 1fr); grid-template-rows: none; grid-auto-flow: row; grid-auto-rows: 48px; gap: 5px; }
+  .tapete .casilla { order: var(--n); }
+  .tapete .cero { grid-row: auto; grid-column: 1 / -1; min-height: 0; border-radius: 22px 22px 8px 8px; }
+  .fuera { grid-template-columns: repeat(6, 1fr); }
+  .fuera .casilla { grid-column: span 2; font-size: 0.98rem; }
+}
+@media (max-width: 360px) { .mando .controles .boton { padding: 9px 8px; font-size: 0.68rem; } .mando .controles .boton-gordo { min-width: 100px; } .mando .ficha-boton { width: 50px; height: 50px; } }
+@media (prefers-reduced-motion: reduce) { .casilla.cobra, .con-ficha .ficha-puesta, .premio, .rueda-caja.delante { animation: none; } .casilla.cobra { box-shadow: 0 0 0 4px #ffe07a; } }

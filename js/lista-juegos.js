@@ -33,6 +33,20 @@ function leerVistos(clave, total) {
 
 const JUEGOS = [
   {
+    nombre: "Chispa contra el Aburrimiento",
+    descripcion: "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.",
+    categoria: "arcade",
+    color: "var(--ambar)",
+    enlace: "juegos/chispa/index.html",
+    disponible: true,
+    nuevo: true,
+    icono: '<svg viewBox="0 0 64 64"><path d="M32 4l7 14 15-4-5 15 11 9-14 5 1 15-15-8-15 8 1-15-14-5 11-9-5-15 15 4z"/><circle cx="26" cy="31" r="2.5"/><circle cx="38" cy="31" r="2.5"/><path d="M25 39c4 5 10 5 14 0"/></svg>',
+    record: function () {
+      const r = leerRecord("chispa-record");
+      return r ? r + " puntos" : null;
+    },
+  },
+  {
     nombre: "Tres en raya",
     descripcion: "Gana a la máquina… si puedes. En Imposible, aguanta.",
     categoria: "pensar",

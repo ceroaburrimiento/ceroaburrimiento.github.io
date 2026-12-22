@@ -1,5 +1,7 @@
 /* Textos del menú en inglés (ver js/idioma.js) */
 Idioma.agregar({
+  "Chispa contra el Aburrimiento": "Spark vs Boredom",
+  "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Wild 5-second challenges. Wake Boredom up and bring back the colour.",
   "Cero Aburrimiento": "Cero Aburrimiento",
   "Minijuegos para matar el aburrimiento": "Mini games to kill boredom",
   "Hecho con HTML, CSS y JavaScript · Sin anuncios, sin registro": "Made with HTML, CSS and JavaScript · No ads, no sign-up",
@@ -112,7 +114,7 @@ Idioma.agregar({
 Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Share with a friend",
   "✅ Enlace copiado": "✅ Link copied",
-  "42 minijuegos gratis online sin descargar": "42 free online mini games, no download",
+  "43 minijuegos gratis online sin descargar": "43 free online mini games, no download",
   "Todos los juegos": "All games",
   "Todos los juegos:": "All games:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Free mini games, no ads: snake, chess, dominoes, sudoku and lots more 🎮",

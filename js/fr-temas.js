@@ -109,3 +109,4 @@ Idioma.agregar({
  "Para picarse: haced todos la prueba de Edad mental y comparad el resultado. El que saque más años, recoge la mesa.": "Pour se défier : tout le monde fait le test d'Âge mental et compare. Celui qui obtient le plus d'années débarrasse la table.",
  "Para Nochevieja: en ¿Cuánto es un minuto? hay que parar justo a los 60 segundos sin mirar el reloj. Perfecto para esperar a las doce.": "Pour le Nouvel An : dans Combien dure une minute ? il faut s'arrêter pile à 60 secondes sans regarder l'heure. Parfait en attendant minuit."
 });
+Idioma.agregar({ "Chispa contra el Aburrimiento": "Étincelle contre l'Ennui", "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Des défis fous de 5 secondes. Réveille l'Ennui et rends les couleurs." });

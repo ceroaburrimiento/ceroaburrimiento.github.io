@@ -1,5 +1,7 @@
 /* Textos del menú en portugués (ver js/idioma.js) */
 Idioma.agregar({
+  "Chispa contra el Aburrimiento": "Faísca contra o Tédio",
+  "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Desafios malucos de 5 segundos. Acorde o Tédio e devolva a cor.",
   "Cero Aburrimiento": "Cero Aburrimiento",
   "Minijuegos para matar el aburrimiento": "Minijogos para matar o tédio",
   "Hecho con HTML, CSS y JavaScript · Sin anuncios, sin registro": "Feito com HTML, CSS e JavaScript · Sem anúncios, sem cadastro",
@@ -81,7 +83,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Mande o site para um amigo",
   "Pásale la web a un amigo": "Mande o site para um amigo",
   "✅ Enlace copiado": "✅ Link copiado",
-  "42 minijuegos gratis online sin descargar": "42 minijogos grátis online sem baixar nada",
+  "43 minijuegos gratis online sin descargar": "43 minijogos grátis online sem baixar nada",
   "Todos los juegos": "Todos os jogos",
   "Todos los juegos:": "Todos os jogos:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Minijogos grátis sem anúncios: snake, xadrez, dominó, sudoku e muito mais 🎮",

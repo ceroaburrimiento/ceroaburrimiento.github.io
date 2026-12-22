@@ -79,6 +79,7 @@ Idioma.agregar({
   "Constante": "Régulier", "Juega 3 días distintos": "Joue 3 jours différents",
   "Fiel": "Fidèle", "Juega 7 días distintos": "Joue 7 jours différents",
   "Serpiente larga": "Long serpent", "Haz 100 puntos en Snake": "Fais 100 points à Snake",
+  "Amigos para siempre": "Amis pour toujours", "Salva los 3 pueblos en Chispa": "Sauve les 3 villages dans Étincelle",
   "Piloto": "Pilote", "Haz 500 puntos en Esquiva": "Fais 500 points à Esquive",
   "Rayo": "Éclair", "Media de menos de 300 ms en Reflejos (Normal)": "Moyenne sous 300 ms à Réflexes (Normal)",
   "Derribador": "Démolisseur", "Llega al nivel 3 en Rompebloques": "Atteins le niveau 3 à Casse-briques",

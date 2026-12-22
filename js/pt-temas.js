@@ -109,3 +109,4 @@ Idioma.agregar({
  "Para picarse: haced todos la prueba de Edad mental y comparad el resultado. El que saque más años, recoge la mesa.": "Para competir: todos fazem o teste de Idade mental e comparam o resultado. Quem tirar mais anos arruma a mesa.",
  "Para Nochevieja: en ¿Cuánto es un minuto? hay que parar justo a los 60 segundos sin mirar el reloj. Perfecto para esperar a las doce.": "Para o Ano-Novo: em Quanto dura um minuto? você tem que parar exatamente aos 60 segundos sem olhar o relógio. Perfeito para esperar a meia-noite."
 });
+Idioma.agregar({ "Chispa contra el Aburrimiento": "Faísca contra o Tédio", "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Desafios malucos de 5 segundos. Acorde o Tédio e devolva a cor." });

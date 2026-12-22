@@ -58,6 +58,7 @@ const Logros = (function () {
     { id: "fabrica", icono: "🏭", nombre: "Magnate", como: "Fabrica un millón de chispas", meta: 1000000, valor: function () { return leer("clicker-total"); } },
     { id: "hoyo1", icono: "⛳", nombre: "Hoyo en uno", como: "Mete la bola de un solo golpe en Minigolf", ok: function () { return leer("minigolf-hoyos-en-uno") > 0; } },
     { id: "golf", icono: "🏌️", nombre: "Bajo par", como: "Termina el campo Clásico de Minigolf en 28 golpes o menos", ok: function () { const r = leer("minigolf-record"); return r > 0 && r <= 28; } },
+    { id: "chispa", icono: "👑", nombre: "Amigos para siempre", como: "Salva los 3 pueblos en Chispa", ok: function () { return leer("chispa-corona") > 0; } },
     { id: "reto1", icono: "🎯", nombre: "Retador", como: "Cumple 3 retos del día seguidos", meta: 3, valor: function () { return leer("reto-mejor-racha"); } },
     { id: "reto7", icono: "🔥", nombre: "Imparable", como: "Cumple 7 retos del día seguidos", meta: 7, valor: function () { return leer("reto-mejor-racha"); } },
   ];
@@ -65,6 +66,7 @@ const Logros = (function () {
   function meta(l) { return typeof l.meta === "function" ? l.meta() : l.meta; }
 
   function conseguido(l) {
+    if (l.id === "todos" && leerJSON("logros-vistos", []).indexOf("todos") >= 0) return true; // si ya lo tenías, no se pierde al añadir juegos
     try { return l.ok ? !!l.ok() : l.valor() >= meta(l); } catch (e) { return false; }
   }
 
@@ -122,7 +124,7 @@ const Logros = (function () {
     aviso.innerHTML = '<span class="aviso-icono">' + l.icono + '</span><span class="aviso-texto"><small>' +
       Idioma.t("¡Logro conseguido!") + "</small><b>" + Idioma.t(l.nombre) + "</b></span>";
     document.body.appendChild(aviso);
-    if (window.Efectos) Efectos.sonido("estrella");
+    if (typeof Efectos !== "undefined") Efectos.sonido("estrella");
     setTimeout(function () { aviso.classList.add("fuera"); }, 3200);
     setTimeout(function () { aviso.remove(); siguienteAviso(); }, 3700);
   }
@@ -158,6 +160,7 @@ Idioma.agregar({
   "Constante": "Regular", "Juega 3 días distintos": "Play on 3 different days",
   "Fiel": "Loyal", "Juega 7 días distintos": "Play on 7 different days",
   "Serpiente larga": "Long snake", "Haz 100 puntos en Snake": "Score 100 in Snake",
+  "Amigos para siempre": "Friends forever", "Salva los 3 pueblos en Chispa": "Save all 3 towns in Spark",
   "Piloto": "Pilot", "Haz 500 puntos en Esquiva": "Score 500 in Dodge",
   "Rayo": "Lightning", "Media de menos de 300 ms en Reflejos (Normal)": "Average under 300 ms in Reflexes (Normal)",
   "Derribador": "Wrecker", "Llega al nivel 3 en Rompebloques": "Reach level 3 in Brick Breaker",

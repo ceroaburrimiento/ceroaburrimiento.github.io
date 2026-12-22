@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Roulette","alternateName":"Free online roulette","description":"Free European roulette: bet on a number, color, even or odd and spin the wheel. Pretend chips, no real money, no sign-up. On phone and computer.","url":"https://ceroaburrimiento.github.io/en/juegos/ruleta/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Juego de casino","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/en/"}}</script>
 </head>
@@ -50,15 +51,17 @@
 
     <p id="mensaje" class="mensaje">Pick a chip and tap the table</p>
 
-    <div class="rueda-caja"><canvas id="rueda" aria-label="Roulette wheel"></canvas></div>
+    <div class="hueco-rueda"><div class="rueda-caja" id="caja-rueda"><canvas id="rueda" role="img" aria-label="Roulette wheel"></canvas><strong id="premio" class="premio"></strong></div></div>
     <div id="historial" class="historial" aria-label="Last numbers"></div>
 
+    <div class="juego-mesa">
     <section class="mesa-ruleta" aria-label="Table">
       <div id="tapete" class="tapete"></div>
       <div id="fuera" class="fuera"></div>
     </section>
 
-    <div class="fichas-botones">
+    <div class="mando">
+    <div class="fichas-fila">
       <button class="ficha-boton" data-valor="10">10</button>
       <button class="ficha-boton" data-valor="25">25</button>
       <button class="ficha-boton" data-valor="50">50</button>
@@ -67,14 +70,18 @@
     <div class="controles">
       <button id="borrar" class="boton secundario">Clear bets</button>
       <button id="repetir" class="boton secundario">Same bet</button>
-      <button id="girar" class="boton">Spin</button>
+      <button id="girar" class="boton-gordo">Spin</button>
     </div>
+    </div>
+    </div>
+    <p id="coleccion" class="vida-meta"><i></i>⭐ Numbers hit straight up: <b>0/37</b></p>
 
     <p class="ayuda-controles">A number pays 35 to 1. Dozen, 2 to 1. Red/Black, Even/Odd and 1-18/19-36, 1 to 1.<br>Keyboard: Space or Enter to spin</p>
 
     <section class="como-se-juega">
       <h2>How to play</h2>
       <p>Choose a chip value and tap the table where you want to bet: a number, a color, even or odd, a half or a dozen. You can place several bets at once. Then press Spin and watch where the ball lands.</p>
+      <p>Every number you hit straight up keeps its star on the table. Can you get them all? If you're in a hurry, tap the wheel while it spins and it finishes right away.</p>
       <p>It's a European roulette, with a single 0. You play with pretend chips: never real money. Chips are shared between Roulette, Poker and Slot Machine.</p>
       <p class="extra">Free, no ads, no sign-up. Works on phone and computer, and your record is saved automatically.</p>
       <a class="mas-juegos" href="/en/juegos-de-casino/">More casino games ▸</a>
@@ -84,6 +91,9 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/casino.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

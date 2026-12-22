@@ -5,6 +5,7 @@ https://ceroaburrimiento.github.io/juegos/ajedrez/
 https://ceroaburrimiento.github.io/juegos/blackjack/
 https://ceroaburrimiento.github.io/juegos/buscaminas/
 https://ceroaburrimiento.github.io/juegos/carriles/
+https://ceroaburrimiento.github.io/juegos/chispa/
 https://ceroaburrimiento.github.io/juegos/circulo-perfecto/
 https://ceroaburrimiento.github.io/juegos/clicker/
 https://ceroaburrimiento.github.io/juegos/corredor/
@@ -59,6 +60,7 @@ https://ceroaburrimiento.github.io/en/juegos/ajedrez/
 https://ceroaburrimiento.github.io/en/juegos/blackjack/
 https://ceroaburrimiento.github.io/en/juegos/buscaminas/
 https://ceroaburrimiento.github.io/en/juegos/carriles/
+https://ceroaburrimiento.github.io/en/juegos/chispa/
 https://ceroaburrimiento.github.io/en/juegos/circulo-perfecto/
 https://ceroaburrimiento.github.io/en/juegos/clicker/
 https://ceroaburrimiento.github.io/en/juegos/corredor/
@@ -113,6 +115,7 @@ https://ceroaburrimiento.github.io/pt/juegos/ajedrez/
 https://ceroaburrimiento.github.io/pt/juegos/blackjack/
 https://ceroaburrimiento.github.io/pt/juegos/buscaminas/
 https://ceroaburrimiento.github.io/pt/juegos/carriles/
+https://ceroaburrimiento.github.io/pt/juegos/chispa/
 https://ceroaburrimiento.github.io/pt/juegos/circulo-perfecto/
 https://ceroaburrimiento.github.io/pt/juegos/clicker/
 https://ceroaburrimiento.github.io/pt/juegos/corredor/
@@ -167,6 +170,7 @@ https://ceroaburrimiento.github.io/fr/juegos/ajedrez/
 https://ceroaburrimiento.github.io/fr/juegos/blackjack/
 https://ceroaburrimiento.github.io/fr/juegos/buscaminas/
 https://ceroaburrimiento.github.io/fr/juegos/carriles/
+https://ceroaburrimiento.github.io/fr/juegos/chispa/
 https://ceroaburrimiento.github.io/fr/juegos/circulo-perfecto/
 https://ceroaburrimiento.github.io/fr/juegos/clicker/
 https://ceroaburrimiento.github.io/fr/juegos/corredor/

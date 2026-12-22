@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Roleta","alternateName":"Roleta online grátis","description":"Roleta europeia grátis: aposte em número, cor, par ou ímpar e gire a roda. Fichas de mentira, sem dinheiro real, sem cadastro. No celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/ruleta/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Juego de casino","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -50,15 +51,17 @@
 
     <p id="mensaje" class="mensaje">Escolha a ficha e toque na mesa</p>
 
-    <div class="rueda-caja"><canvas id="rueda" aria-label="Roda da roleta"></canvas></div>
+    <div class="hueco-rueda"><div class="rueda-caja" id="caja-rueda"><canvas id="rueda" role="img" aria-label="Roda da roleta"></canvas><strong id="premio" class="premio"></strong></div></div>
     <div id="historial" class="historial" aria-label="Últimos números"></div>
 
+    <div class="juego-mesa">
     <section class="mesa-ruleta" aria-label="Mesa">
       <div id="tapete" class="tapete"></div>
       <div id="fuera" class="fuera"></div>
     </section>
 
-    <div class="fichas-botones">
+    <div class="mando">
+    <div class="fichas-fila">
       <button class="ficha-boton" data-valor="10">10</button>
       <button class="ficha-boton" data-valor="25">25</button>
       <button class="ficha-boton" data-valor="50">50</button>
@@ -67,14 +70,18 @@
     <div class="controles">
       <button id="borrar" class="boton secundario">Tirar apostas</button>
       <button id="repetir" class="boton secundario">Repetir</button>
-      <button id="girar" class="boton">Girar</button>
+      <button id="girar" class="boton-gordo">Girar</button>
     </div>
+    </div>
+    </div>
+    <p id="coleccion" class="vida-meta"><i></i>⭐ Números acertados em cheio: <b>0/37</b></p>
 
     <p class="ayuda-controles">Um número paga 35 para 1. Dúzia, 2 para 1. Vermelho/Preto, Par/Ímpar e 1-18/19-36, 1 para 1.<br>Teclado: Espaço ou Enter para girar</p>
 
     <section class="como-se-juega">
       <h2>Como jogar</h2>
       <p>Escolha o valor da ficha e toque na mesa onde quer apostar: um número, uma cor, par ou ímpar, uma metade ou uma dúzia. Pode fazer várias apostas ao mesmo tempo. Depois aperte Girar e veja onde a bola cai.</p>
+      <p>Cada número que você acertar em cheio ganha sua estrela na mesa. Vai conseguir todos? Se tiver pressa, toque na roda enquanto gira e ela termina na hora.</p>
       <p>É uma roleta europeia, com um só 0. Joga-se com fichas de mentira: nunca há dinheiro real. As fichas são as mesmas na Roleta, Pôquer e Caça-níqueis.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e seu recorde é salvo sozinho.</p>
       <a class="mas-juegos" href="/pt/juegos-de-casino/">Mais jogos de cassino ▸</a>
@@ -84,6 +91,9 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/casino.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

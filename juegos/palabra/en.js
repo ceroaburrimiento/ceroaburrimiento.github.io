@@ -42,3 +42,10 @@ Idioma.agregar({
   "Adivina la palabra de 5 letras en 6 intentos. Verde: la letra está bien colocada. Ámbar: está en la palabra, pero en otro sitio. Gris: no está.": "Guess the 5-letter word in 6 tries. Green: the letter is in the right place. Amber: it's in the word but somewhere else. Grey: it's not in the word.",
   "Hay una palabra nueva cada día, la misma para todos. Cuando acabes, comparte tu resultado sin desvelar la palabra.": "There's a new word every day, the same for everyone. When you finish, share your result without giving the word away."
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Debajo del resultado verás en cuántos intentos sueles acertar. ¿Consigues que ganen los números bajos?": "Below your result you'll see how many tries you usually need. Can you make the low numbers win?",
+  "Tus aciertos por número de intentos": "Your wins by number of tries",
+}, [
+]);

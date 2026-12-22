@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Palabra del día", "alternateName": "Palabra del día · adivina la palabra en español", "description": "Adivina la palabra del día en 6 intentos: una palabra de 5 letras en español, con Ñ. Verde si la letra está bien, amarillo si está en otro sitio. Gratis, online y con modo libre.", "url": "https://ceroaburrimiento.github.io/juegos/palabra/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Puzle", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -60,6 +61,7 @@
 
     <div id="final" class="final oculto">
       <p id="final-texto"></p>
+      <div id="reparto" class="reparto" aria-label="Tus aciertos por número de intentos"></div>
       <div class="final-botones">
         <button id="compartir" class="boton">Compartir resultado</button>
         <button id="otra" class="boton secundario">Jugar otra (libre)</button>
@@ -80,6 +82,7 @@
       <h2>Cómo se juega</h2>
       <p>Adivina la palabra de 5 letras en 6 intentos. Verde: la letra está bien colocada. Ámbar: está en la palabra, pero en otro sitio. Gris: no está.</p>
       <p>Hay una palabra nueva cada día, la misma para todos. Cuando acabes, comparte tu resultado sin desvelar la palabra.</p>
+      <p>Debajo del resultado verás en cuántos intentos sueles acertar. ¿Consigues que ganen los números bajos?</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -87,6 +90,7 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
   <script src="palabras.js"></script>
   <script src="palabras-en.js"></script>
   <script src="palabras-pt.js"></script>

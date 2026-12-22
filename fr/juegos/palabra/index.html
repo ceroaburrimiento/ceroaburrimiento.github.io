@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Mot du jour","alternateName":"Mot du jour · devine le mot de 5 lettres","description":"Devine le mot du jour en 6 essais : un mot français de 5 lettres. Vert si la lettre est bien placée, ambre si elle est ailleurs. Gratuit, en ligne, avec un mode libre.","url":"https://ceroaburrimiento.github.io/fr/juegos/palabra/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -59,6 +60,7 @@
 
     <div id="final" class="final oculto">
       <p id="final-texto"></p>
+      <div id="reparto" class="reparto" aria-label="Tes réussites par nombre d'essais"></div>
       <div class="final-botones">
         <button id="compartir" class="boton">Partager le résultat</button>
         <button id="otra" class="boton secundario">Rejouer (libre)</button>
@@ -79,6 +81,7 @@
       <h2>Comment jouer</h2>
       <p>Devine le mot de 5 lettres en 6 essais. Vert : la lettre est bien placée. Ambre : elle est dans le mot, mais ailleurs. Gris : elle n'y est pas.</p>
       <p>Il y a un nouveau mot chaque jour, le même pour tous. Quand tu as fini, partage ton résultat sans dévoiler le mot.</p>
+      <p>Sous le résultat, tu verras en combien d'essais tu trouves d'habitude. Arriveras-tu à faire gagner les petits nombres ?</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -86,6 +89,7 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
   <script src="palabras.js"></script>
   <script src="palabras-en.js"></script>
   <script src="palabras-pt.js"></script>

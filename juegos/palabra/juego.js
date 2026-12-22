@@ -5,6 +5,7 @@
    - "Del día": la misma palabra para todos, cambia a medianoche.
      Se guarda cómo vas, y la racha cuenta días seguidos acertados.
    - "Libre": palabras al azar, todas las que quieras.
+   - Al acabar se ve en cuántos intentos sueles acertar.
    ========================================================= */
 
 const LETRAS = 5;
@@ -17,6 +18,7 @@ const CLAVE_RACHA = "palabra-racha" + SUFIJO;
 const CLAVE_RECORD = "palabra-record";
 const CLAVE_ACERTADAS = "palabra-acertadas";
 const CLAVE_ULTIMO = "palabra-ultimo-dia" + SUFIJO;
+const CLAVE_REPARTO = "palabra-reparto";  // cuántas veces has acertado en 1, 2… 6 intentos
 // La Ñ solo sale cuando se juega en español
 const FILAS_TECLADO = Idioma.codigo === "es" ? ["QWERTYUIOP", "ASDFGHJKLÑ", "<ZXCVBNM>"] : ["QWERTYUIOP", "ASDFGHJKL", "<ZXCVBNM>"];
 const ANIMOS = ["¡Increíble! 🤯", "¡Genial! 🔥", "¡Muy bien! ⭐", "¡Bien hecho! 👏", "¡Bien! 😄", "¡Por los pelos! 😅"];
@@ -41,6 +43,15 @@ let teclas = {};
 let racha = Number(localStorage.getItem(CLAVE_RACHA)) || 0;
 let record = Number(localStorage.getItem(CLAVE_RECORD)) || 0;
 let acertadas = Number(localStorage.getItem(CLAVE_ACERTADAS)) || 0;
+
+let reparto = [0, 0, 0, 0, 0, 0];
+try { const g = JSON.parse(localStorage.getItem(CLAVE_REPARTO)); if (Array.isArray(g) && g.length === INTENTOS && g.every(function (n) { return Number.isInteger(n) && n >= 0; })) reparto = g; } catch (e) {}
+
+// Tablero de madera y fichas con textura
+rejillaEl.style.setProperty("--madera", Vida.textura(300, 220, function (c) {
+  const g = c.createLinearGradient(0, 0, 0, 220); g.addColorStop(0, "#9a5a2b"); g.addColorStop(1, "#6f3b18"); c.fillStyle = g; c.fillRect(0, 0, 300, 220);
+  const r = Vida.azar(21); for (let i = 0; i < 70; i++) { const y = r(0, 220), o = r(-5, 5); c.strokeStyle = r() < 0.5 ? "rgba(60,25,5," + r(0.08, 0.28) + ")" : "rgba(255,200,140," + r(0.04, 0.14) + ")"; c.lineWidth = r(0.5, 2); c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(100, y + o, 200, y - o, 300, y); c.stroke(); }
+}, 1));
 
 function hoy() {
   const ahora = new Date();
@@ -191,6 +202,7 @@ function escribir(letra) {
   c.textContent = letra;
   c.classList.add("llena");
   Efectos.sonido("letra");
+  rejillaEl.children[intentos.length].classList.toggle("lista", actual.length === LETRAS);
 }
 
 function borrar() {
@@ -198,6 +210,7 @@ function borrar() {
   const c = casillas[intentos.length][actual.length - 1];
   c.textContent = "";
   c.classList.remove("llena");
+  rejillaEl.children[intentos.length].classList.remove("lista");
   actual = actual.slice(0, -1);
 }
 
@@ -233,6 +246,7 @@ function enviar() {
   guardarDia();
   bloqueado = true;
   const fila = intentos.length - 1;
+  rejillaEl.children[fila].classList.remove("lista");
   pintarFila(fila, palabra, true);
   setTimeout(function () {
     bloqueado = false;
@@ -268,6 +282,7 @@ function pintarFila(f, palabra, animar) {
     const aplicar = function () {
       c.classList.add(res[i]);
       pintarTecla(palabra[i], res[i]);
+      if (animar && res[i] === "verde" && !Vida.reducido) { const q = c.getBoundingClientRect(); Efectos.chispas(q.left + q.width / 2, q.top + q.height / 2, "#7dffb4"); }
       if (animar) Efectos.sonido("destapar", i + (res[i] === "verde" ? 6 : res[i] === "amarilla" ? 3 : 0));
     };
     if (animar) {
@@ -295,6 +310,8 @@ function pintarTecla(letra, color) {
 
 function ganarOPerder(acierto, fila) {
   if (acierto) {
+    reparto[intentos.length - 1]++;
+    localStorage.setItem(CLAVE_REPARTO, JSON.stringify(reparto));
     acertadas++;
     if (modo === "dia") {
       const dia = diaPartida;
@@ -337,11 +354,22 @@ function mostrarFinal(acierto, recien) {
     mensajeEl.textContent = recien ? "¡Casi! 😢" : "Hoy no pudo ser";
     finalTextoEl.textContent = "La palabra era «" + solucion + "»";
   }
+  pintarReparto(acierto ? n : 0);
   document.getElementById("compartir").classList.toggle("oculto", modo !== "dia");
   proximaEl.classList.toggle("oculto", modo !== "dia");
   actualizarCuentaAtras();
   finalEl.classList.remove("oculto");
   tecladoEl.classList.add("oculto");
+  if (recien) Vida.aLaVista(finalEl);
+}
+
+function pintarReparto(ahora) {
+  const caja = document.getElementById("reparto"), max = Math.max.apply(null, reparto);
+  caja.innerHTML = ""; caja.classList.toggle("oculto", !max);
+  reparto.forEach(function (n, i) {
+    const f = document.createElement("div"); f.innerHTML = "<b></b><i><em></em></i>"; if (i + 1 === ahora) f.className = "ahora";
+    f.firstChild.textContent = i + 1; f.querySelector("em").textContent = n; f.querySelector("i").style.setProperty("--l", max ? 12 + 88 * n / max + "%" : "12%"); f.style.setProperty("--i", i); caja.appendChild(f);
+  });
 }
 
 function actualizarCuentaAtras() {

@@ -109,3 +109,4 @@ Idioma.agregar({
  "Para picarse: haced todos la prueba de Edad mental y comparad el resultado. El que saque más años, recoge la mesa.": "For some rivalry: everyone takes the Mental age test and compares results. Whoever gets the oldest age clears the table.",
  "Para Nochevieja: en ¿Cuánto es un minuto? hay que parar justo a los 60 segundos sin mirar el reloj. Perfecto para esperar a las doce.": "For New Year's Eve: in How long is a minute? you must stop at exactly 60 seconds without looking at a clock. Perfect while waiting for midnight."
 });
+Idioma.agregar({ "Chispa contra el Aburrimiento": "Spark vs Boredom", "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Wild 5-second challenges. Wake Boredom up and bring back the colour." });

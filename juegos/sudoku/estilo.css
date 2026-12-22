@@ -5,223 +5,179 @@
 }
 
 .mensaje {
-  min-height: 1.5em;
+  min-height: 3.7em;
+  display: grid;
+  place-items: center;
   font-size: 0.95rem;
 }
 
-/* ---------- Tablero ---------- */
+/* ---------- La hoja de papel ---------- */
+.hoja {
+  --lado: min(92vw - 22px, 430px, 58svh);
+  --tinta: #1d2036;
+  --boli: #1746c9;
+  position: relative;
+  width: max-content;
+  margin: 10px auto 16px;
+  padding: 11px;
+  border-radius: 10px;
+  background: var(--papel) #fbf4e2;
+  box-shadow: 0 1px 0 #fff inset, 0 6px 0 -2px #e2d5b4, 0 10px 0 -4px #cbbb93, 0 22px 34px rgba(0, 0, 0, 0.55);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.avance { height: 7px; margin-bottom: 9px; border-radius: 7px; background: rgba(60, 45, 20, 0.16); overflow: hidden; }
+.avance i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(180deg, #59d98f, #17a45a); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.4s; }
 
 .tablero {
-  --lado: min(92vw, 440px, 56vh);
   width: var(--lado);
   height: var(--lado);
   display: grid;
   grid-template-columns: repeat(9, 1fr);
   grid-template-rows: repeat(9, 1fr);
-  margin: 10px auto 14px;
-  border: 2px solid var(--azul);
-  border-radius: 10px;
+  border: 3px solid var(--tinta);
+  border-radius: 4px;
   overflow: hidden;
-  background: #0b0b1d;
-  box-shadow: 0 0 22px -6px var(--azul);
-  -webkit-user-select: none;
-  user-select: none;
 }
 
 .celda {
   position: relative;
   border: none;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(40, 45, 80, 0.32);
+  border-bottom: 1px solid rgba(40, 45, 80, 0.32);
   background: transparent;
   padding: 0;
   font-family: var(--fuente-juego);
-  font-size: calc(var(--lado) / 9 * 0.56);
+  font-size: calc(var(--lado) / 9 * 0.62);
   font-weight: 800;
-  color: var(--cian);
+  line-height: 1;
+  color: var(--boli);
   cursor: pointer;
   display: grid;
   place-items: center;
   touch-action: manipulation;
-  transition: background 0.15s;
+  transition: background 0.12s;
 }
+.celda.borde-der { border-right: 3px solid var(--tinta); }
+.celda.borde-abajo { border-bottom: 3px solid var(--tinta); }
+.celda.fija { color: var(--tinta); background: rgba(90, 70, 30, 0.07); }
+/* Lo que escribes tú, a boli azul y un poco inclinado */
+.celda:not(.fija) { font-style: italic; }
+.celda.relacionada { background: rgba(70, 150, 255, 0.17); }
+.celda.mismo { background: #ffe25c; }
+.celda.nota-igual { box-shadow: inset 0 0 0 2px #e9b800; }
+.celda.seleccionada { background: #9fd0ff; box-shadow: inset 0 0 0 3px #1746c9; z-index: 1; }
+.celda.pista-dada { color: #b35a00; }
+.celda.escrita { animation: escribir 0.22s ease-out; }
+@keyframes escribir { from { font-size: calc(var(--lado) / 9 * 0.95); color: #6b93ff; } }
 
-/* Líneas gruesas de las cajas de 3x3 */
-.celda.borde-der {
-  border-right: 2px solid rgba(61, 169, 255, 0.55);
-}
-
-.celda.borde-abajo {
-  border-bottom: 2px solid rgba(61, 169, 255, 0.55);
-}
-
-.celda.fija {
-  color: var(--texto);
-  cursor: pointer;
-}
-
-.celda.relacionada {
-  background: rgba(61, 169, 255, 0.08);
-}
-
-.celda.mismo {
-  background: rgba(51, 240, 255, 0.18);
-  text-shadow: 0 0 10px var(--cian);
-}
-
-.celda.seleccionada {
-  background: rgba(51, 240, 255, 0.32);
-  box-shadow: inset 0 0 0 2px var(--cian);
-}
-
-.celda.pista-dada {
-  color: var(--ambar);
-}
-
-.celda.error {
-  color: var(--rojo);
-  background: rgba(255, 59, 78, 0.25);
-  animation: temblor 0.35s;
-}
-
+.celda.error { color: #d3122f; background: #ffc9cf; animation: temblor 0.35s; }
+.celda.error::after { content: ""; position: absolute; inset: 7%; border: 3px solid #d3122f; border-radius: 48% 54% 46% 56%; transform: rotate(-12deg); }
 @keyframes temblor {
-  25% { transform: translateX(-3px); }
-  75% { transform: translateX(3px); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
 }
 
-.celda.completa {
-  animation: brillo 0.8s ease-out;
-}
-
+/* Fila, columna o caja completa: pasa un rotulador verde */
+.celda.completa { animation: brillo 0.85s ease-out; }
 @keyframes brillo {
-  30% {
-    background: rgba(45, 252, 155, 0.35);
-    color: #fff;
-  }
+  30% { background: #6be9a0; color: #064b29; transform: scale(1.08); }
 }
-
-.celda.ganada {
-  animation: ola 0.9s ease-out both;
-}
-
+.celda.ganada { animation: ola 0.9s ease-out both; }
 @keyframes ola {
-  40% {
-    background: rgba(45, 252, 155, 0.4);
-    transform: scale(1.12);
-  }
+  40% { background: #6be9a0; transform: scale(1.16); }
 }
+.perdida .tablero { filter: saturate(0.55); }
 
-/* Notas: mini rejilla de 3x3 dentro de la celda */
+/* Sello de tinta al resolverlo */
+.sello {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  z-index: 3;
+  padding: 6px 18px;
+  border: 6px double #d3122f;
+  border-radius: 14px;
+  color: #d3122f;
+  background: rgba(251, 244, 226, 0.9);
+  font: 900 calc(var(--lado) * 0.125) / 1.15 var(--fuente-juego);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-13deg);
+  animation: sellar 0.28s cubic-bezier(0.5, 0, 0.9, 0.6) backwards;
+}
+@keyframes sellar { from { transform: translate(-50%, -50%) rotate(-24deg) scale(3); opacity: 0; } }
+.hoja > .cartel { border-radius: 10px; }
+
+/* Notas a lápiz: mini rejilla de 3x3 dentro de la casilla */
 .notas {
   position: absolute;
   inset: 2px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
-  font-size: calc(var(--lado) / 9 * 0.24);
-  font-weight: 700;
-  color: var(--texto-suave);
+  font-size: calc(var(--lado) / 9 * 0.29);
+  font-weight: 800;
+  font-style: normal;
+  color: #59607c;
   line-height: 1;
 }
-
-.notas span {
-  display: grid;
-  place-items: center;
-}
+.notas span { display: grid; place-items: center; }
 
 /* ---------- Herramientas y números ---------- */
-
-.herramientas {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
+.herramientas { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
 .herramienta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--borde);
-  background: var(--panel);
-  color: var(--texto);
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 0;
+  background: linear-gradient(180deg, #4b4a7a, #2f2e54);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #17162f;
+  color: #fff;
   font-family: var(--fuente);
   font-weight: 800;
   font-size: 0.9rem;
   cursor: pointer;
-}
-
-.herramienta svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.herramienta b {
-  font-family: var(--fuente-juego);
-}
-
-.herramienta[aria-pressed="true"] {
-  color: var(--ambar);
-  border-color: var(--ambar);
-  box-shadow: 0 0 12px -3px var(--ambar);
-}
-
-.herramienta:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.numeros {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 5px;
-  width: min(92vw, 440px);
-  margin: 0 auto;
-}
-
-.numero {
-  position: relative;
-  height: 54px;
-  border-radius: 10px;
-  border: 1px solid var(--borde);
-  background: var(--panel);
-  color: var(--cian);
-  font-family: var(--fuente-juego);
-  font-size: 1.45rem;
-  font-weight: 900;
-  cursor: pointer;
-  padding: 0;
   touch-action: manipulation;
 }
+.herramienta:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 0 #17162f; }
+.herramienta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.herramienta b { font-family: var(--fuente-juego); }
+.herramienta[aria-pressed="true"]:not(.boton-pausa) { background: linear-gradient(180deg, #ffe48f, #ffb22e); box-shadow: inset 0 1px 0 #fff, 0 4px 0 #97600d; color: #2b1600; }
+.herramienta:disabled { opacity: 0.4; cursor: default; }
 
-.numero small {
-  position: absolute;
-  bottom: 3px;
-  right: 5px;
-  font-size: 0.6rem;
-  color: var(--texto-suave);
+.numeros { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; width: min(94vw, 452px); margin: 0 auto 6px; }
+.numero {
+  position: relative;
+  height: 60px;
+  border-radius: 11px;
+  border: 0;
+  background: linear-gradient(180deg, #fffdf4, #e6d9b8);
+  box-shadow: inset 0 2px 0 #fff, 0 5px 0 #a48f5e, 0 9px 12px rgba(0, 0, 0, 0.35);
+  color: #1746c9;
+  font-family: var(--fuente-juego);
+  font-size: 1.65rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0 11px;
+  touch-action: manipulation;
+  transition: transform 0.07s, box-shadow 0.07s;
 }
-
-.numero:hover:not(:disabled) {
-  border-color: var(--cian);
-  box-shadow: 0 0 12px -4px var(--cian);
-}
-
-.numero:disabled {
-  opacity: 0.2;
-  cursor: default;
-}
-
-.numeros.modo-notas .numero {
-  color: var(--ambar);
-}
+.numero small { position: absolute; bottom: 5px; left: 0; right: 0; font-size: 0.72rem; color: #6d6040; }
+.numero:active { transform: translateY(4px); box-shadow: inset 0 2px 0 #fff, 0 1px 0 #a48f5e; }
+.numero:focus-visible, .herramienta:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.numero:disabled { filter: grayscale(0.8); opacity: 0.4; cursor: default; }
+.numero.hecho { filter: none; opacity: 1; background: linear-gradient(180deg, #7be8ab, #23b46c); box-shadow: 0 2px 0 #0b6b41; transform: translateY(3px); color: rgba(5, 60, 32, 0.55); }
+.numero.hecho small { font-size: 0; }
+.numero.hecho small::after { content: "✓"; font-size: 0.85rem; color: #053c20; }
+.numeros.modo-notas .numero:not(.hecho) { color: #59607c; background: linear-gradient(180deg, #fff3cf, #ffd06a); box-shadow: inset 0 2px 0 #fff, 0 5px 0 #a8741a; }
+@media (max-width: 380px) { .herramienta { padding: 8px 9px; font-size: 0.82rem; } .numero { height: 54px; font-size: 1.45rem; } }
+@media (prefers-reduced-motion: reduce) { .celda, .sello { animation: none !important; } }
 
 .controles {
   flex-wrap: wrap;

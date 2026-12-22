@@ -315,6 +315,7 @@ const Efectos = (function () {
 
   return {
     sonido: sonido,
+    nota: tono, // una nota suelta: (frecuencia, segundos, {tipo, volumen, hasta, retraso})
     confeti: confeti,
     chispas: chispas,
     sacudir: sacudir,
@@ -339,7 +340,7 @@ const Efectos = (function () {
     parchis: "madera", domino: "madera", ajedrez: "madera", "tres-en-raya": "madera",
     "hundir-la-flota": "oceano",
     snake: "arcade", esquiva: "arcade", reflejos: "arcade", carriles: "arcade", corredor: "arcade",
-    rompebloques: "arcade", encaja: "arcade", paletas: "arcade", clicker: "arcade",
+    rompebloques: "arcade", encaja: "arcade", paletas: "arcade", clicker: "arcade", chispa: "arcade",
     "piedra-papel-tijera": "pizarra", buscaminas: "pizarra", ahorcado: "pizarra", sudoku: "pizarra",
     "puzle-deslizante": "pizarra", palabra: "pizarra",
   };

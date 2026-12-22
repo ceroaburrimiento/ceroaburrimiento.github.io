@@ -36,3 +36,10 @@ Idioma.agregar({
 [/^Apostado: (\d+)\. ¡A girar!$/, "Apostado: $1. Vamos girar!"],
 [/^Sale el (\d+) (rojo|negro|verde)(.*)$/, function (n, c, r) { const col = { rojo: "vermelho", negro: "preto", verde: "verde" }[c]; return "Deu " + n + " " + col + r.replace(" · ¡¡PLENO!! ", " · NÚMERO PLENO!! ").replace(" · ¡Ganas! ", " · Você ganha! ").replace(" · ¡Récord! 🏆", " · Recorde! 🏆").replace(". Esta vez no 😬", ". Desta vez não 😬"); }]
 ]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "⭐ Números acertados de pleno:": "⭐ Números acertados em cheio:",
+  "Cada número que aciertes de pleno se queda con su estrella en el tapete. ¿Los conseguirás todos? Si tienes prisa, toca la rueda mientras gira y acaba al momento.": "Cada número que você acertar em cheio ganha sua estrela na mesa. Vai conseguir todos? Se tiver pressa, toque na roda enquanto gira e ela termina na hora.",
+}, [
+]);

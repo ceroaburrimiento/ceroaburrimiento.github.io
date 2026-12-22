@@ -239,7 +239,7 @@ const Ranking = (function () {
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "ranking-" + juegoActual, event: true });
     formulario = '<p class="aviso-ranking ok">' + tx.enviado + "</p>";
     pintar(juegoActual, formulario);
-    if (window.Efectos) Efectos.sonido("poder");
+    if (typeof Efectos !== "undefined") Efectos.sonido("poder");
   }
 
   // Al abrir la página ya se ve el ranking

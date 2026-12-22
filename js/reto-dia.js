@@ -60,7 +60,7 @@ const RetoDia = (function () {
     const r = racha();
     if (r > (Number(localStorage.getItem("reto-mejor-racha")) || 0)) localStorage.setItem("reto-mejor-racha", r);
     avisar("✅", t("¡Reto del día cumplido!"), t("Racha:") + " " + r + " 🔥");
-    if (window.Efectos) { Efectos.sonido("estrella"); Efectos.confeti(40); }
+    if (typeof Efectos !== "undefined") { Efectos.sonido("estrella"); Efectos.confeti(40); }
   }
 
   function avisar(icono, titulo, texto) {

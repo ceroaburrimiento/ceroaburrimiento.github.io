@@ -6,11 +6,14 @@
    - 3 pistas por partida. 5 errores y se acaba.
    - Se iluminan la fila, la columna, la caja y los números iguales.
    - Al completar una fila, columna o caja, brilla.
+   - La partida se guarda sola: al volver, sigues donde estabas.
+   - Sin fallos ni pistas, 3 estrellas.
    ========================================================= */
 
 const PISTAS_TABLERO = { facil: 40, medio: 31, dificil: 25 };
 const MAX_ERRORES = 5;
 const PISTAS_AYUDA = 3;
+const CLAVE_PARTIDA = "sudoku-partida";
 
 // Elementos de la página
 const tableroEl = document.getElementById("tablero");
@@ -27,9 +30,17 @@ const pistasQuedanEl = document.getElementById("pistas-quedan");
 
 // Estado
 let puzle, solucion, valores, notas, fijas, seleccionada, errores, pistasQuedan;
-let segundos, reloj, terminado, modoNotas = false;
+let segundos, terminado, modoNotas = false, mirando = 0; // mirando = número elegido abajo sin casilla
 const celdas = [];
 const botonesNumero = [];
+const hojaEl = document.getElementById("hoja"), selloEl = document.getElementById("sello"), resultadoEl = document.getElementById("resultado"), avanceEl = document.getElementById("avance");
+hojaEl.style.setProperty("--papel", Vida.textura(260, 260, function (c) {
+  c.fillStyle = "#fbf4e2"; c.fillRect(0, 0, 260, 260); Vida.grano(c, 260, 260, 900, "rgba(255,255,255,.7)", "rgba(150,110,50,.13)", 1.6, 5);
+  const r = Vida.azar(8); c.strokeStyle = "rgba(140,105,55,.12)"; c.lineWidth = 0.7; for (let i = 0; i < 40; i++) { const x = r(0, 260), y = r(0, 260); c.beginPath(); c.moveTo(x, y); c.lineTo(x + r(-14, 14), y + r(-5, 5)); c.stroke(); }
+}, 1));
+const reloj = Vida.reloj(document.getElementById("pausa"), document.getElementById("cartel"), function () {
+  segundos++; tiempoEl.textContent = formatoTiempo(segundos); if (segundos % 5 === 0) guardar();
+});
 
 /* ---------- Crear la rejilla (una vez) ---------- */
 
@@ -46,7 +57,7 @@ for (let i = 0; i < 81; i++) {
 for (let n = 1; n <= 9; n++) {
   const b = document.createElement("button");
   b.className = "numero";
-  b.addEventListener("click", function () { escribir(n); });
+  b.addEventListener("click", function () { tocarNumero(n); });
   numerosEl.appendChild(b);
   botonesNumero.push(b);
 }
@@ -72,32 +83,50 @@ function clave() {
 
 /* ---------- Partida ---------- */
 
+function guardar() {
+  if (terminado || segundos === undefined) return;
+  try { localStorage.setItem(CLAVE_PARTIDA, JSON.stringify({ nivel: nivelEl.value, puzle: puzle, solucion: solucion, valores: valores, notas: notas, errores: errores, pistas: pistasQuedan, segundos: segundos, dadas: celdas.map(function (c, i) { return c.classList.contains("pista-dada") ? i : -1; }).filter(function (i) { return i >= 0; }) })); } catch (e) {}
+}
+// Sigue la partida que dejaste a medias (si está entera y es de fiar)
+function recuperar() {
+  let g = null; try { g = JSON.parse(localStorage.getItem(CLAVE_PARTIDA)); } catch (e) {}
+  const bien = function (q, max) { return Array.isArray(q) && q.length === 81 && q.every(function (v) { return Number.isInteger(v) && v >= 0 && v <= max; }); };
+  if (!g || !PISTAS_TABLERO[g.nivel] || !bien(g.puzle, 9) || !bien(g.solucion, 9) || !bien(g.valores, 9) || !bien(g.notas, 1022) || !(g.errores >= 0 && g.errores < MAX_ERRORES) || !(g.segundos >= 0)) return false;
+  if (g.valores.every(Boolean) || g.valores.join() === g.puzle.join() && !g.errores && g.segundos < 5) return false;
+  nivelEl.value = g.nivel; puzle = g.puzle; solucion = g.solucion; valores = g.valores; notas = g.notas; errores = g.errores; pistasQuedan = Math.min(PISTAS_AYUDA, g.pistas || 0); segundos = g.segundos;
+  empezar("Sigues donde lo dejaste"); (g.dadas || []).forEach(function (i) { if (celdas[i]) celdas[i].classList.add("pista-dada"); }); return true;
+}
+
 function nuevaPartida() {
   const creado = Sudoku.crear(PISTAS_TABLERO[nivelEl.value]);
   puzle = creado.puzle;
   solucion = creado.solucion;
   valores = puzle.slice();
-  fijas = puzle.map(function (v) { return v !== 0; });
   notas = new Array(81).fill(0);
-  seleccionada = -1;
   errores = 0;
   pistasQuedan = PISTAS_AYUDA;
-  terminado = false;
   segundos = 0;
-  clearInterval(reloj);
-  reloj = setInterval(function () {
-    if (document.hidden || terminado) return; // si no miras, el reloj se para
-    segundos++;
-    tiempoEl.textContent = formatoTiempo(segundos);
-  }, 1000);
-  tiempoEl.textContent = "0:00";
-  mensajeEl.textContent = "Rellena cada fila, columna y caja con los números del 1 al 9";
+  empezar("Rellena cada fila, columna y caja con los números del 1 al 9");
+}
+
+function empezar(texto) {
+  fijas = puzle.map(function (v) { return v !== 0; });
+  seleccionada = -1;
+  mirando = 0;
+  terminado = false;
+  resultadoEl.hidden = selloEl.hidden = true;
+  hojaEl.classList.remove("perdida");
+  reloj.parar();
+  reloj.empezar();
+  tiempoEl.textContent = formatoTiempo(segundos);
+  mensajeEl.textContent = texto;
   celdas.forEach(function (c) { c.classList.remove("error", "completa", "ganada", "pista-dada"); c.style.animationDelay = ""; });
   pintarTodo();
   pintarMarcador();
   const r = localStorage.getItem(clave());
   recordEl.textContent = r ? formatoTiempo(Number(r)) : "—";
   Efectos.ambiente("var(--azul)", 0.04);
+  guardar();
 }
 
 /* ---------- Pintar ---------- */
@@ -125,12 +154,13 @@ function pintarTodo() {
 
 // Ilumina la fila, columna y caja de la casilla elegida, y los números iguales
 function pintarResaltado() {
-  const valor = seleccionada >= 0 ? valores[seleccionada] : 0;
+  const valor = seleccionada >= 0 ? valores[seleccionada] : mirando;
   for (let i = 0; i < 81; i++) {
     const c = celdas[i];
     const relacionada = seleccionada >= 0 && (fila(i) === fila(seleccionada) || columna(i) === columna(seleccionada) || Sudoku.caja(i) === Sudoku.caja(seleccionada));
     c.classList.toggle("relacionada", relacionada);
     c.classList.toggle("mismo", valor !== 0 && valores[i] === valor);
+    c.classList.toggle("nota-igual", valor !== 0 && !valores[i] && !!(notas[i] & (1 << valor)));
     c.classList.toggle("seleccionada", i === seleccionada);
   }
 }
@@ -142,7 +172,9 @@ function pintarNumeros() {
     const b = botonesNumero[n - 1];
     b.innerHTML = n + "<small>" + (9 - puestos) + "</small>";
     b.disabled = puestos >= 9 || terminado;
+    b.classList.toggle("hecho", puestos >= 9);
   }
+  avanceEl.style.transform = "scaleX(" + valores.filter(Boolean).length / 81 + ")";
 }
 
 function pintarMarcador() {
@@ -154,12 +186,21 @@ function pintarMarcador() {
 /* ---------- Jugar ---------- */
 
 function seleccionar(i) {
+  if (terminado || reloj.pausado) return;
   seleccionada = i;
+  mirando = 0;
   pintarResaltado();
 }
 
+// Sin casilla vacía elegida, tocar un número enseña dónde está
+function tocarNumero(n) {
+  if (seleccionada >= 0 && !valores[seleccionada]) { escribir(n); return; }
+  if (terminado || reloj.pausado) return;
+  seleccionada = -1; mirando = mirando === n ? 0 : n; Efectos.sonido("clic"); pintarResaltado();
+}
+
 function escribir(n) {
-  if (terminado || seleccionada < 0) return;
+  if (terminado || seleccionada < 0 || reloj.pausado) return;
   const i = seleccionada;
   if (fijas[i] || valores[i]) return;
   if (celdas[i].classList.contains("error")) return; // un doble toque no cuenta dos errores
@@ -168,6 +209,7 @@ function escribir(n) {
     notas[i] ^= 1 << n; // pone o quita la nota
     Efectos.sonido("nota");
     pintarCelda(i);
+    guardar();
     return;
   }
 
@@ -196,6 +238,7 @@ function escribir(n) {
     } else {
       mensajeEl.textContent = "Ese no va ahí (" + errores + "/" + MAX_ERRORES + ")";
     }
+    guardar();
   }
 }
 
@@ -212,8 +255,10 @@ function colocar(i, n, esPista) {
   celdas[i].classList.remove("error");
   if (esPista) celdas[i].classList.add("pista-dada");
   pintarCelda(i);
+  if (!esPista) { celdas[i].classList.remove("escrita"); void celdas[i].offsetWidth; celdas[i].classList.add("escrita"); }
   pintarResaltado();
   pintarNumeros();
+  guardar();
 
   // ¿Se ha completado alguna fila, columna o caja?
   const grupos = [
@@ -241,7 +286,7 @@ function colocar(i, n, esPista) {
 }
 
 function borrar() {
-  if (terminado || seleccionada < 0 || fijas[seleccionada] || valores[seleccionada]) return;
+  if (terminado || seleccionada < 0 || fijas[seleccionada] || valores[seleccionada] || reloj.pausado) return;
   notas[seleccionada] = 0;
   pintarCelda(seleccionada);
   Efectos.sonido("clic");
@@ -249,7 +294,7 @@ function borrar() {
 
 let ultimaPista = -9999;
 function darPista() {
-  if (terminado || pistasQuedan <= 0 || performance.now() - ultimaPista < 600) return; // un doble toque no gasta dos
+  if (terminado || reloj.pausado || pistasQuedan <= 0 || performance.now() - ultimaPista < 600) return; // un doble toque no gasta dos
   ultimaPista = performance.now();
   let i = seleccionada;
   if (i < 0 || valores[i]) {
@@ -268,8 +313,21 @@ function darPista() {
 
 /* ---------- Final ---------- */
 
+function panel(gana, record) {
+  const usadas = PISTAS_AYUDA - pistasQuedan, estrellas = !gana ? 0 : errores + usadas === 0 ? 3 : errores + usadas <= 2 ? 2 : 1;
+  resultadoEl.innerHTML = '<h2></h2><div class="e"></div><div class="vida-datos"></div><div class="vida-nota"></div><button type="button" class="vida-otra">Otro sudoku</button>';
+  resultadoEl.querySelector("h2").textContent = !gana ? "Esta vez no pudo ser" : record ? "¡Nuevo récord!" : "¡Sudoku resuelto!";
+  if (gana) { Vida.estrellas(resultadoEl.querySelector(".e"), estrellas); resultadoEl.querySelector(".e").classList.add("nuevas"); }
+  [["Tiempo", formatoTiempo(segundos)], ["Errores", errores], ["Pistas", usadas]].forEach(function (d) { const c = document.createElement("div"); c.innerHTML = "<strong></strong><span></span>"; c.firstChild.textContent = d[1]; c.lastChild.textContent = d[0]; resultadoEl.querySelector(".vida-datos").appendChild(c); });
+  resultadoEl.querySelector(".vida-nota").textContent = !gana ? "Truco: apunta notas antes de arriesgar" : estrellas === 3 ? "Sin fallos ni pistas: ¡perfecto!" : "Sin fallos ni pistas te llevas las 3 estrellas";
+  resultadoEl.querySelector("button").addEventListener("click", function () { Efectos.sonido("clic"); nuevaPartida(); document.querySelector(".marcador").scrollIntoView({ block: "start", behavior: Vida.reducido ? "auto" : "smooth" }); });
+  setTimeout(function () { if (!terminado) return; resultadoEl.hidden = false; Vida.aLaVista(resultadoEl); }, gana ? 1700 : 900);
+}
+function cerrar() { terminado = true; reloj.parar(); document.getElementById("pausa").disabled = true; mirando = 0; localStorage.removeItem(CLAVE_PARTIDA); }
+
 function ganar() {
-  terminado = true;
+  cerrar();
+  setTimeout(function () { if (!terminado) return; selloEl.hidden = false; Efectos.sonido("tambor"); Efectos.vibrar(40); }, 1050);
   seleccionada = -1;
   pintarResaltado();
   pintarNumeros();
@@ -281,6 +339,7 @@ function ganar() {
     c.classList.add("ganada");
   });
   const anterior = Number(localStorage.getItem(clave())) || Infinity;
+  panel(true, segundos < anterior);
   if (segundos < anterior) {
     localStorage.setItem(clave(), segundos);
     recordEl.textContent = formatoTiempo(segundos);
@@ -296,7 +355,9 @@ function ganar() {
 }
 
 function perder() {
-  terminado = true;
+  cerrar();
+  hojaEl.classList.add("perdida");
+  panel(false);
   Efectos.sonido("perder");
   Efectos.sacudir();
   mensajeEl.textContent = "Demasiados errores. Esta era la solución:";
@@ -351,5 +412,6 @@ document.getElementById("nuevo").addEventListener("click", function () {
   nuevaPartida();
 });
 nivelEl.addEventListener("change", nuevaPartida);
+window.addEventListener("pagehide", guardar);
 
-nuevaPartida();
+if (!recuperar()) nuevaPartida();

@@ -36,3 +36,10 @@ Idioma.agregar({
 [/^Apostado: (\d+)\. ¡A girar!$/, "Misé : $1. On lance !"],
 [/^Sale el (\d+) (rojo|negro|verde)(.*)$/, function (n, c, r) { const col = { rojo: "rouge", negro: "noir", verde: "vert" }[c]; return n + " " + col + r.replace(" · ¡¡PLENO!! ", " · PLEIN !! ").replace(" · ¡Ganas! ", " · Gagné ! ").replace(" · ¡Récord! 🏆", " · Record ! 🏆").replace(". Esta vez no 😬", ". Pas cette fois 😬"); }]
 ]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "⭐ Números acertados de pleno:": "⭐ Numéros trouvés en plein :",
+  "Cada número que aciertes de pleno se queda con su estrella en el tapete. ¿Los conseguirás todos? Si tienes prisa, toca la rueda mientras gira y acaba al momento.": "Chaque numéro trouvé en plein garde son étoile sur le tapis. Les auras-tu tous ? Si tu es pressé, touche la roue pendant qu'elle tourne et elle s'arrête aussitôt.",
+}, [
+]);

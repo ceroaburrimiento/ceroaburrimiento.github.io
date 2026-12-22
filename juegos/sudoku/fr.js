@@ -20,3 +20,20 @@ Idioma.agregar({
   "Rellena la cuadrícula de 9×9 para que cada fila, cada columna y cada caja de 3×3 tengan los números del 1 al 9 sin repetir.": "Remplis la grille de 9×9 pour que chaque ligne, chaque colonne et chaque carré de 3×3 contiennent les chiffres de 1 à 9 sans répétition.",
   "Cada sudoku es nuevo y tiene una sola solución. Puedes apuntar notas, tienes 3 pistas por partida y, con 5 errores, se acaba.": "Chaque grille est nouvelle et n'a qu'une solution. Tu peux prendre des notes, tu as 3 indices par partie et, après 5 erreurs, c'est fini.",
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Si tienes que irte, la partida se guarda sola y sigues luego. Termina sin fallos ni pistas y te llevas las 3 estrellas.": "Si tu dois partir, la partie s'enregistre toute seule et tu la reprends plus tard. Termine sans faute ni indice et gagne les 3 étoiles.",
+  "¡RESUELTO!": "RÉSOLU !",
+  "Sigues donde lo dejaste": "Tu reprends là où tu en étais",
+  "Otro sudoku": "Un autre sudoku",
+  "Esta vez no pudo ser": "Pas cette fois",
+  "¡Sudoku resuelto!": "Sudoku résolu !",
+  "¡Nuevo récord!": "Nouveau record !",
+  "Pistas": "Indices",
+  "Tiempo": "Temps",
+  "Truco: apunta notas antes de arriesgar": "Astuce : prends des notes avant de te risquer",
+  "Sin fallos ni pistas: ¡perfecto!": "Sans faute ni indice : parfait !",
+  "Sin fallos ni pistas te llevas las 3 estrellas": "Sans faute ni indice, tu gagnes les 3 étoiles",
+}, [
+]);

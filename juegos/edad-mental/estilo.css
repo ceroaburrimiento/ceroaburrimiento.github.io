@@ -1,18 +1,79 @@
 /* Estilos solo de Edad mental */
+body { --color-juego: #ff7fb0; }
 .marcador { max-width: 320px; }
-.zona-mental { max-width: 480px; margin: 0 auto; text-align: center; }
-.panel-reflejos { width: 100%; aspect-ratio: 4 / 3; border-radius: 26px; border: 2px solid var(--rosa); display: grid; place-items: center; cursor: pointer; user-select: none; touch-action: manipulation;
-  font: 900 clamp(1.4rem, 6vw, 2rem) var(--fuente-juego); background: linear-gradient(160deg, #2a1030, #12081c); box-shadow: 0 0 30px -10px var(--rosa); transition: background .1s; }
-.panel-reflejos.ya { background: radial-gradient(circle, #3dff9a, #0b8f4e); border-color: var(--verde); color: #04210f; box-shadow: 0 0 40px var(--verde); }
-.numero-memoria { font: 900 clamp(2.4rem, 12vw, 3.6rem) var(--fuente-juego); letter-spacing: .12em; color: var(--ambar, #ffb020); text-shadow: 0 0 20px rgba(255,176,32,.6); min-height: 1.4em; }
-.entrada-memoria { width: 100%; max-width: 320px; font: 800 2rem var(--fuente-juego); text-align: center; letter-spacing: .1em; padding: 10px; border-radius: 16px; border: 2px solid var(--cian); background: #0c0b1d; color: #fff; }
-.palabra-color { font: 900 clamp(2.8rem, 15vw, 4.2rem) var(--fuente-juego); margin: 10px 0 18px; text-shadow: 0 0 18px currentColor; }
-.botones-color { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.botones-color button { height: 64px; border-radius: 16px; border: 2px solid rgba(255,255,255,.25); cursor: pointer; box-shadow: 0 0 16px -4px currentColor; }
-.tiempo-mental { font: 800 1.1rem var(--fuente-juego); opacity: .85; margin-bottom: 6px; }
+.mensaje { min-height: 2.7em; display: grid; place-items: center; margin: 6px auto 10px; }
 
-.rejilla-vista { display: grid; gap: 6px; max-width: 360px; margin: 0 auto; }
-.rejilla-vista button { aspect-ratio: 1; font-size: clamp(1.4rem, 7vw, 2rem); border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); cursor: pointer; padding: 0; }
-.rejilla-vista button.mal { background: rgba(255,77,109,.35); }
-#bk .boton { font-size: 1.4rem; }
-.nota-previa { margin: 26px 0 18px; font: 800 1.1rem var(--fuente-juego); color: var(--verde); }
+/* El laboratorio */
+.labo { max-width: 480px; margin: 0 auto; padding: 14px; border-radius: 28px; text-align: center; scroll-margin-top: 10px;
+  background: radial-gradient(ellipse 80% 45% at 50% 12%, rgba(255, 255, 255, 0.22), transparent 70%), radial-gradient(circle, rgba(255, 255, 255, 0.09) 1.5px, transparent 2px) 0 0 / 18px 18px, linear-gradient(180deg, #4a37a8, #251a63);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -6px 0 rgba(0, 0, 0, 0.3), 0 16px 34px rgba(0, 0, 0, 0.5); }
+#escena { display: block; width: min(100%, 400px); margin: 0 auto; }
+.pasos { display: flex; justify-content: center; gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
+.pasos li { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; font-size: 1.2rem; background: #1d1450; box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.55); filter: grayscale(0.9); opacity: 0.75; transition: 0.3s; }
+.pasos li.ahora { filter: none; opacity: 1; background: linear-gradient(180deg, #ffe48a, #ffac2b); box-shadow: 0 4px 0 #9a5a08, 0 0 16px rgba(255, 190, 60, 0.7); transform: translateY(-2px); }
+.pasos li.hecho { filter: none; opacity: 1; background: linear-gradient(180deg, #9affc7, #1fc177); box-shadow: 0 4px 0 #0b6b41; }
+.zona-mental { min-height: 100px; }
+.boton-gordo.grande { min-width: 210px; margin: 6px 0 12px; font-size: 1.3rem; }
+.nota-previa { margin: 4px 0 14px; font: 800 1.1rem var(--fuente-juego); color: #a4ffcd; }
+.tiempo-mental { font: 800 1.1rem var(--fuente-juego); min-height: 1.5em; margin: 6px 0; }
+
+/* 1. Reflejos: la bombilla */
+.panel-reflejos { position: relative; padding: 8px 10px 16px; border-radius: 22px; cursor: pointer; -webkit-user-select: none; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, #2a1d63, #150c3a); box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 0 0 3px #6d55d8; }
+.panel-reflejos canvas { display: block; width: 100%; pointer-events: none; }
+.panel-reflejos b { display: block; min-height: 1.4em; font: 900 clamp(1.3rem, 6vw, 1.9rem) var(--fuente-juego); }
+.panel-reflejos.ya { background: radial-gradient(circle at 50% 40%, #7dffb4, #0a9a56); box-shadow: inset 0 0 0 4px #d8ffe8, 0 0 40px rgba(61, 255, 154, 0.8); color: #04210f; }
+.panel-reflejos.mal { background: linear-gradient(180deg, #7a1c3e, #3a0a20); box-shadow: inset 0 0 0 3px #ff6b8a; }
+.puntitos { display: flex; justify-content: center; gap: 9px; margin-top: 6px; }
+.puntitos i { width: 16px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, 0.45); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6); }
+.puntitos i.si { background: #7dffb4; box-shadow: 0 0 10px #3dff9a; }
+
+/* 2. Memoria: fichas con cifras y teclado propio */
+.memo { min-height: 118px; }
+.cifras { display: flex; justify-content: center; gap: 4px; margin-top: 10px; perspective: 500px; }
+.cifras b { flex: 0 1 46px; aspect-ratio: 3 / 4; max-width: calc((100% - 44px) / var(--n) + 4px); display: grid; place-items: center; border-radius: 9px; font: 900 clamp(1.05rem, calc(30vw / var(--n) + 0.5rem), 2rem) var(--fuente-juego); color: #2a1140; background: linear-gradient(180deg, #fffdf2, #ffd98a); box-shadow: 0 4px 0 #a8661a, 0 8px 10px rgba(0, 0, 0, 0.35); }
+.cifras.ver b { animation: cifra 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) calc(var(--i) * 0.05s) backwards; }
+.cifras.escribe b { background: linear-gradient(180deg, #ffffff, #cfe2ff); box-shadow: 0 4px 0 #4a66b8; }
+.cifras.bien b { background: linear-gradient(180deg, #d8ffe8, #3ddb8b); box-shadow: 0 4px 0 #0b6b41; }
+.cifras.mal b { background: linear-gradient(180deg, #ffe1e6, #ff7d94); box-shadow: 0 4px 0 #98243d; }
+@keyframes cifra { from { transform: rotateX(90deg) translateY(-12px); opacity: 0; } }
+.tecladito { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px 9px; max-width: 330px; margin: 4px auto 8px; }
+.tecladito .boton-gordo { min-height: 52px; font-size: 1.4rem; }
+.tecladito .ok.lista { animation: late 0.8s infinite; }
+@keyframes late { 50% { filter: brightness(1.2); transform: scale(1.04); } }
+
+/* 3 y 4. Colores y cálculo */
+.mecha { position: relative; height: 26px; margin: 8px 0 12px; border-radius: 14px; overflow: hidden; background: #160d3d; box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.6); }
+.mecha i { position: absolute; inset: 3px; border-radius: 12px; transform-origin: 0 50%; background: linear-gradient(180deg, #ffe88f, #ffab24); }
+.mecha i.poco { background: linear-gradient(180deg, #ff9fae, #ff3b5c); }
+.mecha span { position: relative; font: 900 0.95rem/26px var(--fuente-juego); color: #fff; text-shadow: 0 1px 3px #160d3d, 0 0 4px #160d3d; }
+.papel, .pizarra { position: relative; display: grid; place-items: center; min-height: 128px; border-radius: 16px; }
+.papel { background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(80, 120, 220, 0.16) 25px 27px), linear-gradient(180deg, #2f2a52, #211c40); box-shadow: inset 0 0 0 3px #7a6bd8, 0 8px 0 #160d3d; }
+.pizarra { background: radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.13), transparent 60%), #1d5a45; border: 8px solid #a5652f; box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.6), 0 6px 0 #5c3312; }
+.palabra-color { font: 900 clamp(2.3rem, 12vw, 3.7rem) var(--fuente-juego); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5); white-space: nowrap; }
+.pizarra .palabra-color { color: #fdfdf0; text-shadow: 0 0 2px #fff, 1px 1px 0 rgba(255, 255, 255, 0.35); letter-spacing: 0.04em; }
+.bien { animation: si-mental 0.3s; }
+.papel.mal, .pizarra.mal { animation: no-mental 0.3s; }
+@keyframes si-mental { 40% { outline: 6px solid #3dff9a; transform: scale(1.03); } }
+@keyframes no-mental { 25% { transform: translateX(-9px); outline: 6px solid #ff4d6d; } 75% { transform: translateX(9px); } }
+.racha-mental { margin: 7px 0; font: 900 1rem var(--fuente-juego); color: #ffe27a; }
+.botones-color { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; margin-bottom: 10px; }
+.botones-color .boton-gordo { font-size: 1.5rem; min-height: 64px; }
+.pintura { position: relative; height: 72px; border: 0; border-radius: 20px; cursor: pointer; touch-action: manipulation; background: radial-gradient(ellipse 60% 26% at 36% 22%, rgba(255, 255, 255, 0.75), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--p) 78%, #fff), var(--p)); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35), 0 7px 0 color-mix(in srgb, var(--p) 55%, #000), 0 13px 16px rgba(0, 0, 0, 0.4); transition: transform 0.07s, box-shadow 0.07s; }
+.pintura:active { transform: translateY(6px); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35), 0 1px 0 color-mix(in srgb, var(--p) 55%, #000); }
+.pintura:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* 5. Vista */
+.rejilla-vista { display: grid; gap: 7px; max-width: 380px; margin: 0 auto 8px; }
+.rejilla-vista button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 13px; font-size: clamp(1.4rem, 7vw, 2.1rem); line-height: 1; cursor: pointer; touch-action: manipulation; background: linear-gradient(180deg, #ffffff, #cdd3f5); box-shadow: 0 4px 0 #7078b5, 0 7px 9px rgba(0, 0, 0, 0.3); }
+.rejilla-vista button:active { transform: translateY(3px); box-shadow: 0 1px 0 #7078b5; }
+.rejilla-vista button.mal { background: linear-gradient(180deg, #ffc2cc, #ff7088); opacity: 0.65; }
+.rejilla-vista button.bien { background: linear-gradient(180deg, #d8ffe8, #3ddb8b); box-shadow: 0 0 0 4px #fff, 0 0 22px #3dff9a; transform: scale(1.15); z-index: 1; animation: none; }
+
+/* Resultado */
+.edad-grande b { font-variant-numeric: tabular-nums; }
+.compara { margin: 0 0 8px; min-height: 1.4em; font-weight: 800; color: #ffd98a; }
+.consejo { white-space: pre-line; font-weight: 800; line-height: 1.6; }
+.fila-dde .barra-dde i { background: linear-gradient(180deg, color-mix(in srgb, var(--z) 55%, #fff), var(--z)) !important; }
+@media (prefers-reduced-motion: reduce) { .cifras b, .tecladito .ok.lista, .bien, .papel.mal, .pizarra.mal { animation: none !important; } }
+#resultado { padding-top: 14px; }

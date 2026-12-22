@@ -1,5 +1,7 @@
 /* Textos del menú en francés (ver js/idioma.js) */
 Idioma.agregar({
+  "Chispa contra el Aburrimiento": "Étincelle contre l'Ennui",
+  "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Des défis fous de 5 secondes. Réveille l'Ennui et rends les couleurs.",
   "Cero Aburrimiento": "Cero Aburrimiento",
   "Minijuegos para matar el aburrimiento": "Des mini-jeux contre l'ennui",
   "Hecho con HTML, CSS y JavaScript · Sin anuncios, sin registro": "Fait avec HTML, CSS et JavaScript · Sans pub, sans inscription",
@@ -81,7 +83,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Partage le site avec un ami",
   "Pásale la web a un amigo": "Partage le site avec un ami",
   "✅ Enlace copiado": "✅ Lien copié",
-  "42 minijuegos gratis online sin descargar": "42 mini-jeux gratuits en ligne sans téléchargement",
+  "43 minijuegos gratis online sin descargar": "43 mini-jeux gratuits en ligne sans téléchargement",
   "Todos los juegos": "Tous les jeux",
   "Todos los juegos:": "Tous les jeux :",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Mini-jeux gratuits sans pub : snake, échecs, dominos, sudoku et bien plus 🎮",

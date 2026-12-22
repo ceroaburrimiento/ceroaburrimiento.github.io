@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Ruleta", "alternateName": "Ruleta online gratis", "description": "Ruleta europea gratis: apuesta a número, color, par o impar y gira la rueda. Con fichas de mentira, sin dinero real, sin registro. En móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/ruleta/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Juego de casino", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -51,15 +52,17 @@
 
     <p id="mensaje" class="mensaje">Elige ficha y toca el tapete</p>
 
-    <div class="rueda-caja"><canvas id="rueda" aria-label="Rueda de la ruleta"></canvas></div>
+    <div class="hueco-rueda"><div class="rueda-caja" id="caja-rueda"><canvas id="rueda" role="img" aria-label="Rueda de la ruleta"></canvas><strong id="premio" class="premio"></strong></div></div>
     <div id="historial" class="historial" aria-label="Últimos números"></div>
 
+    <div class="juego-mesa">
     <section class="mesa-ruleta" aria-label="Tapete">
       <div id="tapete" class="tapete"></div>
       <div id="fuera" class="fuera"></div>
     </section>
 
-    <div class="fichas-botones">
+    <div class="mando">
+    <div class="fichas-fila">
       <button class="ficha-boton" data-valor="10">10</button>
       <button class="ficha-boton" data-valor="25">25</button>
       <button class="ficha-boton" data-valor="50">50</button>
@@ -68,14 +71,18 @@
     <div class="controles">
       <button id="borrar" class="boton secundario">Quitar apuestas</button>
       <button id="repetir" class="boton secundario">Repetir</button>
-      <button id="girar" class="boton">Girar</button>
+      <button id="girar" class="boton-gordo">Girar</button>
     </div>
+    </div>
+    </div>
+    <p id="coleccion" class="vida-meta"><i></i>⭐ Números acertados de pleno: <b>0/37</b></p>
 
     <p class="ayuda-controles">Un número paga 35 a 1. Docena, 2 a 1. Rojo/Negro, Par/Impar y 1-18/19-36, 1 a 1.<br>Teclado: Espacio o Enter para girar</p>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Elige el valor de la ficha y toca en el tapete donde quieres apostar: un número, un color, par o impar, una mitad o una docena. Puedes poner varias apuestas a la vez. Después pulsa Girar y mira dónde cae la bola.</p>
+      <p>Cada número que aciertes de pleno se queda con su estrella en el tapete. ¿Los conseguirás todos? Si tienes prisa, toca la rueda mientras gira y acaba al momento.</p>
       <p>Es una ruleta europea, con un solo 0. Se juega con fichas de mentira: nunca hay dinero real. Las fichas son las mismas en Ruleta, Póker y Tragaperras.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../juegos-de-casino/">Más juegos de casino ▸</a>
@@ -85,6 +92,9 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/casino.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

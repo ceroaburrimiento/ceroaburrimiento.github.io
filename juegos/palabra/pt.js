@@ -38,3 +38,10 @@ Idioma.agregar({
   [/^Nueva palabra en (\d+) h (\d+) min$/, "Nova palavra em $1 h $2 min"],
   [/^nº (\d+)$/, "nº $1"],
 ]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Debajo del resultado verás en cuántos intentos sueles acertar. ¿Consigues que ganen los números bajos?": "Abaixo do resultado você vê em quantas tentativas costuma acertar. Consegue fazer os números baixos ganharem?",
+  "Tus aciertos por número de intentos": "Seus acertos por número de tentativas",
+}, [
+]);

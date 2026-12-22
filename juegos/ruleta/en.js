@@ -36,3 +36,10 @@ Idioma.agregar({
 [/^Apostado: (\d+)\. ¡A girar!$/, "Bet: $1. Let's spin!"],
 [/^Sale el (\d+) (rojo|negro|verde)(.*)$/, function (n, c, r) { const col = { rojo: "red", negro: "black", verde: "green" }[c]; return n + " " + col + r.replace(" · ¡¡PLENO!! ", " · STRAIGHT UP!! ").replace(" · ¡Ganas! ", " · You win! ").replace(" · ¡Récord! 🏆", " · Record! 🏆").replace(". Esta vez no 😬", ". Not this time 😬"); }]
 ]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "⭐ Números acertados de pleno:": "⭐ Numbers hit straight up:",
+  "Cada número que aciertes de pleno se queda con su estrella en el tapete. ¿Los conseguirás todos? Si tienes prisa, toca la rueda mientras gira y acaba al momento.": "Every number you hit straight up keeps its star on the table. Can you get them all? If you're in a hurry, tap the wheel while it spins and it finishes right away.",
+}, [
+]);

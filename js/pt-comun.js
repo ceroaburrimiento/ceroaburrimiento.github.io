@@ -79,6 +79,7 @@ Idioma.agregar({
   "Constante": "Constante", "Juega 3 días distintos": "Jogue em 3 dias diferentes",
   "Fiel": "Fiel", "Juega 7 días distintos": "Jogue em 7 dias diferentes",
   "Serpiente larga": "Cobra comprida", "Haz 100 puntos en Snake": "Faça 100 pontos no Snake",
+  "Amigos para siempre": "Amigos para sempre", "Salva los 3 pueblos en Chispa": "Salve as 3 vilas em Faísca",
   "Piloto": "Piloto", "Haz 500 puntos en Esquiva": "Faça 500 pontos no Desvie",
   "Rayo": "Raio", "Media de menos de 300 ms en Reflejos (Normal)": "Média abaixo de 300 ms no Reflexos (Normal)",
   "Derribador": "Demolidor", "Llega al nivel 3 en Rompebloques": "Chegue ao nível 3 no Quebra-blocos",

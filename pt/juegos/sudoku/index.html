@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sudoku","alternateName":"Sudoku online grátis","description":"Sudoku neon com três níveis, notas e dicas. Cada sudoku é novo e tem uma só solução. Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/sudoku/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -50,7 +51,13 @@
 
     <p id="mensaje" class="mensaje">Preencha cada linha, coluna e caixa com os números de 1 a 9</p>
 
-    <div id="tablero" class="tablero" role="grid" aria-label="Tabuleiro de sudoku"></div>
+    <div class="hoja" id="hoja">
+      <div class="avance" aria-hidden="true"><i id="avance"></i></div>
+      <div id="tablero" class="tablero" role="grid" aria-label="Tabuleiro de sudoku"></div>
+      <div id="sello" class="sello" hidden="">RESOLVIDO!</div>
+      <div id="cartel"></div>
+    </div>
+    <div id="resultado" class="vida-panel" hidden=""></div>
 
     <div class="herramientas">
       <button id="notas" class="herramienta" aria-pressed="false">
@@ -65,6 +72,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"></path></svg>
         Dica <b id="pistas-quedan">3</b>
       </button>
+      <button id="pausa" class="herramienta boton-pausa" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg></button>
     </div>
 
     <div id="numeros" class="numeros" aria-label="Números"></div>
@@ -86,6 +94,7 @@
       <h2>Como jogar</h2>
       <p>Preencha a grade de 9×9 para que cada linha, cada coluna e cada caixa de 3×3 tenham os números de 1 a 9 sem repetir.</p>
       <p>Cada sudoku é novo e tem uma única solução. Você pode anotar números, tem 3 dicas por partida e, com 5 erros, o jogo acaba.</p>
+      <p>Se precisar sair, a partida é salva sozinha e você continua depois. Termine sem erros nem dicas e leve as 3 estrelas.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -93,6 +102,7 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
   <script src="generador.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
