@@ -175,3 +175,4 @@ Idioma.agregar({
 });
 
 Idioma.agregar({ "Juegos de Navidad": "Jogos de Natal" });
+Idioma.agregar({ "Empieza por uno que ya conoces": "Comece por um que você já conhece", "Chispa": "Faísca" });

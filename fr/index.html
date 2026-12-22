@@ -56,11 +56,27 @@
       <p class="lema"><span class="texto-brillo">Des mini-jeux contre l'ennui</span></p>
     </header>
 
+    <!-- Para quien entra por primera vez: juegos que todo el mundo conoce -->
+    <section class="conocidos" aria-labelledby="conocidos-titulo">
+      <h2 id="conocidos-titulo">Commence par un que tu connais déjà</h2>
+      <div class="conocidos-fotos">
+        <a href="/fr/juegos/parchis/index.html" style="--color:var(--rosa)"><img src="img/conocidos/parchis.webp" width="360" height="360" alt=""><span>Parchís</span></a>
+        <a href="/fr/juegos/domino/index.html" style="--color:var(--verde)"><img src="img/conocidos/domino.webp" width="360" height="360" alt=""><span>Dominos</span></a>
+        <a href="/fr/juegos/ultima/index.html" style="--color:var(--morado)"><img src="img/conocidos/ultima.webp" width="360" height="360" alt=""><span>¡Última!</span></a>
+        <a href="/fr/juegos/ajedrez/index.html" style="--color:var(--ambar)"><img src="img/conocidos/ajedrez.webp" width="360" height="360" alt=""><span>Échecs</span></a>
+        <a href="/fr/juegos/snake/index.html" style="--color:var(--verde)"><img src="img/conocidos/snake.webp" width="360" height="360" alt=""><span>Snake</span></a>
+        <a href="/fr/juegos/hundir-la-flota/index.html" style="--color:var(--cian)"><img src="img/conocidos/hundir.webp" width="360" height="360" alt=""><span>Bataille navale</span></a>
+      </div>
+    </section>
+
     <!-- Reto del día (lo rellena js/reto-dia.js) -->
     <section id="reto-dia" class="reto-dia" hidden=""></section>
 
     <!-- Enlace de Navidad (js/menu.js lo quita después de Reyes) -->
-    <a id="enlace-navidad" class="enlace-navidad" href="/fr/juegos-de-navidad/">🎄 <span>Jeux de Noël</span> ▸</a>
+    <div class="atajos">
+      <a class="enlace-estrella" href="/fr/juegos/chispa/index.html"><b>Nouveau</b> <span>Étincelle</span> ▸</a>
+      <a id="enlace-navidad" class="enlace-navidad" href="/fr/juegos-de-navidad/">🎄 <span>Jeux de Noël</span> ▸</a>
+    </div>
 
     <!-- Campeones del mundo (los rellena js/ranking.js) -->
     <section id="campeones" class="campeones" hidden=""></section>

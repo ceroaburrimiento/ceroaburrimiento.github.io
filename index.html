@@ -57,11 +57,27 @@
       <p class="lema"><span class="texto-brillo">Minijuegos para matar el aburrimiento</span></p>
     </header>
 
+    <!-- Para quien entra por primera vez: juegos que todo el mundo conoce -->
+    <section class="conocidos" aria-labelledby="conocidos-titulo">
+      <h2 id="conocidos-titulo">Empieza por uno que ya conoces</h2>
+      <div class="conocidos-fotos">
+        <a href="juegos/parchis/index.html" style="--color:var(--rosa)"><img src="img/conocidos/parchis.webp" width="360" height="360" alt=""><span>Parchís</span></a>
+        <a href="juegos/domino/index.html" style="--color:var(--verde)"><img src="img/conocidos/domino.webp" width="360" height="360" alt=""><span>Dominó</span></a>
+        <a href="juegos/ultima/index.html" style="--color:var(--morado)"><img src="img/conocidos/ultima.webp" width="360" height="360" alt=""><span>¡Última!</span></a>
+        <a href="juegos/ajedrez/index.html" style="--color:var(--ambar)"><img src="img/conocidos/ajedrez.webp" width="360" height="360" alt=""><span>Ajedrez</span></a>
+        <a href="juegos/snake/index.html" style="--color:var(--verde)"><img src="img/conocidos/snake.webp" width="360" height="360" alt=""><span>Snake</span></a>
+        <a href="juegos/hundir-la-flota/index.html" style="--color:var(--cian)"><img src="img/conocidos/hundir.webp" width="360" height="360" alt=""><span>Hundir la flota</span></a>
+      </div>
+    </section>
+
     <!-- Reto del día (lo rellena js/reto-dia.js) -->
     <section id="reto-dia" class="reto-dia" hidden></section>
 
     <!-- Enlace de Navidad (js/menu.js lo quita después de Reyes) -->
-    <a id="enlace-navidad" class="enlace-navidad" href="juegos-de-navidad/">🎄 <span>Juegos de Navidad</span> ▸</a>
+    <div class="atajos">
+      <a class="enlace-estrella" href="juegos/chispa/index.html"><b>Nuevo</b> <span>Chispa</span> ▸</a>
+      <a id="enlace-navidad" class="enlace-navidad" href="juegos-de-navidad/">🎄 <span>Juegos de Navidad</span> ▸</a>
+    </div>
 
     <!-- Campeones del mundo (los rellena js/ranking.js) -->
     <section id="campeones" class="campeones" hidden></section>
