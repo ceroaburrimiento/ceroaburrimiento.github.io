@@ -103,7 +103,7 @@ Idioma.agregar({
   "Muñeca de oro": "Poignet d'or", "Gana a la máquina en Paletas neón (Difícil)": "Bats l'ordinateur à Raquettes néon (Difficile)",
   "Magnate": "Magnat", "Fabrica un millón de chispas": "Fabrique un million d'étincelles",
   "Hoyo en uno": "Trou en un", "Mete la bola de un solo golpe en Minigolf": "Mets la balle en un seul coup au Minigolf",
-  "Bajo par": "Sous le par", "Termina los 9 hoyos de Minigolf en 28 golpes o menos": "Termine les 9 trous du Minigolf en 28 coups ou moins",
+  "Bajo par": "Sous le par", "Termina el campo Clásico de Minigolf en 28 golpes o menos": "Termine le parcours Classique du Minigolf en 28 coups ou moins",
 
   // Página de Logros
   "Logros": "Succès",

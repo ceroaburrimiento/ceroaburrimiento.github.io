@@ -68,7 +68,7 @@ Idioma.agregar({
   "Fábrica de chispas": "Fábrica de faíscas",
   "Toca, fabrica y compra máquinas que trabajan por ti… incluso con la web cerrada.": "Toque, fabrique e compre máquinas que trabalham por você… até com o site fechado.",
   "Minigolf": "Minigolfe",
-  "9 hoyos con molinos, agua y rampas. Solo o con amigos pasando el móvil.": "9 buracos com moinhos, água e rampas. Sozinho ou com amigos passando o celular.",
+  "18 hoyos con molinos, agua y portales. Solo o con amigos pasando el móvil.": "18 buracos com moinhos, água e portais. Sozinho ou com amigos passando o celular.",
 
   "Nuevo": "Novo",
   "🔍 Buscar juego…": "🔍 Buscar jogo…",

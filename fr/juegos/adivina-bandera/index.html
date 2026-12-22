@@ -63,11 +63,24 @@
       <p id="detalle" class="detalle-ab"></p>
       <div id="cuadros" class="cuadros"></div>
       <p id="aviso-record" class="aviso-record"></p>
+      <p id="nuevas" class="nuevas-ab"></p>
+      <div id="repaso" class="repaso-ab" hidden="">
+        <h3 id="repaso-titulo">À retenir</h3>
+        <div id="repaso-fichas" class="fichas-ab"></div>
+      </div>
       <div class="controles">
         <button id="compartir" class="boton secundario">Partager le résultat</button>
+        <button id="ver-coleccion" class="boton secundario">Ma collection</button>
         <button id="otra" class="boton">Rejouer</button>
       </div>
     </section>
+
+    <dialog id="coleccion" class="coleccion-ab">
+      <h2 id="coleccion-titulo">Ma collection</h2>
+      <p id="coleccion-ayuda">Chaque drapeau trouvé est ajouté ici.</p>
+      <div id="album"></div>
+      <button id="cerrar-coleccion" class="boton">Fermer</button>
+    </dialog>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
@@ -77,6 +90,7 @@
       <h2>Comment jouer</h2>
       <p>On te montre un drapeau et tu choisis à quel pays il appartient. Tu commences par les plus célèbres et, peu à peu, apparaissent des pays que presque personne ne connaît.</p>
       <p>Tu as 3 vies et 20 drapeaux. Chaque bonne réponse rapporte des points, et plus si tu réponds vite. Envoie ton score au classement mondial et défie tes amis.</p>
+      <p>Les drapeaux trouvés sont gardés dans ta collection. Réussiras-tu à avoir les 136 ?</p>
       <p class="extra">Gratuit, sans pub ni inscription. Marche sur téléphone et ordinateur, et ton record est enregistré tout seul.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>

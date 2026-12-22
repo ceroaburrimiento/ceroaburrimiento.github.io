@@ -77,3 +77,22 @@ html.comodo .marco-bandera { animation: none !important; }
 .opcion-ab { background: linear-gradient(180deg, #2a2757, #15132f); border-color: rgba(255, 255, 255, 0.2); box-shadow: 0 4px 0 #0b0a1a; }
 .opcion-ab:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
 #vidas { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.85)); }
+
+/* ---------- Colección y repaso ---------- */
+.nuevas-ab { margin: 4px 0; font-weight: 800; color: var(--cian); }
+.repaso-ab { margin: 14px 0; }
+.repaso-ab h3, .coleccion-ab h3 { margin: 0 0 8px; font: 800 1rem var(--fuente-juego); }
+.fichas-ab { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 10px 8px; }
+.repaso-ab .fichas-ab { grid-template-columns: repeat(auto-fit, minmax(90px, 110px)); justify-content: center; }
+.fichas-ab div { display: flex; flex-direction: column; gap: 4px; font: 700 0.75rem/1.15 var(--fuente-juego); text-align: center; overflow-wrap: anywhere; }
+.fichas-ab img, .fichas-ab b { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 7px; }
+.fichas-ab b { display: grid; place-items: center; font-size: 1.2rem; color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.06); border: 1.5px dashed rgba(255, 255, 255, 0.2); }
+.coleccion-ab { width: min(94vw, 620px); max-height: 88dvh; padding: 18px; border-radius: 18px; border: 2px solid var(--cian); background: #0f1026; color: #fff; text-align: center; box-shadow: 0 0 40px -10px var(--cian); }
+.coleccion-ab[open] { display: flex; flex-direction: column; }
+.coleccion-ab::backdrop { background: rgba(5, 5, 15, 0.75); }
+.coleccion-ab h2 { margin: 0; font: 900 1.25rem var(--fuente-juego); color: var(--cian); }
+.coleccion-ab p { margin: 4px 0 12px; opacity: 0.85; }
+.coleccion-ab .n1 { color: var(--verde); } .coleccion-ab .n2 { color: #ffb020; } .coleccion-ab .n3 { color: #ff7ba8; }
+#album { overflow-y: auto; min-height: 0; padding: 2px 4px 12px; }
+#album .fichas-ab + h3 { margin-top: 18px; }
+#cerrar-coleccion { align-self: center; margin-top: 12px; }

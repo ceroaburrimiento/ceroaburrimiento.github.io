@@ -17,7 +17,7 @@ const Ranking = (function () {
   const CAMPOS = { juego: "entry.474783488", nombre: "entry.1830180211", puntos: "entry.378339186" };
   const HOJA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZmbK9o9nBcwXrvQnkTWgOlTSgUE4FbmX_jvEPf835lVO8QOFOH66I6LmQfHMT1OtwOg9mEuHtqjY0/pub?output=csv";
   const MAXIMO = { "cuanto-cuesta": 1000, "adivina-bandera": 610, "mas-alto-mas-bajo": 200, "circulo-perfecto": 999, "un-minuto": 1000,
-    snake: 397, esquiva: 50000, reflejos: 890, corredor: 50000, carriles: 50000, rompebloques: 500000, encaja: 1000000, minigolf: 191, "mayor-menor": 60 }; // más que esto es trampa
+    snake: 397, esquiva: 50000, reflejos: 890, corredor: 50000, carriles: 50000, rompebloques: 500000, encaja: 1000000, minigolf: 191, "minigolf-cosmico": 191, "mayor-menor": 60 }; // más que esto es trampa
   const L = typeof Idioma !== "undefined" ? Idioma.codigo : "es";
   const T = {
     es: { titulo: "🏆 Ranking mundial", flota: "Sube tu récord al ranking", vacio: "Nadie todavía. ¡Sé el primero!", cargando: "Cargando…", error: "No se ha podido cargar el ranking", apodo: "Tu apodo", subir: "Subir mi puntuación", aviso: "Pon un apodo, no tu nombre real.", malo: "Ese apodo no vale. Prueba con otro.", espera: "Espera un momento antes de volver a subir.", enviado: "¡Subido! Aparecerá para todos en unos minutos.", tu: "tú", tus: "Tus puntos" },
@@ -57,10 +57,11 @@ const Ranking = (function () {
   // En estos dos gana el número más bajo: se guardan «al revés» para que el más alto sea el mejor
   FORMATO.reflejos = function (p) { return (1000 - p) + " ms"; };
   FORMATO.minigolf = function (p) { return (200 - p) + GOLPES; };
+  FORMATO["minigolf-cosmico"] = FORMATO.minigolf;
   FORMATO.carriles = function (p) { return num(p / 100, 2) + " km"; };
   FORMATO.corredor = function (p) { return num(p) + " m"; };
   // En los juegos de reintentar rápido no se mueve la pantalla: sale un botón arriba
-  const RAPIDOS = ["snake", "esquiva", "reflejos", "corredor", "carriles", "rompebloques", "encaja", "minigolf", "mayor-menor"];
+  const RAPIDOS = ["snake", "esquiva", "reflejos", "corredor", "carriles", "rompebloques", "encaja", "minigolf", "minigolf-cosmico", "mayor-menor"];
   const ver = function (j, p) { return FORMATO[j] ? FORMATO[j](p) : p; };
   // Palabras que no se aceptan en un apodo (sin tildes; también con números: p0ll4)
   const PROHIBIDAS = ["puta", "puto", "mierda", "polla", "pene", "cono", "coño", "cabron", "maric", "follar", "folla", "joder", "zorra", "nazi", "hitler", "fuck", "shit", "bitch", "cunt", "nigg", "fag", "dick", "cock", "pussy", "porn", "sex", "rape", "viola", "caralho", "porra", "merda", "buceta", "merde", "pute", "connard", "salope", "encul", "bite", "retrasad", "subnormal", "mongol", "gilipoll", "idiota", "imbecil", "kkk", "isis", "pedo"];
@@ -99,7 +100,7 @@ const Ranking = (function () {
   }
 
   const caja = document.getElementById("ranking");
-  let lista = null, listaSemana = null, campeonPasado = null, juegoActual = null, vista = "sem";
+  let lista = null, listaSemana = null, campeonPasado = null, juegoActual = null, vista = "sem", etiqueta = "";
   const guardado = function (j) { try { return JSON.parse(localStorage.getItem("ranking-mio-" + j)) || null; } catch (e) { return null; } };
   // Lo mejor que has subido esta semana (el lunes deja de contar)
   const guardadoSemana = function (j) { try { const g = JSON.parse(localStorage.getItem("ranking-sem-" + j)); return g && g.s === estaSemana() ? g : null; } catch (e) { return null; } };
@@ -132,7 +133,7 @@ const Ranking = (function () {
       const q = diasQuedan();
       pie += '<p class="ranking-quedan">' + (q > 1 ? S.quedan.replace("$1", q) : S.manana) + "</p>";
     }
-    caja.innerHTML = "<h2>" + tx.titulo + "</h2>" + pestanas + ol + pie + (extra || "");
+    caja.innerHTML = "<h2>" + tx.titulo + (etiqueta ? " · " + etiqueta : "") + "</h2>" + pestanas + ol + pie + (extra || "");
     const pasada = caja.querySelector(".ranking-pasada b");
     if (pasada) pasada.textContent = campeonPasado.n;
     caja.querySelectorAll("[data-vista]").forEach(function (b) {
@@ -158,13 +159,24 @@ const Ranking = (function () {
     fetch(HOJA + "&t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
       .then(function (r) { return r.text(); })
       .then(function (csv) {
+        if (juego !== juegoActual) return; // mientras cargaba se ha elegido otro ranking
         const datos = filas(csv);
         lista = mejores(datos, juego);
         listaSemana = mejores(datos, juego, estaSemana());
         campeonPasado = mejores(datos, juego, estaSemana() - 7 * DIA)[0] || null;
         pintar(juego, formulario);
       })
-      .catch(function () { lista = false; pintar(juego, formulario); });
+      .catch(function () { if (juego !== juegoActual) return; lista = false; pintar(juego, formulario); });
+  }
+  // Juegos con más de un ranking (los dos campos de Minigolf): cambia el que se enseña
+  function elegir(juego, nombre) {
+    if (!caja || !T) return;
+    etiqueta = nombre || "";
+    if (juego === juegoActual) { if (lista !== null) pintar(juego, formulario); return; }
+    lista = listaSemana = campeonPasado = puntosPendientes = null;
+    formulario = "";
+    quitarAviso();
+    cargar(juego);
   }
 
   let formulario = "", puntosPendientes = null;
@@ -327,5 +339,5 @@ const Ranking = (function () {
   }
   if (document.getElementById("campeones")) window.addEventListener("load", campeones);
 
-  return { mostrar: mostrar, valido: valido, paises: paises, votar: votar, contar: contar };
+  return { mostrar: mostrar, elegir: elegir, valido: valido, paises: paises, votar: votar, contar: contar };
 })();

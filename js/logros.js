@@ -57,7 +57,7 @@ const Logros = (function () {
     { id: "paletas", icono: "🏓", nombre: "Muñeca de oro", como: "Gana a la máquina en Paletas neón (Difícil)", ok: function () { return leer("paletas-victorias-dificil") > 0; } },
     { id: "fabrica", icono: "🏭", nombre: "Magnate", como: "Fabrica un millón de chispas", meta: 1000000, valor: function () { return leer("clicker-total"); } },
     { id: "hoyo1", icono: "⛳", nombre: "Hoyo en uno", como: "Mete la bola de un solo golpe en Minigolf", ok: function () { return leer("minigolf-hoyos-en-uno") > 0; } },
-    { id: "golf", icono: "🏌️", nombre: "Bajo par", como: "Termina los 9 hoyos de Minigolf en 28 golpes o menos", ok: function () { const r = leer("minigolf-record"); return r > 0 && r <= 28; } },
+    { id: "golf", icono: "🏌️", nombre: "Bajo par", como: "Termina el campo Clásico de Minigolf en 28 golpes o menos", ok: function () { const r = leer("minigolf-record"); return r > 0 && r <= 28; } },
     { id: "reto1", icono: "🎯", nombre: "Retador", como: "Cumple 3 retos del día seguidos", meta: 3, valor: function () { return leer("reto-mejor-racha"); } },
     { id: "reto7", icono: "🔥", nombre: "Imparable", como: "Cumple 7 retos del día seguidos", meta: 7, valor: function () { return leer("reto-mejor-racha"); } },
   ];
@@ -182,7 +182,7 @@ Idioma.agregar({
   "Muñeca de oro": "Golden wrist", "Gana a la máquina en Paletas neón (Difícil)": "Beat the computer in Neon Paddles (Hard)",
   "Magnate": "Tycoon", "Fabrica un millón de chispas": "Make a million sparks",
   "Hoyo en uno": "Hole in one", "Mete la bola de un solo golpe en Minigolf": "Sink the ball in one shot in Mini Golf",
-  "Bajo par": "Under par", "Termina los 9 hoyos de Minigolf en 28 golpes o menos": "Finish the 9 Mini Golf holes in 28 strokes or fewer",
+  "Bajo par": "Under par", "Termina el campo Clásico de Minigolf en 28 golpes o menos": "Finish the Classic Mini Golf course in 28 strokes or fewer",
 });
 
 Idioma.agregar({

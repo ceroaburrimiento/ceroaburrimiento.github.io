@@ -12,13 +12,13 @@
   <script src="fr.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Minigolf online gratis · Cero Aburrimiento</title>
-  <meta name="description" content="Minigolf neón gratis: 9 hoyos con molinos, agua, arena y rampas. Solo o con amigos pasando el móvil. Sin registro.">
+  <meta name="description" content="Minigolf neón gratis: 18 hoyos con molinos, agua, portales y rebotadores. Solo o con amigos pasando el móvil. Sin registro.">
   <link rel="canonical" href="https://ceroaburrimiento.github.io/juegos/minigolf/">
   <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/minigolf/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/minigolf/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/minigolf/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/minigolf/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/minigolf/"><!-- /idiomas -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cero Aburrimiento">
   <meta property="og:title" content="Minigolf online gratis · Cero Aburrimiento">
-  <meta property="og:description" content="Minigolf neón gratis: 9 hoyos con molinos, agua, arena y rampas. Solo o con amigos pasando el móvil. Sin registro.">
+  <meta property="og:description" content="Minigolf neón gratis: 18 hoyos con molinos, agua, portales y rebotadores. Solo o con amigos pasando el móvil. Sin registro.">
   <meta property="og:url" content="https://ceroaburrimiento.github.io/juegos/minigolf/">
   <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +34,7 @@
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
   <link rel="stylesheet" href="estilo.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Minigolf", "alternateName": "Minigolf online gratis", "description": "Minigolf neón gratis: 9 hoyos con molinos, agua, arena y rampas. Solo o con amigos pasando el móvil. Sin registro.", "url": "https://ceroaburrimiento.github.io/juegos/minigolf/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Arcade", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Minigolf", "alternateName": "Minigolf online gratis", "description": "Minigolf neón gratis: 18 hoyos con molinos, agua, portales y rebotadores. Solo o con amigos pasando el móvil. Sin registro.", "url": "https://ceroaburrimiento.github.io/juegos/minigolf/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Arcade", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
 <body>
   <main class="contenedor">
@@ -50,12 +50,13 @@
       <div class="dato">Récord<strong id="record">—</strong></div>
     </div>
 
-    <p id="mensaje" class="mensaje">Arrastra hacia atrás desde la bola y suelta para tirar</p>
+    <p id="mensaje" class="mensaje">Elige campo y jugadores</p>
 
     <div class="zona-lienzo">
-      <canvas id="lienzo" class="lienzo-juego" aria-label="Campo de minigolf"></canvas>
+      <canvas id="lienzo" class="lienzo-juego" tabindex="0" aria-label="Campo de minigolf"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Minigolf</p>
+        <div id="campos" class="campos-golf"></div>
         <div class="elegir-jugadores">
           <small>¿Cuántos jugáis?</small>
           <div class="botones-jugadores">
@@ -80,14 +81,14 @@
       <button id="cerrar-tarjeta" class="boton">Cerrar</button>
     </dialog>
 
-    <p class="ayuda-controles">Cuanto más estires, más fuerte. Cuidado con el agua (+1 golpe), la arena frena y las flechas empujan la bola.<br>Máximo 8 golpes por hoyo. 9 hoyos, par 28.</p>
+    <p class="ayuda-controles">Cuanto más estires, más fuerte. Cuidado con el agua (+1 golpe), la arena frena y las flechas empujan la bola.<br>Máximo 8 golpes por hoyo. Dos campos de 9 hoyos, cada uno con su ranking.</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Arrastra hacia atrás desde la bola, como un tirachinas, y suelta para tirar: cuanto más estires, más fuerte. Mete la bola en el hoyo con los menos golpes posibles.</p>
-      <p>Hay 9 hoyos con molinos, agua, arena, rampas y bloques que se mueven. Juega solo o con hasta 4 amigos pasándoos el móvil.</p>
+      <p>Hay 18 hoyos en dos campos: el Clásico, con molinos, agua, arena y rampas, y el Cósmico, con rebotadores y portales. Juega solo o con hasta 4 amigos pasándoos el móvil.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -96,6 +97,7 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="fisica.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

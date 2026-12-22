@@ -68,7 +68,7 @@ Idioma.agregar({
   "Fábrica de chispas": "Usine à étincelles",
   "Toca, fabrica y compra máquinas que trabajan por ti… incluso con la web cerrada.": "Touche, fabrique et achète des machines qui travaillent pour toi… même site fermé.",
   "Minigolf": "Minigolf",
-  "9 hoyos con molinos, agua y rampas. Solo o con amigos pasando el móvil.": "9 trous avec moulins, eau et pentes. Seul ou entre amis en se passant le téléphone.",
+  "18 hoyos con molinos, agua y portales. Solo o con amigos pasando el móvil.": "18 trous avec moulins, eau et portails. Seul ou entre amis en se passant le téléphone.",
 
   "Nuevo": "Nouveau",
   "🔍 Buscar juego…": "🔍 Chercher un jeu…",

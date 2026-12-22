@@ -18,3 +18,10 @@ Idioma.agregar({
  "¿Cuántas banderas conoces? Empieza fácil y cada vez cuesta más.": "Combien de drapeaux connais-tu ? Ça commence facile.",
  "Banderas del mundo: empieza fácil y cada vez cuesta más. Rapidez, vidas y ranking.": "Drapeaux du monde : ça commence facile et ça se corse. Rapidité, vies et classement."
 });
+Idioma.agregar({
+ "Para recordar": "À retenir",
+ "Mi colección": "Ma collection",
+ "Cada bandera que aciertas se queda aquí.": "Chaque drapeau trouvé est ajouté ici.",
+ "Cerrar": "Fermer",
+ "Las banderas que aciertas se guardan en tu colección. ¿Conseguirás las 136?": "Les drapeaux trouvés sont gardés dans ta collection. Réussiras-tu à avoir les 136 ?"
+});

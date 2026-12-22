@@ -68,7 +68,7 @@ Idioma.agregar({
   "Fábrica de chispas": "Spark Factory",
   "Toca, fabrica y compra máquinas que trabajan por ti… incluso con la web cerrada.": "Tap, build and buy machines that work for you… even when the site is closed.",
   "Minigolf": "Mini Golf",
-  "9 hoyos con molinos, agua y rampas. Solo o con amigos pasando el móvil.": "9 holes with windmills, water and slopes. Solo or with friends passing the phone.",
+  "18 hoyos con molinos, agua y portales. Solo o con amigos pasando el móvil.": "18 holes with windmills, water and portals. Solo or with friends passing the phone.",
 }, [
   [/^Récord: (.+)$/, function (r) { return "Best: " + recordEnIngles(r); }],
 ]);

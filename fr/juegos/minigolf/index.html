@@ -11,13 +11,13 @@
   <script src="fr.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Minigolf en ligne gratuit · Cero Aburrimiento</title>
-  <meta name="description" content="Minigolf néon gratuit : 9 trous avec moulins, eau, sable et pentes. Seul ou entre amis en se passant le téléphone. Sans inscription.">
+  <meta name="description" content="Minigolf néon gratuit : 18 trous avec moulins, eau, portails et bumpers. Seul ou entre amis en se passant le téléphone. Sans inscription.">
   <link rel="canonical" href="https://ceroaburrimiento.github.io/fr/juegos/minigolf/">
   <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/minigolf/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/minigolf/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/minigolf/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/minigolf/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/minigolf/"><!-- /idiomas -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cero Aburrimiento">
   <meta property="og:title" content="Minigolf en ligne gratuit · Cero Aburrimiento">
-  <meta property="og:description" content="Minigolf néon gratuit : 9 trous avec moulins, eau, sable et pentes. Seul ou entre amis en se passant le téléphone. Sans inscription.">
+  <meta property="og:description" content="Minigolf néon gratuit : 18 trous avec moulins, eau, portails et bumpers. Seul ou entre amis en se passant le téléphone. Sans inscription.">
   <meta property="og:url" content="https://ceroaburrimiento.github.io/fr/juegos/minigolf/">
   <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
   <link rel="stylesheet" href="estilo.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Minigolf","alternateName":"Minigolf en ligne gratuit","description":"Minigolf néon gratuit : 9 trous avec moulins, eau, sable et pentes. Seul ou entre amis en se passant le téléphone. Sans inscription.","url":"https://ceroaburrimiento.github.io/fr/juegos/minigolf/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Minigolf","alternateName":"Minigolf en ligne gratuit","description":"Minigolf néon gratuit : 18 trous avec moulins, eau, portails et bumpers. Seul ou entre amis en se passant le téléphone. Sans inscription.","url":"https://ceroaburrimiento.github.io/fr/juegos/minigolf/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
 <body>
   <main class="contenedor">
@@ -49,12 +49,13 @@
       <div class="dato">Record<strong id="record">—</strong></div>
     </div>
 
-    <p id="mensaje" class="mensaje">Tire en arrière depuis la balle et relâche pour frapper</p>
+    <p id="mensaje" class="mensaje">Choisis parcours et joueurs</p>
 
     <div class="zona-lienzo">
-      <canvas id="lienzo" class="lienzo-juego" aria-label="Parcours de minigolf"></canvas>
+      <canvas id="lienzo" class="lienzo-juego" tabindex="0" aria-label="Parcours de minigolf"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Minigolf</p>
+        <div id="campos" class="campos-golf"></div>
         <div class="elegir-jugadores">
           <small>Combien de joueurs ?</small>
           <div class="botones-jugadores">
@@ -79,14 +80,14 @@
       <button id="cerrar-tarjeta" class="boton">Fermer</button>
     </dialog>
 
-    <p class="ayuda-controles">Plus tu tires, plus c'est fort. Attention à l'eau (+1 coup) ; le sable freine et les flèches poussent la balle.<br>8 coups maximum par trou. 9 trous, par 28.</p>
+    <p class="ayuda-controles">Plus tu tires, plus c'est fort. Attention à l'eau (+1 coup) ; le sable freine et les flèches poussent la balle.<br>8 coups maximum par trou. Deux parcours de 9 trous, chacun avec son classement.</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
       <p>Tire en arrière depuis la balle, comme un lance-pierre, et relâche pour frapper : plus tu tires, plus c'est fort. Mets la balle dans le trou en un minimum de coups.</p>
-      <p>Il y a 9 trous avec moulins, eau, sable, pentes et blocs qui bougent. Joue seul ou avec jusqu'à 4 amis en vous passant le téléphone.</p>
+      <p>Il y a 18 trous sur deux parcours : le Classique, avec moulins, eau, sable et pentes, et le Cosmique, avec bumpers et portails. Joue seul ou avec jusqu'à 4 amis en vous passant le téléphone.</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -95,6 +96,7 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="fisica.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

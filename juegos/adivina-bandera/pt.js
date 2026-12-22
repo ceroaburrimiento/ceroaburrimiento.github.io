@@ -18,3 +18,10 @@ Idioma.agregar({
  "¿Cuántas banderas conoces? Empieza fácil y cada vez cuesta más.": "Quantas bandeiras você conhece? Começa fácil e fica mais difícil.",
  "Banderas del mundo: empieza fácil y cada vez cuesta más. Rapidez, vidas y ranking.": "Bandeiras do mundo: começa fácil e fica mais difícil. Rapidez, vidas e ranking."
 });
+Idioma.agregar({
+ "Para recordar": "Para lembrar",
+ "Mi colección": "Minha coleção",
+ "Cada bandera que aciertas se queda aquí.": "Cada bandeira que você acerta fica aqui.",
+ "Cerrar": "Fechar",
+ "Las banderas que aciertas se guardan en tu colección. ¿Conseguirás las 136?": "As bandeiras que você acerta ficam na sua coleção. Vai conseguir as 136?"
+});

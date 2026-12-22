@@ -27,3 +27,27 @@
 .tarjeta-golf .fila-par td { color: var(--texto-suave); }
 .tarjeta-golf td.bajo { color: var(--verde); text-shadow: 0 0 8px var(--verde); }
 .tarjeta-golf td.alto { color: var(--rosa); }
+.tarjeta-golf .fila-estrellas td { color: #ffc83d; border-bottom: 0; }
+
+/* ---------- Elegir campo ---------- */
+.campos-golf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(100%, 300px); }
+.campo-golf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 14, 38, 0.92);
+  color: #fff;
+  font: 800 0.95rem/1.3 var(--fuente-juego);
+  cursor: pointer;
+}
+.campo-golf b { font-size: 1.1rem; font-weight: 900; color: var(--c); }
+.campo-golf span { color: #ffc83d; }
+.campo-golf small, html .campo-golf small { font-size: 0.8rem; color: #ccd0f0; }
+.campo-golf[aria-pressed="true"] { border-color: var(--c); box-shadow: 0 0 18px -3px var(--c); }
+.campo-golf:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.lienzo-juego:focus { outline: 0; }
+.lienzo-juego:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

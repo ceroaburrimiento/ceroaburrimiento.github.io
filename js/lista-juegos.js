@@ -481,7 +481,7 @@ const JUEGOS = [
   },
   {
     nombre: "Minigolf",
-    descripcion: "9 hoyos con molinos, agua y rampas. Solo o con amigos pasando el móvil.",
+    descripcion: "18 hoyos con molinos, agua y portales. Solo o con amigos pasando el móvil.",
     categoria: "arcade",
     color: "var(--verde)",
     enlace: "juegos/minigolf/index.html",

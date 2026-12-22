@@ -18,3 +18,10 @@ Idioma.agregar({
  "¿Cuántas banderas conoces? Empieza fácil y cada vez cuesta más.": "How many flags do you know? Starts easy, gets harder.",
  "Banderas del mundo: empieza fácil y cada vez cuesta más. Rapidez, vidas y ranking.": "World flags: starts easy, gets harder. Speed, lives and ranking."
 });
+Idioma.agregar({
+ "Para recordar": "Flags to remember",
+ "Mi colección": "My collection",
+ "Cada bandera que aciertas se queda aquí.": "Every flag you get right is added here.",
+ "Cerrar": "Close",
+ "Las banderas que aciertas se guardan en tu colección. ¿Conseguirás las 136?": "The flags you get right are saved in your collection. Can you get all 136?"
+});

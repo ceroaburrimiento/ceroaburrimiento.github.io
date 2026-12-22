@@ -103,7 +103,7 @@ Idioma.agregar({
   "Muñeca de oro": "Pulso de ouro", "Gana a la máquina en Paletas neón (Difícil)": "Vença a máquina no Raquetes neon (Difícil)",
   "Magnate": "Magnata", "Fabrica un millón de chispas": "Fabrique um milhão de faíscas",
   "Hoyo en uno": "Hole in one", "Mete la bola de un solo golpe en Minigolf": "Acerte o buraco com uma só tacada no Minigolfe",
-  "Bajo par": "Abaixo do par", "Termina los 9 hoyos de Minigolf en 28 golpes o menos": "Termine os 9 buracos do Minigolfe com 28 tacadas ou menos",
+  "Bajo par": "Abaixo do par", "Termina el campo Clásico de Minigolf en 28 golpes o menos": "Termine o campo Clássico do Minigolfe com 28 tacadas ou menos",
 
   // Página de Logros
   "Logros": "Conquistas",
