@@ -7,6 +7,9 @@
    - Doblar: doblas la apuesta, recibes una sola carta y te plantas.
    - Si te quedas sin fichas, vuelves a empezar con 1000.
    - Récord: el máximo de fichas que has llegado a tener.
+   - Consejo: la mejor jugada según las matemáticas (estrategia básica).
+     Si juegas bien la mano sin ayuda, sube tu racha de manos bien jugadas.
+   - Cartas y fichas: js/baraja.js.
    ========================================================= */
 
 const FICHAS_INICIO = 1000;
@@ -15,16 +18,12 @@ const CLAVE_FICHAS = "blackjack-fichas";
 const CLAVE_RECORD = "blackjack-record";
 const CLAVE_GANADAS = "blackjack-ganadas";
 const CLAVE_BJ = "blackjack-naturales";
-const PAUSA_CARTA = 650;   // entre carta y carta al repartir
-const PAUSA_BANCA = 1100;  // lo que tarda la banca en pedir cada carta
+const CLAVE_PERFECTAS = "blackjack-perfectas";
+const PAUSA_CARTA = 260;   // entre carta y carta al repartir
+const PAUSA_BANCA = 520;   // lo que tarda la banca en pedir cada carta
+const MEDALLAS = [[1500, "🥉", "Bronce"], [2500, "🥈", "Plata"], [5000, "🥇", "Oro"], [10000, "💎", "Diamante"]];
 
-const PALOS = {
-  corazones: { roja: true, svg: '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>' },
-  diamantes: { roja: true, svg: '<path d="M12 2l8 10-8 10-8-10z"/>' },
-  picas: { roja: false, svg: '<path d="M12 2s-8 6.5-8 11.5a4 4 0 0 0 7 2.6L10 21h4l-1-4.9a4 4 0 0 0 7-2.6C20 8.5 12 2 12 2z"/>' },
-  treboles: { roja: false, svg: '<path d="M12 3a3.6 3.6 0 0 1 3.4 4.8A3.6 3.6 0 1 1 13 14.2L14 21h-4l1-6.8A3.6 3.6 0 1 1 8.6 7.8 3.6 3.6 0 0 1 12 3z"/>' },
-};
-const NOMBRES = { 1: "A", 11: "J", 12: "Q", 13: "K" };
+const PALOS = ["corazones", "diamantes", "picas", "treboles"];
 
 const fichasEl = document.getElementById("fichas");
 const apuestaEl = document.getElementById("apuesta");
@@ -42,6 +41,11 @@ const veredictoEl = document.getElementById("veredicto");
 const botonPedir = document.getElementById("pedir");
 const botonPlantarse = document.getElementById("plantarse");
 const botonDoblar = document.getElementById("doblar");
+const botonConsejo = document.getElementById("consejo");
+const circuloEl = document.getElementById("circulo");
+const notaEl = document.getElementById("nota");
+const barraEl = document.getElementById("barra");
+const metaEl = document.getElementById("meta");
 
 let fichas = Number(localStorage.getItem(CLAVE_FICHAS)) || FICHAS_INICIO;
 if (fichas < APUESTA_MINIMA) fichas = FICHAS_INICIO; // con menos no se puede apostar
@@ -53,13 +57,18 @@ let banca = [];
 let tu = [];
 let estado = "apostar"; // "apostar", "repartiendo", "turno", "banca", "fin"
 let tapada = true;      // la segunda carta de la banca está boca abajo
+let fallo = null;       // la primera decisión que se podía mejorar en esta mano
+let decisiones = 0;     // cuántas has tomado en esta mano
+let ayudado = false;    // has pedido consejo en esta mano
+let perfectas = 0;      // manos seguidas bien jugadas
+let mejorPerfectas = Number(localStorage.getItem(CLAVE_PERFECTAS)) || 0;
 
 /* ---------- Baraja (2 barajas juntas, se mezcla cuando quedan pocas) ---------- */
 
 function mezclar() {
   mazo = [];
   for (let b = 0; b < 2; b++) {
-    Object.keys(PALOS).forEach(function (palo) {
+    PALOS.forEach(function (palo) {
       for (let v = 1; v <= 13; v++) mazo.push({ valor: v, palo: palo });
     });
   }
@@ -101,41 +110,66 @@ function esBlackjack(mano) {
 
 /* ---------- Pintar ---------- */
 
-function htmlCarta(c) {
-  const palo = PALOS[c.palo];
-  const nombre = NOMBRES[c.valor] || String(c.valor);
-  const svg = '<svg viewBox="0 0 24 24" aria-hidden="true">' + palo.svg + "</svg>";
-  return '<span class="esquina arriba">' + nombre + svg + "</span>" +
-    '<svg class="palo-grande" viewBox="0 0 24 24" aria-hidden="true">' + palo.svg + "</svg>" +
-    '<span class="esquina abajo">' + nombre + svg + "</span>";
-}
-
 function pintarMano(el, mano, esBanca) {
   // Solo se añaden las cartas nuevas, para que entren con animación
   while (el.children.length > mano.length) el.lastChild.remove();
   mano.forEach(function (c, i) {
     let carta = el.children[i];
-    const oculta = esBanca && i === 1 && tapada;
     if (!carta) {
-      carta = document.createElement("div");
-      carta.className = "carta-bj entra";
+      carta = Baraja.poner(document.createElement("div"));
+      carta.classList.add("carta-bj", "tapada");
+      carta.setAttribute("role", "img");
       el.appendChild(carta);
+      void carta.offsetWidth; // para que se vea darse la vuelta al llegar
     }
-    if (oculta) {
-      carta.className = carta.className.replace(/ roja/, "") + (carta.classList.contains("dorso") ? "" : " dorso");
-      carta.innerHTML = "";
-      carta.setAttribute("aria-label", "Carta boca abajo");
-    } else if (carta.dataset.id !== c.palo + c.valor || carta.classList.contains("dorso")) {
-      if (carta.classList.contains("dorso")) {
-        carta.classList.remove("dorso");
-        carta.classList.add("gira");
-      }
+    const oculta = esBanca && i === 1 && tapada;
+    if (oculta) carta.setAttribute("aria-label", "Carta boca abajo");
+    else if (carta.dataset.id !== c.palo + c.valor) {
+      const v = c.valor === 1 ? 14 : c.valor;
       carta.dataset.id = c.palo + c.valor;
-      carta.innerHTML = htmlCarta(c);
-      carta.classList.toggle("roja", PALOS[c.palo].roja);
-      carta.setAttribute("aria-label", (NOMBRES[c.valor] || c.valor) + " de " + c.palo);
+      Baraja.poner(carta, v, c.palo);
+      carta.setAttribute("aria-label", Baraja.letra(v) + " de " + c.palo);
+      carta.classList.remove("tapada");
     }
   });
+}
+
+// La apuesta, en fichas apiladas dentro del círculo
+function pintarMonton() {
+  let resto = apuesta;
+  const lista = [];
+  [100, 50, 25, 10].forEach(function (v) { while (resto >= v && lista.length < 9) { lista.push(v); resto -= v; } });
+  if (resto > 0 && lista.length < 9) lista.push(10);
+  while (circuloEl.children.length > lista.length) circuloEl.lastChild.remove();
+  lista.forEach(function (v, i) {
+    let f = circuloEl.children[i];
+    if (!f) { f = document.createElement("i"); circuloEl.appendChild(f); }
+    f.style.backgroundImage = Baraja.ficha(v);
+    f.style.setProperty("--n", i);
+  });
+}
+
+// Una ficha vuela de un sitio a otro
+function volarFicha(de, a, valor, espera) {
+  if (Vida.reducido) return;
+  const r = de.getBoundingClientRect(), q = a.getBoundingClientRect();
+  const f = document.createElement("i");
+  f.className = "ficha-vuela";
+  f.style.backgroundImage = Baraja.ficha(valor);
+  f.style.left = r.left + r.width / 2 - 21 + "px";
+  f.style.top = r.top + r.height / 2 - 21 + "px";
+  document.body.appendChild(f);
+  const x = q.left + q.width / 2 - r.left - r.width / 2, y = q.top + q.height / 2 - r.top - r.height / 2;
+  f.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + x * 0.55 + "px," + (y * 0.55 - 26) + "px) rotate(200deg) scale(1.2)", offset: 0.55 }, { transform: "translate(" + x + "px," + y + "px) rotate(360deg)", opacity: 1 }], { duration: 330, delay: espera || 0, easing: "ease-out", fill: "backwards" }).onfinish = function () { f.remove(); };
+}
+
+function pintarMeta() {
+  const total = fichas + apuesta;
+  const k = MEDALLAS.findIndex(function (m) { return record < m[0]; });
+  if (k < 0) { barraEl.style.setProperty("--lleno", 1); metaEl.textContent = "¡Todas las medallas! Ahora, a por el récord"; return; }
+  const desde = k ? MEDALLAS[k - 1][0] : FICHAS_INICIO;
+  barraEl.style.setProperty("--lleno", Math.max(0, Math.min(1, (total - desde) / (MEDALLAS[k][0] - desde))));
+  metaEl.textContent = (k ? MEDALLAS[k - 1][1] + " " : "") + "Te faltan " + (MEDALLAS[k][0] - total) + " para " + MEDALLAS[k][2];
 }
 
 function textoTotal(mano, esBanca) {
@@ -159,13 +193,17 @@ function pintar() {
   fichasEl.textContent = fichas;
   apuestaEl.textContent = apuesta;
   recordEl.textContent = record;
+  pintarMonton();
+  pintarMeta();
 
   zonaApuesta.hidden = estado !== "apostar";
   zonaJugar.hidden = estado === "apostar";
   const jugando = estado === "turno";
   botonPedir.disabled = !jugando;
   botonPlantarse.disabled = !jugando;
-  botonDoblar.disabled = !jugando || tu.length !== 2 || fichas < apuesta;
+  botonDoblar.disabled = !jugando || !puedesDoblar();
+  botonConsejo.disabled = !jugando;
+  [botonPedir, botonPlantarse, botonDoblar].forEach(function (b) { b.classList.remove("mejor"); });
   // Sin apuesta puesta, el mismo botón reparte otra mano con la apuesta de antes
   const otra = !apuesta && ultimaApuesta > 0 && ultimaApuesta <= fichas;
   botonRepartir.disabled = apuesta <= 0 && !otra;
@@ -196,11 +234,12 @@ function guardar() {
 
 function sumarFichas(n) {
   if (estado !== "apostar" || n > fichas) return;
-  if (!tu.length && !banca.length) {} // mesa limpia
   limpiarMesa();
   fichas -= n;
   apuesta += n;
   Efectos.sonido("clic");
+  const boton = document.querySelector('.ficha-boton[data-valor="' + n + '"]');
+  if (boton) volarFicha(boton, circuloEl, n);
   decir("Apuesta: " + apuesta + ". ¿Repartimos?");
   pintar();
 }
@@ -213,6 +252,7 @@ function limpiarMesa() {
     manoBancaEl.innerHTML = "";
   }
   veredictoEl.className = "veredicto";
+  notaEl.textContent = "";
 }
 
 function quitarApuesta() {
@@ -242,18 +282,21 @@ async function repartir() {
   if (estado === "apostar" && !apuesta) repetir();
   if (estado !== "apostar" || apuesta <= 0) return;
   limpiarMesa();
+  fallo = null;
+  decisiones = 0;
+  ayudado = false;
   ultimaApuesta = apuesta;
   estado = "repartiendo";
   tapada = true;
   decir("Repartiendo…");
   pintar();
   for (let i = 0; i < 4; i++) {
-    await esperar(i ? PAUSA_CARTA : 250);
+    await esperar(i ? PAUSA_CARTA : 120);
     (i % 2 === 0 ? tu : banca).push(robar());
     Efectos.sonido("carta");
     pintar();
   }
-  await esperar(500);
+  await esperar(380);
   // Blackjack de salida
   if (esBlackjack(tu) || esBlackjack(banca)) {
     await destapar();
@@ -266,8 +309,57 @@ async function repartir() {
   pintar();
 }
 
+/* ---------- La mejor jugada (estrategia básica, para una banca que se planta en 17) ---------- */
+
+function puedesDoblar() { return tu.length === 2 && fichas >= apuesta; }
+
+function mejorJugada() {
+  const t = total(tu);
+  const b = banca[0].valor === 1 ? 11 : Math.min(10, banca[0].valor);
+  const entre = function (x, y) { return b >= x && b <= y; };
+  let doblo = false, me;
+  if (esBlando(tu)) {
+    me = t >= 19 || (t === 18 && b <= 8) ? "plantarse" : "pedir";
+    doblo = t <= 14 ? entre(5, 6) : t <= 16 ? entre(4, 6) : t <= 18 && entre(3, 6);
+  } else {
+    me = t >= 17 || (t >= 13 && b <= 6) || (t === 12 && entre(4, 6)) ? "plantarse" : "pedir";
+    doblo = t === 11 || (t === 10 && b <= 9) || (t === 9 && entre(2, 6));
+  }
+  return doblo && puedesDoblar() ? "doblar" : me;
+}
+
+function anotar(jugada) {
+  const mejor = mejorJugada();
+  decisiones++;
+  if (jugada !== mejor && !fallo) fallo = { t: total(tu), b: textoTotal(banca, true), mejor: mejor };
+}
+
+function darConsejo() {
+  if (estado !== "turno") return;
+  ayudado = true;
+  const m = mejorJugada();
+  ({ pedir: botonPedir, plantarse: botonPlantarse, doblar: botonDoblar })[m].classList.add("mejor");
+  Efectos.sonido("clic");
+  notaEl.textContent = { pedir: "Lo mejor ahora: pedir", plantarse: "Lo mejor ahora: plantarse", doblar: "Lo mejor ahora: doblar" }[m];
+}
+
+// Al acabar la mano: ¿la has jugado bien?
+function valorarMano() {
+  if (!decisiones) return;
+  if (fallo) {
+    perfectas = 0;
+    notaEl.textContent = "Con " + fallo.t + " contra " + fallo.b + ", lo mejor era " + fallo.mejor;
+  } else if (!ayudado) {
+    perfectas++;
+    if (perfectas > mejorPerfectas) { mejorPerfectas = perfectas; localStorage.setItem(CLAVE_PERFECTAS, mejorPerfectas); }
+    notaEl.textContent = "✔ Mano bien jugada · seguidas: " + perfectas + " · mejor: " + mejorPerfectas;
+  }
+}
+
 async function pedir() {
   if (estado !== "turno") return;
+  anotar("pedir");
+  notaEl.textContent = "";
   estado = "repartiendo";
   tu.push(robar());
   Efectos.sonido("carta");
@@ -280,7 +372,7 @@ async function pedir() {
   }
   if (t === 21) {
     decir("¡21! Te plantas");
-    await esperar(700);
+    await esperar(450);
     return turnoBanca();
   }
   estado = "turno";
@@ -290,23 +382,28 @@ async function pedir() {
 
 function plantarse() {
   if (estado !== "turno") return;
+  anotar("plantarse");
+  notaEl.textContent = "";
   Efectos.sonido("tic");
   turnoBanca();
 }
 
 async function doblar() {
-  if (estado !== "turno" || tu.length !== 2 || fichas < apuesta) return;
+  if (estado !== "turno" || !puedesDoblar()) return;
+  anotar("doblar");
+  notaEl.textContent = "";
+  volarFicha(fichasEl, circuloEl, 100);
   fichas -= apuesta;
   apuesta *= 2;
   decir("¡Doblas! Una carta más y te plantas");
   Efectos.sonido("poder");
   estado = "repartiendo";
   pintar();
-  await esperar(700);
+  await esperar(420);
   tu.push(robar());
   Efectos.sonido("carta");
   pintar();
-  await esperar(700);
+  await esperar(560);
   if (total(tu) > 21) {
     await destapar();
     return terminar("pierdes", "Te has pasado con " + total(tu) + " 💥");
@@ -319,14 +416,14 @@ async function destapar() {
   tapada = false;
   Efectos.sonido("carta");
   pintar();
-  await esperar(700);
+  await esperar(480);
 }
 
 async function turnoBanca() {
   estado = "banca";
   pintar();
   decir("Juega la banca…");
-  await esperar(500);
+  await esperar(260);
   await destapar();
   while (total(banca) < 17) {
     decir("La banca tiene " + total(banca) + " y pide…");
@@ -334,11 +431,11 @@ async function turnoBanca() {
     banca.push(robar());
     Efectos.sonido("carta");
     pintar();
-    await esperar(400);
+    await esperar(380);
   }
   const b = total(banca);
   const t = total(tu);
-  await esperar(500);
+  await esperar(260);
   if (b > 21) return terminar("ganas", "¡La banca se pasa con " + b + "! Ganas");
   if (t > b) return terminar("ganas", "¡Ganas! " + t + " contra " + b);
   if (t < b) return terminar("pierdes", "Gana la banca: " + b + " contra " + t);
@@ -353,8 +450,18 @@ function terminar(resultado, texto) {
   else if (resultado === "empate") premio = apuesta;
   fichas += premio;
   const ganado = premio - apuesta;
+  // Las fichas van a quien gana
+  const cuantas = Math.min(7, circuloEl.children.length);
+  for (let i = 0; i < cuantas; i++) {
+    if (premio) volarFicha(circuloEl, fichasEl, [100, 50, 25, 10][i % 4], i * 55);
+    else volarFicha(circuloEl, totalBancaEl, [100, 50, 25, 10][i % 4], i * 55);
+    if (ganado > 0) volarFicha(totalBancaEl, fichasEl, [100, 50, 25, 10][i % 4], 150 + i * 55);
+  }
   apuesta = 0;
+  const antes = record;
   const nuevoRecord = guardar();
+  const medalla = MEDALLAS.filter(function (m) { return antes < m[0] && record >= m[0]; }).pop();
+  valorarMano();
 
   if (resultado === "ganas" || resultado === "blackjack") {
     localStorage.setItem(CLAVE_GANADAS, (Number(localStorage.getItem(CLAVE_GANADAS)) || 0) + 1);
@@ -370,6 +477,7 @@ function terminar(resultado, texto) {
     Efectos.sacudir();
     decir(texto + " (" + ganado + ")");
   }
+  if (medalla) { decir(medalla[1] + " ¡Medalla de " + medalla[2] + "!"); Efectos.confeti(180); }
   veredictoEl.textContent = ganado > 0 ? "+" + ganado : ganado < 0 ? "−" + -ganado : "=";
   veredictoEl.className = "veredicto ver " + (ganado > 0 ? "gana" : ganado < 0 ? "pierde" : "igual");
   manoTuEl.classList.add(resultado === "pierdes" ? "perdida" : resultado === "empate" ? "empatada" : "ganada");
@@ -384,7 +492,7 @@ function terminar(resultado, texto) {
     manoTuEl.classList.remove("perdida", "empatada", "ganada");
     estado = "apostar";
     pintar();
-  }, 1600);
+  }, 1000);
   pintar();
 }
 
@@ -398,15 +506,19 @@ botonBorrar.addEventListener("click", quitarApuesta);
 botonPedir.addEventListener("click", pedir);
 botonPlantarse.addEventListener("click", plantarse);
 botonDoblar.addEventListener("click", doblar);
+botonConsejo.addEventListener("click", darConsejo);
 
 document.addEventListener("keydown", function (e) {
   if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
   const k = e.key.toLowerCase();
   if (k === "p") pedir();
   else if (k === "d") doblar();
+  else if (k === "c" && !e.ctrlKey && !e.metaKey) darConsejo();
   else if (k === " ") { e.preventDefault(); plantarse(); }
   else if (k === "enter" && estado === "apostar") { e.preventDefault(); repartir(); }
 });
 
+document.querySelectorAll(".ficha-boton").forEach(function (b) { b.style.backgroundImage = Baraja.ficha(Number(b.dataset.valor)); });
+document.querySelector(".zapato i").style.backgroundImage = Baraja.dorso();
 mezclar();
 pintar();

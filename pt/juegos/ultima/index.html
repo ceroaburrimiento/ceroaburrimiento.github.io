@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"¡Última!","alternateName":"¡Última! · jogo de cartas coloridas grátis","description":"¡Última!: jogo de cartas coloridas online. Combine cor ou número, use +2, Bloqueio, Inverter e Coringas, e fique sem cartas antes da máquina. Não esqueça de gritar ¡Última! Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/ultima/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -48,29 +49,9 @@
       <div class="dato">Melhor sequência<strong id="record">0</strong></div>
     </div>
 
-    <div class="herramientas">
-      <label class="nivel">
-        Rivais:
-        <select id="rivales">
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3" selected="">3</option>
-        </select>
-      </label>
-      <label class="nivel">
-        Nível:
-        <select id="nivel">
-          <option value="facil">Fácil</option>
-          <option value="normal" selected="">Normal</option>
-          <option value="dificil">Difícil</option>
-        </select>
-      </label>
-      <button id="nueva" class="boton secundario">Novo jogo</button>
-    </div>
-
     <p id="mensaje" class="mensaje">Combine a cor ou o número. Fique sem cartas!</p>
 
-    <div id="mesa" class="mesa">
+    <div id="mesa" class="mesa tapete">
       <div id="rivales-zona" class="rivales-zona"></div>
 
       <div class="centro">
@@ -105,18 +86,46 @@
 
       <div id="cartel" class="cartel oculto">
         <p id="cartel-texto"></p>
-        <small id="cartel-ayuda">Toque para jogar de novo</small>
+        <small id="cartel-ayuda"></small>
       </div>
+    </div>
+
+    <div class="herramientas">
+      <label class="nivel">
+        Rivais:
+        <select id="rivales">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected="">3</option>
+        </select>
+      </label>
+      <label class="nivel">
+        Nível:
+        <select id="nivel">
+          <option value="facil">Fácil</option>
+          <option value="normal" selected="">Normal</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton secundario">Novo jogo</button>
+    </div>
+
+    <!-- Una estrella por cada nivel y número de rivales que has ganado -->
+    <div class="mesas-ganadas">
+      <p id="mesas-texto"></p>
+      <table id="mesas"></table>
     </div>
 
     <p class="ayuda-controles">Jogue uma carta da mesma <b>cor</b> ou o mesmo <b>número</b>. Se não puder, toque o monte para comprar.<br>
       Quando sobrar <b>uma carta</b>, aperte <b>¡Última!</b> ou vai comprar 2.<br>
-      ⊘ Bloqueio: o próximo não joga · ⇄ Inverter: muda o sentido · +2: o próximo compra 2 · ✦ Coringa: você escolhe a cor · ✦+4: você escolhe a cor e o próximo compra 4</p>
+      ⊘ Bloqueio: o próximo não joga · ⇄ Inverter: muda o sentido · +2: o próximo compra 2 · ✦ Coringa: você escolhe a cor · ✦+4: você escolhe a cor e o próximo compra 4<br>
+      Teclado: ← → escolher carta · Enter jogar · M comprar · U ¡Última!</p>
 
     <section class="como-se-juega">
       <h2>Como jogar</h2>
       <p>Jogue uma carta da mesma cor ou do mesmo número da que está na mesa. As cartas especiais pulam a vez, mudam o sentido ou fazem comprar.</p>
       <p>Quando sobrar uma só carta, aperte «¡Última!» (Última!); se esquecer, compra duas. Vence quem ficar sem cartas primeiro.</p>
+      <p>Há nove mesas para ganhar: três níveis, contra um, dois ou três rivais. Cada cor também tem seu desenho, caso seja difícil distingui-las.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -124,6 +133,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

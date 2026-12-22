@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Solitaire","alternateName":"Solitaire classique en ligne gratuit","description":"Solitaire classique à sept colonnes en néon : pioche une ou trois cartes, annule tes coups et termine automatiquement. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/solitario/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -48,9 +49,25 @@
       <div class="dato">Record<strong id="record">—</strong></div>
     </div>
 
+    <p id="mensaje" class="mensaje">Mets toutes les cartes en haut à droite, de l'As au Roi</p>
+
+    <!-- Las cartas las pinta js/baraja.js -->
+    <div id="mesa" class="mesa tapete" aria-label="Table du solitaire">
+      <div id="pausado"></div>
+    </div>
+
+    <div class="mandos">
+      <button id="deshacer" class="boton-gordo gris" disabled="">↶ Annuler</button>
+      <button id="pista" class="boton-gordo ambar">💡 Indice</button>
+      <button id="pausa" class="boton-gordo gris" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg></button>
+    </div>
+    <button id="autocompletar" class="boton-gordo oculto">⚡ Terminer</button>
+
+    <div id="resultado" class="vida-panel" hidden=""></div>
+
+    <div class="objetivos"><span id="estrellas"></span> <span id="meta"></span></div>
+
     <div class="herramientas">
-      <button id="deshacer" class="boton secundario" disabled="">↶ Annuler</button>
-      <button id="autocompletar" class="boton oculto">⚡ Terminer</button>
       <label class="nivel">
         Piocher :
         <select id="robar">
@@ -61,16 +78,13 @@
       <button id="nueva" class="boton secundario">Nouvelle partie</button>
     </div>
 
-    <p id="mensaje" class="mensaje">Mets toutes les cartes en haut à droite, de l'As au Roi</p>
-
-    <div id="mesa" class="mesa" aria-label="Table du solitaire"></div>
-
-    <p class="ayuda-controles">Touche une carte et elle va seule à la meilleure place, ou fais-la glisser. Dans les colonnes : alterne rouge et noir, de la plus haute à la plus basse.<br>Seul un Roi peut aller dans une colonne vide.</p>
+    <p class="ayuda-controles">Touche une carte et elle va seule à la meilleure place, ou fais-la glisser. Dans les colonnes : alterne rouge et noir, de la plus haute à la plus basse.<br>Seul un Roi peut aller dans une colonne vide.<br>Clavier : Espace piocher · H indice · P pause · Ctrl+Z annuler</p>
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
       <p>Place toutes les cartes sur les quatre piles du haut, de l'As au Roi et de la même couleur. Dans les colonnes, les cartes vont de la plus haute à la plus basse en alternant rouge et noir.</p>
       <p>Touche une carte pour qu'elle aille seule à la meilleure place ou fais-la glisser. Tu peux piocher 1 par 1 ou 3 par 3 et annuler sans limite.</p>
+      <p>Toutes les parties peuvent être gagnées. Si tu bloques, appuie sur « Indice » ou annule quelques coups.</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -78,6 +92,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"¡Última!","alternateName":"¡Última! · jeu de cartes de couleurs gratuit","description":"¡Última! : un jeu de cartes de couleurs en ligne. Associe couleur ou chiffre, utilise les cartes +2, Passe, Inversion et Joker, et débarrasse-toi de tes cartes avant l'ordinateur. N'oublie pas de crier ¡Última! Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/ultima/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -48,29 +49,9 @@
       <div class="dato">Meilleure série<strong id="record">0</strong></div>
     </div>
 
-    <div class="herramientas">
-      <label class="nivel">
-        Adversaires :
-        <select id="rivales">
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3" selected="">3</option>
-        </select>
-      </label>
-      <label class="nivel">
-        Niveau :
-        <select id="nivel">
-          <option value="facil">Facile</option>
-          <option value="normal" selected="">Normal</option>
-          <option value="dificil">Difficile</option>
-        </select>
-      </label>
-      <button id="nueva" class="boton secundario">Nouvelle partie</button>
-    </div>
-
     <p id="mensaje" class="mensaje">Associe la couleur ou le chiffre. Débarrasse-toi de tes cartes !</p>
 
-    <div id="mesa" class="mesa">
+    <div id="mesa" class="mesa tapete">
       <div id="rivales-zona" class="rivales-zona"></div>
 
       <div class="centro">
@@ -105,18 +86,46 @@
 
       <div id="cartel" class="cartel oculto">
         <p id="cartel-texto"></p>
-        <small id="cartel-ayuda">Touche pour rejouer</small>
+        <small id="cartel-ayuda"></small>
       </div>
+    </div>
+
+    <div class="herramientas">
+      <label class="nivel">
+        Adversaires :
+        <select id="rivales">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected="">3</option>
+        </select>
+      </label>
+      <label class="nivel">
+        Niveau :
+        <select id="nivel">
+          <option value="facil">Facile</option>
+          <option value="normal" selected="">Normal</option>
+          <option value="dificil">Difficile</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton secundario">Nouvelle partie</button>
+    </div>
+
+    <!-- Una estrella por cada nivel y número de rivales que has ganado -->
+    <div class="mesas-ganadas">
+      <p id="mesas-texto"></p>
+      <table id="mesas"></table>
     </div>
 
     <p class="ayuda-controles">Joue une carte de la même <b>couleur</b> ou du même <b>chiffre</b>. Si tu ne peux pas, touche la pioche.<br>
       Quand il te reste <b>une carte</b>, appuie sur <b>¡Última!</b> ou tu pioches 2.<br>
-      ⊘ Passe : le suivant ne joue pas · ⇄ Inversion : change le sens · +2 : le suivant pioche 2 · ✦ Joker : tu choisis la couleur · ✦+4 : tu choisis la couleur et le suivant pioche 4</p>
+      ⊘ Passe : le suivant ne joue pas · ⇄ Inversion : change le sens · +2 : le suivant pioche 2 · ✦ Joker : tu choisis la couleur · ✦+4 : tu choisis la couleur et le suivant pioche 4<br>
+      Clavier : ← → choisir une carte · Entrée la jouer · M piocher · U ¡Última!</p>
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
       <p>Pose une carte de la même couleur ou du même chiffre que celle sur la table. Les cartes spéciales font passer un tour, changent le sens ou font piocher.</p>
       <p>Quand il ne te reste qu'une carte, appuie sur « ¡Última! » (Dernière !) ; si tu oublies, tu pioches deux cartes. Le premier sans cartes gagne.</p>
+      <p>Il y a neuf tables à gagner : trois niveaux, contre un, deux ou trois adversaires. Chaque couleur a aussi son dessin, si tu as du mal à les distinguer.</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -124,6 +133,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

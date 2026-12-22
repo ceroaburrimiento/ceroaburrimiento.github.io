@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "¡Última!", "alternateName": "¡Última! · juego de cartas de colores gratis", "description": "¡Última!: juego de cartas de colores online. Empareja color o número, usa +2, Salto, Giro y Comodines, y quédate sin cartas antes que la máquina. ¡No olvides gritar ¡Última! Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/ultima/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Juego de mesa", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -49,29 +50,9 @@
       <div class="dato">Mejor racha<strong id="record">0</strong></div>
     </div>
 
-    <div class="herramientas">
-      <label class="nivel">
-        Rivales:
-        <select id="rivales">
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3" selected>3</option>
-        </select>
-      </label>
-      <label class="nivel">
-        Nivel:
-        <select id="nivel">
-          <option value="facil">Fácil</option>
-          <option value="normal" selected>Normal</option>
-          <option value="dificil">Difícil</option>
-        </select>
-      </label>
-      <button id="nueva" class="boton secundario">Nueva partida</button>
-    </div>
-
     <p id="mensaje" class="mensaje">Empareja el color o el número. ¡Quédate sin cartas!</p>
 
-    <div id="mesa" class="mesa">
+    <div id="mesa" class="mesa tapete">
       <div id="rivales-zona" class="rivales-zona"></div>
 
       <div class="centro">
@@ -106,18 +87,46 @@
 
       <div id="cartel" class="cartel oculto">
         <p id="cartel-texto"></p>
-        <small id="cartel-ayuda">Toca para jugar otra vez</small>
+        <small id="cartel-ayuda"></small>
       </div>
+    </div>
+
+    <div class="herramientas">
+      <label class="nivel">
+        Rivales:
+        <select id="rivales">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+        </select>
+      </label>
+      <label class="nivel">
+        Nivel:
+        <select id="nivel">
+          <option value="facil">Fácil</option>
+          <option value="normal" selected>Normal</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+      <button id="nueva" class="boton secundario">Nueva partida</button>
+    </div>
+
+    <!-- Una estrella por cada nivel y número de rivales que has ganado -->
+    <div class="mesas-ganadas">
+      <p id="mesas-texto"></p>
+      <table id="mesas"></table>
     </div>
 
     <p class="ayuda-controles">Juega una carta del mismo <b>color</b> o el mismo <b>número</b>. Si no puedes, toca el mazo para robar.<br>
       Cuando te quede <b>una carta</b>, pulsa <b>¡Última!</b> o robarás 2.<br>
-      ⊘ Salto: el siguiente no juega · ⇄ Giro: cambia el sentido · +2: el siguiente roba 2 · ✦ Comodín: eliges color · ✦+4: eliges color y el siguiente roba 4</p>
+      ⊘ Salto: el siguiente no juega · ⇄ Giro: cambia el sentido · +2: el siguiente roba 2 · ✦ Comodín: eliges color · ✦+4: eliges color y el siguiente roba 4<br>
+      Teclado: ← → elegir carta · Enter jugarla · M robar · U ¡Última!</p>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Suelta una carta del mismo color o del mismo número que la de la mesa. Las cartas especiales saltan turnos, cambian el sentido o hacen robar.</p>
       <p>Cuando te quede una sola carta, pulsa «¡Última!»; si se te olvida, robas dos. Gana quien se quede antes sin cartas.</p>
+      <p>Hay nueve mesas por ganar: tres niveles, contra uno, dos o tres rivales. Cada color lleva también su dibujo, por si te cuesta distinguirlos.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -125,6 +134,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

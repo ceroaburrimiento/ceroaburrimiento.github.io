@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Blackjack", "alternateName": "Blackjack 21 online gratis", "description": "Blackjack 21 gratis contra la banca: pide carta, plántate o dobla con fichas de mentira. Sin registro, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/blackjack/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Juego de mesa", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -51,45 +52,60 @@
 
     <p id="mensaje" class="mensaje">Elige tu apuesta y reparte</p>
 
-    <section class="mesa-bj" aria-label="Mesa">
+    <!-- Cartas y fichas las pinta js/baraja.js -->
+    <section class="mesa-bj tapete" aria-label="Mesa">
+      <div class="zapato" aria-hidden="true"><i></i></div>
       <div class="lado">
         <div class="etiqueta">Banca <b id="total-banca"></b></div>
         <div id="mano-banca" class="mano"></div>
       </div>
-      <div id="veredicto" class="veredicto" aria-hidden="true"></div>
+      <div class="centro-bj">
+        <div id="circulo" class="circulo" aria-hidden="true"></div>
+        <span class="regla-mesa">Blackjack paga 3 a 2</span>
+        <div id="veredicto" class="veredicto" aria-hidden="true"></div>
+      </div>
       <div class="lado">
-        <div class="etiqueta">Tú <b id="total-tu"></b></div>
         <div id="mano-tu" class="mano"></div>
+        <div class="etiqueta">Tú <b id="total-tu"></b></div>
       </div>
     </section>
 
-    <!-- Antes de repartir: elegir fichas -->
-    <div id="zona-apuesta" class="zona-apuesta">
-      <div class="fichas-botones">
-        <button class="ficha-boton" data-valor="10">10</button>
-        <button class="ficha-boton" data-valor="25">25</button>
-        <button class="ficha-boton" data-valor="50">50</button>
-        <button class="ficha-boton" data-valor="100">100</button>
+    <div class="mandos">
+      <!-- Antes de repartir: elegir fichas -->
+      <div id="zona-apuesta" class="zona-apuesta">
+        <div class="fichas-fila">
+          <button class="ficha-boton" data-valor="10">10</button>
+          <button class="ficha-boton" data-valor="25">25</button>
+          <button class="ficha-boton" data-valor="50">50</button>
+          <button class="ficha-boton" data-valor="100">100</button>
+        </div>
+        <div class="fila-mandos">
+          <button id="borrar" class="boton-gordo gris">Quitar apuesta</button>
+          <button id="repartir" class="boton-gordo">Repartir</button>
+        </div>
       </div>
-      <div class="controles botones-apuesta">
-        <button id="borrar" class="boton secundario">Quitar apuesta</button>
-        <button id="repartir" class="boton">Repartir</button>
+
+      <!-- Durante la mano -->
+      <div id="zona-jugar" hidden>
+        <div class="fila-mandos">
+          <button id="pedir" class="boton-gordo">Pedir</button>
+          <button id="plantarse" class="boton-gordo ambar">Plantarse</button>
+          <button id="doblar" class="boton-gordo rosa">Doblar</button>
+        </div>
+        <button id="consejo" class="boton secundario boton-consejo">💡 Consejo</button>
       </div>
     </div>
 
-    <!-- Durante la mano -->
-    <div id="zona-jugar" class="controles zona-jugar" hidden>
-      <button id="pedir" class="boton">Pedir</button>
-      <button id="plantarse" class="boton plantarse">Plantarse</button>
-      <button id="doblar" class="boton doblar">Doblar</button>
-    </div>
+    <p id="nota" class="nota-bj" aria-live="polite"></p>
+    <div class="vida-meta"><i id="barra"></i><span id="meta"></span></div>
 
-    <p class="ayuda-controles">Acércate a 21 sin pasarte. Las figuras valen 10 y el As 1 u 11.<br>La banca pide hasta llegar a 17. Blackjack (As + 10 de entrada) paga 3 a 2.<br>Teclado: P pedir · Espacio plantarse · D doblar · Enter repartir</p>
+    <p class="ayuda-controles">Acércate a 21 sin pasarte. Las figuras valen 10 y el As 1 u 11.<br>La banca pide hasta llegar a 17. Blackjack (As + 10 de entrada) paga 3 a 2.<br>Teclado: P pedir · Espacio plantarse · D doblar · C consejo · Enter repartir</p>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Acércate a 21 sin pasarte. Las figuras valen 10 y el As vale 1 u 11. Pide carta, plántate o dobla tu apuesta; la banca pide hasta llegar a 17.</p>
       <p>Se juega con fichas de mentira: empiezas con 1000. Un Blackjack de salida (As y una carta de 10) paga 3 a 2.</p>
+      <p>¿Dudas? Pulsa «Consejo» y verás la mejor jugada. Si juegas bien la mano sin ayuda, sumas a tu racha de manos bien jugadas.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -97,6 +113,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

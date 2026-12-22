@@ -22,6 +22,6 @@ Idioma.agregar({
  "Se juega con fichas de mentira: nunca hay dinero real. Las fichas son las mismas en Ruleta, Póker y Tragaperras, y si te quedas sin ninguna te regalamos otras 1000.": "On joue avec des jetons pour de faux : jamais d'argent réel. Les jetons sont partagés entre Roulette, Poker et Machine à sous, et si tu n'en as plus on t'en donne 1000."
 }, [
 [/^¡¡JACKPOT!! 7 7 7 · \+(\d+) 🤑$/, "JACKPOT !! 7 7 7 · +$1 🤑"],
-[/^¡Tres iguales! \+(\d+)( · ¡Récord de fichas! 🏆)?$/, function (_, n, r) { return "Trois identiques ! +" + n + (r ? " · Record de jetons ! 🏆" : ""); }],
+[/^¡Tres iguales! \+(\d+)( · ¡Récord de fichas! 🏆)?$/, function (n, r) { return "Trois identiques ! +" + n + (r ? " · Record de jetons ! 🏆" : ""); }],
 [/^Pareja: \+(\d+)$/, "Deux identiques : +$1"]
 ]);

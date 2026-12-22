@@ -19,3 +19,25 @@ Idioma.agregar({
   "Lleva todas las cartas a las cuatro pilas de arriba, de As a Rey y del mismo palo. En las columnas, las cartas van de mayor a menor alternando rojo y negro.": "Place toutes les cartes sur les quatre piles du haut, de l'As au Roi et de la même couleur. Dans les colonnes, les cartes vont de la plus haute à la plus basse en alternant rouge et noir.",
   "Toca una carta para que vaya sola al mejor sitio o arrástrala. Puedes robar de 1 en 1 o de 3 en 3 y deshacer sin límite.": "Touche une carte pour qu'elle aille seule à la meilleure place ou fais-la glisser. Tu peux piocher 1 par 1 ou 3 par 3 et annuler sans limite.",
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Te ha sobrado 1 movimiento para otra estrella": "1 coup de trop pour une autre étoile",
+  "Te ha sobrado 1 s para otra estrella": "1 s de trop pour une autre étoile",
+  "💡 Pista": "💡 Indice",
+  "Teclado: Espacio robar · H pista · P pausa · Ctrl+Z deshacer": "Clavier : Espace piocher · H indice · P pause · Ctrl+Z annuler",
+  "Todas las partidas que se reparten se pueden ganar. Si te atascas, pulsa «Pista» o deshaz unos pasos.": "Toutes les parties peuvent être gagnées. Si tu bloques, appuie sur « Indice » ou annule quelques coups.",
+  "Desde aquí no veo salida: deshaz unos pasos": "Je ne vois pas d'issue : annule quelques coups",
+  "Pista: roba del mazo": "Indice : pioche une carte",
+  "Pista: junta las dos que brillan": "Indice : réunis les deux qui brillent",
+  "Gana una partida para la primera estrella": "Gagne une partie pour la première étoile",
+  "¡Nivel dominado!": "Niveau maîtrisé !",
+  "¡Solitario resuelto!": "Solitaire résolu !",
+  "Victorias": "Victoires",
+  "¡Tres estrellas! Prueba a robar de 3 en 3": "Trois étoiles ! Essaie de piocher 3 par 3",
+  "¡Tres estrellas! Eres de los buenos": "Trois étoiles ! Tu es parmi les meilleurs",
+}, [
+  [/^Tres estrellas: (\d+) movimientos o menos y ([\d:]+) o menos$/, "Trois étoiles : $1 coups maximum et $2 maximum"],
+  [/^Te han sobrado (\d+) movimientos para otra estrella$/, "$1 coups de trop pour une autre étoile"],
+  [/^Te han sobrado (\d+) s para otra estrella$/, "$1 s de trop pour une autre étoile"],
+]);

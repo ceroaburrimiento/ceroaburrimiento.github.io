@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Paciência","alternateName":"Paciência clássica online grátis","description":"Paciência clássica de sete colunas em neon: compre uma ou três cartas, desfaça jogadas e complete automaticamente. Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/solitario/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -48,9 +49,25 @@
       <div class="dato">Recorde<strong id="record">—</strong></div>
     </div>
 
+    <p id="mensaje" class="mensaje">Leve todas as cartas para o canto superior direito, do Ás ao Rei</p>
+
+    <!-- Las cartas las pinta js/baraja.js -->
+    <div id="mesa" class="mesa tapete" aria-label="Mesa da paciência">
+      <div id="pausado"></div>
+    </div>
+
+    <div class="mandos">
+      <button id="deshacer" class="boton-gordo gris" disabled="">↶ Desfazer</button>
+      <button id="pista" class="boton-gordo ambar">💡 Dica</button>
+      <button id="pausa" class="boton-gordo gris" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg></button>
+    </div>
+    <button id="autocompletar" class="boton-gordo oculto">⚡ Completar</button>
+
+    <div id="resultado" class="vida-panel" hidden=""></div>
+
+    <div class="objetivos"><span id="estrellas"></span> <span id="meta"></span></div>
+
     <div class="herramientas">
-      <button id="deshacer" class="boton secundario" disabled="">↶ Desfazer</button>
-      <button id="autocompletar" class="boton oculto">⚡ Completar</button>
       <label class="nivel">
         Comprar:
         <select id="robar">
@@ -61,16 +78,13 @@
       <button id="nueva" class="boton secundario">Novo jogo</button>
     </div>
 
-    <p id="mensaje" class="mensaje">Leve todas as cartas para o canto superior direito, do Ás ao Rei</p>
-
-    <div id="mesa" class="mesa" aria-label="Mesa da paciência"></div>
-
-    <p class="ayuda-controles">Toque uma carta e ela vai sozinha para o melhor lugar, ou arraste-a. Nas colunas: alterne vermelho e preto, do maior para o menor.<br>Só um Rei pode ir para uma coluna vazia.</p>
+    <p class="ayuda-controles">Toque uma carta e ela vai sozinha para o melhor lugar, ou arraste-a. Nas colunas: alterne vermelho e preto, do maior para o menor.<br>Só um Rei pode ir para uma coluna vazia.<br>Teclado: Espaço comprar · H dica · P pausa · Ctrl+Z desfazer</p>
 
     <section class="como-se-juega">
       <h2>Como jogar</h2>
       <p>Leve todas as cartas para as quatro pilhas de cima, do Ás ao Rei e do mesmo naipe. Nas colunas, as cartas vão do maior para o menor alternando vermelho e preto.</p>
       <p>Toque uma carta para ela ir sozinha ao melhor lugar ou arraste-a. Você pode comprar de 1 em 1 ou de 3 em 3 e desfazer sem limite.</p>
+      <p>Todas as partidas podem ser ganhas. Se travar, aperte «Dica» ou desfaça alguns passos.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -78,6 +92,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

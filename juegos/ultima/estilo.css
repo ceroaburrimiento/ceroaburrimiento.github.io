@@ -6,7 +6,7 @@
   --c-rosa: #ff3d8b;
   --c-verde: #2dfc9b;
   --c-amarillo: #ffd23f;
-  --carta-w: clamp(52px, 14.5vw, 74px);
+  --carta-w: clamp(56px, 17.8vw, 88px);
   --carta-h: calc(var(--carta-w) * 1.48);
 }
 
@@ -46,15 +46,12 @@
 /* ---------- Mesa ---------- */
 
 .mesa {
+  --fieltro: color-mix(in srgb, var(--ambiente) 26%, #20164a); /* la mesa se tiñe del color que manda */
   position: relative;
-  border-radius: 22px;
-  padding: 12px 8px 14px;
-  background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.06), transparent 70%), rgba(10, 10, 30, 0.6);
-  border: 1px solid var(--borde);
-  box-shadow: 0 0 30px -10px var(--ambiente), inset 0 0 40px rgba(0, 0, 0, 0.5);
+  padding: 10px 6px 12px;
   -webkit-user-select: none;
   user-select: none;
-  transition: box-shadow 0.6s;
+  transition: box-shadow 0.5s, background-color 0.5s;
 }
 
 /* ---------- Rivales ---------- */
@@ -67,30 +64,24 @@
 
 .rival {
   flex: 1;
-  max-width: 190px;
+  max-width: 200px;
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 2px 8px;
-  padding: 8px 10px;
+  gap: 0 8px;
+  padding: 6px 8px;
   border-radius: 16px;
-  background: var(--panel);
-  border: 1px solid var(--borde);
+  background: linear-gradient(180deg, rgba(24, 20, 58, 0.88), rgba(10, 8, 30, 0.88));
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
   position: relative;
   transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
 }
 
-.rival.turno {
-  border-color: var(--ambiente);
-  box-shadow: 0 0 16px -2px var(--ambiente);
-  transform: translateY(2px) scale(1.03);
-}
-
-.rival .avatar {
-  grid-row: span 2;
-  font-size: 1.7rem;
-  line-height: 1;
-}
+.rival.turno { border-color: var(--ambiente); box-shadow: 0 0 18px var(--ambiente); transform: translateY(3px) scale(1.04); z-index: 3; }
+.rival .avatar { grid-row: span 2; width: 48px; height: 48px; background: center / 100% 100% no-repeat; }
+.rival.turno .avatar { animation: piensa 0.8s ease-in-out infinite alternate; }
+@keyframes piensa { from { rotate: -5deg; } to { rotate: 5deg; } }
 
 .rival .nombre {
   font-family: var(--fuente-juego);
@@ -123,9 +114,9 @@
   width: 13px;
   height: 19px;
   border-radius: 3px;
-  background: linear-gradient(135deg, #2a1f5c, #15132e);
-  border: 1px solid rgba(163, 92, 255, 0.8);
-  box-shadow: 0 0 4px rgba(163, 92, 255, 0.6);
+  background: linear-gradient(135deg, #8a55f0, #34168a);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: -1px 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .rival.una .cuantas {
@@ -232,31 +223,23 @@
   cursor: pointer;
 }
 
-.mazo::before,
-.mazo::after {
+/* El mazo adelgaza según se roban cartas */
+.mazo::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: 12%/8%;
-  background: #15132e;
-  border: 2px solid rgba(163, 92, 255, 0.5);
-  transform: translate(4px, 4px);
+  inset: 40% 0 calc(var(--grosor, 11) * -1px) 0;
+  border-radius: 0 0 12% 12% / 0 0 14% 14%;
+  background: repeating-linear-gradient(0deg, #1a0c4c 0 1px, #d9ccff 1px 2.5px);
+  box-shadow: 0 9px 14px rgba(0, 0, 0, 0.55);
 }
-
-.mazo::after {
-  transform: translate(2px, 2px);
-}
-
-.mazo .carta-ult {
-  z-index: 1;
-}
+.mazo .carta-ult { z-index: 1; }
 
 .mazo.puedes .carta-ult {
   animation: latir 1s ease-in-out infinite;
 }
 
 @keyframes latir {
-  50% { box-shadow: 0 0 26px 4px rgba(163, 92, 255, 0.9); transform: scale(1.04); }
+  50% { box-shadow: 0 0 0 4px #fff, 0 0 30px 8px var(--ambiente); transform: translateY(-5px); }
 }
 
 .mazo-num {
@@ -298,117 +281,37 @@
   transition: background 0.4s, box-shadow 0.4s;
 }
 
-/* ---------- Cartas ---------- */
+/* ---------- Cartas (las pinta dibujos.js) ---------- */
 
 .carta-ult {
-  --col: #8a8fb8;
   position: relative;
   display: block;
   width: var(--carta-w);
   height: var(--carta-h);
-  border-radius: 12%/8%;
-  background:
-    radial-gradient(ellipse 70% 50% at 50% 50%, color-mix(in srgb, var(--col) 22%, transparent), transparent 75%),
-    linear-gradient(160deg, #1b1a3c, #0e0d22);
-  border: 2px solid var(--col);
-  box-shadow: 0 0 10px -1px var(--col), inset 0 0 12px color-mix(in srgb, var(--col) 25%, transparent);
-  color: var(--col);
-  font-family: var(--fuente-juego);
-  font-weight: 900;
-  overflow: hidden;
-  container-type: inline-size;
+  border-radius: 12% / 8.1%;
+  background: center / 100% 100% no-repeat;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
 }
+.descarte::before { content: ""; position: absolute; inset: 0; border-radius: 12% / 8.1%; background: rgba(0, 0, 0, 0.32); transform: rotate(-7deg) scale(1.02); }
+.descarte .carta-ult { box-shadow: 0 0 26px -2px var(--ambiente), 0 7px 13px rgba(0, 0, 0, 0.5); }
 
-.carta-ult.cian { --col: var(--c-cian); }
-.carta-ult.rosa { --col: var(--c-rosa); }
-.carta-ult.verde { --col: var(--c-verde); }
-.carta-ult.amarillo { --col: var(--c-amarillo); }
-
-/* Comodines: borde de los cuatro colores */
-.carta-ult.comodin {
-  --col: #ffffff;
-  border-color: transparent;
-  background:
-    linear-gradient(160deg, #1b1a3c, #0e0d22) padding-box,
-    conic-gradient(from 45deg, var(--c-cian), var(--c-rosa), var(--c-amarillo), var(--c-verde), var(--c-cian)) border-box;
-  box-shadow: 0 0 12px -2px rgba(255, 255, 255, 0.6);
-}
-
-.carta-ult .centro-carta {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 46cqw;
-  line-height: 1;
-  text-shadow: 0 0 6px currentColor, 0 0 16px currentColor;
-}
-
-.carta-ult .centro-carta.texto {
-  font-size: 36cqw;
-}
-
-.carta-ult .esquina {
-  position: absolute;
-  font-size: 19cqw;
-  line-height: 1;
-  text-shadow: 0 0 4px currentColor;
-}
-
-.carta-ult .esquina.arriba { left: 9%; top: 6%; }
-.carta-ult .esquina.abajo { right: 9%; bottom: 6%; transform: rotate(180deg); }
-
-/* Rombo del comodín, con los cuatro colores */
-.carta-ult .rombo {
+/* «+4», «⊘»… en grande sobre la mesa */
+.golpe {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: 52cqw;
-  height: 52cqw;
-  transform: translate(-50%, -50%) rotate(45deg);
-  border-radius: 14%;
-  background: conic-gradient(var(--c-cian) 0 25%, var(--c-rosa) 0 50%, var(--c-amarillo) 0 75%, var(--c-verde) 0);
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
+  top: 42%;
+  z-index: 15;
+  pointer-events: none;
+  font: 900 clamp(5rem, 26vw, 9rem)/1 var(--fuente-juego);
+  -webkit-text-stroke: 14px rgba(8, 5, 30, 0.9);
+  paint-order: stroke fill;
+  animation: golpe 0.85s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
 }
-
-.carta-ult .rombo + .centro-carta {
-  color: #fff;
-  font-size: 30cqw;
-  text-shadow: 0 0 4px #000, 0 0 10px #000;
-}
-
-/* Dorso: nuestro logo de "play" */
-.carta-ult.dorso {
-  --col: #a35cff;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(163, 92, 255, 0.35), transparent 55%),
-    repeating-linear-gradient(45deg, rgba(163, 92, 255, 0.08) 0 6px, transparent 6px 12px),
-    linear-gradient(160deg, #241a52, #120f2a);
-}
-
-.carta-ult.dorso::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 46cqw;
-  height: 46cqw;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 3cqw solid var(--c-cian);
-  box-shadow: 0 0 10px var(--c-cian);
-}
-
-.carta-ult.dorso::after {
-  content: "";
-  position: absolute;
-  left: 53%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-left: 15cqw solid var(--c-rosa);
-  border-top: 9cqw solid transparent;
-  border-bottom: 9cqw solid transparent;
-  filter: drop-shadow(0 0 4px var(--c-rosa));
+@keyframes golpe {
+  0% { transform: translate(-50%, -50%) scale(2.6) rotate(-14deg); opacity: 0; }
+  28% { transform: translate(-50%, -50%) scale(1) rotate(-6deg); opacity: 1; }
+  72% { transform: translate(-50%, -50%) scale(1) rotate(-6deg); opacity: 1; }
+  100% { transform: translate(-50%, -70%) scale(0.7) rotate(0); opacity: 0; }
 }
 
 /* ---------- Tu mano ---------- */
@@ -436,63 +339,56 @@
   font-weight: 900;
   font-size: 1.25rem;
   letter-spacing: 0.04em;
-  padding: 10px 26px;
+  min-height: 48px;
+  padding: 8px 28px;
   border-radius: 999px;
-  border: 2px solid var(--c-rosa);
+  border: 0;
   color: #fff;
-  background: rgba(255, 61, 139, 0.15);
+  background: linear-gradient(180deg, #ff86b6, #ef2c74);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 5px 0 #8f0f48, 0 10px 16px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.35);
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.1s;
+  touch-action: manipulation;
+  transition: opacity 0.2s, transform 0.1s, filter 0.2s;
 }
+.boton-ultima:active { transform: translateY(4px); }
 
 .boton-ultima:disabled {
-  opacity: 0.25;
+  filter: saturate(0.25) brightness(0.6);
   cursor: default;
 }
 
 .boton-ultima.urgente {
-  background: var(--c-rosa);
-  box-shadow: 0 0 22px var(--c-rosa), 0 0 50px rgba(255, 61, 139, 0.5);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 5px 0 #8f0f48, 0 0 34px 4px var(--c-rosa);
   animation: urgente 0.5s ease-in-out infinite alternate;
 }
 
 .boton-ultima.dicha {
-  background: var(--c-verde);
-  border-color: var(--c-verde);
-  color: #0a0a18;
-  box-shadow: 0 0 18px var(--c-verde);
-  opacity: 1;
+  background: linear-gradient(180deg, #a5ffd2, #22d684);
+  color: #04190f;
+  text-shadow: none;
+  filter: none;
 }
 
 @keyframes urgente {
   to { transform: scale(1.08); }
 }
 
-.mano {
-  position: relative;
-  height: calc(var(--carta-h) + 18px);
-  margin: 0 auto;
-}
+.mano { position: relative; height: calc(var(--carta-h) + 40px); margin: 0 6px; }
 
 .mano .carta-ult {
+  --sube: 0px;
   position: absolute;
-  top: 14px;
-  transition: transform 0.18s, opacity 0.2s, filter 0.2s, left 0.25s;
+  top: 22px;
+  transform: translateY(calc(var(--baja, 0px) - var(--sube))) rotate(var(--gira, 0deg));
+  transition: transform 0.18s cubic-bezier(0.2, 1.3, 0.4, 1), filter 0.2s, left 0.25s;
   cursor: pointer;
+  touch-action: manipulation;
 }
-
-.mano.tu-turno .carta-ult.jugable {
-  transform: translateY(-12px);
-}
-
-.mano.tu-turno .carta-ult.jugable:hover {
-  transform: translateY(-18px) scale(1.04);
-}
-
-.mano.tu-turno .carta-ult:not(.jugable) {
-  filter: brightness(0.45) saturate(0.6);
-  cursor: default;
-}
+.mano.tu-turno .carta-ult.jugable { --sube: 15px; box-shadow: 0 0 0 2px #fff, 0 0 16px 2px rgba(255, 255, 255, 0.65), 0 6px 12px rgba(0, 0, 0, 0.5); }
+@media (hover: hover) { .mano.tu-turno .carta-ult.jugable:hover { --sube: 24px; } }
+.mano.tu-turno .carta-ult.elegida { --sube: 28px; box-shadow: 0 0 0 4px #ffd23f, 0 0 22px 4px #ffd23f; }
+.mano.tu-turno .carta-ult:not(.jugable) { filter: brightness(0.55) saturate(0.75); cursor: default; }
 
 .mano.nueva-mano .carta-ult {
   animation: repartir 0.35s ease-out backwards;
@@ -521,10 +417,8 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  border-radius: 22px;
-  background: rgba(8, 8, 22, 0.82);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
+  border-radius: 16px;
+  background: rgba(8, 8, 22, 0.88);
 }
 
 .elegir-color p {
@@ -536,40 +430,58 @@
 
 .elegir-color .colores {
   display: grid;
-  grid-template-columns: repeat(2, 84px);
+  grid-template-columns: repeat(2, 96px);
   gap: 14px;
 }
 
 .elegir-color button {
-  width: 84px;
-  height: 84px;
+  width: 96px;
+  height: 96px;
   border-radius: 20px;
   border: 3px solid #fff;
+  background: center / 100% 100% no-repeat;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45), 0 12px 18px rgba(0, 0, 0, 0.4);
   cursor: pointer;
   transition: transform 0.1s;
 }
 
 .elegir-color button:active { transform: scale(0.92); }
-.elegir-color [data-color="cian"] { background: var(--c-cian); box-shadow: 0 0 22px var(--c-cian); }
-.elegir-color [data-color="rosa"] { background: var(--c-rosa); box-shadow: 0 0 22px var(--c-rosa); }
-.elegir-color [data-color="verde"] { background: var(--c-verde); box-shadow: 0 0 22px var(--c-verde); }
-.elegir-color [data-color="amarillo"] { background: var(--c-amarillo); box-shadow: 0 0 22px var(--c-amarillo); }
 
-.mesa .cartel {
-  z-index: 30;
-  border-radius: 22px;
-}
+.mesa .cartel { z-index: 30; border-radius: 16px; }
+
+/* Las nueve mesas */
+.mesas-ganadas { width: min(100%, 340px); margin: 18px auto 0; padding: 10px 14px 12px; border-radius: 16px; background: linear-gradient(180deg, #2b2a52, #171632); border: 1px solid rgba(255, 255, 255, 0.16); text-align: center; }
+.mesas-ganadas p { margin: 0 0 4px; font-family: var(--fuente-juego); font-weight: 900; color: #ffd98a; }
+.mesas-ganadas table { width: 100%; border-collapse: collapse; font-weight: 700; }
+.mesas-ganadas th { font-size: 0.86rem; color: #ccd0f0; padding: 3px; }
+.mesas-ganadas th:first-child { text-align: left; }
+.mesas-ganadas td { width: 22%; font-size: 1.35rem; line-height: 1.2; color: #5b5a86; }
+.mesas-ganadas td.si { color: #ffd23f; text-shadow: 0 0 10px rgba(255, 190, 40, 0.8); }
 
 .ayuda-controles b {
   color: var(--texto);
 }
 
 @media (max-width: 420px) {
-  .rival { padding: 6px 7px; gap: 0 6px; }
-  .rival .avatar { font-size: 1.35rem; }
+  .rival { padding: 5px; gap: 0 5px; }
+  .rival .avatar { width: 38px; height: 38px; }
   .rival .nombre { font-size: 0.75rem; }
   .rival .cuantas { font-size: 1rem; }
 }
 
 /* El color que manda se ve siempre, por encima de las cartas */
 .color-actual { z-index: 4; bottom: -10px; white-space: nowrap; }
+
+.sentido { opacity: 0.6; }
+@media (max-width: 350px) {
+  .mini-dorsos { display: none; }
+  .rival { gap: 0 4px; padding: 4px; }
+  .rival .avatar { width: 34px; height: 34px; }
+}
+@media (max-height: 640px) and (max-width: 500px) {
+  .contenedor-ultima { --carta-w: 50px; }
+  .centro { height: calc(var(--carta-h) * 1.25 + 24px); margin: 4px 0 0; }
+  .acciones { min-height: 44px; margin-bottom: 0; }
+  .boton-ultima { min-height: 42px; }
+  .mensaje { margin: 6px 0 4px; }
+}

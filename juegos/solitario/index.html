@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Solitario", "alternateName": "Solitario clásico online gratis", "description": "Solitario clásico de siete columnas en neón: roba de una en una o de tres en tres, deshaz jugadas y autocompleta. Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/solitario/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Juego de mesa", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -49,9 +50,25 @@
       <div class="dato">Récord<strong id="record">—</strong></div>
     </div>
 
+    <p id="mensaje" class="mensaje">Lleva todas las cartas arriba a la derecha, de As a Rey</p>
+
+    <!-- Las cartas las pinta js/baraja.js -->
+    <div id="mesa" class="mesa tapete" aria-label="Mesa del solitario">
+      <div id="pausado"></div>
+    </div>
+
+    <div class="mandos">
+      <button id="deshacer" class="boton-gordo gris" disabled>↶ Deshacer</button>
+      <button id="pista" class="boton-gordo ambar">💡 Pista</button>
+      <button id="pausa" class="boton-gordo gris" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+    </div>
+    <button id="autocompletar" class="boton-gordo oculto">⚡ Autocompletar</button>
+
+    <div id="resultado" class="vida-panel" hidden></div>
+
+    <div class="objetivos"><span id="estrellas"></span> <span id="meta"></span></div>
+
     <div class="herramientas">
-      <button id="deshacer" class="boton secundario" disabled>↶ Deshacer</button>
-      <button id="autocompletar" class="boton oculto">⚡ Autocompletar</button>
       <label class="nivel">
         Robar:
         <select id="robar">
@@ -62,16 +79,13 @@
       <button id="nueva" class="boton secundario">Nueva partida</button>
     </div>
 
-    <p id="mensaje" class="mensaje">Lleva todas las cartas arriba a la derecha, de As a Rey</p>
-
-    <div id="mesa" class="mesa" aria-label="Mesa del solitario"></div>
-
-    <p class="ayuda-controles">Toca una carta y se va sola al mejor sitio, o arrástrala. En las columnas: alterna rojo y negro, de mayor a menor.<br>Solo un Rey puede ir a una columna vacía.</p>
+    <p class="ayuda-controles">Toca una carta y se va sola al mejor sitio, o arrástrala. En las columnas: alterna rojo y negro, de mayor a menor.<br>Solo un Rey puede ir a una columna vacía.<br>Teclado: Espacio robar · H pista · P pausa · Ctrl+Z deshacer</p>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Lleva todas las cartas a las cuatro pilas de arriba, de As a Rey y del mismo palo. En las columnas, las cartas van de mayor a menor alternando rojo y negro.</p>
       <p>Toca una carta para que vaya sola al mejor sitio o arrástrala. Puedes robar de 1 en 1 o de 3 en 3 y deshacer sin límite.</p>
+      <p>Todas las partidas que se reparten se pueden ganar. Si te atascas, pulsa «Pista» o deshaz unos pasos.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -79,6 +93,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

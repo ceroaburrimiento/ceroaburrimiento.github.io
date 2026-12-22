@@ -22,6 +22,9 @@ if (!LENGUAS.length) { console.log("Di los idiomas: node herramientas/generar-id
 const TODAS = ["es", ...LENGUAS];
 
 // Páginas que se traducen
+// Sin la web abierta no se puede traducir: se avisa antes de tocar nada
+try { if (!(await fetch(LOCAL + "/index.html")).ok) throw 0; } catch { console.log("No encuentro la web en " + LOCAL + ". Ábrela y vuelve a probar (no se ha cambiado nada)."); process.exit(1); }
+
 const paginas = ["index.html", "logros/index.html"];
 for (const d of readdirSync(join(RAIZ, "juegos")).sort()) if (existsSync(join(RAIZ, "juegos", d, "index.html"))) paginas.push(`juegos/${d}/index.html`);
 for (const d of readdirSync(RAIZ).sort()) if (d.startsWith("juegos-") && existsSync(join(RAIZ, d, "index.html"))) paginas.push(`${d}/index.html`);
@@ -41,17 +44,20 @@ for (const p of paginas) {
   writeFileSync(f, h);
 }
 
-// 2) Chrome sin ventana
+// 2) Chrome sin ventana (uno por idioma, los tres a la vez)
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-const perfil = join(tmpdir(), "perfil-generar-idiomas");
+async function abrirChrome(puerto) {
+const perfil = join(tmpdir(), "perfil-generar-idiomas-" + puerto);
 rmSync(perfil, { recursive: true, force: true });
-const chrome = spawn("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", "--remote-debugging-port=9341", "--user-data-dir=" + perfil, "--no-first-run", "--mute-audio", "about:blank"], { stdio: "ignore" });
-let info; for (let i = 0; i < 50 && !info; i++) { await esperar(200); try { info = await (await fetch("http://127.0.0.1:9341/json/list")).json(); } catch {} }
+const chrome = spawn("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", "--remote-debugging-port=" + puerto, "--user-data-dir=" + perfil, "--no-first-run", "--mute-audio", "about:blank"], { stdio: "ignore" });
+let info; for (let i = 0; i < 50 && !info; i++) { await esperar(200); try { info = await (await fetch(`http://127.0.0.1:${puerto}/json/list`)).json(); } catch {} }
 const ws = new WebSocket(info.find((x) => x.type === "page").webSocketDebuggerUrl); await new Promise((r) => ws.addEventListener("open", r));
 let n = 0; const pend = new Map();
 ws.addEventListener("message", (m) => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d.result || d.error); pend.delete(d.id); } });
 const cdp = (method, params = {}) => new Promise((ok) => { const id = ++n; pend.set(id, ok); ws.send(JSON.stringify({ id, method, params })); });
 await cdp("Runtime.enable"); await cdp("Page.enable");
+return { cdp, cerrar: () => { ws.close(); chrome.kill(); } };
+}
 
 // Lo que se ejecuta dentro de la página (ya cargada en el idioma L)
 const DESCRIPCIONES = JSON.parse(readFileSync(join(RAIZ, "herramientas", "descripciones.json"), "utf8"));
@@ -109,7 +115,8 @@ const traductor = (L, P, WEB) => `(async () => {
 })()`;
 
 let hechas = 0;
-for (const L of LENGUAS) {
+await Promise.all(LENGUAS.map(async (L, k) => {
+  const { cdp, cerrar } = await abrirChrome(9341 + k);
   rmSync(join(RAIZ, L), { recursive: true, force: true });
   for (const P of paginas) {
     await cdp("Page.navigate", { url: `${LOCAL}/${P}?idioma=${L}` });
@@ -122,8 +129,8 @@ for (const L of LENGUAS) {
     hechas++;
   }
   console.log(`${L}: ${paginas.length} páginas`);
-}
-ws.close(); chrome.kill();
+  cerrar();
+}));
 
 // 3) sitemap.xml con todas las páginas en todos los idiomas (menos Logros, que no se indexa)
 const enMapa = paginas.filter((p) => !p.startsWith("logros/"));

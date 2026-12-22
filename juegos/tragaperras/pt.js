@@ -22,6 +22,6 @@ Idioma.agregar({
  "Se juega con fichas de mentira: nunca hay dinero real. Las fichas son las mismas en Ruleta, Póker y Tragaperras, y si te quedas sin ninguna te regalamos otras 1000.": "Joga-se com fichas de mentira: nunca há dinheiro real. As fichas são as mesmas na Roleta, Pôquer e Caça-níqueis, e se acabarem você ganha mais 1000."
 }, [
 [/^¡¡JACKPOT!! 7 7 7 · \+(\d+) 🤑$/, "JACKPOT!! 7 7 7 · +$1 🤑"],
-[/^¡Tres iguales! \+(\d+)( · ¡Récord de fichas! 🏆)?$/, function (_, n, r) { return "Três iguais! +" + n + (r ? " · Recorde de fichas! 🏆" : ""); }],
+[/^¡Tres iguales! \+(\d+)( · ¡Récord de fichas! 🏆)?$/, function (n, r) { return "Três iguais! +" + n + (r ? " · Recorde de fichas! 🏆" : ""); }],
 [/^Pareja: \+(\d+)$/, "Dois iguais: +$1"]
 ]);

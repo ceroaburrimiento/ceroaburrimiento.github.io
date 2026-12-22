@@ -91,3 +91,85 @@ html .cartel.vida-parado { z-index: 4; background: rgba(12, 10, 32, 0.97); }
 .vida-panel > h2 { margin: 0; font-family: var(--fuente-juego); font-weight: 900; font-size: 1.3rem; line-height: 1.15; color: #fff; }
 @keyframes vida-sube { from { transform: translateY(18px); opacity: 0; } }
 .vida-panel { scroll-margin-bottom: 14px; }
+
+/* ---------- Mesa de juego: tapete con borde de madera ---------- */
+.tapete {
+  --fieltro: #14704a;
+  border: 9px solid #6b3b1c;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 35%, rgba(255, 255, 255, 0.2), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 4px),
+    var(--fieltro);
+  box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 214, 140, 0.35), 0 0 0 2px #2c1508, 0 0 calc(16px + var(--tension, 0) * 44px) 2px var(--ambiente), 0 14px 26px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Cartas de dos caras (Baraja.poner) ---------- */
+.carta3d { position: relative; aspect-ratio: 5 / 7; perspective: 800px; }
+.cara3d {
+  position: absolute;
+  inset: 0;
+  border-radius: 7.5% / 5.4%;
+  background: center / 100% 100% no-repeat;
+  box-shadow: 0 4px 9px rgba(0, 0, 0, 0.42);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 0.36s cubic-bezier(0.35, 0.1, 0.3, 1.1), box-shadow 0.2s;
+}
+.dorso3d { transform: rotateY(-180deg); }
+.frente3d { transform: rotateY(0); }
+.carta3d.tapada > .dorso3d { transform: rotateY(0); }
+.carta3d.tapada > .frente3d { transform: rotateY(180deg); }
+
+/* ---------- Botones grandes con relieve ---------- */
+.boton-gordo {
+  --claro: #a5ffd2; --medio: #22d684; --base: #0c7a48; --tinta: #04190f;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 18px;
+  font-family: var(--fuente-juego);
+  font-weight: 900;
+  font-size: 1.12rem;
+  line-height: 1.1;
+  color: var(--tinta);
+  background: linear-gradient(180deg, var(--claro), var(--medio));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 6px 0 var(--base), 0 12px 18px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.07s, box-shadow 0.07s, filter 0.15s;
+}
+.boton-gordo.ambar { --claro: #ffe9a3; --medio: #ffb52e; --base: #a3630a; --tinta: #2b1600; }
+.boton-gordo.rosa { --claro: #ffc0da; --medio: #ff5a9d; --base: #9c1f56; --tinta: #2a0214; }
+.boton-gordo.gris { --claro: #5b5a8c; --medio: #3a395f; --base: #1d1c38; --tinta: #fff; }
+.boton-gordo:active { transform: translateY(5px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 1px 0 var(--base); }
+.boton-gordo:disabled { filter: saturate(0.5) brightness(0.62); cursor: default; }
+.boton-gordo:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---------- Fichas de mentira (Baraja.ficha) ---------- */
+.fichas-fila { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
+.ficha-boton {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: center / 100% 100% no-repeat;
+  color: #fff;
+  font: 900 1.08rem var(--fuente-juego);
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45), 0 10px 14px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s, filter 0.2s;
+}
+.ficha-boton:hover { transform: translateY(-3px) rotate(-8deg); }
+.ficha-boton:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+.ficha-boton:disabled { opacity: 0.35; filter: grayscale(0.8); cursor: default; transform: none; }
+.ficha-boton:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---------- Barra hacia la siguiente medalla ---------- */
+.vida-meta { width: min(100%, 420px); margin: 16px auto 0; text-align: center; font-weight: 700; font-size: 0.92rem; color: #ccd0f0; }
+.vida-meta i { --lleno: 0; display: block; height: 9px; margin-bottom: 7px; border-radius: 9px; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6); overflow: hidden; }
+.vida-meta i::before { content: ""; display: block; height: 100%; border-radius: 9px; background: linear-gradient(180deg, #fff0a8, #ffb020); transform: scaleX(var(--lleno)); transform-origin: 0 50%; transition: transform 0.4s; }

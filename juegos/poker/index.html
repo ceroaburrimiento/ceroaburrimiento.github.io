@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Póker", "alternateName": "Póker online gratis", "description": "Póker gratis contra la máquina: recibe 5 cartas, guarda las buenas y cambia el resto. Con fichas de mentira, sin dinero real, sin registro.", "url": "https://ceroaburrimiento.github.io/juegos/poker/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Juego de casino", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -51,26 +52,35 @@
 
     <p id="mensaje" class="mensaje">Elige tu apuesta y reparte</p>
 
-    <section class="mesa-poker" aria-label="Mesa">
+    <!-- Cartas y fichas las pinta js/baraja.js -->
+    <section class="mesa-poker tapete" aria-label="Mesa">
       <div id="mano" class="mano-poker"></div>
-      <button id="accion" class="boton boton-accion">Repartir</button>
+      <div id="premio" class="premio" aria-hidden="true"></div>
     </section>
 
-    <div class="fichas-botones">
+    <div class="mandos">
+      <button id="consejo" class="boton-gordo gris" aria-label="Consejo">💡</button>
+      <button id="accion" class="boton-gordo">Repartir</button>
+    </div>
+
+    <div class="fichas-fila">
       <button class="ficha-boton" data-valor="10">10</button>
       <button class="ficha-boton" data-valor="20">20</button>
       <button class="ficha-boton" data-valor="50">50</button>
       <button class="ficha-boton" data-valor="100">100</button>
     </div>
 
+    <div class="vida-meta"><i id="barra"></i><span id="meta"></span></div>
+
     <div id="tabla" class="tabla" aria-label="Premios"></div>
 
-    <p class="ayuda-controles">Toca las cartas que quieres guardar y cambia las demás una vez.<br>Teclado: 1-5 guardar carta · Espacio o Enter repartir / cambiar</p>
+    <p class="ayuda-controles">Toca las cartas que quieres guardar y cambia las demás una vez.<br>El botón 💡 te marca las mejores cartas para guardar.<br>Teclado: 1-5 guardar carta · C consejo · Espacio o Enter repartir / cambiar</p>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Apuestas y recibes cinco cartas. Toca las que quieres guardar y pulsa Cambiar cartas: las demás se cambian por otras nuevas. Cobras según la jugada que tengas al final, desde una pareja de J o más hasta la escalera real.</p>
       <p>Se juega con fichas de mentira: nunca hay dinero real. Las fichas son las mismas en Ruleta, Póker y Tragaperras.</p>
+      <p>Cada jugada que consigues queda marcada en la tabla: intenta completar las nueve.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../juegos-de-casino/">Más juegos de casino ▸</a>
     </section>
@@ -79,6 +89,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/casino.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

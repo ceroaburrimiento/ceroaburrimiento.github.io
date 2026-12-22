@@ -4,6 +4,8 @@
    - Salto, Giro, +2, Comodín y Comodín +4.
    - Si te queda una carta y no pulsas "¡Última!", robas 2.
    - Gana quien se quede sin cartas primero.
+   - Nueve mesas por ganar: 3 niveles × 1, 2 o 3 rivales.
+   - Las cartas y los rivales los pinta dibujos.js.
    ========================================================= */
 
 const COLORES = ["cian", "rosa", "verde", "amarillo"];
@@ -15,12 +17,13 @@ const RIVALES = [
   { nombre: "Nova", avatar: "🦊" },
 ];
 const CARTAS_INICIO = 7;
-const PAUSA_RIVAL = 1600;     // lo que "piensa" la máquina (ms)
+const PAUSA_RIVAL = 850;      // lo que "piensa" la máquina (ms)
 const TIEMPO_ULTIMA = 2200;   // tiempo para pulsar ¡Última! (ms)
 const OLVIDO = { facil: 0.35, normal: 0.12, dificil: 0 }; // la máquina también se despista
 const CLAVE_VICTORIAS = "ultima-victorias";
 const CLAVE_RACHA = "ultima-racha";
 const CLAVE_RECORD = "ultima-record-racha";
+const CLAVE_MESAS = "ultima-mesas";   // mesas ganadas: ["normal-3", …]
 
 // Elementos de la página
 const mensajeEl = document.getElementById("mensaje");
@@ -42,7 +45,9 @@ const botonUltima = document.getElementById("boton-ultima");
 const elegirColorEl = document.getElementById("elegir-color");
 const cartelEl = document.getElementById("cartel");
 const cartelTextoEl = document.getElementById("cartel-texto");
-const cartelAyudaEl = document.getElementById("cartel-ayuda");
+const mesaEl = document.getElementById("mesa");
+const mesasEl = document.getElementById("mesas");
+const mesasTextoEl = document.getElementById("mesas-texto");
 
 // Estado de la partida
 let mazo, descarte, manos, jugadores, turno, sentido, colorActual;
@@ -58,6 +63,10 @@ let rivalesEls = [];
 let victorias = Number(localStorage.getItem(CLAVE_VICTORIAS)) || 0;
 let racha = Number(localStorage.getItem(CLAVE_RACHA)) || 0;
 let record = Number(localStorage.getItem(CLAVE_RECORD)) || 0;
+let mesas = [];
+try { mesas = JSON.parse(localStorage.getItem(CLAVE_MESAS)) || []; } catch (e) {}
+if (!Array.isArray(mesas)) mesas = [];
+let elegida = -1;             // carta elegida con el teclado
 
 /* ---------- Baraja ---------- */
 
@@ -92,8 +101,6 @@ function mezclar(lista) {
   return lista;
 }
 
-const SIMBOLOS = { salto: "⊘", giro: "⇄", mas2: "+2", comodin: "", mas4: "+4" };
-
 function esNumero(c) {
   return /^\d$/.test(c.valor);
 }
@@ -118,22 +125,9 @@ function ordenar(a, b) {
 function crearCartaEl(c, tapada) {
   const el = document.createElement("span");
   el.className = "carta-ult";
-  if (tapada) {
-    el.classList.add("dorso");
-    return el;
-  }
-  const simbolo = esNumero(c) ? c.valor : SIMBOLOS[c.valor];
-  const subraya = c.valor === "6" || c.valor === "9" ? ' style="text-decoration:underline"' : "";
-  if (!c.color) {
-    el.classList.add("comodin");
-    const esquina = c.valor === "mas4" ? "+4" : "✦";
-    el.innerHTML = '<span class="rombo"></span><span class="centro-carta">' + simbolo + "</span>" +
-      '<span class="esquina arriba">' + esquina + '</span><span class="esquina abajo">' + esquina + "</span>";
-  } else {
-    el.classList.add(c.color);
-    el.innerHTML = '<span class="centro-carta' + (simbolo.length > 1 ? " texto" : "") + '"' + subraya + ">" + simbolo + "</span>" +
-      '<span class="esquina arriba">' + simbolo + '</span><span class="esquina abajo">' + simbolo + "</span>";
-  }
+  el.style.backgroundImage = tapada ? Naipes.dorso() : Naipes.cara(c.color, c.valor);
+  if (tapada) return el;
+  el.setAttribute("role", "img");
   el.setAttribute("aria-label", nombreCarta(c));
   return el;
 }
@@ -188,7 +182,7 @@ function rectCarta(cx, cy, ancho) {
 function anchoCarta() {
   const prueba = manoEl.querySelector(".carta-ult");
   if (prueba) return prueba.offsetWidth;
-  return Math.max(52, Math.min(74, innerWidth * 0.145));
+  return Math.max(56, Math.min(88, innerWidth * 0.178));
 }
 
 // Una carta vuela desde "de" hasta "a" (rectángulos de pantalla)
@@ -231,13 +225,23 @@ function bocadillo(j, texto, suave) {
   setTimeout(function () { b.remove(); }, 1650);
 }
 
+// Un golpe en grande sobre la mesa: «+4», «⊘»…
+function golpe(texto, color) {
+  const g = document.createElement("span");
+  g.className = "golpe";
+  g.textContent = texto;
+  g.style.color = color;
+  mesaEl.appendChild(g);
+  setTimeout(function () { g.remove(); }, 900);
+}
+
 /* ---------- Partida ---------- */
 
 function nuevaPartida() {
   partida++;
   temporizadores.forEach(clearTimeout);
   temporizadores = [];
-  document.querySelectorAll(".volando, .bocadillo").forEach(function (el) { el.remove(); });
+  document.querySelectorAll(".volando, .bocadillo, .golpe").forEach(function (el) { el.remove(); });
 
   jugadores = 1 + Number(rivalesSel.value);
   mazo = crearBaraja();
@@ -255,7 +259,9 @@ function nuevaPartida() {
   haRobado = false;
   ultimaRobada = null;
   estado = "jugando";
+  elegida = -1;
   cartelEl.classList.add("oculto");
+  Vida.quitarFinal(cartelEl);
   elegirColorEl.classList.add("oculto");
   crearRivales();
   pintar(true);
@@ -268,7 +274,7 @@ function crearRivales() {
   for (let j = 1; j < jugadores; j++) {
     const el = document.createElement("div");
     el.className = "rival";
-    el.innerHTML = '<span class="avatar">' + RIVALES[j - 1].avatar + '</span><span class="nombre">' + RIVALES[j - 1].nombre +
+    el.innerHTML = '<span class="avatar" aria-hidden="true"></span><span class="nombre">' + RIVALES[j - 1].nombre +
       '</span><span class="cuantas"><b>0</b><span class="mini-dorsos"></span></span>';
     rivalesZona.appendChild(el);
     rivalesEls.push(el);
@@ -371,8 +377,10 @@ function despuesDeJugar(j, c, colorElegido) {
   if (c.valor === "salto") {
     texto += " · " + frase(sig, "Pierdes el turno", "pierde el turno");
     turno = siguiente(j, 2);
+    golpe("⊘", LUZ_COLOR[colorActual]);
   } else if (c.valor === "giro") {
     sentido *= -1;
+    golpe("⇄", LUZ_COLOR[colorActual]);
     if (jugadores === 2) {
       texto += " · " + frase(j, "Vuelves a jugar", "vuelve a jugar");
       turno = j;
@@ -383,6 +391,7 @@ function despuesDeJugar(j, c, colorElegido) {
   } else if (c.valor === "mas2" || c.valor === "mas4") {
     const n = c.valor === "mas2" ? 2 : 4;
     robar(sig, n);
+    golpe("+" + n, LUZ_COLOR[colorActual]);
     texto += " · " + frase(sig, "Robas " + n + " y pierdes el turno", "roba " + n + " y no juega");
     if (sig === 0) Efectos.sacudir();
     turno = siguiente(j, 2);
@@ -415,7 +424,7 @@ function robar(j, n) {
     a = rectCarta(r.left + r.width / 2, r.top + r.height / 2, 26);
   }
   robadas.forEach(function (c, k) {
-    esperar(k * 220, function () {
+    esperar(k * 130, function () {
       volar(crearCartaEl(c, j !== 0), de, a, 300, k === robadas.length - 1 ? function () { pintar(); } : null);
       if (k) Efectos.sonido("carta");
     });
@@ -450,7 +459,7 @@ function tocarMazo() {
     decir("Has robado " + nombreCarta(c) + ". Pasas");
     estado = "animando";
     pintar();
-    esperar(1300, function () { turno = siguiente(0); empezarTurno(); });
+    esperar(950, function () { turno = siguiente(0); empezarTurno(); });
   }
 }
 
@@ -525,14 +534,14 @@ function jugarRival() {
     Efectos.sonido("carta");
     estado = "animando";
     if (c && puedeJugar(c) && (nivelSel.value !== "facil" || Math.random() < 0.7)) {
-      esperar(1000, function () {
+      esperar(700, function () {
         estado = "jugando";
         jugar(j, manos[j].indexOf(c), c.color ? null : colorFavorito(j));
       });
     } else {
       bocadillo(j, "Roba y pasa", true);
       decir(nombreDe(j) + " roba y pasa");
-      esperar(1000, function () {
+      esperar(750, function () {
         turno = siguiente(j);
         empezarTurno();
       });
@@ -597,28 +606,49 @@ function terminar(j) {
   temporizadores.forEach(clearTimeout);
   temporizadores = [];
   Efectos.alarma(false);
+  const mesa = nivelSel.value + "-" + (jugadores - 1);
+  let mesaNueva = false;
   if (j === 0) {
     victorias++;
     racha++;
+    if (mesas.indexOf(mesa) < 0) {
+      mesas.push(mesa);
+      mesaNueva = true;
+      localStorage.setItem(CLAVE_MESAS, JSON.stringify(mesas));
+    }
     const nuevo = racha > record;
     if (nuevo) record = racha;
     Efectos.sonido(nuevo && racha > 1 ? "record" : "ganar");
     Efectos.confeti(nuevo && racha > 1 ? 200 : 140);
-    cartelTextoEl.textContent = "¡Has ganado! 🏆" + (racha > 1 ? "\nRacha de " + racha : "");
+    cartelTextoEl.textContent = "¡Has ganado! 🏆";
     decir("¡Te has quedado sin cartas! 🎉");
   } else {
     racha = 0;
     Efectos.sonido("perder");
-    const quedan = manos[0].length;
-    cartelTextoEl.textContent = nombreDe(j) + " gana\nTe quedaban " + quedan + (quedan === 1 ? " carta" : " cartas");
+    cartelTextoEl.textContent = nombreDe(j) + " gana";
     decir(nombreDe(j) + " se ha quedado sin cartas");
   }
   localStorage.setItem(CLAVE_VICTORIAS, victorias);
   localStorage.setItem(CLAVE_RACHA, racha);
   localStorage.setItem(CLAVE_RECORD, record);
   pintarMarcador();
-  cartelAyudaEl.textContent = "Toca para jugar otra vez";
-  esperar(900, function () { cartelEl.classList.remove("oculto"); });
+  pintarMesas();
+  const quedan = manos[0].length;
+  Vida.final(cartelEl, {
+    datos: j === 0 ? [["Racha", racha], ["Mejor racha", record], ["Victorias", victorias]] : [["Te quedaban", quedan], ["Mejor racha", record], ["Victorias", victorias]],
+    nota: j !== 0 ? (quedan === 1 ? "¡Qué rabia! Solo te quedaba 1 carta" : quedan <= 3 ? "¡Casi! Solo te quedaban " + quedan + " cartas" : "Truco: guarda los comodines para el final")
+      : mesas.length === 9 ? "¡Has ganado las 9 mesas! Eres de los mejores"
+      : mesaNueva ? "⭐ Mesa nueva ganada: " + mesas.length + " de 9"
+      : "Prueba otro nivel o más rivales: te " + (mesas.length === 8 ? "falta 1 mesa" : "faltan " + (9 - mesas.length) + " mesas"),
+    alPulsar: nuevaPartida,
+  });
+  const esta = partida;
+  setTimeout(function () { // no con esperar(): los temporizadores ya se han parado
+    if (esta !== partida) return;
+    cartelEl.classList.remove("oculto");
+    cartelEl.querySelector(".vida-otra").focus({ preventScroll: true });
+    Vida.aLaVista(cartelEl);
+  }, 750);
 }
 
 /* ---------- Pintar ---------- */
@@ -627,6 +657,25 @@ function pintarMarcador() {
   victoriasEl.textContent = victorias;
   rachaEl.textContent = racha;
   recordEl.textContent = record;
+}
+
+function pintarMesas() {
+  mesasTextoEl.textContent = "Mesas ganadas: " + mesas.length + " de 9";
+  mesasEl.innerHTML = "";
+  const fila = function (textos, cabecera) {
+    const tr = document.createElement("tr");
+    textos.forEach(function (t, i) {
+      const td = document.createElement(cabecera || !i ? "th" : "td");
+      td.textContent = t;
+      if (t === "★") td.className = "si";
+      tr.appendChild(td);
+    });
+    mesasEl.appendChild(tr);
+  };
+  fila(["Rivales", "1", "2", "3"], true);
+  [["Fácil", "facil"], ["Normal", "normal"], ["Difícil", "dificil"]].forEach(function (n) {
+    fila([n[0]].concat([1, 2, 3].map(function (r) { return mesas.indexOf(n[1] + "-" + r) >= 0 ? "★" : "☆"; })));
+  });
 }
 
 function pintarBotonUltima() {
@@ -646,8 +695,10 @@ function pintar(repartir) {
     el.classList.toggle("turno", turno === j && estado !== "fin");
     el.classList.toggle("una", n === 1);
     el.querySelector(".cuantas b").textContent = n;
+    const ganador = estado === "fin" && n === 0;
+    el.querySelector(".avatar").style.backgroundImage = Naipes.rival(j - 1, ganador || n === 1 ? "feliz" : n >= 9 || (estado === "fin" && !manos[0].length) ? "apuro" : "normal");
     const dorsos = el.querySelector(".mini-dorsos");
-    const paso = Math.min(7, 60 / Math.max(1, n - 1));
+    const paso = Math.min(7, Math.max(0, dorsos.clientWidth - 13) / Math.max(1, n - 1)); // que quepan todas
     let html = "";
     for (let k = 0; k < Math.min(n, 20); k++) html += '<i style="left:' + (k * paso).toFixed(1) + 'px"></i>';
     dorsos.innerHTML = html;
@@ -659,6 +710,7 @@ function pintar(repartir) {
   descarteEl.innerHTML = "";
   descarteEl.appendChild(arriba);
   mazoNumEl.textContent = mazo.length;
+  mazoEl.style.setProperty("--grosor", Math.min(11, Math.ceil(mazo.length / 7)));
   colorActualEl.textContent = "Color: " + NOMBRE_COLOR[colorActual];
   sentidoEl.classList.toggle("inverso", sentido < 0);
   const menos = Math.min.apply(null, manos.map(function (m) { return m.length; }));
@@ -671,17 +723,22 @@ function pintar(repartir) {
 
   // Tu mano, ordenada y abierta en abanico
   manos[0].sort(ordenar);
+  if (!tuTurno) elegida = -1;
   manoEl.innerHTML = "";
   manoEl.classList.toggle("tu-turno", tuTurno);
   const ancho = manoEl.clientWidth;
   const n = manos[0].length;
-  const w = Math.max(52, Math.min(74, innerWidth * 0.145));
-  const paso = n > 1 ? Math.min(w + 6, (ancho - w) / (n - 1)) : 0;
+  const w = Math.max(56, Math.min(88, innerWidth * 0.178));
+  const paso = n > 1 ? Math.min(w * 0.82, (ancho - w - 14) / (n - 1)) : 0;
   const inicio = (ancho - (w + paso * (n - 1))) / 2;
   manos[0].forEach(function (c, i) {
     const el = crearCartaEl(c);
     el.style.left = (inicio + i * paso).toFixed(1) + "px";
     el.style.zIndex = i + 1;
+    const lado = n > 1 ? (i / (n - 1)) * 2 - 1 : 0; // de -1 a 1, para abrirlas en abanico
+    el.style.setProperty("--gira", (lado * Math.min(11, n * 1.5)).toFixed(1) + "deg");
+    el.style.setProperty("--baja", (lado * lado * Math.min(13, n * 1.7)).toFixed(1) + "px");
+    if (i === elegida && tuTurno) el.classList.add("elegida");
     if (tuTurno && puedeJugar(c) && (!haRobado || c === ultimaRobada)) el.classList.add("jugable");
     if (repartir) el.style.animationDelay = i * 70 + "ms";
     el.addEventListener("click", function () { tocarCartaTuya(i); });
@@ -707,7 +764,28 @@ cartelEl.addEventListener("click", nuevaPartida);
 elegirColorEl.querySelectorAll("button").forEach(function (b) {
   b.addEventListener("click", function () { elegirColor(b.dataset.color); });
 });
+// Teclado: flechas para elegir, Enter para jugar, M para robar y U para «¡Última!»
+document.addEventListener("keydown", function (e) {
+  if (e.ctrlKey || e.metaKey || e.target.closest("select, input, a")) return;
+  const k = e.key.toLowerCase();
+  if (k === "u") { decirUltima(); return; }
+  if (estado !== "jugando" || turno !== 0) return;
+  if (k === "m") tocarMazo();
+  else if (k === "arrowright" || k === "arrowleft") {
+    e.preventDefault();
+    const buenas = [];
+    manos[0].forEach(function (c, i) { if (puedeJugar(c) && (!haRobado || c === ultimaRobada)) buenas.push(i); });
+    if (!buenas.length) return;
+    const paso = k === "arrowright" ? 1 : -1, donde = buenas.indexOf(elegida);
+    elegida = buenas[donde < 0 ? (paso > 0 ? 0 : buenas.length - 1) : (donde + paso + buenas.length) % buenas.length];
+    pintar();
+  } else if (k === "enter" && elegida >= 0 && !e.target.closest("button")) { e.preventDefault(); tocarCartaTuya(elegida); }
+});
 window.addEventListener("resize", function () { if (manos) pintar(); });
 
+Naipes.alCambiar(function () { pintar(); });
+mazoEl.querySelector(".carta-ult").style.backgroundImage = Naipes.dorso();
+elegirColorEl.querySelectorAll("button").forEach(function (b) { b.style.backgroundImage = Naipes.muestra(b.dataset.color); });
 pintarMarcador();
+pintarMesas();
 nuevaPartida();

@@ -42,3 +42,20 @@ Idioma.agregar({
   [/^(.+) de (corazones|diamantes|picas|treboles)$/, function (c, p) { return c + " de " + Idioma.t(p); }],
 ]);
 Idioma.agregar({}, [[/^Otra mano · (\d+)$/, "Outra mão · $1"]]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "💡 Consejo": "💡 Dica",
+  "Blackjack paga 3 a 2": "Blackjack paga 3 para 2",
+  "Lo mejor ahora: pedir": "Melhor agora: pedir",
+  "Lo mejor ahora: plantarse": "Melhor agora: parar",
+  "Lo mejor ahora: doblar": "Melhor agora: dobrar",
+  "¡Todas las medallas! Ahora, a por el récord": "Todas as medalhas! Agora, rumo ao recorde",
+  "Teclado: P pedir · Espacio plantarse · D doblar · C consejo · Enter repartir": "Teclado: P pedir · Espaço parar · D dobrar · C dica · Enter distribuir",
+  "¿Dudas? Pulsa «Consejo» y verás la mejor jugada. Si juegas bien la mano sin ayuda, sumas a tu racha de manos bien jugadas.": "Na dúvida? Aperte «Dica» e veja a melhor jogada. Se jogar bem a mão sem ajuda, sua sequência de mãos bem jogadas aumenta.",
+}, [
+  [/^Con (.+) contra (.+), lo mejor era (pedir|plantarse|doblar)$/, function (a, b, q) { return "Com " + a + " contra " + b + ", o melhor era " + { pedir: "pedir", plantarse: "parar", doblar: "dobrar" }[q]; }],
+  [/^✔ Mano bien jugada · seguidas: (\d+) · mejor: (\d+)$/, "✔ Mão bem jogada · seguidas: $1 · melhor: $2"],
+  [/^(🥉 |🥈 |🥇 |💎 )?Te faltan (\d+) para (Bronce|Plata|Oro|Diamante)$/, function (m, n, q) { return (m || "") + "Faltam " + n + " para " + { Bronce: "Bronze", Plata: "Prata", Oro: "Ouro", Diamante: "Diamante" }[q]; }],
+  [/^(.+) ¡Medalla de (Bronce|Plata|Oro|Diamante)!$/, function (m, q) { return m + " Medalha de " + { Bronce: "Bronze", Plata: "Prata", Oro: "Ouro", Diamante: "Diamante" }[q] + "!"; }],
+]);

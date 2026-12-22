@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Poker","alternateName":"Free online poker","description":"Free video poker: get 5 cards, hold the good ones and draw the rest. Pretend chips, no real money, no sign-up.","url":"https://ceroaburrimiento.github.io/en/juegos/poker/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Juego de casino","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/en/"}}</script>
 </head>
@@ -50,26 +51,35 @@
 
     <p id="mensaje" class="mensaje">Choose your bet and deal</p>
 
-    <section class="mesa-poker" aria-label="Table">
+    <!-- Cartas y fichas las pinta js/baraja.js -->
+    <section class="mesa-poker tapete" aria-label="Table">
       <div id="mano" class="mano-poker"></div>
-      <button id="accion" class="boton boton-accion">Deal</button>
+      <div id="premio" class="premio" aria-hidden="true"></div>
     </section>
 
-    <div class="fichas-botones">
+    <div class="mandos">
+      <button id="consejo" class="boton-gordo gris" aria-label="Hint">💡</button>
+      <button id="accion" class="boton-gordo">Deal</button>
+    </div>
+
+    <div class="fichas-fila">
       <button class="ficha-boton" data-valor="10">10</button>
       <button class="ficha-boton" data-valor="20">20</button>
       <button class="ficha-boton" data-valor="50">50</button>
       <button class="ficha-boton" data-valor="100">100</button>
     </div>
 
+    <div class="vida-meta"><i id="barra"></i><span id="meta"></span></div>
+
     <div id="tabla" class="tabla" aria-label="Prizes"></div>
 
-    <p class="ayuda-controles">Tap the cards you want to hold and draw the rest once.<br>Keyboard: 1-5 hold card · Space or Enter deal / draw</p>
+    <p class="ayuda-controles">Tap the cards you want to hold and draw the rest once.<br>The 💡 button marks the best cards to hold.<br>Keyboard: 1-5 hold card · C hint · Space or Enter deal / draw</p>
 
     <section class="como-se-juega">
       <h2>How to play</h2>
       <p>Bet and get five cards. Tap the ones you want to hold and press Draw: the rest are replaced. You win according to your final hand, from jacks or better up to a royal flush.</p>
       <p>You play with pretend chips: never real money. Chips are shared between Roulette, Poker and Slot Machine.</p>
+      <p>Every hand you make stays marked in the table: try to complete all nine.</p>
       <p class="extra">Free, no ads, no sign-up. Works on phone and computer, and your record is saved automatically.</p>
       <a class="mas-juegos" href="/en/juegos-de-casino/">More casino games ▸</a>
     </section>
@@ -78,6 +88,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/casino.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="../../js/baraja.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

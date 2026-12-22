@@ -68,3 +68,24 @@ Idioma.agregar({
   "Suelta una carta del mismo color o del mismo número que la de la mesa. Las cartas especiales saltan turnos, cambian el sentido o hacen robar.": "Play a card that matches the colour or number on the table. Special cards skip turns, reverse direction or make players draw.",
   "Cuando te quede una sola carta, pulsa «¡Última!»; si se te olvida, robas dos. Gana quien se quede antes sin cartas.": "When you have one card left, press «¡Última!» (Last card!); forget and you draw two. The first to run out of cards wins."
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Prueba otro nivel o más rivales: te falta 1 mesa": "Try another level or more rivals: 1 table to go",
+  "Teclado: ← → elegir carta · Enter jugarla · M robar · U ¡Última!": "Keyboard: ← → choose card · Enter play it · M draw · U ¡Última!",
+  "Hay nueve mesas por ganar: tres niveles, contra uno, dos o tres rivales. Cada color lleva también su dibujo, por si te cuesta distinguirlos.": "There are nine tables to win: three levels, against one, two or three rivals. Each colour also has its own picture, in case you find them hard to tell apart.",
+  "Rivales": "Rivals",
+  "Fácil": "Easy",
+  "Normal": "Normal",
+  "Difícil": "Hard",
+  "Mejor racha": "Best streak",
+  "Victorias": "Wins",
+  "¡Qué rabia! Solo te quedaba 1 carta": "So close! You had just 1 card left",
+  "Truco: guarda los comodines para el final": "Tip: save your wild cards for the end",
+  "¡Has ganado las 9 mesas! Eres de los mejores": "You've won all 9 tables! You're one of the best",
+}, [
+  [/^Mesas ganadas: (\d+) de 9$/, "Tables won: $1 of 9"],
+  [/^¡Casi! Solo te quedaban (\d+) cartas$/, "Almost! You had just $1 cards left"],
+  [/^⭐ Mesa nueva ganada: (\d+) de 9$/, "⭐ New table won: $1 of 9"],
+  [/^Prueba otro nivel o más rivales: te faltan (\d+) mesas$/, "Try another level or more rivals: $1 tables to go"],
+]);

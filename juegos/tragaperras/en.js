@@ -22,6 +22,6 @@ Idioma.agregar({
  "Se juega con fichas de mentira: nunca hay dinero real. Las fichas son las mismas en Ruleta, Póker y Tragaperras, y si te quedas sin ninguna te regalamos otras 1000.": "You play with pretend chips: never real money. Chips are shared between Roulette, Poker and Slot Machine, and if you run out we give you another 1000."
 }, [
 [/^¡¡JACKPOT!! 7 7 7 · \+(\d+) 🤑$/, "JACKPOT!! 7 7 7 · +$1 🤑"],
-[/^¡Tres iguales! \+(\d+)( · ¡Récord de fichas! 🏆)?$/, function (_, n, r) { return "Three of a kind! +" + n + (r ? " · Chip record! 🏆" : ""); }],
+[/^¡Tres iguales! \+(\d+)( · ¡Récord de fichas! 🏆)?$/, function (n, r) { return "Three of a kind! +" + n + (r ? " · Chip record! 🏆" : ""); }],
 [/^Pareja: \+(\d+)$/, "Two of a kind: +$1"]
 ]);

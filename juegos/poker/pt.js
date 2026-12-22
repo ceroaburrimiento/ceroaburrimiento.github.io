@@ -32,7 +32,21 @@ Idioma.agregar({
  "Apuestas y recibes cinco cartas. Toca las que quieres guardar y pulsa Cambiar cartas: las demás se cambian por otras nuevas. Cobras según la jugada que tengas al final, desde una pareja de J o más hasta la escalera real.": "Aposte e receba cinco cartas. Toque nas que quer guardar e aperte Trocar cartas: as outras são substituídas. Você ganha conforme a jogada final, de um par de valetes até o royal flush.",
  "Se juega con fichas de mentira: nunca hay dinero real. Las fichas son las mismas en Ruleta, Póker y Tragaperras.": "Joga-se com fichas de mentira: nunca há dinheiro real. As fichas são as mesmas na Roleta, Pôquer e Caça-níqueis."
 }, [
-[/^Llevas (.+?)\. Toca las cartas que guardas y cambia el resto$/, function (_, j) { return "Você tem " + Idioma.t(j) + ". Toque nas cartas que vai guardar e troque o resto"; }],
-[/^(.+?)! (\+\d+|Recuperas tu apuesta)( · ¡Récord de fichas! 🏆)?$/, function (_, j, g, r) { return Idioma.t(j) + "! " + (g[0] === "+" ? g : "Você recupera a aposta") + (r ? " · Recorde de fichas! 🏆" : ""); }],
-[/^(.+) de (corazones|diamantes|picas|treboles)( \(guardada\))?$/, function (_, c, p, g) { return c + " de " + { corazones: "copas", diamantes: "ouros", picas: "espadas", treboles: "paus" }[p] + (g ? " (guardada)" : ""); }]
+[/^Llevas (.+?)\. Toca las cartas que guardas y cambia el resto$/, function (j) { return "Você tem " + Idioma.t(j) + ". Toque nas cartas que vai guardar e troque o resto"; }],
+[/^(.+?)! (\+\d+|Recuperas tu apuesta)( · ¡Récord de fichas! 🏆)?$/, function (j, g, r) { return Idioma.t(j) + "! " + (g[0] === "+" ? g : "Você recupera a aposta") + (r ? " · Recorde de fichas! 🏆" : ""); }],
+[/^(.+) de (corazones|diamantes|picas|treboles)( \(guardada\))?$/, function (c, p, g) { return c + " de " + { corazones: "copas", diamantes: "ouros", picas: "espadas", treboles: "paus" }[p] + (g ? " (guardada)" : ""); }]
+]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Consejo": "Dica",
+  "Lo mejor: guardar las marcadas": "O melhor: guardar as marcadas",
+  "Lo mejor: cambiarlas todas": "O melhor: trocar todas",
+  "¡Has conseguido las 9 jugadas! 🏆": "Você conseguiu as 9 jogadas! 🏆",
+  "El botón 💡 te marca las mejores cartas para guardar.": "O botão 💡 marca as melhores cartas para guardar.",
+  "Teclado: 1-5 guardar carta · C consejo · Espacio o Enter repartir / cambiar": "Teclado: 1-5 guardar carta · C dica · Espaço ou Enter distribuir / trocar",
+  "Cada jugada que consigues queda marcada en la tabla: intenta completar las nueve.": "Cada jogada que você consegue fica marcada na tabela: tente completar as nove.",
+}, [
+  [/^Jugadas conseguidas: (\d+) de (\d+)$/, "Jogadas conseguidas: $1 de $2"],
+  [/^⭐ Jugada nueva: (.+)$/, function (j) { return "⭐ Jogada nova: " + Idioma.t(j); }],
 ]);

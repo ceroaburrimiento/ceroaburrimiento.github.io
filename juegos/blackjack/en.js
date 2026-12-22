@@ -46,3 +46,20 @@ Idioma.agregar({
   "Se juega con fichas de mentira: empiezas con 1000. Un Blackjack de salida (As y una carta de 10) paga 3 a 2.": "You play with pretend chips: you start with 1000. A natural Blackjack (an Ace and a 10-value card) pays 3 to 2."
 });
 Idioma.agregar({}, [[/^Otra mano · (\d+)$/, "Next hand · $1"]]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "💡 Consejo": "💡 Hint",
+  "Blackjack paga 3 a 2": "Blackjack pays 3 to 2",
+  "Lo mejor ahora: pedir": "Best move now: hit",
+  "Lo mejor ahora: plantarse": "Best move now: stand",
+  "Lo mejor ahora: doblar": "Best move now: double",
+  "¡Todas las medallas! Ahora, a por el récord": "All the medals! Now go for the record",
+  "Teclado: P pedir · Espacio plantarse · D doblar · C consejo · Enter repartir": "Keyboard: P hit · Space stand · D double · C hint · Enter deal",
+  "¿Dudas? Pulsa «Consejo» y verás la mejor jugada. Si juegas bien la mano sin ayuda, sumas a tu racha de manos bien jugadas.": "Not sure? Press «Hint» to see the best move. Play the hand well without help and your streak of well-played hands grows.",
+}, [
+  [/^Con (.+) contra (.+), lo mejor era (pedir|plantarse|doblar)$/, function (a, b, q) { return "With " + a + " vs " + b + ", the best move was to " + { pedir: "hit", plantarse: "stand", doblar: "double" }[q]; }],
+  [/^✔ Mano bien jugada · seguidas: (\d+) · mejor: (\d+)$/, "✔ Well played · in a row: $1 · best: $2"],
+  [/^(🥉 |🥈 |🥇 |💎 )?Te faltan (\d+) para (Bronce|Plata|Oro|Diamante)$/, function (m, n, q) { return (m || "") + n + " to go for " + { Bronce: "Bronze", Plata: "Silver", Oro: "Gold", Diamante: "Diamond" }[q]; }],
+  [/^(.+) ¡Medalla de (Bronce|Plata|Oro|Diamante)!$/, function (m, q) { return m + " " + { Bronce: "Bronze", Plata: "Silver", Oro: "Gold", Diamante: "Diamond" }[q] + " medal!"; }],
+]);

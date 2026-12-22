@@ -4,7 +4,13 @@
      Baraja.cara(valor, palo) → url(…) para usar de fondo
         valor: 2…14 (11 = J, 12 = Q, 13 = K, 14 = A)
         palo: "corazones", "diamantes", "picas" o "treboles"
+     Baraja.cara(valor, palo, ancho) → carta «compacta»: número y palo grandes,
+                                para cartas pequeñas (ancho = píxeles en pantalla)
      Baraja.dorso()           → url(…) del reverso
+     Baraja.ficha(valor)      → url(…) de una ficha (sin número, va como texto encima)
+     Baraja.poner(el, valor, palo, ancho) → convierte el elemento en una carta con
+                                dos caras (estilos .carta3d en vida.css);
+                                con la clase «tapada» se ve el reverso
      Baraja.alCambiar(fn)     → avisa cuando llega la letra buena
                                 (hay que volver a pedir las cartas)
    Proporción de la carta: 5 / 7. Necesita vida.js antes.
@@ -197,17 +203,96 @@ const Baraja = (function () {
     }, 1.7);
   }
 
+  /* ---------- Carta compacta: se lee bien aunque sea pequeña ---------- */
+  function pintarCompacta(valor, palo, escala) {
+    return Vida.textura(AN, AL, function (c) {
+      papel(c, valor * 7 + palo.length);
+      const t = LETRAS[valor] || String(valor);
+      simbolo(c, palo, 160, 47, 58);
+      if (valor > 10 && valor < 14) {
+        const ropa = ROPA[palo][0];
+        c.save();
+        Vida.redondo(c, 15, 94, AN - 30, 172, 9); c.clip();
+        const g = c.createLinearGradient(0, 94, 0, 266); g.addColorStop(0, Vida.css(Vida.tono(ropa, 0.75))); g.addColorStop(1, "#fff6e0");
+        c.fillStyle = g; c.fillRect(15, 94, AN - 30, 172);
+        c.translate(100, 97); c.scale(1.36, 1.36); c.translate(-100, -31);
+        busto(c, valor, palo);
+        c.restore();
+        c.strokeStyle = oro(c, 15, 94, 185, 266); c.lineWidth = 4; Vida.redondo(c, 15, 94, AN - 30, 172, 9); c.stroke();
+      } else {
+        if (valor === 14) { c.strokeStyle = oro(c, 40, 120, 160, 250); c.lineWidth = 4; c.beginPath(); c.arc(100, 184, 78, 0, TAU); c.stroke(); }
+        simbolo(c, palo, 100, 184, valor === 14 ? 112 : 138);
+      }
+      // El número, lo último: así el rabito de la Q queda por encima del dibujo
+      c.fillStyle = Vida.css(COLOR[palo]);
+      c.font = "900 96px 'Exo 2', 'Trebuchet MS', sans-serif";
+      c.textAlign = "left"; c.textBaseline = "alphabetic";
+      c.translate(t.length > 1 ? 8 : 14, 82); if (t.length > 1) c.scale(0.86, 1);
+      if (valor === 12) { c.lineWidth = 7; c.lineJoin = "round"; c.strokeStyle = "#fbf4e4"; c.strokeText(t, 0, 0); }
+      c.fillText(t, 0, 0);
+    }, escala);
+  }
+
+  /* ---------- Fichas de mentira ---------- */
+  const FICHAS = { 10: [40, 130, 235], 20: [28, 168, 96], 25: [28, 168, 96], 50: [226, 52, 110], 100: [52, 46, 84] };
+  const fichas = {};
+  function pintarFicha(valor) {
+    const col = FICHAS[valor] || FICHAS[10];
+    return Vida.textura(100, 100, function (c) {
+      c.translate(50, 50);
+      const g = c.createRadialGradient(-14, -18, 6, 0, 0, 50);
+      g.addColorStop(0, Vida.css(Vida.tono(col, 0.3))); g.addColorStop(0.7, Vida.css(col)); g.addColorStop(1, Vida.css(Vida.tono(col, -0.4)));
+      c.fillStyle = g; c.beginPath(); c.arc(0, 0, 49, 0, TAU); c.fill();
+      for (let i = 0; i < 8; i++) {
+        c.save(); c.rotate((i * TAU) / 8);
+        c.fillStyle = i % 2 ? "#ffe08a" : "#fffaf0"; c.beginPath(); c.arc(0, 0, 48, -0.17, 0.17); c.arc(0, 0, 36, 0.17, -0.17, true); c.fill();
+        c.restore();
+      }
+      c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 1.4; c.beginPath(); c.arc(0, 0, 47.5, 3.5, 5.6); c.stroke();
+      c.strokeStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.arc(0, 0, 47.5, 0.3, 2.6); c.stroke();
+      c.fillStyle = Vida.css(Vida.tono(col, -0.45)); c.beginPath(); c.arc(0, 0, 34, 0, TAU); c.fill();
+      const h = c.createLinearGradient(0, -32, 0, 32); h.addColorStop(0, Vida.css(Vida.tono(col, -0.15))); h.addColorStop(1, Vida.css(Vida.tono(col, 0.22)));
+      c.fillStyle = h; c.beginPath(); c.arc(0, 0, 31.5, 0, TAU); c.fill();
+      c.strokeStyle = "#ffe08a"; c.lineWidth = 1.6; c.setLineDash([4, 3.2]); c.beginPath(); c.arc(0, 0, 28, 0, TAU); c.stroke();
+    }, 2);
+  }
+
+  /* ---------- Carta de dos caras ---------- */
+  const LETRA_DE = function (v) { return LETRAS[v] || String(v); };
+  function fondo(el) {
+    const v = Number(el.dataset.valor);
+    if (v) el.lastElementChild.style.backgroundImage = Baraja.cara(v, el.dataset.palo, Number(el.dataset.ancho) || 0);
+  }
+  function poner(el, valor, palo, ancho) {
+    if (!el.classList.contains("carta3d")) {
+      el.classList.add("carta3d");
+      const d = document.createElement("span"), f = document.createElement("span");
+      d.className = "cara3d dorso3d"; f.className = "cara3d frente3d";
+      d.style.backgroundImage = Baraja.dorso();
+      el.append(d, f);
+    }
+    if (valor) {
+      el.dataset.valor = valor; el.dataset.palo = palo; el.dataset.ancho = ancho || "";
+      fondo(el);
+    }
+    return el;
+  }
+
   let guardadas = {}, reverso = null;
   const avisos = [];
   if (document.fonts && document.fonts.load && !document.fonts.check("900 40px 'Exo 2'")) {
-    document.fonts.load("900 40px 'Exo 2'").then(function (l) { if (!l.length) return; guardadas = {}; avisos.forEach(function (fn) { fn(); }); }).catch(function () {});
+    document.fonts.load("900 40px 'Exo 2'").then(function (l) { if (!l.length) return; guardadas = {}; document.querySelectorAll(".carta3d").forEach(fondo); avisos.forEach(function (fn) { fn(); }); }).catch(function () {});
   }
 
   return {
-    cara: function (valor, palo) {
-      const k = valor + palo;
-      return guardadas[k] || (guardadas[k] = pintar(valor, palo));
+    cara: function (valor, palo, ancho) {
+      const escala = ancho ? Math.max(0.6, Math.min(1.7, Math.ceil(ancho * Math.min(3, devicePixelRatio || 1) / 20) / 10)) : 0;
+      const k = valor + palo + escala;
+      return guardadas[k] || (guardadas[k] = escala ? pintarCompacta(valor, palo, escala) : pintar(valor, palo));
     },
+    letra: LETRA_DE,
+    poner: poner,
+    ficha: function (valor) { return fichas[valor] || (fichas[valor] = pintarFicha(valor)); },
     dorso: function () {
       return reverso || (reverso = Vida.textura(AN, AL, function (c) {
         papel(c, 3);

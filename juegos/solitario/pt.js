@@ -19,3 +19,25 @@ Idioma.agregar({
   "Lleva todas las cartas a las cuatro pilas de arriba, de As a Rey y del mismo palo. En las columnas, las cartas van de mayor a menor alternando rojo y negro.": "Leve todas as cartas para as quatro pilhas de cima, do Ás ao Rei e do mesmo naipe. Nas colunas, as cartas vão do maior para o menor alternando vermelho e preto.",
   "Toca una carta para que vaya sola al mejor sitio o arrástrala. Puedes robar de 1 en 1 o de 3 en 3 y deshacer sin límite.": "Toque uma carta para ela ir sozinha ao melhor lugar ou arraste-a. Você pode comprar de 1 em 1 ou de 3 em 3 e desfazer sem limite.",
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Te ha sobrado 1 movimiento para otra estrella": "1 movimento a mais para outra estrela",
+  "Te ha sobrado 1 s para otra estrella": "1 s a mais para outra estrela",
+  "💡 Pista": "💡 Dica",
+  "Teclado: Espacio robar · H pista · P pausa · Ctrl+Z deshacer": "Teclado: Espaço comprar · H dica · P pausa · Ctrl+Z desfazer",
+  "Todas las partidas que se reparten se pueden ganar. Si te atascas, pulsa «Pista» o deshaz unos pasos.": "Todas as partidas podem ser ganhas. Se travar, aperte «Dica» ou desfaça alguns passos.",
+  "Desde aquí no veo salida: deshaz unos pasos": "Daqui não vejo saída: desfaça alguns passos",
+  "Pista: roba del mazo": "Dica: compre do monte",
+  "Pista: junta las dos que brillan": "Dica: junte as duas que brilham",
+  "Gana una partida para la primera estrella": "Ganhe uma partida para a primeira estrela",
+  "¡Nivel dominado!": "Nível dominado!",
+  "¡Solitario resuelto!": "Paciência resolvida!",
+  "Victorias": "Vitórias",
+  "¡Tres estrellas! Prueba a robar de 3 en 3": "Três estrelas! Tente comprar de 3 em 3",
+  "¡Tres estrellas! Eres de los buenos": "Três estrelas! Você é dos bons",
+}, [
+  [/^Tres estrellas: (\d+) movimientos o menos y ([\d:]+) o menos$/, "Três estrelas: até $1 movimentos e até $2"],
+  [/^Te han sobrado (\d+) movimientos para otra estrella$/, "$1 movimentos a mais para outra estrela"],
+  [/^Te han sobrado (\d+) s para otra estrella$/, "$1 s a mais para outra estrela"],
+]);

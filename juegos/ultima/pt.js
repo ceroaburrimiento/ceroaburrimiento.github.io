@@ -64,3 +64,24 @@ Idioma.agregar({
   [/\bun (Salto|Giro|\+2)\b/g, function (c) { return "um " + ({ Salto: "Bloqueio", Giro: "Inverter", "+2": "+2" })[c]; }],
   [/\by\b/g, "e"],
 ]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Prueba otro nivel o más rivales: te falta 1 mesa": "Tente outro nível ou mais rivais: falta 1 mesa",
+  "Teclado: ← → elegir carta · Enter jugarla · M robar · U ¡Última!": "Teclado: ← → escolher carta · Enter jogar · M comprar · U ¡Última!",
+  "Hay nueve mesas por ganar: tres niveles, contra uno, dos o tres rivales. Cada color lleva también su dibujo, por si te cuesta distinguirlos.": "Há nove mesas para ganhar: três níveis, contra um, dois ou três rivais. Cada cor também tem seu desenho, caso seja difícil distingui-las.",
+  "Rivales": "Rivais",
+  "Fácil": "Fácil",
+  "Normal": "Normal",
+  "Difícil": "Difícil",
+  "Mejor racha": "Melhor sequência",
+  "Victorias": "Vitórias",
+  "¡Qué rabia! Solo te quedaba 1 carta": "Que raiva! Só faltava 1 carta",
+  "Truco: guarda los comodines para el final": "Dica: guarde os coringas para o final",
+  "¡Has ganado las 9 mesas! Eres de los mejores": "Você ganhou as 9 mesas! É um dos melhores",
+}, [
+  [/^Mesas ganadas: (\d+) de 9$/, "Mesas ganhas: $1 de 9"],
+  [/^¡Casi! Solo te quedaban (\d+) cartas$/, "Quase! Só faltavam $1 cartas"],
+  [/^⭐ Mesa nueva ganada: (\d+) de 9$/, "⭐ Mesa nova ganha: $1 de 9"],
+  [/^Prueba otro nivel o más rivales: te faltan (\d+) mesas$/, "Tente outro nível ou mais rivais: faltam $1 mesas"],
+]);

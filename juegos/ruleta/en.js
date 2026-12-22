@@ -34,5 +34,5 @@ Idioma.agregar({
 }, [
 [/^Apostado: (\d+)\. Pon más o gira$/, "Bet: $1. Add more or spin"],
 [/^Apostado: (\d+)\. ¡A girar!$/, "Bet: $1. Let's spin!"],
-[/^Sale el (\d+) (rojo|negro|verde)(.*)$/, function (_, n, c, r) { const col = { rojo: "red", negro: "black", verde: "green" }[c]; return n + " " + col + r.replace(" · ¡¡PLENO!! ", " · STRAIGHT UP!! ").replace(" · ¡Ganas! ", " · You win! ").replace(" · ¡Récord! 🏆", " · Record! 🏆").replace(". Esta vez no 😬", ". Not this time 😬"); }]
+[/^Sale el (\d+) (rojo|negro|verde)(.*)$/, function (n, c, r) { const col = { rojo: "red", negro: "black", verde: "green" }[c]; return n + " " + col + r.replace(" · ¡¡PLENO!! ", " · STRAIGHT UP!! ").replace(" · ¡Ganas! ", " · You win! ").replace(" · ¡Récord! 🏆", " · Record! 🏆").replace(". Esta vez no 😬", ". Not this time 😬"); }]
 ]);

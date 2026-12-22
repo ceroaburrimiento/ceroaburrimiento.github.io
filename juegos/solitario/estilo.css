@@ -1,154 +1,71 @@
-/* Estilos solo del Solitario */
+/* Estilos solo del Solitario (cartas: js/baraja.js; tapete y botones: css/vida.css) */
 
-.contenedor-solitario {
-  max-width: 800px;
-}
+.contenedor-solitario { max-width: 800px; }
+.marcador { max-width: 420px; }
+.oculto { display: none !important; }
+.mensaje { min-height: 1.4em; margin: 8px 0; font-size: 0.92rem; }
 
-.marcador {
-  max-width: 420px;
-}
+.herramientas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 14px 0 4px; }
+.herramientas .boton { padding: 8px 14px; font-size: 0.85rem; min-height: 44px; }
 
-.oculto {
-  display: none !important;
-}
-
-.herramientas {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin: 10px 0 4px;
-}
-
-.herramientas .boton {
-  padding: 8px 14px;
-  font-size: 0.85rem;
-}
-
-.mensaje {
-  min-height: 1.4em;
-  font-size: 0.92rem;
-}
-
-/* ---------- Mesa y cartas ---------- */
-
+/* ---------- Mesa ---------- */
 .mesa {
   position: relative;
-  width: min(96vw, 760px);
-  margin: 6px auto 10px;
+  box-sizing: border-box;
+  width: min(98vw, 760px);
+  margin: 6px 0 10px calc(50% - min(49vw, 380px));
+  border-width: 7px;
+  border-radius: 18px;
+  overflow: hidden;
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
+.mesa .cartel.vida-parado { z-index: 2000; }
+.cascada { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1500; pointer-events: none; }
 
 .hueco-pila {
   position: absolute;
-  border-radius: 8%/5.7%;
-  border: 2px dashed rgba(255, 255, 255, 0.14);
-  display: grid;
-  place-items: center;
-  color: rgba(255, 255, 255, 0.18);
-  font-family: var(--fuente-juego);
-  font-weight: 900;
-}
-
-.hueco-pila.mazo {
-  cursor: pointer;
-}
-
-.carta {
-  position: absolute;
   top: 0;
   left: 0;
-  border-radius: 8%/5.7%;
-  transition: transform 0.22s ease-out;
-  cursor: pointer;
-  will-change: transform;
-}
-
-.carta.arrastrando {
-  transition: none;
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.6));
-}
-
-.cara,
-.dorso {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
   box-sizing: border-box;
-}
-
-.cara {
-  background: linear-gradient(160deg, #1d1d3c, #12122a);
-  border: 1.5px solid var(--palo);
-  box-shadow: 0 0 8px -3px var(--palo), inset 0 0 12px -8px var(--palo);
-  color: var(--palo);
+  border-radius: 7.5% / 5.4%;
+  border: 2px solid rgba(255, 236, 180, 0.28);
+  background: rgba(0, 0, 0, 0.16);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: rgba(255, 236, 180, 0.3);
   font-family: var(--fuente-juego);
   font-weight: 900;
 }
+.hueco-pila.mazo { cursor: pointer; color: rgba(255, 236, 180, 0.7); }
 
-.carta.roja { --palo: var(--rosa); }
-.carta.negra { --palo: var(--cian); }
+/* ---------- Cartas ---------- */
+.carta { position: absolute; top: 0; left: 0; transition: transform 0.2s cubic-bezier(0.25, 0.9, 0.35, 1); cursor: pointer; }
+.cara { position: absolute; inset: 0; border-radius: 7.5% / 5.4%; background: center / 100% 100% no-repeat; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); transition: box-shadow 0.15s; }
+.carta.debajo .cara { box-shadow: none; }
+.carta.arrastrando { transition: none; cursor: grabbing; will-change: transform; }
+.carta.arrastrando .cara { box-shadow: 0 14px 20px rgba(0, 0, 0, 0.55); scale: 1.05; }
 
-.cara .esquina {
-  position: absolute;
-  top: 4%;
-  left: 7%;
-  line-height: 0.95;
-  text-align: center;
-  font-size: var(--letra);
-  text-shadow: 0 0 6px var(--palo);
+.carta.destino .cara, .hueco-pila.destino { box-shadow: 0 0 0 3px #4dffab, 0 0 18px 2px #4dffab; }
+.carta.pista .cara, .hueco-pila.pista { animation: late-pista 0.6s ease-in-out infinite alternate; }
+@keyframes late-pista { from { box-shadow: 0 0 0 2px #ffc53d; } to { box-shadow: 0 0 0 4px #ffc53d, 0 0 20px 4px #ffc53d; } }
+
+.carta.sacudir-carta { animation: temblor-carta 0.3s; }
+@keyframes temblor-carta { 25% { margin-left: -4px; } 75% { margin-left: 4px; } }
+
+/* ---------- Mandos ---------- */
+.mandos { display: grid; grid-template-columns: 1fr 1fr 60px; gap: 10px; max-width: 420px; margin: 14px auto 0; }
+.mandos .boton-gordo { font-size: 1rem; min-height: 54px; }
+.mandos svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; vertical-align: middle; }
+#autocompletar { display: block; width: min(100%, 420px); margin: 18px auto 0; }
+.objetivos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; margin-top: 18px; text-align: center; font-weight: 700; font-size: 0.9rem; color: #ccd0f0; }
+.vida-panel { margin-top: 18px !important; }
+
+@media (max-width: 520px) {
+  .mensaje { min-height: 3.1em; display: grid; place-content: center; margin: 5px 0; } /* que la mesa no se mueva si el texto ocupa una o dos líneas */
+  .mandos { grid-template-columns: 1.25fr 1fr 54px; gap: 8px; }
+  .mandos .boton-gordo { font-size: 0.93rem; padding: 6px; }
 }
-
-.cara .esquina small {
-  display: block;
-  font-size: 0.85em;
-}
-
-.cara .centro {
-  position: absolute;
-  right: 8%;
-  bottom: 5%;
-  font-size: calc(var(--letra) * 2);
-  opacity: 0.9;
-  text-shadow: 0 0 10px var(--palo);
-}
-
-.dorso {
-  display: none;
-  border: 1.5px solid rgba(163, 92, 255, 0.8);
-  background:
-    repeating-linear-gradient(45deg, rgba(163, 92, 255, 0.22) 0 3px, transparent 3px 8px),
-    linear-gradient(160deg, #2a1650, #150b2c);
-  box-shadow: inset 0 0 0 3px rgba(10, 10, 24, 0.8), inset 0 0 0 4px rgba(163, 92, 255, 0.5);
-}
-
-.carta.boca-abajo .dorso { display: block; }
-.carta.boca-abajo .cara { display: none; }
-
-.carta.sacudir-carta {
-  animation: temblor-carta 0.3s;
-}
-
-@keyframes temblor-carta {
-  25% { margin-left: -4px; }
-  75% { margin-left: 4px; }
-}
-
-.carta.pista .cara {
-  box-shadow: 0 0 16px 2px var(--verde);
-  border-color: var(--verde);
-}
-
-.mesa.ganada .carta {
-  animation: saltito 0.7s ease-in-out infinite alternate;
-}
-
-@keyframes saltito {
-  to { margin-top: -10px; }
-}
-
-/* La mesa ocupa casi toda la pantalla sin salirse por la derecha */
-.mesa { margin-left: calc(50% - min(48vw, 380px)); }
