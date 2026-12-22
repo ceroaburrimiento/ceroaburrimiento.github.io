@@ -37,383 +37,65 @@
   text-align: center;
 }
 
-/* Cada mar: letras arriba, números a la izquierda, como el juego de mesa */
-.mar {
-  --lado: min(82vw, 380px, 52vh);
-  --relleno: 4px;
-  --separa: 2px;
-  --margen: 20px;
-  display: grid;
-  grid-template-columns: var(--margen) var(--lado);
-  grid-template-rows: var(--margen) var(--lado);
-  grid-template-areas: ". letras" "numeros tablero";
-}
+/* Cada mar: letras arriba, números a la izquierda, como el juego de mesa.
+   El agua y los barcos son un canvas (dibujos.js); encima van los 100 botones. */
+.mar { --lado: min(82vw, 390px, 50vh); --margen: 25px; display: grid; grid-template-columns: var(--margen) var(--lado); grid-template-rows: var(--margen) var(--lado); grid-template-areas: ". letras" "numeros agua"; }
+.letras, .numeros { display: grid; font: 800 calc(var(--lado) / 10 * 0.4) var(--fuente-juego); color: #d5ecff; }
+.letras { padding-bottom: 7px; line-height: 1; align-items: end; grid-area: letras; grid-template-columns: repeat(10, 1fr); }
+.numeros { padding-right: 7px; justify-items: end; grid-area: numeros; grid-template-rows: repeat(10, 1fr); }
+.letras span, .numeros span { display: grid; place-items: center; }
+.agua-caja { grid-area: agua; position: relative; width: var(--lado); height: var(--lado); border-radius: 14px; box-shadow: 0 0 0 3px #7fe6ff, 0 0 0 6px #0b2a55, 0 10px 22px rgba(0, 0, 0, 0.5); }
+.panel-enemigo .agua-caja { box-shadow: 0 0 0 3px #ff8fb6, 0 0 0 6px #4d0f2c, 0 10px 22px rgba(0, 0, 0, 0.5); transition: box-shadow 0.25s; }
+.tu-turno .panel-enemigo .agua-caja { box-shadow: 0 0 0 3px #ffd23f, 0 0 0 6px #5d3608, 0 0 26px 6px rgba(255, 210, 63, 0.55); }
+.agua-viva { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px; }
+.tablero { position: absolute; inset: 0; display: grid; grid-template: repeat(10, 1fr) / repeat(10, 1fr); touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.colocando .panel-mio .tablero { touch-action: none; cursor: grab; }
+.tu-turno .panel-enemigo .tablero { touch-action: none; }
+.casilla { min-width: 0; padding: 0; border: 0; background: none; cursor: inherit; }
+.casilla:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.tu-turno .panel-enemigo .tablero { cursor: crosshair; }
+.tableros.colocando .panel-enemigo { display: none; }
 
-.letras,
-.numeros {
-  display: grid;
-  gap: var(--separa);
-  font-family: var(--fuente-titulo);
-  font-weight: 700;
-  font-size: calc(var(--lado) / 10 * 0.34);
-  color: var(--texto-suave);
-}
+/* ---------- Barcos que le quedan a la máquina ---------- */
+.lista-flota { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 14px auto 0; padding: 0; max-width: 410px; }
+.lista-flota li { display: flex; flex-direction: column; align-items: flex-start; font-weight: 800; font-size: 0.8rem; line-height: 1.15; color: #eaf3ff; }
+.silueta { position: relative; width: calc(var(--largo) * 21px); height: 21px; background: left center / 100% 100% no-repeat; }
+.lista-flota li.hundido { color: #a7a3c4; text-decoration: line-through; }
+.lista-flota li.hundido .silueta { filter: grayscale(1) brightness(0.45); }
 
-.letras {
-  grid-area: letras;
-  grid-template-columns: repeat(10, 1fr);
-  padding: 0 calc(var(--relleno) + 2px);
-  align-items: end;
-  padding-bottom: 3px;
-}
+/* ---------- Botones ---------- */
+.controles { flex-wrap: wrap; gap: 10px; }
+#controles-colocar .boton-gordo { padding-left: 16px; padding-right: 16px; font-size: 0.95rem; }
+#girar:disabled { display: none; }
+.niveles { display: flex; padding: 4px; border-radius: 16px; background: #0d0a28; box-shadow: inset 0 0 0 2px #4a3f96; }
+.niveles button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: none; color: #d5ceff; font: 800 0.98rem var(--fuente-juego); cursor: pointer; }
+.niveles button[aria-pressed="true"] { background: linear-gradient(180deg, #ffe88f, #ffab1f); color: #2b1600; }
+.niveles button:focus-visible { outline: 3px solid #fff; }
+.rango { max-width: 420px; margin: 10px auto; }
+#meta { padding: 1px 10px; border-radius: 9px; background: rgba(9, 7, 24, 0.78); }
+.tableros:not(.colocando) ~ .ayuda-controles .solo-colocar, .tableros.colocando ~ .ayuda-controles .solo-batalla { display: none; }
+#resultado { max-width: 430px; margin: 10px auto; }
 
-.numeros {
-  grid-area: numeros;
-  grid-template-rows: repeat(10, 1fr);
-  padding: calc(var(--relleno) + 2px) 3px calc(var(--relleno) + 2px) 0;
-  justify-items: end;
-}
-
-.letras span,
-.numeros span {
-  display: grid;
-  place-items: center;
-}
-
-.panel-enemigo .letras,
-.panel-enemigo .numeros {
-  color: var(--rosa);
-  text-shadow: 0 0 6px var(--rosa);
-}
-
-.panel-mio .letras,
-.panel-mio .numeros {
-  color: var(--cian);
-  opacity: 0.8;
-}
-
-.tablero {
-  grid-area: tablero;
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  grid-template-rows: repeat(10, 1fr);
-  gap: var(--separa);
-  width: var(--lado);
-  height: var(--lado);
-  padding: var(--relleno);
-  box-sizing: border-box;
-  border-radius: 12px;
-  border: 2px solid var(--cian);
-  background:
-    radial-gradient(circle at 30% 20%, rgba(51, 240, 255, 0.08), transparent 60%),
-    #07142a;
-  box-shadow: 0 0 20px -6px var(--cian);
-  touch-action: manipulation;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.panel-enemigo .tablero {
-  border-color: var(--rosa);
-  box-shadow: 0 0 20px -6px var(--rosa);
-}
-
-/* Mientras colocas, no se ve el mar enemigo */
-.tableros.colocando .panel-enemigo {
-  display: none;
-}
-
-/* En la batalla en el móvil: el mar enemigo grande arriba y,
-   debajo, tu mar pequeño al lado de la lista de barcos enemigos,
-   para ver todo sin bajar */
+/* En la batalla en el móvil: el mar enemigo grande arriba y, debajo, tu mar
+   pequeño al lado de la lista de barcos enemigos, para ver todo sin bajar */
 @media (max-width: 899px) {
-  .tableros.batalla {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "titulo titulo"
-      "enemigo enemigo"
-      "lista mio";
-    gap: 8px 10px;
-    justify-items: center;
-    align-items: start;
-  }
-  .tableros.batalla .panel-enemigo {
-    display: contents;
-  }
-  .tableros.batalla .panel-enemigo h2 {
-    grid-area: titulo;
-    margin: 0;
-  }
-  .tableros.batalla .panel-enemigo .mar {
-    grid-area: enemigo;
-    --lado: min(82vw, 400px, 36vh);
-  }
-  .tableros.batalla .lista-flota {
-    grid-area: lista;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-self: end;
-    margin: 4px 0 0;
-    gap: 4px;
-  }
-  .tableros.batalla .lista-flota li {
-    padding: 2px 8px;
-    font-size: 0.72rem;
-  }
-  .tableros.batalla .panel-mio {
-    grid-area: mio;
-    justify-self: start;
-  }
-  .tableros.batalla .panel-mio h2 {
-    font-size: 0.7rem;
-    margin-bottom: 4px;
-  }
-  .tableros.batalla .panel-mio .mar {
-    --lado: min(42vw, 190px, 21vh);
-    --relleno: 2px;
-    --separa: 1px;
-    --margen: 12px;
-  }
-  .tableros.batalla .panel-mio .tablero {
-    border-radius: 8px;
-  }
+  .tableros.batalla { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "enemigo enemigo" "lista mio"; gap: 14px 12px; justify-items: center; align-items: start; margin-top: 4px; }
+  .tableros.batalla .panel-enemigo { display: contents; }
+  .tableros.batalla .panel-enemigo h2 { display: none; }
+  .tableros.batalla .panel-enemigo .mar { grid-area: enemigo; --lado: min(84vw, 420px, 43vh); }
+  .tableros.batalla .lista-flota { grid-area: lista; flex-direction: column; flex-wrap: nowrap; justify-self: end; margin: 0; gap: 3px; }
+  .tableros.batalla .lista-flota li { font-size: 0.74rem; }
+  .tableros.batalla .silueta { width: calc(var(--largo) * 17px); height: 17px; }
+  .tableros.batalla .panel-mio { grid-area: mio; justify-self: start; }
+  .tableros.batalla .panel-mio h2 { font-size: 0.7rem; margin-bottom: 2px; }
+  .tableros.batalla .panel-mio .mar { --lado: min(44vw, 200px, 22vh); --margen: 17px; }
 }
-
-.casilla {
-  position: relative;
-  border: none;
-  padding: 0;
-  border-radius: 3px;
-  background: rgba(51, 240, 255, 0.05);
-  cursor: default;
-  display: grid;
-  place-items: center;
+@media (max-height: 640px) and (max-width: 500px) {
+  .tableros.batalla .panel-enemigo .mar { --lado: min(84vw, 47vh); }
+  .tableros.batalla .panel-mio .mar { --lado: min(44vw, 26vh); }
+  .tableros.batalla .lista-flota li { font-size: 0.7rem; }
+  .tableros.batalla .silueta { width: calc(var(--largo) * 15px); height: 14px; }
 }
-
-.panel-enemigo .casilla:not(.agua):not(.tocado) {
-  cursor: crosshair;
-}
-
-.tableros.batalla:not(.tu-turno) .panel-enemigo .casilla {
-  cursor: wait;
-}
-
-.panel-enemigo .casilla:not(.agua):not(.tocado):hover {
-  background: rgba(255, 79, 216, 0.25);
-}
-
-/* Tu barco */
-.casilla.barco {
-  background: linear-gradient(145deg, rgba(160, 190, 220, 0.55), rgba(51, 240, 255, 0.25));
-  box-shadow: inset 0 0 0 1px var(--cian), 0 0 8px -2px var(--cian);
-}
-
-/* Vista previa al colocar */
-.casilla.previa {
-  background: rgba(45, 252, 155, 0.45);
-  box-shadow: inset 0 0 0 1px var(--verde);
-}
-
-.casilla.previa-mal {
-  background: rgba(255, 59, 78, 0.4);
-}
-
-/* Agua: ficha blanca, como en el juego de mesa */
-.casilla.agua::after {
-  content: "";
-  width: 34%;
-  height: 34%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff, #b9c3dd 70%);
-  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
-  opacity: 0.75;
-}
-
-.casilla.agua.ultimo::after {
-  animation: onda 0.6s ease-out;
-}
-
-@keyframes onda {
-  from {
-    transform: scale(4);
-    opacity: 0;
-  }
-}
-
-/* Tocado: ficha roja que brilla */
-.casilla.tocado {
-  background: rgba(255, 59, 78, 0.2);
-}
-
-.casilla.tocado::after {
-  content: "";
-  width: 46%;
-  height: 46%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffb3ba, var(--rojo) 60%, #a3101f);
-  box-shadow: 0 0 10px var(--rojo);
-}
-
-.casilla.tocado.ultimo {
-  animation: explosion 0.5s ease-out;
-}
-
-@keyframes explosion {
-  0% {
-    background: #fff;
-    transform: scale(1.4);
-  }
-}
-
-/* Hundido: el barco entero se marca */
-.casilla.hundido {
-  background: rgba(255, 59, 78, 0.55);
-  box-shadow: inset 0 0 0 1px var(--rojo);
-}
-
-.casilla.hundido::after {
-  box-shadow: 0 0 12px #fff;
-}
-
-.casilla.ultimo {
-  outline: 2px solid var(--ambar);
-  outline-offset: -1px;
-  z-index: 1;
-}
-
-/* Lista de barcos enemigos */
-.lista-flota {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin: 10px auto 0;
-  padding: 0;
-  max-width: 400px;
-}
-
-.lista-flota li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--borde);
-  background: var(--panel);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.lista-flota .piezas {
-  display: inline-flex;
-  gap: 2px;
-}
-
-.lista-flota .piezas i {
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: var(--rosa);
-}
-
-.lista-flota li.hundido {
-  opacity: 0.4;
-  text-decoration: line-through;
-}
-
-.lista-flota li.hundido .piezas i {
-  background: var(--texto-suave);
-}
-
-.controles {
-  flex-wrap: wrap;
-}
-
-#girar b {
-  font-weight: 800;
-}
-
-/* =========================================================
-   Mar con olas, barcos dibujados, explosiones y humo
-   ========================================================= */
-.tablero {
-  background:
-    repeating-radial-gradient(ellipse 60px 18px at 20% 30%, transparent 0 10px, rgba(120, 220, 255, 0.07) 11px 12px, transparent 13px 22px),
-    repeating-radial-gradient(ellipse 80px 22px at 75% 70%, transparent 0 12px, rgba(120, 220, 255, 0.06) 13px 14px, transparent 15px 26px),
-    radial-gradient(circle at 30% 20%, rgba(51, 240, 255, 0.14), transparent 60%),
-    linear-gradient(160deg, #0a2a4a, #061a33 60%, #041226);
-  background-size: 200% 200%, 220% 220%, 100% 100%, 100% 100%;
-  animation: oleaje 14s linear infinite;
-}
-@keyframes oleaje {
-  to { background-position: 100% 50%, 0% 100%, 0 0, 0 0; }
-}
-.casilla { background: rgba(120, 220, 255, 0.045); }
-
-/* Barcos: casco gris con cubierta y torreta */
-.casilla.barco, .casilla.parte { background: transparent; box-shadow: none; }
-.casilla.parte::before {
-  content: "";
-  position: absolute;
-  background:
-    radial-gradient(circle, #d7dde8 0 18%, #5b6578 20% 28%, transparent 30%),
-    linear-gradient(var(--giro, 180deg), #c4ccd9, #7d8799 55%, #4a5366);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
-  z-index: 0;
-}
-.casilla.parte.h::before { top: 20%; bottom: 20%; left: calc(var(--separa, 2px) / -2 - 0.5px); right: calc(var(--separa, 2px) / -2 - 0.5px); }
-.casilla.parte.v::before { left: 20%; right: 20%; top: calc(var(--separa, 2px) / -2 - 0.5px); bottom: calc(var(--separa, 2px) / -2 - 0.5px); --giro: 90deg; }
-.casilla.parte.h.proa::before { left: 6%; clip-path: polygon(0 50%, 38% 0, 100% 0, 100% 100%, 38% 100%); }
-.casilla.parte.h.popa::before { right: 10%; border-radius: 0 40% 40% 0 / 0 50% 50% 0; }
-.casilla.parte.v.proa::before { top: 6%; clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%); }
-.casilla.parte.v.popa::before { bottom: 10%; border-radius: 0 0 40% 40% / 0 0 50% 50%; }
-.casilla.parte.proa::before, .casilla.parte.popa::before {
-  background: linear-gradient(var(--giro, 180deg), #c4ccd9, #7d8799 55%, #4a5366);
-}
-/* Barco hundido: casco quemado */
-.casilla.parte.hundido::before { filter: brightness(0.45) sepia(0.6) hue-rotate(-20deg); }
-.casilla.hundido { background: rgba(255, 59, 78, 0.18); box-shadow: none; }
-.casilla::after { position: relative; z-index: 1; }
-
-/* Fuego en lo tocado */
-.casilla.tocado::after { animation: fuego 0.5s ease-in-out infinite alternate; }
-@keyframes fuego {
-  from { box-shadow: 0 0 8px #ff3b4e, 0 0 2px #ffb020; }
-  to { box-shadow: 0 0 14px 2px #ff7a1a, 0 -3px 10px #ffb020; }
-}
-.casilla.tocado.ultimo { animation: explosion 0.7s ease-out; }
-@keyframes explosion {
-  0% { background: #fff6c8; box-shadow: 0 0 0 0 rgba(255, 200, 80, 1); }
-  30% { background: #ff7a1a; box-shadow: 0 0 26px 14px rgba(255, 110, 30, 0.75); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 110, 30, 0); }
-}
-
-/* Salpicadura al caer en el agua */
-.casilla.agua.ultimo { animation: salpicar 0.8s ease-out; }
-@keyframes salpicar {
-  0% { box-shadow: 0 0 0 0 rgba(190, 245, 255, 0.9), inset 0 0 0 0 rgba(190, 245, 255, 0.6); }
-  100% { box-shadow: 0 0 0 16px rgba(190, 245, 255, 0), inset 0 0 0 0 rgba(190, 245, 255, 0); }
-}
-
-/* Humo de los barcos hundidos */
-.humo {
-  position: absolute;
-  left: 30%;
-  bottom: 40%;
-  width: 40%;
-  height: 40%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(70, 70, 80, 0.75), rgba(70, 70, 80, 0) 70%);
-  z-index: 2;
-  pointer-events: none;
-  animation: humo 2.6s ease-out infinite;
-}
-.humo.h2 { animation-delay: -1.3s; left: 40%; }
-@keyframes humo {
-  0% { transform: translateY(0) scale(0.6); opacity: 0; }
-  20% { opacity: 0.9; }
-  100% { transform: translateY(-160%) scale(1.8); opacity: 0; }
-}
-html.comodo .humo, html.comodo .tablero { animation: none; }
+/* Dos líneas fijas: si el texto cambia, el tablero no se mueve bajo tu dedo */
+.contenedor > .mensaje { min-height: 3.6em; display: flex; align-items: center; justify-content: center; }
+@media (min-width: 900px) { .contenedor > .mensaje { min-height: 2.4em; } }

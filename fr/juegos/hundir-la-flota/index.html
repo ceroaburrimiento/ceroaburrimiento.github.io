@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Bataille navale","alternateName":"Bataille navale en ligne gratuite","description":"Bataille navale en néon : place tes navires et coule ceux de l'ordinateur avant qu'il ne coule les tiens. Trois niveaux de difficulté. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/hundir-la-flota/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Juego de mesa","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -53,41 +54,47 @@
     <div id="tableros" class="tableros colocando">
       <section class="panel-tablero panel-enemigo">
         <h2>Mer ennemie</h2>
-        <div class="mar"><div class="letras" aria-hidden="true"></div><div class="numeros" aria-hidden="true"></div><div id="tablero-enemigo" class="tablero" aria-label="Mer ennemie : touche pour tirer"></div></div>
+        <div class="mar"><div class="letras" aria-hidden="true"></div><div class="numeros" aria-hidden="true"></div><div class="agua-caja"><div id="tablero-enemigo" class="tablero" aria-label="Mer ennemie : touche pour tirer"></div></div></div>
         <ul id="flota-enemiga" class="lista-flota" aria-label="Navires ennemis"></ul>
       </section>
       <section class="panel-tablero panel-mio">
         <h2>Ta mer</h2>
-        <div class="mar"><div class="letras" aria-hidden="true"></div><div class="numeros" aria-hidden="true"></div><div id="tablero-mio" class="tablero" aria-label="Ta mer"></div></div>
+        <div class="mar"><div class="letras" aria-hidden="true"></div><div class="numeros" aria-hidden="true"></div><div class="agua-caja"><div id="tablero-mio" class="tablero" aria-label="Ta mer"></div></div></div>
       </section>
     </div>
 
     <div id="controles-colocar" class="controles">
-      <button id="girar" class="boton secundario">↻ Tourner : <b>horizontal</b></button>
-      <button id="azar" class="boton secundario">🎲 Au hasard</button>
-      <button id="quitar" class="boton secundario">Tout enlever</button>
+      <button id="azar" class="boton-gordo gris">🎲 Au hasard</button>
+      <button id="quitar" class="boton-gordo gris">Tout enlever</button>
+      <button id="girar" class="boton-gordo gris">↻ Tourner : <b>horizontal</b></button>
     </div>
     <div id="controles-empezar" class="controles">
-      <label class="nivel">
-        Ordinateur :
-        <select id="nivel">
-          <option value="facil">Facile</option>
-          <option value="normal" selected="">Normal</option>
-          <option value="dificil">Difficile</option>
-        </select>
-      </label>
-      <button id="empezar" class="boton" disabled="">On joue !</button>
-    </div>
-    <div id="controles-batalla" class="controles oculto">
-      <button id="nueva" class="boton">Nouvelle partie</button>
+      <div id="nivel" class="niveles" role="group" aria-label="Ordinateur :">
+        <button data-nivel="facil">Facile</button>
+        <button data-nivel="normal">Normal</button>
+        <button data-nivel="dificil">Difficile</button>
+      </div>
+      <button id="empezar" class="boton-gordo" disabled="">On joue !</button>
     </div>
 
-    <p class="ayuda-controles">Les navires ne peuvent pas se toucher, même en diagonale. Si tu touches, tu rejoues.<br>Quand un navire coule, l'eau autour est marquée automatiquement.</p>
+    <div id="resultado" class="vida-panel oculto">
+      <div id="estrellas"></div>
+      <div id="cartel"></div>
+    </div>
+
+    <div class="rango"><div class="vida-meta"><i id="barra"></i><span id="meta"></span></div></div>
+
+    <div id="controles-batalla" class="controles oculto">
+      <button id="nueva" class="boton secundario">Nouvelle partie</button>
+    </div>
+
+    <p class="ayuda-controles">Les navires ne peuvent pas se toucher, même en diagonale. Si tu touches, tu rejoues.<br>Quand un navire coule, l'eau autour est marquée automatiquement.<br><span class="solo-colocar">Fais glisser un bateau pour le déplacer et touche-le pour le tourner.</span><span class="solo-batalla">Vise sans lever le doigt : le missile part quand tu relâches.</span></p>
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
       <p>Place tes cinq navires et tire dans la mer de l'ordinateur pour trouver les siens. Si tu touches, tu rejoues. Le premier à couler toute la flotte adverse gagne.</p>
       <p>L'ordinateur a trois niveaux : en Difficile, il calcule où un navire a le plus de chances de se trouver.</p>
+      <p>Chaque victoire rapporte des ancres (1 en Facile, 2 en Normal et 3 en Difficile) pour passer de Mousse à Amiral. En 40 tirs ou moins, trois étoiles.</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -95,6 +102,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

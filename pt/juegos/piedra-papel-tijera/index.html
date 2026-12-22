@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pedra, papel e tesoura","alternateName":"Pedra, papel e tesoura online","description":"Pedra, papel e tesoura contra uma máquina que aprende como você joga. Consegue enganá-la? Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/piedra-papel-tijera/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -54,14 +55,16 @@
       <span>Te adivinha: <b id="adivina">—</b></span>
     </div>
 
-    <!-- Las dos manos, una frente a otra -->
-    <div class="ring">
-      <div id="mano-maquina" class="mano maquina"></div>
-      <p id="cuenta" class="cuenta">🔒 A máquina já escolheu</p>
-      <div id="mano-tuya" class="mano tuya"></div>
+    <div class="charla">
+      <span id="robot" class="robot" aria-hidden="true"></span>
+      <p id="pique" class="pique">Escolha sua jogada. Estou de olho em você… 🤖</p>
     </div>
 
-    <p id="pique" class="pique">Escolha sua jogada. Estou de olho em você… 🤖</p>
+    <!-- El duelo: las manos las pinta dibujos.js -->
+    <div class="ring">
+      <canvas id="duelo" aria-hidden="true"></canvas>
+      <p id="cuenta" class="cuenta" aria-live="polite">🔒 A máquina já escolheu</p>
+    </div>
 
     <div class="opciones">
       <button class="opcion" data-jugada="piedra" aria-label="Pedra"><span class="dibujo"></span>Pedra<kbd>1</kbd></button>
@@ -69,12 +72,16 @@
       <button class="opcion" data-jugada="tijera" aria-label="Tesoura"><span class="dibujo"></span>Tesoura<kbd>3</kbd></button>
     </div>
 
-    <p class="ayuda-controles">A máquina escolhe ANTES de você, mas lembra o que você costuma jogar depois de cada jogada.</p>
+    <div class="vida-meta"><i id="barra"></i><span id="meta"></span></div>
+    <div id="historial" class="historial" aria-hidden="true"></div>
+
+    <p class="ayuda-controles">A máquina escolhe ANTES de você, mas lembra o que você costuma jogar depois de cada jogada.<br>Teclado: 1 pedra · 2 papel · 3 tesoura</p>
 
     <section class="como-se-juega">
       <h2>Como jogar</h2>
       <p>Escolha pedra, papel ou tesoura e veja o que a máquina joga. A pedra ganha da tesoura, a tesoura do papel e o papel da pedra.</p>
       <p>Encadeie vitórias para bater seu recorde de sequência.</p>
+      <p>Com 3 seguidas você ganha a medalha de bronze; com 5, a de prata; com 8, a de ouro; e com 12, a de diamante. O empate não quebra a sequência.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -82,6 +89,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Fábrica de chispas", "alternateName": "Fábrica de chispas · juego clicker gratis", "description": "Fábrica de chispas: toca, fabrica y compra máquinas que trabajan por ti incluso con la web cerrada. Un clicker gratis y sin anuncios.", "url": "https://ceroaburrimiento.github.io/juegos/clicker/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Arcade", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -51,20 +52,15 @@
 
     <p id="mensaje" class="mensaje">Toca el núcleo para fabricar chispas</p>
 
+    <!-- El taller lo pinta dibujos.js; el botón redondo va encima del núcleo -->
     <div class="zona-nucleo">
-      <button id="nucleo" class="nucleo" aria-label="Núcleo: toca para fabricar chispas">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <circle class="anillo a1" cx="100" cy="100" r="88"/>
-          <circle class="anillo a2" cx="100" cy="100" r="70"/>
-          <circle class="centro" cx="100" cy="100" r="48"/>
-          <path class="rayo" d="M108 62 L84 104 H100 L92 138 L118 94 H102 Z"/>
-        </svg>
-      </button>
-      <button id="estrella" class="estrella-bonus" hidden aria-label="Estrella de bonus">⭐</button>
-      <div id="flotantes" class="flotantes" aria-hidden="true"></div>
+      <canvas id="taller" aria-hidden="true"></canvas>
+      <button id="nucleo" class="nucleo" aria-label="Núcleo: toca para fabricar chispas"></button>
+      <button id="estrella" class="estrella-bonus" hidden aria-label="Estrella de bonus"></button>
+      <p id="turbo" class="turbo" hidden></p>
     </div>
 
-    <p id="turbo" class="turbo" hidden></p>
+    <div class="vida-meta"><i id="barra"></i><span id="meta"></span></div>
 
     <section class="tienda">
       <div class="tienda-cabecera">
@@ -87,6 +83,7 @@
       <h2>Cómo se juega</h2>
       <p>Toca el núcleo para fabricar chispas y gástalas en máquinas que fabrican solas: dedos turbo, gatos aburridos, robots y hasta portales cuánticos.</p>
       <p>Tu fábrica sigue trabajando aunque cierres la web, hasta 8 horas. Si aparece una estrella, tócala para conseguir un turbo.</p>
+      <p>Cada máquina que compras aparece en el taller. Al subir de nivel, el núcleo cambia de color. Y a veces salta un toque de suerte que vale por diez.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -94,6 +91,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

@@ -1,12 +1,27 @@
-/* Estilos solo de Círculo perfecto */
-.marcador { max-width: 200px; }
-.lienzo-circulo { position: relative; width: min(92vw, 460px); aspect-ratio: 1; margin: 6px auto 12px; border-radius: 28px;
-  background: radial-gradient(circle at 50% 50%, rgba(94,234,255,.08), transparent 65%), linear-gradient(160deg, #17142f, #0b0a1a);
-  border: 2px solid color-mix(in srgb, var(--cian) 45%, transparent); box-shadow: 0 0 30px -10px var(--cian), inset 0 0 40px rgba(0,0,0,.5); }
-#lienzo { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; border-radius: 28px; }
-.nota-circulo { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
-  font: 900 clamp(2.6rem, 13vw, 4.2rem) var(--fuente-juego); color: #fff; text-shadow: 0 0 22px rgba(255,255,255,.6); }
-.nota-circulo.n1 { color: var(--verde); text-shadow: 0 0 26px var(--verde); animation: late-c .5s; }
-.nota-circulo.n2 { color: var(--ambar, #ffb020); text-shadow: 0 0 24px var(--ambar, #ffb020); animation: late-c .5s; }
-.nota-circulo.n3, .nota-circulo.mal { color: var(--rosa); text-shadow: 0 0 24px var(--rosa); animation: late-c .5s; }
+/* Estilos solo de Círculo perfecto (el dibujo está en juego.js; botones: css/vida.css) */
+.marcador { max-width: 400px; }
+.lienzo-circulo { position: relative; width: min(100%, 460px); aspect-ratio: 1; margin: 8px auto 12px; border-radius: 28px; overflow: hidden; border: 3px solid #a9ecff; box-shadow: 0 0 0 3px #0d2a63, 0 0 calc(18px + var(--tension, 0) * 44px) 3px var(--ambiente), 0 14px 26px rgba(0, 0, 0, 0.5); }
+#lienzo { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.resultado { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.nota-circulo { font: 900 clamp(2.5rem, 12.5vw, 4rem)/1 var(--fuente-juego); color: #fff; -webkit-text-stroke: 8px #0b0726; paint-order: stroke fill; }
+.nota-circulo.n1 { color: #6dffb4; animation: late-c 0.5s; }
+.nota-circulo.n2 { color: #ffd23f; animation: late-c 0.5s; }
+.nota-circulo.n3, .nota-circulo.mal { color: #ff95a0; animation: late-c 0.5s; }
 @keyframes late-c { 40% { transform: scale(1.18); } }
+#estrellas { min-height: 34px; margin-top: 4px; }
+
+.consejo { width: fit-content; max-width: 100%; margin: 0 auto 10px; padding: 8px 16px; border-radius: 14px; background: #eaf6ff; color: #12203f; font-weight: 800; text-align: center; box-shadow: 0 4px 0 #8fb0cf; }
+.consejo[hidden] { display: none; }
+
+/* Tus últimas notas, en barras */
+.historial { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 58px; width: min(100%, 400px); margin: 10px auto; }
+.historial:empty { display: none; }
+.historial i { flex: 1; max-width: 34px; height: var(--alto); min-height: 20px; max-height: 100%; border-radius: 8px 8px 3px 3px; display: flex; justify-content: center; padding-top: 3px; font-style: normal; background: linear-gradient(180deg, #ff95a0, #a82246); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45); }
+.historial .n1 { background: linear-gradient(180deg, #6dffb4, #0d8a55); }
+.historial .n2 { background: linear-gradient(180deg, #ffe07a, #c97a06); }
+.historial b { font: 900 0.8rem/1.1 var(--fuente-juego); color: #14082a; }
+.controles { gap: 12px; }
+@media (max-height: 640px) and (max-width: 500px) { .lienzo-circulo { width: min(100%, 292px); } }
+/* Dos líneas fijas: si el texto cambia, el tablero no se mueve bajo tu dedo */
+.contenedor > .mensaje { min-height: 3.6em; display: flex; align-items: center; justify-content: center; }
+#meta { padding: 1px 10px; border-radius: 9px; background: rgba(9, 7, 24, 0.78); }

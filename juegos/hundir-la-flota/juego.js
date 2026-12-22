@@ -9,6 +9,8 @@
        Normal:  dispara en "tablero de ajedrez" y remata en línea.
        Difícil: calcula dónde es más probable que haya barco.
    - Récord: ganar con el menor número de disparos.
+   - Anclas por victoria (1, 2 o 3 según nivel) para subir de rango.
+   - El agua, los barcos y los misiles los pinta dibujos.js.
    ========================================================= */
 
 const TAM = 10;
@@ -20,7 +22,10 @@ const BARCOS = [
   { nombre: "Destructor", largo: 2 },
 ];
 const CLAVE_RECORD = "flota-record";
-const PAUSA_MAQUINA = 1100; // ms entre disparos de la máquina
+const CLAVE_ANCLAS = "flota-anclas", CLAVE_RACHA = "flota-racha", CLAVE_NIVEL = "flota-nivel";
+const RANGOS = [[0, "Grumete"], [1, "Marinero"], [4, "Teniente"], [10, "Capitán"], [20, "Almirante"], [40, "Leyenda del mar"]];
+const ANCLAS = { facil: 1, normal: 2, dificil: 3 };
+const PAUSA_MAQUINA = 620; // ms entre disparos de la máquina
 
 // Elementos de la página
 const tablerosEl = document.getElementById("tableros");
@@ -31,7 +36,10 @@ const disparosEl = document.getElementById("disparos");
 const misBarcosEl = document.getElementById("mis-barcos");
 const recordEl = document.getElementById("record");
 const mensajeEl = document.getElementById("mensaje");
-const nivelEl = document.getElementById("nivel");
+const nivelesEl = document.getElementById("nivel");
+const resultadoEl = document.getElementById("resultado"), cartelEl = document.getElementById("cartel"), estrellasEl = document.getElementById("estrellas");
+const barraEl = document.getElementById("barra"), metaEl = document.getElementById("meta");
+const marEnemigo = Mar.crear(enemigoEl, true), marMio = Mar.crear(mioEl, false);
 const botonGirar = document.getElementById("girar");
 const botonEmpezar = document.getElementById("empezar");
 
@@ -41,7 +49,8 @@ let turno;           // "jugador" o "maquina"
 let miFlota, flotaMaquina;
 let colocados;       // al colocar: casillas de cada barco o null
 let horizontal = true;
-let disparos = 0;
+let disparos = 0, aciertos = 0, seguidos = 0;
+let nivel = ANCLAS[localStorage.getItem(CLAVE_NIVEL)] ? localStorage.getItem(CLAVE_NIVEL) : "normal";
 let ultimoMio = -1, ultimoEnemigo = -1;
 let temporizador = null;
 
@@ -178,39 +187,24 @@ function crearCasillas(el) {
   }
 }
 
-function pintarMar(el, flota, verBarcos, ultimo) {
-  const hijos = el.children;
+function pintarMar(mar, el, flota, verBarcos, ultimo) {
+  const palabra = ["", ", agua", ", tocado", ", hundido"];
   for (let i = 0; i < TAM * TAM; i++) {
-    const c = hijos[i];
-    const n = flota ? flota.mapa[i] : 0;
-    const tiro = flota ? flota.tiros[i] : 0;
-    let clase = "casilla";
-    if (verBarcos && n) clase += " barco";
-    if (tiro === 1) clase += " agua";
-    if (tiro === 2) clase += " tocado";
-    if (tiro === 2 && flota.barcos[n - 1].hundido) clase += " hundido";
-    if (i === ultimo) clase += " ultimo";
-    // Dibujo del barco: proa, centro o popa, en horizontal o en vertical
-    const barco = n ? flota.barcos[n - 1] : null;
-    if (barco && (verBarcos || barco.hundido)) {
-      const cs = barco.casillas.slice().sort(function (a, b) { return a - b; });
-      const k = cs.indexOf(i);
-      clase += " parte " + (cs[1] - cs[0] === 1 ? "h" : "v") + (k === 0 ? " proa" : k === cs.length - 1 ? " popa" : " medio");
-    }
-    c.className = clase;
-    // Humo saliendo de los barcos hundidos
-    const humo = c.querySelector(".humo");
-    if (tiro === 2 && barco && barco.hundido) { if (!humo) c.insertAdjacentHTML("beforeend", '<i class="humo"></i><i class="humo h2"></i>'); }
-    else if (humo) c.querySelectorAll(".humo").forEach(function (h) { h.remove(); });
+    const t = flota.tiros[i];
+    el.children[i].setAttribute("aria-label", "Casilla " + nombre(i) + palabra[t === 2 && flota.barcos[flota.mapa[i] - 1].hundido ? 3 : t]);
   }
+  mar.estado({
+    barcos: flota.barcos.map(function (b, n) { return { n: n, casillas: b.casillas, hundido: b.hundido }; }).filter(function (b) { return verBarcos || b.hundido; }),
+    tiros: flota.tiros, ultimo: ultimo,
+  });
 }
 
 function pintarListaEnemiga() {
   flotaEnemigaEl.innerHTML = "";
-  flotaMaquina.barcos.forEach(function (b) {
+  flotaMaquina.barcos.forEach(function (b, n) {
     const li = document.createElement("li");
     if (b.hundido) li.className = "hundido";
-    li.innerHTML = '<span class="piezas">' + "<i></i>".repeat(b.largo) + "</span>" + b.nombre;
+    li.innerHTML = '<span class="silueta" style="--largo:' + b.largo + ';background-image:' + Barcos.icono(n) + '"></span><span>' + b.nombre + "</span>";
     flotaEnemigaEl.appendChild(li);
   });
 }
@@ -220,6 +214,14 @@ function pintarMarcador() {
   misBarcosEl.textContent = miFlota ? quedan(miFlota) : BARCOS.length;
   const r = localStorage.getItem(CLAVE_RECORD);
   recordEl.textContent = r ? r : "—";
+  // Rango: se sube con las anclas de cada victoria
+  const anclas = Number(localStorage.getItem(CLAVE_ANCLAS)) || 0;
+  let k = 0;
+  while (k < RANGOS.length - 1 && anclas >= RANGOS[k + 1][0]) k++;
+  const sig = RANGOS[k + 1];
+  barraEl.style.setProperty("--lleno", sig ? (anclas - RANGOS[k][0]) / (sig[0] - RANGOS[k][0]) : 1);
+  metaEl.textContent = sig ? RANGOS[k][1] + " · " + (sig[0] - anclas) + " ⚓ más para " + sig[1] : "Leyenda del mar · " + anclas + " ⚓";
+  return RANGOS[k][1];
 }
 
 /* ---------- Fase 1: colocar los barcos ---------- */
@@ -228,9 +230,12 @@ function empezarColocacion() {
   clearTimeout(temporizador);
   Efectos.alarma(false);
   fase = "colocar";
-  colocados = BARCOS.map(function () { return null; });
+  colocados = flotaAlAzar(); // ya colocada: puedes jugar al momento o moverla
+  moviendo = null;
   miFlota = null;
   disparos = 0;
+  marEnemigo.vaciar(); marMio.vaciar(); marMio.previa(); marEnemigo.mira(-1);
+  resultadoEl.classList.add("oculto");
   tablerosEl.className = "tableros colocando";
   document.getElementById("controles-colocar").classList.remove("oculto");
   document.getElementById("controles-empezar").classList.remove("oculto");
@@ -253,74 +258,110 @@ function mapaColocados(saltar) {
   return mapa;
 }
 
-function pintarColocacion(previa) {
-  const mapa = mapaColocados(-1);
-  const hijos = mioEl.children;
-  for (let i = 0; i < TAM * TAM; i++) hijos[i].className = "casilla" + (mapa[i] ? " barco" : "");
-  if (previa) {
-    previa.casillas.forEach(function (i) { hijos[i].classList.add(previa.vale ? "previa" : "previa-mal"); });
-  }
+function pintarColocacion() {
+  marMio.estado({
+    barcos: colocados.map(function (cs, n) { return { n: n, casillas: cs, hundido: false }; }).filter(function (b) { return b.casillas; }),
+    tiros: [], ultimo: -1,
+  });
+  if (moviendo && moviendo.antes) return; // moviendo uno ya puesto: el texto no cambia
   const n = barcoActual();
   botonEmpezar.disabled = n !== -1;
+  botonGirar.disabled = n === -1;
   mensajeEl.textContent = n === -1
-    ? "¡Flota lista! Elige el nivel y pulsa «¡A jugar!»"
+    ? "¡Flota lista! Muévela si quieres y pulsa «¡A jugar!»"
     : "Coloca tu " + BARCOS[n].nombre + " (" + BARCOS[n].largo + " casillas)";
 }
 
-// Vista previa de dónde iría el barco (con ratón)
-mioEl.addEventListener("pointermove", function (e) {
-  if (fase !== "colocar" || e.pointerType !== "mouse") return;
-  const el = e.target.closest(".casilla");
-  const n = barcoActual();
-  if (!el || n === -1) return;
-  const inicio = Number(el.dataset.i);
-  if (colocados.some(function (c) { return c && c.indexOf(inicio) >= 0; })) return pintarColocacion();
-  const casillas = casillasBarco(inicio, BARCOS[n].largo, horizontal);
-  if (!casillas) {
-    // Se sale: enseña en rojo lo que cabe
-    const visibles = [];
-    for (let k = 0; k < BARCOS[n].largo; k++) {
-      const f = fila(inicio) + (horizontal ? 0 : k);
-      const c = columna(inicio) + (horizontal ? k : 0);
-      if (f < TAM && c < TAM) visibles.push(f * TAM + c);
-    }
-    return pintarColocacion({ casillas: visibles, vale: false });
-  }
-  pintarColocacion({ casillas: casillas, vale: cabe(mapaColocados(-1), casillas) });
-});
+// Casilla que hay bajo el dedo o el ratón (-1 si está fuera)
+function casillaEn(el, e) {
+  const r = el.getBoundingClientRect();
+  const c = Math.floor(((e.clientX - r.left) / r.width) * TAM), f = Math.floor(((e.clientY - r.top) / r.height) * TAM);
+  return c < 0 || f < 0 || c >= TAM || f >= TAM ? -1 : f * TAM + c;
+}
 
-mioEl.addEventListener("pointerleave", function () {
-  if (fase === "colocar") pintarColocacion();
-});
+// El barco queda centrado en el dedo y nunca se sale del mar
+function centrado(i, largo, horiz, agarre) {
+  const f = fila(i) - (horiz ? 0 : agarre), c = columna(i) - (horiz ? agarre : 0);
+  return casillasBarco(Math.max(0, Math.min(horiz ? 9 : TAM - largo, f)) * TAM + Math.max(0, Math.min(horiz ? TAM - largo : 9, c)), largo, horiz);
+}
 
-let puestoEn = -9999;
-mioEl.addEventListener("click", function (e) {
-  if (fase !== "colocar") return;
-  const el = e.target.closest(".casilla");
-  if (!el) return;
-  const i = Number(el.dataset.i);
+/* Se arrastra para colocar o mover; un toque sin mover gira el barco en su sitio */
+let moviendo = null;
 
-  // Tocar un barco ya puesto lo quita
-  const puesto = colocados.findIndex(function (c) { return c && c.indexOf(i) >= 0; });
-  if (puesto >= 0) {
-    if (performance.now() - puestoEn < 450) return; // un doble toque no quita el barco recién puesto
-    colocados[puesto] = null;
-    Efectos.sonido("clic");
-    return pintarColocacion();
-  }
+function ensenar(i) {
+  const m = moviendo;
+  m.casillas = centrado(i, BARCOS[m.n].largo, m.horiz, m.agarre);
+  m.vale = cabe(mapaColocados(m.n), m.casillas);
+  marMio.previa({ casillas: m.casillas, vale: m.vale, n: m.n });
+}
 
-  const n = barcoActual();
+mioEl.addEventListener("pointerdown", function (e) {
+  if (fase !== "colocar" || moviendo) return;
+  const i = casillaEn(mioEl, e);
+  if (i < 0) return;
+  e.preventDefault();
+  try { mioEl.setPointerCapture(e.pointerId); } catch (x) {}
+  const puesto = colocados.findIndex(function (cs) { return cs && cs.indexOf(i) >= 0; });
+  const n = puesto >= 0 ? puesto : barcoActual();
   if (n === -1) return;
-  const casillas = casillasBarco(i, BARCOS[n].largo, horizontal);
-  if (cabe(mapaColocados(-1), casillas)) {
-    colocados[n] = casillas;
-    puestoEn = performance.now();
-    Efectos.sonido("carta");
-    pintarColocacion();
-  } else {
-    Efectos.sonido("fallo");
-    mensajeEl.textContent = !casillas ? "Ahí no cabe: se sale del mar" : "Ahí no: los barcos no se pueden tocar";
+  const cs = colocados[n];
+  moviendo = { n: n, antes: cs, desde: i, horiz: cs ? cs[1] - cs[0] === 1 : horizontal, agarre: cs ? cs.indexOf(i) : Math.floor(BARCOS[n].largo / 2), movido: false };
+  colocados[n] = null;
+  pintarColocacion();
+  ensenar(i);
+  Efectos.sonido("clic");
+});
+
+mioEl.addEventListener("pointermove", function (e) {
+  if (fase !== "colocar") return;
+  const i = casillaEn(mioEl, e);
+  if (moviendo) {
+    if (i >= 0 && i !== moviendo.desde) moviendo.movido = true;
+    if (i >= 0) ensenar(i);
+    return;
   }
+  // Con ratón, el siguiente barco se ve antes de pulsar
+  const n = barcoActual();
+  if (e.pointerType !== "mouse" || n === -1 || i < 0) return;
+  const cs = centrado(i, BARCOS[n].largo, horizontal, Math.floor(BARCOS[n].largo / 2));
+  marMio.previa({ casillas: cs, vale: cabe(mapaColocados(-1), cs), n: n });
+});
+
+function soltarBarco(cancelado) {
+  if (!moviendo) return;
+  const m = moviendo;
+  moviendo = null;
+  marMio.previa();
+  if (!cancelado && m.antes && !m.movido) { // toque: girar en su sitio
+    const cs = centrado(m.desde, BARCOS[m.n].largo, !m.horiz, m.agarre), vale = cabe(mapaColocados(m.n), cs);
+    colocados[m.n] = vale ? cs : m.antes;
+    pintarColocacion();
+    Efectos.sonido(vale ? "carta" : "fallo");
+    if (!vale) mensajeEl.textContent = "Ahí no cabe girado: muévelo un poco";
+    return;
+  }
+  const vale = !cancelado && m.vale;
+  colocados[m.n] = vale ? m.casillas : m.antes || null;
+  pintarColocacion();
+  if (cancelado) return;
+  Efectos.sonido(vale ? "carta" : "fallo");
+  if (!vale) mensajeEl.textContent = "Ahí no: los barcos no se pueden tocar";
+}
+mioEl.addEventListener("pointerup", function () { soltarBarco(false); });
+mioEl.addEventListener("pointercancel", function () { soltarBarco(true); });
+mioEl.addEventListener("pointerleave", function () { if (fase === "colocar" && !moviendo) marMio.previa(); });
+
+// Con teclado: Intro coloca el barco en esa casilla, o gira el que haya
+mioEl.addEventListener("click", function (e) {
+  const el = e.target.closest(".casilla");
+  if (fase !== "colocar" || e.detail || !el) return;
+  const i = Number(el.dataset.i), puesto = colocados.findIndex(function (cs) { return cs && cs.indexOf(i) >= 0; }), n = puesto >= 0 ? puesto : barcoActual();
+  if (n === -1) return;
+  const cs = colocados[n], horiz = cs ? cs[1] - cs[0] === 1 : horizontal;
+  moviendo = { n: n, antes: cs, desde: i, horiz: horiz, agarre: cs ? cs.indexOf(i) : Math.floor(BARCOS[n].largo / 2), movido: false };
+  colocados[n] = null;
+  if (!cs) ensenar(i);
+  soltarBarco(false);
 });
 
 botonGirar.addEventListener("click", function () {
@@ -331,6 +372,8 @@ botonGirar.addEventListener("click", function () {
 
 document.getElementById("azar").addEventListener("click", function () {
   if (fase !== "colocar") return;
+  moviendo = null;
+  marMio.previa();
   colocados = flotaAlAzar();
   Efectos.sonido("carta");
   pintarColocacion();
@@ -350,7 +393,7 @@ botonEmpezar.addEventListener("click", function () {
   miFlota = crearFlota(colocados);
   flotaMaquina = crearFlota(flotaAlAzar());
   fase = "batalla";
-  disparos = 0;
+  disparos = aciertos = seguidos = 0;
   ultimoMio = ultimoEnemigo = -1;
   tablerosEl.className = "tableros batalla";
   document.getElementById("controles-colocar").classList.add("oculto");
@@ -368,8 +411,8 @@ botonEmpezar.addEventListener("click", function () {
 });
 
 function pintarTodo() {
-  pintarMar(enemigoEl, flotaMaquina, fase === "fin", ultimoEnemigo);
-  pintarMar(mioEl, miFlota, true, ultimoMio);
+  pintarMar(marEnemigo, enemigoEl, flotaMaquina, fase === "fin", ultimoEnemigo);
+  pintarMar(marMio, mioEl, miFlota, true, ultimoMio);
   pintarListaEnemiga();
   pintarMarcador();
 }
@@ -378,21 +421,60 @@ function darTurno(quien, texto) {
   turno = quien;
   tablerosEl.classList.toggle("tu-turno", quien === "jugador");
   if (texto) mensajeEl.textContent = texto;
-  if (quien === "maquina") temporizador = setTimeout(turnoMaquina, PAUSA_MAQUINA + 150);
+  if (quien === "maquina") temporizador = setTimeout(turnoMaquina, PAUSA_MAQUINA);
 }
 
-enemigoEl.addEventListener("click", function (e) {
-  if (fase !== "batalla" || turno !== "jugador") return;
-  const el = e.target.closest(".casilla");
-  if (!el) return;
-  const i = Number(el.dataset.i);
-  if (flotaMaquina.tiros[i]) return; // ya disparada
+/* Apuntar y disparar: la mira sigue al dedo y el misil sale al soltar */
+let apuntando = false;
+function puedoDisparar(i) { return fase === "batalla" && turno === "jugador" && !marEnemigo.volando() && i >= 0 && !flotaMaquina.tiros[i]; }
 
+enemigoEl.addEventListener("pointerdown", function (e) {
+  if (fase !== "batalla") return;
+  apuntando = true;
+  try { enemigoEl.setPointerCapture(e.pointerId); } catch (x) {}
+  const i = casillaEn(enemigoEl, e);
+  marEnemigo.mira(puedoDisparar(i) ? i : -1);
+});
+enemigoEl.addEventListener("pointermove", function (e) {
+  if (!apuntando && e.pointerType !== "mouse") return;
+  const i = casillaEn(enemigoEl, e);
+  marEnemigo.mira(puedoDisparar(i) ? i : -1);
+});
+enemigoEl.addEventListener("pointerup", function (e) {
+  if (!apuntando) return;
+  apuntando = false;
+  marEnemigo.mira(-1);
+  dispararA(casillaEn(enemigoEl, e));
+});
+enemigoEl.addEventListener("pointercancel", function () { apuntando = false; marEnemigo.mira(-1); });
+enemigoEl.addEventListener("pointerleave", function () { marEnemigo.mira(-1); });
+enemigoEl.addEventListener("click", function (e) { // teclado
+  const el = e.target.closest(".casilla");
+  if (el && !e.detail) dispararA(Number(el.dataset.i));
+});
+
+function dispararA(i) {
+  if (!puedoDisparar(i)) return;
+  Efectos.sonido("deslizar");
+  const esta = flotaMaquina;
+  marEnemigo.misil(i, resultadoDe(flotaMaquina, i), function () { if (flotaMaquina === esta && fase === "batalla") miImpacto(i); });
+}
+
+// Qué va a pasar en esa casilla, sin apuntarlo todavía (para dibujar el golpe)
+function resultadoDe(flota, i) {
+  const n = flota.mapa[i];
+  if (!n) return "agua";
+  return flota.barcos[n - 1].tocados + 1 < flota.barcos[n - 1].largo ? "tocado" : "hundido";
+}
+
+function miImpacto(i) {
   disparos++;
   ultimoEnemigo = i;
   const r = disparar(flotaMaquina, i);
+  seguidos = r.resultado === "agua" ? 0 : seguidos + 1;
+  if (seguidos) aciertos++;
   pintarTodo();
-  efectoDisparo(el, r, true);
+  efectoDisparo(marEnemigo, i, r, true);
 
   if (r.resultado === "agua") {
     darTurno("maquina", nombre(i) + ": 💧 Agua. Turno de la máquina…");
@@ -404,15 +486,20 @@ enemigoEl.addEventListener("click", function (e) {
     mensajeEl.textContent = nombre(i) + ": 🔥 ¡Tocado y hundido! Era su " + r.barco.nombre;
   }
   actualizarAmbiente();
-});
+}
 
 function turnoMaquina() {
   if (fase !== "batalla") return;
-  const i = elegirDisparo(miFlota, nivelEl.value);
+  const i = elegirDisparo(miFlota, nivel), esta = miFlota;
+  Efectos.sonido("deslizar");
+  marMio.misil(i, resultadoDe(miFlota, i), function () { if (miFlota === esta && fase === "batalla") suImpacto(i); });
+}
+
+function suImpacto(i) {
   ultimoMio = i;
   const r = disparar(miFlota, i);
   pintarTodo();
-  efectoDisparo(mioEl.children[i], r, false);
+  efectoDisparo(marMio, i, r, false);
   actualizarAmbiente();
 
   if (r.resultado === "agua") {
@@ -427,21 +514,16 @@ function turnoMaquina() {
   }
 }
 
-function efectoDisparo(el, r, esMio) {
-  const caja = el.getBoundingClientRect();
-  if (r.resultado === "agua") {
-    Efectos.sonido("agua");
-    Efectos.chispas(caja.left + caja.width / 2, caja.top + caja.height / 2, "#bff6ff");
-    return;
-  }
-  Efectos.chispas(caja.left + caja.width / 2, caja.top + caja.height / 2, "#ffb020");
-  Efectos.chispas(caja.left + caja.width / 2, caja.top + caja.height / 2, esMio ? "#ff4fd8" : "#ff3b4e");
+function efectoDisparo(mar, i, r, esMio) {
+  if (r.resultado === "agua") return Efectos.sonido("agua");
   Efectos.sonido("tocado");
   if (r.resultado === "hundido") {
-    Efectos.sacudir();
+    mar.hundir(r.barco.casillas);
+    mar.texto(i, Idioma.t("¡Hundido!"), esMio ? "#6dffb4" : "#ff95a0");
     Efectos.vibrar(esMio ? 60 : [80, 40, 120]);
     setTimeout(function () { Efectos.sonido(esMio ? "combo" : "fallo", 3); }, 200);
   } else {
+    mar.texto(i, esMio && seguidos > 1 ? Idioma.t("¡Racha!") + " ×" + seguidos : Idioma.t("¡Tocado!"), esMio ? "#ffd23f" : "#ff95a0");
     Efectos.vibrar(30);
   }
 }
@@ -554,6 +636,10 @@ function ganar() {
   fase = "fin";
   Efectos.alarma(false);
   tablerosEl.classList.remove("tu-turno");
+  const racha = (Number(localStorage.getItem(CLAVE_RACHA)) || 0) + 1;
+  localStorage.setItem(CLAVE_RACHA, racha);
+  const rangoAntes = pintarMarcador();
+  localStorage.setItem(CLAVE_ANCLAS, (Number(localStorage.getItem(CLAVE_ANCLAS)) || 0) + ANCLAS[nivel]);
   const anterior = Number(localStorage.getItem(CLAVE_RECORD)) || Infinity;
   if (disparos < anterior) {
     localStorage.setItem(CLAVE_RECORD, disparos);
@@ -567,6 +653,8 @@ function ganar() {
   }
   pintarTodo();
   Efectos.ambiente("var(--verde)", 0.1);
+  const rango = pintarMarcador();
+  acabar(disparos <= 40 ? 3 : disparos <= 52 ? 2 : 1, racha, rango !== rangoAntes ? "🎖️ ¡Asciendes a " + rango + "!" : "+" + ANCLAS[nivel] + " ⚓");
 }
 
 function perder() {
@@ -578,6 +666,24 @@ function perder() {
   Efectos.sonido("perder");
   Efectos.sacudir();
   Efectos.ambiente("var(--rojo)", 0.25);
+  localStorage.setItem(CLAVE_RACHA, 0);
+  const faltaban = quedan(flotaMaquina);
+  acabar(0, 0, faltaban === 1 ? "¡Casi! Solo te quedaba un barco" : "Te quedaban " + faltaban + " barcos por hundir");
+}
+
+function acabar(estrellas, racha, nota) {
+  const esta = miFlota;
+  setTimeout(function () {
+    if (miFlota !== esta) return;
+    Vida.estrellas(estrellasEl, estrellas, 3);
+    Vida.final(cartelEl, {
+      datos: [["Disparos", disparos], ["Puntería", (disparos ? Math.round((aciertos / disparos) * 100) : 0) + "%"], ["Victorias seguidas", racha]],
+      nota: nota, alPulsar: empezarColocacion,
+    });
+    document.getElementById("controles-batalla").classList.add("oculto");
+    resultadoEl.classList.remove("oculto");
+    Vida.aLaVista(resultadoEl);
+  }, 900);
 }
 
 document.getElementById("nueva").addEventListener("click", function () {
@@ -585,4 +691,17 @@ document.getElementById("nueva").addEventListener("click", function () {
   empezarColocacion();
 });
 
+function pintarNivel() {
+  nivelesEl.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.nivel === nivel); });
+}
+nivelesEl.addEventListener("click", function (e) {
+  const b = e.target.closest("button");
+  if (!b) return;
+  nivel = b.dataset.nivel;
+  localStorage.setItem(CLAVE_NIVEL, nivel);
+  Efectos.sonido("clic");
+  pintarNivel();
+});
+
+pintarNivel();
 empezarColocacion();

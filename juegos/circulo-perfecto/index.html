@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Círculo perfecto", "alternateName": "Dibuja un círculo perfecto", "description": "Dibuja un círculo con el dedo o el ratón y descubre cómo de perfecto es en porcentaje. ¿Pasas del 90%? Gratis y sin registro.", "url": "https://ceroaburrimiento.github.io/juegos/circulo-perfecto/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Preguntas", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -45,17 +46,27 @@
 
     <div class="marcador">
       <div class="dato">Récord<strong id="record">-</strong></div>
+      <div class="dato">Último<strong id="ultimo">-</strong></div>
+      <div class="dato">Media<strong id="media">-</strong></div>
     </div>
 
     <p id="mensaje" class="mensaje">Dibuja un círculo con el dedo o el ratón</p>
 
     <div class="lienzo-circulo">
       <canvas id="lienzo" width="600" height="600" aria-label="Zona para dibujar el círculo"></canvas>
-      <div id="nota" class="nota-circulo" aria-live="polite"></div>
+      <div class="resultado">
+        <div id="nota" class="nota-circulo" aria-live="polite"></div>
+        <div id="estrellas"></div>
+      </div>
     </div>
 
+    <p id="consejo" class="consejo" aria-live="polite" hidden></p>
+    <div class="vida-meta"><i id="barra"></i><span id="meta"></span></div>
+    <div id="historial" class="historial" aria-hidden="true"></div>
+
     <div class="controles">
-      <button id="compartir" class="boton secundario" hidden>Compartir resultado</button>
+      <button id="otra" class="boton-gordo" hidden>Otro círculo</button>
+      <button id="compartir" class="boton-gordo gris" hidden>Compartir resultado</button>
     </div>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
@@ -64,6 +75,7 @@
       <h2>Cómo se juega</h2>
       <p>Dibuja un círculo de una vez, sin levantar el dedo, alrededor del punto del centro. Al soltar te decimos cómo de perfecto es, en porcentaje.</p>
       <p>La línea se pone verde donde vas bien y roja donde te desvías. ¿Pasas del 90%? Comparte tu nota y reta a tus amigos.</p>
+      <p>Al terminar verás el círculo ideal y una franja de color con tu error aumentado, para que sepas dónde te fuiste. Hay medallas al llegar al 80, 88, 94 y 97%.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -71,6 +83,7 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

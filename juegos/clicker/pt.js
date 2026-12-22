@@ -38,3 +38,11 @@ Idioma.agregar({
   [/^(.+): (.+)$/, function (a, b) { return Idioma.t(a) + ": " + Idioma.t(b); }],
   [/^(.+) × (\d+)$/, function (a, n) { return Idioma.t(a) + " × " + n; }],
 ]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Cada máquina que compras aparece en el taller. Al subir de nivel, el núcleo cambia de color. Y a veces salta un toque de suerte que vale por diez.": "Cada máquina que você compra aparece na oficina. Ao subir de nível, o núcleo muda de cor. E às vezes sai um toque de sorte que vale por dez.",
+}, [
+  [/^Nivel (\d+) · faltan (.+) chispas para el nivel (\d+)$/, "Nível $1 · faltam $2 faíscas para o nível $3"],
+  [/^🏭 ¡Fábrica de nivel (\d+)! El núcleo cambia de color$/, "🏭 Fábrica de nível $1! O núcleo muda de cor"],
+]);

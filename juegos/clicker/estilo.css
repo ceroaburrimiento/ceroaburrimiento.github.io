@@ -1,88 +1,20 @@
 /* Estilos solo de Fábrica de chispas */
 
-.marcador-clicker { max-width: 480px; grid-template-columns: 1.4fr 1fr 1fr; grid-auto-flow: row; }
+.marcador-clicker { max-width: 480px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 1fr); grid-auto-flow: row; }
 .dato-grande strong { color: var(--ambar); text-shadow: 0 0 12px var(--ambar); }
 
-/* ---------- El núcleo ---------- */
-.zona-nucleo {
-  position: relative;
-  height: clamp(220px, 58vw, 280px);
-  display: grid;
-  place-items: center;
-  margin: 4px auto 6px;
-  max-width: 480px;
-}
+/* ---------- El taller (lo pinta dibujos.js) ---------- */
+.zona-nucleo { position: relative; width: min(100%, 520px); aspect-ratio: 4 / 3; margin: 6px auto; border-radius: 24px; overflow: hidden; border: 3px solid #b9a6ff; box-shadow: 0 0 0 3px #1c1150, 0 0 calc(16px + var(--tension, 0) * 44px) 3px var(--ambiente), 0 12px 24px rgba(0, 0, 0, 0.5); }
+#taller { display: block; width: 100%; height: 100%; }
+/* Botón invisible encima del núcleo (algo más grande, para el dedo) */
+.nucleo { position: absolute; left: 50%; top: 48.6%; width: 50%; aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.nucleo:focus-visible { outline: 3px solid #fff; }
 
-.nucleo {
-  width: clamp(190px, 52vw, 240px);
-  aspect-ratio: 1;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-user-select: none;
-  user-select: none;
-  filter: drop-shadow(0 0 18px rgba(255, 176, 32, 0.55));
-}
+.estrella-bonus { position: absolute; z-index: 3; width: 74px; height: 74px; border: 0; background: center / 100% 100% no-repeat; cursor: pointer; touch-action: manipulation; animation: estrella-baila 0.7s ease-in-out infinite alternate; }
+@keyframes estrella-baila { from { transform: rotate(-12deg) scale(0.92); } to { transform: rotate(12deg) scale(1.14); } }
 
-.nucleo svg { width: 100%; height: 100%; overflow: visible; }
-.nucleo .anillo { fill: none; stroke: var(--ambar); stroke-width: 3; stroke-dasharray: 18 14; transform-origin: 100px 100px; }
-.nucleo .a1 { opacity: 0.45; animation: girar 18s linear infinite; }
-.nucleo .a2 { opacity: 0.8; stroke: var(--rosa); animation: girar 11s linear infinite reverse; }
-.nucleo .centro { fill: #2a1a06; stroke: var(--ambar); stroke-width: 4; }
-.nucleo .rayo { fill: var(--ambar); filter: drop-shadow(0 0 6px var(--ambar)); }
-.nucleo:hover .centro { fill: #3a2409; }
-.nucleo.toque svg { animation: latir 0.16s ease-out; }
-.en-turbo .nucleo { filter: drop-shadow(0 0 34px var(--ambar)); }
-.en-turbo .nucleo .a1, .en-turbo .nucleo .a2 { animation-duration: 2s; }
-
-@keyframes girar { to { transform: rotate(360deg); } }
-@keyframes latir { 50% { transform: scale(0.93); } }
-
-.flotantes { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-
-.flotante {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  font: 900 1.2rem var(--fuente-juego);
-  color: var(--ambar);
-  text-shadow: 0 0 10px var(--ambar);
-  animation: subir 0.9s ease-out forwards;
-  white-space: nowrap;
-}
-
-@keyframes subir {
-  to { transform: translate(-50%, -110px); opacity: 0; }
-}
-
-.estrella-bonus {
-  position: absolute;
-  z-index: 3;
-  width: 58px;
-  height: 58px;
-  border: none;
-  background: none;
-  font-size: 2.6rem;
-  cursor: pointer;
-  filter: drop-shadow(0 0 14px #ffd54a);
-  animation: estrella-baila 1s ease-in-out infinite alternate;
-}
-
-@keyframes estrella-baila {
-  from { transform: rotate(-12deg) scale(0.95); }
-  to { transform: rotate(12deg) scale(1.12); }
-}
-
-.turbo {
-  text-align: center;
-  margin: 0 0 8px;
-  font: 900 1rem var(--fuente-juego);
-  color: var(--ambar);
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 10px var(--ambar);
-}
+.turbo { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); margin: 0; padding: 5px 16px; border-radius: 999px; background: linear-gradient(180deg, #ffe88f, #ffab1f); color: #2b1600; font: 900 1.05rem var(--fuente-juego); white-space: nowrap; pointer-events: none; }
+.turbo[hidden] { display: none; }
 
 /* ---------- Tienda ---------- */
 .tienda { max-width: 560px; margin: 0 auto; }
@@ -119,56 +51,53 @@
 .mejoras:empty { display: none; }
 
 .mejora, .productor {
+  --va: 0;
+  position: relative;
   display: grid;
   align-items: center;
   gap: 10px;
   width: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
   text-align: left;
-  color: var(--texto);
+  color: #fff;
   font-family: var(--fuente);
-  border-radius: 14px;
   cursor: pointer;
-  transition: transform 0.1s, border-color 0.2s, opacity 0.2s;
+  touch-action: manipulation;
+  background: linear-gradient(180deg, #6a4fd6, #3f2a9a);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 5px 0 #1c1150, 0 9px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.07s, box-shadow 0.07s;
 }
+.mejora { grid-template-columns: 40px 1fr auto; padding: 8px 12px 10px; background: linear-gradient(180deg, #ff7db4, #b32368); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 5px 0 #5c0d34, 0 9px 14px rgba(0, 0, 0, 0.35); }
+.productor { grid-template-columns: 52px 1fr auto minmax(24px, auto); padding: 6px 12px 9px 8px; }
+.mejora:not(:disabled):active, .productor:not(:disabled):active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 1px 0 #1c1150; }
+.mejora:disabled, .productor:disabled { cursor: default; background: linear-gradient(180deg, #322b5c, #211b42); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 5px 0 #100c26; }
+.mejora:focus-visible, .productor:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* Cuánto llevas ahorrado para comprarla */
+.mejora:disabled::after, .productor:disabled::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, #ffb020, #ffe28c); transform: scaleX(var(--va)); transform-origin: 0 50%; }
 
-.mejora {
-  grid-template-columns: 34px 1fr auto;
-  padding: 8px 12px;
-  border: 1.5px solid rgba(163, 92, 255, 0.6);
-  background: rgba(163, 92, 255, 0.1);
-  box-shadow: 0 0 14px -6px var(--morado);
-}
-
-.m-icono, .p-icono { font-size: 1.6rem; text-align: center; }
+.p-icono { width: 52px; height: 52px; background: center / 100% 100% no-repeat; }
+.m-icono { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-size: 1.4rem; background: rgba(255, 255, 255, 0.22); }
 .m-texto { display: flex; flex-direction: column; line-height: 1.2; }
-.m-texto b { font-size: 0.92rem; }
-.m-texto small { color: var(--texto-suave); font-size: 0.75rem; font-weight: 700; }
-.m-precio, .p-precio { font: 800 0.9rem var(--fuente-juego); color: var(--ambar); white-space: nowrap; }
-
-.productores { display: flex; flex-direction: column; gap: 8px; }
-
-.productor {
-  grid-template-columns: 40px 1fr auto 38px;
-  padding: 10px 12px;
-  border: 1px solid var(--borde);
-  background: var(--panel);
-}
-
+.m-texto b { font-size: 0.96rem; }
+.m-texto small { color: #ffe3ef; font-size: 0.78rem; font-weight: 700; }
+.mejora:disabled small { color: #ccc6ea; }
+.m-precio, .p-precio { font: 900 0.98rem var(--fuente-juego); color: #ffe07a; white-space: nowrap; }
+.productores { display: flex; flex-direction: column; gap: 10px; }
 .p-info { display: flex; flex-direction: column; line-height: 1.25; }
-.p-nombre { font-size: 1rem; }
-.p-prod { color: var(--texto-suave); font-weight: 700; font-size: 0.78rem; }
-.p-tengo { font: 900 1.4rem var(--fuente-juego); text-align: right; color: var(--cian); }
-
-.mejora:not(:disabled):hover, .productor:not(:disabled):hover { transform: translateX(3px); border-color: var(--cian); }
-.mejora:not(:disabled):active, .productor:not(:disabled):active { transform: scale(0.98); }
-.mejora:disabled, .productor:disabled { opacity: 0.45; cursor: default; }
-.productor.misterio .p-icono, .productor.misterio .p-nombre { filter: blur(5px); }
-.barra-juego h1 { font-size: clamp(0.95rem, 4.4vw, 1.6rem); }
+.p-nombre { font-size: 1.02rem; }
+.p-prod { color: #d6ceff; font-weight: 700; font-size: 0.8rem; }
+.p-tengo { font: 900 1.4rem var(--fuente-juego); text-align: right; color: #7ff0ff; }
+.productor:disabled .p-icono { filter: saturate(0.6) brightness(0.8); }
+.productor.misterio .p-icono { filter: brightness(0) opacity(0.6); }
+.productor.misterio .p-nombre { filter: blur(5px); }
 .productor[hidden] { display: none; }
-
-.productor { background: linear-gradient(180deg, #26234f, #15132f); box-shadow: 0 3px 0 #0b0a1a, inset 0 1px 0 rgba(255, 255, 255, 0.12); }
-.mejora { background: linear-gradient(180deg, #3a2363, #1f1440); }
-.productor:disabled, .mejora:disabled { opacity: 1; filter: saturate(0.45) brightness(0.72); }
-.productor:not(:disabled) { border-color: color-mix(in srgb, var(--ambar) 60%, transparent); }
-.p-icono, .m-icono { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: rgba(255, 176, 32, 0.14); }
-.m-icono { width: 34px; height: 34px; font-size: 1.3rem; background: rgba(163, 92, 255, 0.3); }
+.barra-juego h1 { font-size: clamp(0.95rem, 4.4vw, 1.6rem); }
+.cantidad-boton { min-height: 40px; min-width: 52px; }
+@media (min-width: 900px) {
+  /* En ordenador, el taller y la tienda uno al lado del otro */
+  .contenedor:has(.zona-nucleo) .mejoras { grid-template-columns: 1fr 1fr; }
+}
+.marcador-clicker strong { font-size: clamp(1.05rem, 5vw, 1.5rem); white-space: nowrap; }
+#meta { padding: 1px 10px; border-radius: 9px; background: rgba(9, 7, 24, 0.75); }

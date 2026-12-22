@@ -37,3 +37,29 @@ Idioma.agregar({
   "Coloca tus cinco barcos y dispara al mar de la máquina para encontrar los suyos. Si aciertas, vuelves a disparar. Gana quien hunda antes toda la flota contraria.": "Place tes cinq navires et tire dans la mer de l'ordinateur pour trouver les siens. Si tu touches, tu rejoues. Le premier à couler toute la flotte adverse gagne.",
   "La máquina tiene tres niveles: en Difícil calcula dónde es más probable que haya un barco.": "L'ordinateur a trois niveaux : en Difficile, il calcule où un navire a le plus de chances de se trouver.",
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Grumete": "Mousse",
+  "Marinero": "Matelot",
+  "Teniente": "Lieutenant",
+  "Capitán": "Capitaine",
+  "Almirante": "Amiral",
+  "Leyenda del mar": "Légende des mers",
+  "¡Flota lista! Muévela si quieres y pulsa «¡A jugar!»": "Flotte prête ! Déplace-la si tu veux et appuie sur « On joue ! »",
+  "Ahí no cabe girado: muévelo un poco": "Il ne tient pas tourné : déplace-le un peu",
+  "Arrastra un barco para moverlo y tócalo para girarlo.": "Fais glisser un bateau pour le déplacer et touche-le pour le tourner.",
+  "Apunta sin levantar el dedo: el misil sale al soltar.": "Vise sans lever le doigt : le missile part quand tu relâches.",
+  "Con cada victoria ganas anclas (1 en Fácil, 2 en Normal y 3 en Difícil) para subir de Grumete a Almirante. Con 40 disparos o menos, tres estrellas.": "Chaque victoire rapporte des ancres (1 en Facile, 2 en Normal et 3 en Difficile) pour passer de Mousse à Amiral. En 40 tirs ou moins, trois étoiles.",
+  "¡Hundido!": "Coulé !",
+  "¡Tocado!": "Touché !",
+  "¡Racha!": "Série !",
+  "Puntería": "Précision",
+  "Victorias seguidas": "Victoires d'affilée",
+  "¡Casi! Solo te quedaba un barco": "Presque ! Il ne restait qu'un bateau",
+}, [
+  [/^(.+) · (\d+) ⚓ más para (.+)$/, "$1 · encore $2 ⚓ pour : $3"],
+  [/^Leyenda del mar · (\d+) ⚓$/, "Légende des mers · $1 ⚓"],
+  [/^🎖️ ¡Asciendes a (.+)!$/, "🎖️ Promotion : $1 !"],
+  [/^Te quedaban (\d+) barcos por hundir$/, "Il te restait $1 bateaux à couler"],
+]);

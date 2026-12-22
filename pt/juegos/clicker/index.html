@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Fábrica de faíscas","alternateName":"Fábrica de faíscas · jogo clicker grátis","description":"Fábrica de faíscas: toque, fabrique e compre máquinas que trabalham por você mesmo com o site fechado. Um clicker grátis e sem anúncios.","url":"https://ceroaburrimiento.github.io/pt/juegos/clicker/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -50,20 +51,15 @@
 
     <p id="mensaje" class="mensaje">Toque o núcleo para fabricar faíscas</p>
 
+    <!-- El taller lo pinta dibujos.js; el botón redondo va encima del núcleo -->
     <div class="zona-nucleo">
-      <button id="nucleo" class="nucleo" aria-label="Núcleo: toque para fabricar faíscas">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <circle class="anillo a1" cx="100" cy="100" r="88"></circle>
-          <circle class="anillo a2" cx="100" cy="100" r="70"></circle>
-          <circle class="centro" cx="100" cy="100" r="48"></circle>
-          <path class="rayo" d="M108 62 L84 104 H100 L92 138 L118 94 H102 Z"></path>
-        </svg>
-      </button>
-      <button id="estrella" class="estrella-bonus" hidden="" aria-label="Estrela bônus">⭐</button>
-      <div id="flotantes" class="flotantes" aria-hidden="true"></div>
+      <canvas id="taller" aria-hidden="true"></canvas>
+      <button id="nucleo" class="nucleo" aria-label="Núcleo: toque para fabricar faíscas"></button>
+      <button id="estrella" class="estrella-bonus" hidden="" aria-label="Estrela bônus"></button>
+      <p id="turbo" class="turbo" hidden=""></p>
     </div>
 
-    <p id="turbo" class="turbo" hidden=""></p>
+    <div class="vida-meta"><i id="barra"></i><span id="meta"></span></div>
 
     <section class="tienda">
       <div class="tienda-cabecera">
@@ -86,6 +82,7 @@
       <h2>Como jogar</h2>
       <p>Toque o núcleo para fabricar faíscas e gaste-as em máquinas que fabricam sozinhas: dedos turbo, gatos entediados, robôs e até portais quânticos.</p>
       <p>Sua fábrica continua trabalhando mesmo com o site fechado, até 8 horas. Se aparecer uma estrela, toque nela para ganhar um turbo.</p>
+      <p>Cada máquina que você compra aparece na oficina. Ao subir de nível, o núcleo muda de cor. E às vezes sai um toque de sorte que vale por dez.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -93,6 +90,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

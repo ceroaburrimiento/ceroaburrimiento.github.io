@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Piedra, papel o tijera", "alternateName": "Piedra, papel o tijera online", "description": "Piedra, papel o tijera contra una máquina que aprende cómo juegas. ¿Podrás despistarla? Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/piedra-papel-tijera/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Puzle", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -55,14 +56,16 @@
       <span>Te adivina: <b id="adivina">—</b></span>
     </div>
 
-    <!-- Las dos manos, una frente a otra -->
-    <div class="ring">
-      <div id="mano-maquina" class="mano maquina"></div>
-      <p id="cuenta" class="cuenta">🔒 La máquina ya ha elegido</p>
-      <div id="mano-tuya" class="mano tuya"></div>
+    <div class="charla">
+      <span id="robot" class="robot" aria-hidden="true"></span>
+      <p id="pique" class="pique">Elige tu jugada. Te estoy observando… 🤖</p>
     </div>
 
-    <p id="pique" class="pique">Elige tu jugada. Te estoy observando… 🤖</p>
+    <!-- El duelo: las manos las pinta dibujos.js -->
+    <div class="ring">
+      <canvas id="duelo" aria-hidden="true"></canvas>
+      <p id="cuenta" class="cuenta" aria-live="polite">🔒 La máquina ya ha elegido</p>
+    </div>
 
     <div class="opciones">
       <button class="opcion" data-jugada="piedra" aria-label="Piedra"><span class="dibujo"></span>Piedra<kbd>1</kbd></button>
@@ -70,12 +73,16 @@
       <button class="opcion" data-jugada="tijera" aria-label="Tijera"><span class="dibujo"></span>Tijera<kbd>3</kbd></button>
     </div>
 
-    <p class="ayuda-controles">La máquina elige ANTES que tú, pero recuerda lo que sueles jugar después de cada jugada.</p>
+    <div class="vida-meta"><i id="barra"></i><span id="meta"></span></div>
+    <div id="historial" class="historial" aria-hidden="true"></div>
+
+    <p class="ayuda-controles">La máquina elige ANTES que tú, pero recuerda lo que sueles jugar después de cada jugada.<br>Teclado: 1 piedra · 2 papel · 3 tijera</p>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Elige piedra, papel o tijera y mira qué saca la máquina. La piedra gana a la tijera, la tijera al papel y el papel a la piedra.</p>
       <p>Encadena victorias para batir tu récord de racha.</p>
+      <p>Con 3 seguidas ganas la medalla de bronce; con 5, la de plata; con 8, la de oro, y con 12, la de diamante. El empate no rompe la racha.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -83,6 +90,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

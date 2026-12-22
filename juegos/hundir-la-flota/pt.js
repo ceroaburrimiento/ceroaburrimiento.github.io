@@ -37,3 +37,29 @@ Idioma.agregar({
   "Coloca tus cinco barcos y dispara al mar de la máquina para encontrar los suyos. Si aciertas, vuelves a disparar. Gana quien hunda antes toda la flota contraria.": "Posicione seus cinco navios e atire no mar da máquina para encontrar os dela. Se acertar, atira de novo. Vence quem afundar primeiro toda a frota inimiga.",
   "La máquina tiene tres niveles: en Difícil calcula dónde es más probable que haya un barco.": "A máquina tem três níveis: no Difícil ela calcula onde é mais provável haver um navio.",
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Grumete": "Grumete",
+  "Marinero": "Marinheiro",
+  "Teniente": "Tenente",
+  "Capitán": "Capitão",
+  "Almirante": "Almirante",
+  "Leyenda del mar": "Lenda do mar",
+  "¡Flota lista! Muévela si quieres y pulsa «¡A jugar!»": "Frota pronta! Mova-a se quiser e toque em «Vamos jogar!»",
+  "Ahí no cabe girado: muévelo un poco": "Girado não cabe aí: mova-o um pouco",
+  "Arrastra un barco para moverlo y tócalo para girarlo.": "Arraste um navio para movê-lo e toque nele para girá-lo.",
+  "Apunta sin levantar el dedo: el misil sale al soltar.": "Mire sem levantar o dedo: o míssil sai ao soltar.",
+  "Con cada victoria ganas anclas (1 en Fácil, 2 en Normal y 3 en Difícil) para subir de Grumete a Almirante. Con 40 disparos o menos, tres estrellas.": "Cada vitória dá âncoras (1 no Fácil, 2 no Normal e 3 no Difícil) para subir de Grumete a Almirante. Com 40 tiros ou menos, três estrelas.",
+  "¡Hundido!": "Afundado!",
+  "¡Tocado!": "Acertou!",
+  "¡Racha!": "Sequência!",
+  "Puntería": "Pontaria",
+  "Victorias seguidas": "Vitórias seguidas",
+  "¡Casi! Solo te quedaba un barco": "Quase! Só faltava um navio",
+}, [
+  [/^(.+) · (\d+) ⚓ más para (.+)$/, "$1 · mais $2 ⚓ para $3"],
+  [/^Leyenda del mar · (\d+) ⚓$/, "Lenda do mar · $1 ⚓"],
+  [/^🎖️ ¡Asciendes a (.+)!$/, "🎖️ Promovido a $1!"],
+  [/^Te quedaban (\d+) barcos por hundir$/, "Faltavam $1 navios para afundar"],
+]);

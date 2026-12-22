@@ -42,3 +42,11 @@ Idioma.agregar({
   "Toca el núcleo para fabricar chispas y gástalas en máquinas que fabrican solas: dedos turbo, gatos aburridos, robots y hasta portales cuánticos.": "Tap the core to make sparks and spend them on machines that make sparks for you: turbo fingers, bored cats, robots and even quantum portals.",
   "Tu fábrica sigue trabajando aunque cierres la web, hasta 8 horas. Si aparece una estrella, tócala para conseguir un turbo.": "Your factory keeps working even when the site is closed, for up to 8 hours. If a star appears, tap it for a turbo."
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Cada máquina que compras aparece en el taller. Al subir de nivel, el núcleo cambia de color. Y a veces salta un toque de suerte que vale por diez.": "Every machine you buy shows up in the workshop. When you level up, the core changes colour. And now and then a lucky tap is worth ten.",
+}, [
+  [/^Nivel (\d+) · faltan (.+) chispas para el nivel (\d+)$/, "Level $1 · $2 sparks to level $3"],
+  [/^🏭 ¡Fábrica de nivel (\d+)! El núcleo cambia de color$/, "🏭 Level $1 factory! The core changes colour"],
+]);

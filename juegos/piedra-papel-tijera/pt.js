@@ -37,3 +37,20 @@ Idioma.agregar({
   [/^🤖 ¿Otra vez (\w+)\? Qué predecible…$/, "🤖 $1 de novo? Que previsível…"],
   [/^🤖 (\w+), \w+, \w+… 🥱$/, "🤖 $1, $1, $1… 🥱"],
 ]);
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Bronce": "Bronze",
+  "Plata": "Prata",
+  "Oro": "Ouro",
+  "Diamante": "Diamante",
+  "¡Todas las medallas! Ahora, a por el récord": "Todas as medalhas! Agora, rumo ao recorde",
+  "Teclado: 1 piedra · 2 papel · 3 tijera": "Teclado: 1 pedra · 2 papel · 3 tesoura",
+  "Con 3 seguidas ganas la medalla de bronce; con 5, la de plata; con 8, la de oro, y con 12, la de diamante. El empate no rompe la racha.": "Com 3 seguidas você ganha a medalha de bronze; com 5, a de prata; com 8, a de ouro; e com 12, a de diamante. O empate não quebra a sequência.",
+}, [
+  [/^¿Otra vez (\S+)\? Qué predecible…$/, "$1 de novo? Que previsível…"],
+  [/^(\S+), \S+, \S+… 🥱$/, "$1, $1, $1… 🥱"],
+  [/^(🥉|🥈|🥇|💎) ¡Medalla de (.+)!$/, "$1 Medalha de $2!"],
+  [/^(?:(🥉|🥈|🥇) )?Gana (\d+) seguidas para (.+)$/, "$1 Ganhe $2 seguidas para $3"],
+  [/^(?:(🥉|🥈|🥇) )?¡Una más y ganas la medalla de (.+)!$/, "$1 Mais uma e você ganha a medalha de $2!"],
+]);

@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Rock, Paper, Scissors","alternateName":"Rock, Paper, Scissors online","description":"Rock, paper, scissors against a computer that learns how you play. Can you fool it? Free, on phone and computer.","url":"https://ceroaburrimiento.github.io/en/juegos/piedra-papel-tijera/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/en/"}}</script>
 </head>
@@ -54,14 +55,16 @@
       <span>Guesses you: <b id="adivina">—</b></span>
     </div>
 
-    <!-- Las dos manos, una frente a otra -->
-    <div class="ring">
-      <div id="mano-maquina" class="mano maquina"></div>
-      <p id="cuenta" class="cuenta">🔒 The computer has already chosen</p>
-      <div id="mano-tuya" class="mano tuya"></div>
+    <div class="charla">
+      <span id="robot" class="robot" aria-hidden="true"></span>
+      <p id="pique" class="pique">Pick your move. I'm watching you… 🤖</p>
     </div>
 
-    <p id="pique" class="pique">Pick your move. I'm watching you… 🤖</p>
+    <!-- El duelo: las manos las pinta dibujos.js -->
+    <div class="ring">
+      <canvas id="duelo" aria-hidden="true"></canvas>
+      <p id="cuenta" class="cuenta" aria-live="polite">🔒 The computer has already chosen</p>
+    </div>
 
     <div class="opciones">
       <button class="opcion" data-jugada="piedra" aria-label="Rock"><span class="dibujo"></span>Rock<kbd>1</kbd></button>
@@ -69,12 +72,16 @@
       <button class="opcion" data-jugada="tijera" aria-label="Scissors"><span class="dibujo"></span>Scissors<kbd>3</kbd></button>
     </div>
 
-    <p class="ayuda-controles">The computer picks BEFORE you, but it remembers what you usually play after each move.</p>
+    <div class="vida-meta"><i id="barra"></i><span id="meta"></span></div>
+    <div id="historial" class="historial" aria-hidden="true"></div>
+
+    <p class="ayuda-controles">The computer picks BEFORE you, but it remembers what you usually play after each move.<br>Keyboard: 1 rock · 2 paper · 3 scissors</p>
 
     <section class="como-se-juega">
       <h2>How to play</h2>
       <p>Pick rock, paper or scissors and see what the computer plays. Rock beats scissors, scissors beat paper and paper beats rock.</p>
       <p>Chain wins together to beat your best streak.</p>
+      <p>Win 3 in a row for the bronze medal, 5 for silver, 8 for gold and 12 for diamond. A draw doesn't break your streak.</p>
       <p class="extra">Free, no ads, no sign-up. Works on phone and computer, and your best score is saved automatically.</p>
       <a class="mas-juegos" href="/en/index.html">More free games ▸</a>
     </section>
@@ -82,6 +89,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

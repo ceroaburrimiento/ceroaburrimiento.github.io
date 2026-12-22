@@ -41,3 +41,29 @@ Idioma.agregar({
   "Coloca tus cinco barcos y dispara al mar de la máquina para encontrar los suyos. Si aciertas, vuelves a disparar. Gana quien hunda antes toda la flota contraria.": "Place your five ships and fire at the computer's sea to find its fleet. If you hit, you shoot again. The first to sink the whole enemy fleet wins.",
   "La máquina tiene tres niveles: en Difícil calcula dónde es más probable que haya un barco.": "The computer has three levels: on Hard it works out where a ship is most likely to be."
 });
+
+// Revivido (dic 2026)
+Idioma.agregar({
+  "Grumete": "Deckhand",
+  "Marinero": "Sailor",
+  "Teniente": "Lieutenant",
+  "Capitán": "Captain",
+  "Almirante": "Admiral",
+  "Leyenda del mar": "Legend of the sea",
+  "¡Flota lista! Muévela si quieres y pulsa «¡A jugar!»": "Fleet ready! Move it if you like and press «Let's play!»",
+  "Ahí no cabe girado: muévelo un poco": "It doesn't fit turned: move it a little",
+  "Arrastra un barco para moverlo y tócalo para girarlo.": "Drag a ship to move it and tap it to turn it.",
+  "Apunta sin levantar el dedo: el misil sale al soltar.": "Aim without lifting your finger: the missile fires when you let go.",
+  "Con cada victoria ganas anclas (1 en Fácil, 2 en Normal y 3 en Difícil) para subir de Grumete a Almirante. Con 40 disparos o menos, tres estrellas.": "Each win earns anchors (1 on Easy, 2 on Normal and 3 on Hard) to rise from Deckhand to Admiral. Win in 40 shots or fewer for three stars.",
+  "¡Hundido!": "Sunk!",
+  "¡Tocado!": "Hit!",
+  "¡Racha!": "Streak!",
+  "Puntería": "Accuracy",
+  "Victorias seguidas": "Wins in a row",
+  "¡Casi! Solo te quedaba un barco": "So close! Only one ship left",
+}, [
+  [/^(.+) · (\d+) ⚓ más para (.+)$/, "$1 · $2 more ⚓ to $3"],
+  [/^Leyenda del mar · (\d+) ⚓$/, "Legend of the sea · $1 ⚓"],
+  [/^🎖️ ¡Asciendes a (.+)!$/, "🎖️ Promoted to $1!"],
+  [/^Te quedaban (\d+) barcos por hundir$/, "You had $1 ships left to sink"],
+]);

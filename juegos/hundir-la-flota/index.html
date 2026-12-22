@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Hundir la flota", "alternateName": "Hundir la flota online gratis", "description": "Hundir la flota en neón: coloca tus barcos y hunde los de la máquina antes que ella. Tres niveles de dificultad. Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/hundir-la-flota/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Juego de mesa", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -54,41 +55,47 @@
     <div id="tableros" class="tableros colocando">
       <section class="panel-tablero panel-enemigo">
         <h2>Mar enemigo</h2>
-        <div class="mar"><div class="letras" aria-hidden="true"></div><div class="numeros" aria-hidden="true"></div><div id="tablero-enemigo" class="tablero" aria-label="Mar enemigo: toca para disparar"></div></div>
+        <div class="mar"><div class="letras" aria-hidden="true"></div><div class="numeros" aria-hidden="true"></div><div class="agua-caja"><div id="tablero-enemigo" class="tablero" aria-label="Mar enemigo: toca para disparar"></div></div></div>
         <ul id="flota-enemiga" class="lista-flota" aria-label="Barcos enemigos"></ul>
       </section>
       <section class="panel-tablero panel-mio">
         <h2>Tu mar</h2>
-        <div class="mar"><div class="letras" aria-hidden="true"></div><div class="numeros" aria-hidden="true"></div><div id="tablero-mio" class="tablero" aria-label="Tu mar"></div></div>
+        <div class="mar"><div class="letras" aria-hidden="true"></div><div class="numeros" aria-hidden="true"></div><div class="agua-caja"><div id="tablero-mio" class="tablero" aria-label="Tu mar"></div></div></div>
       </section>
     </div>
 
     <div id="controles-colocar" class="controles">
-      <button id="girar" class="boton secundario">↻ Girar: <b>horizontal</b></button>
-      <button id="azar" class="boton secundario">🎲 Al azar</button>
-      <button id="quitar" class="boton secundario">Quitar todo</button>
+      <button id="azar" class="boton-gordo gris">🎲 Al azar</button>
+      <button id="quitar" class="boton-gordo gris">Quitar todo</button>
+      <button id="girar" class="boton-gordo gris">↻ Girar: <b>horizontal</b></button>
     </div>
     <div id="controles-empezar" class="controles">
-      <label class="nivel">
-        Máquina:
-        <select id="nivel">
-          <option value="facil">Fácil</option>
-          <option value="normal" selected>Normal</option>
-          <option value="dificil">Difícil</option>
-        </select>
-      </label>
-      <button id="empezar" class="boton" disabled>¡A jugar!</button>
-    </div>
-    <div id="controles-batalla" class="controles oculto">
-      <button id="nueva" class="boton">Nueva partida</button>
+      <div id="nivel" class="niveles" role="group" aria-label="Máquina:">
+        <button data-nivel="facil">Fácil</button>
+        <button data-nivel="normal">Normal</button>
+        <button data-nivel="dificil">Difícil</button>
+      </div>
+      <button id="empezar" class="boton-gordo" disabled>¡A jugar!</button>
     </div>
 
-    <p class="ayuda-controles">Los barcos no se pueden tocar, ni en diagonal. Si aciertas, vuelves a disparar.<br>Al hundir un barco, el agua de alrededor se marca sola.</p>
+    <div id="resultado" class="vida-panel oculto">
+      <div id="estrellas"></div>
+      <div id="cartel"></div>
+    </div>
+
+    <div class="rango"><div class="vida-meta"><i id="barra"></i><span id="meta"></span></div></div>
+
+    <div id="controles-batalla" class="controles oculto">
+      <button id="nueva" class="boton secundario">Nueva partida</button>
+    </div>
+
+    <p class="ayuda-controles">Los barcos no se pueden tocar, ni en diagonal. Si aciertas, vuelves a disparar.<br>Al hundir un barco, el agua de alrededor se marca sola.<br><span class="solo-colocar">Arrastra un barco para moverlo y tócalo para girarlo.</span><span class="solo-batalla">Apunta sin levantar el dedo: el misil sale al soltar.</span></p>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
       <p>Coloca tus cinco barcos y dispara al mar de la máquina para encontrar los suyos. Si aciertas, vuelves a disparar. Gana quien hunda antes toda la flota contraria.</p>
       <p>La máquina tiene tres niveles: en Difícil calcula dónde es más probable que haya un barco.</p>
+      <p>Con cada victoria ganas anclas (1 en Fácil, 2 en Normal y 3 en Difícil) para subir de Grumete a Almirante. Con 40 disparos o menos, tres estrellas.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -96,6 +103,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

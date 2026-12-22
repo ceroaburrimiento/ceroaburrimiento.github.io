@@ -6,6 +6,9 @@
    - Cada máquina sube de precio un 15 % al comprarla.
    - Sigue fabricando con la web cerrada (hasta 8 horas, a mitad de ritmo).
    - A veces aparece una estrella: si la tocas, turbo x5 durante 20 s.
+   - Niveles de fábrica: cada uno pide 10 veces más y cambia el color del núcleo.
+   - Toque de suerte: 1 de cada 30 vale por diez.
+   - El taller y las máquinas los pinta dibujos.js.
    - Récord: chispas fabricadas en total.
    ========================================================= */
 
@@ -15,6 +18,7 @@ const SUBIDA = 1.15;
 const HORAS_FUERA = 8;
 const TURBO_X = 5;
 const TURBO_SEG = 20;
+const SUERTE = 1 / 30;
 
 const PRODUCTORES = [
   { id: "dedo", icono: "👆", nombre: "Dedo turbo", base: 15, prod: 0.1 },
@@ -47,9 +51,11 @@ const chispasEl = document.getElementById("chispas");
 const porSegundoEl = document.getElementById("por-segundo");
 const porToqueEl = document.getElementById("por-toque");
 const mensajeEl = document.getElementById("mensaje");
+const tallerEl = document.getElementById("taller");
 const nucleoEl = document.getElementById("nucleo");
 const estrellaEl = document.getElementById("estrella");
-const flotantesEl = document.getElementById("flotantes");
+const barraEl = document.getElementById("barra");
+const metaEl = document.getElementById("meta");
 const turboEl = document.getElementById("turbo");
 const productoresEl = document.getElementById("productores");
 const mejorasEl = document.getElementById("mejoras");
@@ -133,24 +139,17 @@ function ganar(n) {
 }
 
 function tocar(e) {
-  const n = porToque();
+  const suerte = Math.random() < SUERTE;
+  const n = porToque() * (suerte ? 10 : 1);
   ganar(n);
   partida.toques++;
-  Efectos.sonido("nota");
-  nucleoEl.classList.remove("toque");
-  void nucleoEl.offsetWidth;
-  nucleoEl.classList.add("toque");
-  // Numerito que sube desde donde has tocado
-  const caja = nucleoEl.parentElement.getBoundingClientRect();
-  const x = e && e.clientX ? e.clientX - caja.left : caja.width / 2 + (Math.random() - 0.5) * 60;
-  const y = e && e.clientY ? e.clientY - caja.top : caja.height / 2;
-  const f = document.createElement("span");
-  f.className = "flotante";
-  f.textContent = "+" + bonito(n);
-  f.style.left = x + "px";
-  f.style.top = y + "px";
-  flotantesEl.appendChild(f);
-  setTimeout(function () { f.remove(); }, 900);
+  Efectos.sonido(suerte ? "estrella" : "nota");
+  if (suerte) Efectos.vibrar(30);
+  // Las chispas saltan desde donde has tocado
+  const caja = tallerEl.getBoundingClientRect(), k = Escena.ancho / caja.width;
+  const x = e && e.clientX ? (e.clientX - caja.left) * k : 200 + (Math.random() - 0.5) * 60;
+  const y = e && e.clientY ? (e.clientY - caja.top) * k : 146;
+  Escena.toque(x, y, "+" + bonito(n), suerte);
   pintarNumeros();
 }
 
@@ -163,7 +162,7 @@ function crearTienda() {
     b.className = "productor";
     b.dataset.id = x.id;
     b.innerHTML =
-      '<span class="p-icono">' + x.icono + "</span>" +
+      '<span class="p-icono" style="background-image:' + Maquinas.icono(x.id) + '"></span>' +
       '<span class="p-info"><b class="p-nombre">' + x.nombre + '</b><small class="p-prod"></small></span>' +
       '<span class="p-precio"></span><span class="p-tengo"></span>';
     b.addEventListener("click", function () { comprar(x); });
@@ -180,6 +179,7 @@ function comprar(x) {
   partida.chispas -= coste;
   partida.tengo[x.id] += cuantosComprar;
   Efectos.sonido("combo", Math.min(6, PRODUCTORES.indexOf(x)));
+  Escena.compra(x.id);
   decir(Idioma.t(x.nombre) + " × " + partida.tengo[x.id]);
   guardar();
   pintarTodo();
@@ -191,6 +191,7 @@ function comprarMejora(m) {
   partida.mejoras.push(m.id);
   Efectos.sonido("poder");
   Efectos.confeti(40);
+  Escena.fiesta();
   decir("✨ " + Idioma.t(m.nombre) + ": " + Idioma.t(m.como));
   guardar();
   pintarTodo();
@@ -224,6 +225,7 @@ function pintarMejoras() {
   mejorasEl.querySelectorAll(".mejora").forEach(function (b) {
     const m = MEJORAS.find(function (x) { return x.id === b.dataset.id; });
     b.disabled = partida.chispas < m.coste;
+    llenar(b, partida.chispas / m.coste);
   });
 }
 
@@ -238,16 +240,39 @@ function pintarTienda() {
     if (!visto) siguienteOculto = true;
     b.classList.toggle("misterio", !visto);
     b.disabled = partida.chispas < coste;
-    b.querySelector(".p-precio").textContent = "⚡ " + bonito(coste);
-    b.querySelector(".p-tengo").textContent = partida.tengo[x.id] || "";
-    b.querySelector(".p-prod").textContent = visto ? "+" + bonito(prodDe(x)) + " " + Idioma.t("por segundo") : "???";
+    llenar(b, visto ? partida.chispas / coste : 0);
+    poner(b.querySelector(".p-precio"), "⚡ " + bonito(coste));
+    poner(b.querySelector(".p-tengo"), partida.tengo[x.id] || "");
+    poner(b.querySelector(".p-prod"), visto ? "+" + bonito(prodDe(x)) + " " + Idioma.t("por segundo") : "???");
   });
 }
 
+// Solo se toca la página si el texto cambia (se llama 10 veces por segundo)
+function poner(el, texto) { if (el.dataset.t !== String(texto)) { el.dataset.t = texto; el.textContent = texto; } }
+function llenar(b, f) { b.style.setProperty("--va", Math.min(1, f).toFixed(2)); }
+
+/* ---------- Niveles: 1.000 chispas, 10.000, 100.000… ---------- */
+
+function nivel() { return partida.total < 1000 ? 0 : Math.floor(Math.log10(partida.total) + 1e-9) - 2; }
+let nivelVisto = null;
+function pintarNivel() {
+  const n = nivel(), pide = Math.pow(10, n + 3), desde = n ? pide / 10 : 0;
+  if (nivelVisto !== null && n > nivelVisto) {
+    decir("🏭 ¡Fábrica de nivel " + (n + 1) + "! El núcleo cambia de color");
+    Efectos.sonido("record");
+    Efectos.confeti(120);
+    Escena.fiesta();
+  }
+  nivelVisto = n;
+  barraEl.style.setProperty("--lleno", ((partida.total - desde) / (pide - desde)).toFixed(3));
+  poner(metaEl, "Nivel " + (n + 1) + " · faltan " + bonito(Math.max(1, pide - partida.total)) + " chispas para el nivel " + (n + 2));
+}
+
 function pintarNumeros() {
-  chispasEl.textContent = bonito(partida.chispas);
-  porSegundoEl.textContent = bonito(porSegundo());
-  porToqueEl.textContent = bonito(porToque());
+  poner(chispasEl, bonito(partida.chispas));
+  poner(porSegundoEl, bonito(porSegundo()));
+  poner(porToqueEl, bonito(porToque()));
+  pintarNivel();
   document.title = bonito(partida.chispas) + " ⚡ · " + Idioma.t("Fábrica de chispas");
 }
 
@@ -265,8 +290,8 @@ function decir(t) {
 
 function sacarEstrella() {
   const zona = estrellaEl.parentElement.getBoundingClientRect();
-  estrellaEl.style.left = 10 + Math.random() * (zona.width - 70) + "px";
-  estrellaEl.style.top = 10 + Math.random() * (zona.height - 70) + "px";
+  estrellaEl.style.left = 10 + Math.random() * (zona.width - 90) + "px";
+  estrellaEl.style.top = 10 + Math.random() * (zona.height - 90) + "px";
   estrellaEl.hidden = false;
   Efectos.sonido("estrella");
   setTimeout(function () { estrellaEl.hidden = true; }, 7000);
@@ -285,6 +310,7 @@ estrellaEl.addEventListener("click", function () {
   }
   Efectos.sonido("record");
   Efectos.confeti(80);
+  Escena.fiesta();
   pintarTodo();
 });
 
@@ -308,7 +334,7 @@ setInterval(function () {
   }
   const turbo = ahora < turboHasta;
   turboEl.hidden = !turbo;
-  if (turbo) turboEl.textContent = "⚡ TURBO x5 · " + Math.ceil((turboHasta - ahora) / 1000) + " s";
+  if (turbo) poner(turboEl, "⚡ TURBO x5 · " + Math.ceil((turboHasta - ahora) / 1000) + " s");
   document.body.classList.toggle("en-turbo", turbo);
   Efectos.ambiente(turbo ? "var(--ambar)" : "var(--cian)", turbo ? 0.5 : Math.min(0.35, Math.log10(1 + porSegundo()) / 15));
   pintarTodo();
@@ -362,6 +388,7 @@ document.getElementById("borrar").addEventListener("click", function () {
   localStorage.setItem(CLAVE_TOTAL, Math.max(Number(localStorage.getItem(CLAVE_TOTAL)) || 0, Math.floor(total)));
   localStorage.setItem(CLAVE_PARTIDA, JSON.stringify(partida));
   firmaMejoras = "";
+  nivelVisto = null;
   decir("Fábrica nueva. ¡A tocar!");
   pintarTodo();
 });
@@ -369,5 +396,7 @@ document.getElementById("borrar").addEventListener("click", function () {
 window.addEventListener("pagehide", guardar);
 document.addEventListener("visibilitychange", function () { if (document.hidden) guardar(); });
 
+estrellaEl.style.backgroundImage = Maquinas.estrella();
+Escena.empezar({ canvas: tallerEl, tengo: function () { return partida.tengo; }, turbo: function () { return Date.now() < turboHasta; }, nivel: nivel });
 crearTienda();
 pintarTodo();
