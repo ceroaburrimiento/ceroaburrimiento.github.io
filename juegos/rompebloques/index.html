@@ -12,13 +12,13 @@
   <script src="fr.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rompebloques online gratis · Cero Aburrimiento</title>
-  <meta name="description" content="Rompebloques de neón: ábrete paso a través de un muro de bolitas, con 8 niveles y poderes. Gratis, en móvil y ordenador.">
+  <meta name="description" content="Rompebloques de neón: ábrete paso a través de un muro de ladrillos, con 8 niveles y poderes. Gratis, en móvil y ordenador.">
   <link rel="canonical" href="https://ceroaburrimiento.github.io/juegos/rompebloques/">
   <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/rompebloques/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/rompebloques/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/rompebloques/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/rompebloques/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/rompebloques/"><!-- /idiomas -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cero Aburrimiento">
   <meta property="og:title" content="Rompebloques online gratis · Cero Aburrimiento">
-  <meta property="og:description" content="Rompebloques de neón: ábrete paso a través de un muro de bolitas, con 8 niveles y poderes. Gratis, en móvil y ordenador.">
+  <meta property="og:description" content="Rompebloques de neón: ábrete paso a través de un muro de ladrillos, con 8 niveles y poderes. Gratis, en móvil y ordenador.">
   <meta property="og:url" content="https://ceroaburrimiento.github.io/juegos/rompebloques/">
   <meta property="og:image" content="https://ceroaburrimiento.github.io/img/portada.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,8 +33,9 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Rompebloques", "alternateName": "Rompebloques online gratis", "description": "Rompebloques de neón: ábrete paso a través de un muro de bolitas, con 8 niveles y poderes. Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/rompebloques/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Arcade", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Rompebloques", "alternateName": "Rompebloques online gratis", "description": "Rompebloques de neón: ábrete paso a través de un muro de ladrillos, con 8 niveles y poderes. Gratis, en móvil y ordenador.", "url": "https://ceroaburrimiento.github.io/juegos/rompebloques/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Arcade", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
 <body>
   <main class="contenedor">
@@ -54,18 +55,23 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Tablero de Rompebloques"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Toca para empezar</p>
-        <small id="cartel-ayuda">Ábrete paso por el muro de bolitas. Mueve la pala con el dedo, el ratón o las flechas.</small>
+        <small id="cartel-ayuda">Ábrete paso por el muro y descubre el paisaje que esconde. Mueve la pala con el dedo, el ratón o las flechas.</small>
       </div>
     </div>
 
-    <p class="ayuda-controles">Poderes: <b class="p-g">G</b> pala grande · <b class="p-m">M</b> multibola · <b class="p-f">F</b> bola de fuego</p>
+    <p class="ayuda-controles">Poderes: <b class="p-g">G</b> pala grande · <b class="p-m">M</b> multibola · <b class="p-f">F</b> bola de fuego · <b class="p-l">L</b> láser · <b class="p-b">B</b> bola explosiva</p>
+    <div class="controles" hidden>
+      <label class="nivel">Empezar en el nivel:
+        <select id="empieza"></select>
+      </label>
+    </div>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
-      <p>Mueve la pala para que la bola no se caiga y rompe el muro de bolitas de neón. Las cian se rompen de un golpe, las ámbar de dos y las rosas de tres.</p>
-      <p>Hay 8 niveles y 3 vidas. A veces caen poderes: pala grande, multibola o bola de fuego que atraviesa el muro.</p>
+      <p>Mueve la pala para que la bola no se caiga y rompe el muro para descubrir el paisaje que esconde. El cristal se rompe de un golpe, el metal de dos y el rubí de tres.</p>
+      <p>Hay 8 niveles y 3 vidas. A veces caen poderes: pala grande, multibola, bola de fuego que atraviesa el muro, láser o bola explosiva.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
     </section>
@@ -74,6 +80,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

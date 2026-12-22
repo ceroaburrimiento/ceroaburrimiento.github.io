@@ -1,5 +1,15 @@
 /* Estilos solo de Paletas neón */
-.zona-lienzo { --ancho-lienzo: 400px; }
-.controles-arriba { margin: 14px 0 14px; }
+/* Que la mesa entre entera en la pantalla, con tu paleta a la vista */
+.zona-lienzo { --ancho-lienzo: clamp(250px, calc((100dvh - 262px) * 0.643), 400px); }
+.controles-arriba { margin: 10px 0; }
 .marcador .dato:first-child strong { color: var(--rosa); text-shadow: 0 0 10px var(--rosa); }
 .marcador .dato:nth-child(2) strong { color: var(--cian); text-shadow: 0 0 10px var(--cian); }
+/* La pausa, en la línea del centro: arriba taparía al rival */
+.vida-pausa { top: 50%; right: 12px; margin-top: -22px; opacity: 0.7; }
+
+/* Móviles estrechos: «Modo» y su lista en una sola línea, para que quepa la mesa */
+@media (max-width: 420px) {
+  .controles-arriba { margin: 8px 0; padding-block: 4px; }
+  .controles-arriba label { display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; font-size: 0.9rem; }
+  .controles-arriba select { min-width: 0; font-size: 0.88rem; }
+}

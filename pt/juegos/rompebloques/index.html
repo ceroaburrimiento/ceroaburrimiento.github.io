@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Quebra-blocos","alternateName":"Quebra-blocos online grátis","description":"Quebra-blocos neon: abra caminho por um muro de blocos, com 8 níveis e poderes. Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/rompebloques/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -53,18 +54,23 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Tabuleiro do Quebra-blocos"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Toque para começar</p>
-        <small id="cartel-ayuda">Abra caminho pelo muro de bolinhas. Mova a raquete com o dedo, o mouse ou as setas.</small>
+        <small id="cartel-ayuda">Abra caminho pelo muro e descubra a paisagem escondida atrás dele. Mova a barra com o dedo, o mouse ou as setas.</small>
       </div>
     </div>
 
-    <p class="ayuda-controles">Poderes: <b class="p-g">G</b> raquete grande · <b class="p-m">M</b> multibola · <b class="p-f">F</b> bola de fogo</p>
+    <p class="ayuda-controles">Poderes: <b class="p-g">G</b> raquete grande · <b class="p-m">M</b> multibola · <b class="p-f">F</b> bola de fogo · <b class="p-l">L</b> laser · <b class="p-b">B</b> bola explosiva</p>
+    <div class="controles" hidden="">
+      <label class="nivel">Começar no nível:
+        <select id="empieza"></select>
+      </label>
+    </div>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>Como jogar</h2>
-      <p>Mova a raquete para a bola não cair e quebre o muro de bolinhas neon. As ciano quebram com um golpe, as âmbar com dois e as rosa com três.</p>
-      <p>São 8 níveis e 3 vidas. Às vezes caem poderes: raquete grande, multibola ou bola de fogo que atravessa o muro.</p>
+      <p>Mova a barra para a bola não cair e quebre o muro para descobrir a paisagem escondida. O vidro quebra com um golpe, o metal com dois e o rubi com três.</p>
+      <p>São 8 níveis e 3 vidas. Às vezes caem poderes: barra grande, multibola, bola de fogo que atravessa o muro, laser ou bola explosiva.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -73,6 +79,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

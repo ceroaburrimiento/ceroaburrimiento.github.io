@@ -28,7 +28,7 @@ Idioma.agregar({
   "Corredor": "Runner",
   "Salta y agáchate por una ciudad de neón cada vez más rápida.": "Jump and duck through a neon city that keeps getting faster.",
   "Rompebloques": "Brick Breaker",
-  "Ábrete paso a través de un muro de bolitas de neón.": "Smash your way through a wall of neon bricks.",
+  "Ábrete paso a través de un muro de ladrillos de neón.": "Smash your way through a wall of neon bricks.",
   "Mini fútbol": "Mini Football",
   "Uno contra uno: contra la máquina o contra un amigo.": "One on one: against the computer or a friend.",
   "Mayor o menor": "Higher or Lower",

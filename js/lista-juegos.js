@@ -141,7 +141,7 @@ const JUEGOS = [
   },
   {
     nombre: "Rompebloques",
-    descripcion: "Ábrete paso a través de un muro de bolitas de neón.",
+    descripcion: "Ábrete paso a través de un muro de ladrillos de neón.",
     categoria: "arcade",
     color: "var(--cian)",
     enlace: "juegos/rompebloques/index.html",

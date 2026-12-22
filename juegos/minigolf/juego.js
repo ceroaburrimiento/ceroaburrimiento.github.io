@@ -8,7 +8,7 @@
    - Agua: +1 golpe y vuelves a donde tiraste. Máximo 8 golpes.
    - Solo: estrellas por hoyo (3 bajo par, 2 en par, 1 por meterla),
      récord y ranking de cada campo.
-   Los hoyos y la física están en fisica.js.
+   Los hoyos y la física están en fisica.js; los dibujos, en dibujos.js.
    ========================================================= */
 const { W: ANCHO, H: ALTO, EDGE: BORDE, R: RADIO, CUP: RADIO_HOYO, STEP: PASO, VMAX: VEL_MAX, MAX_STROKES: MAX_GOLPES, CAMPOS } = Golf;
 const ESTIRON_MAX = 120;     // lo que hay que estirar para el tiro más fuerte
@@ -25,7 +25,9 @@ const CONSEJOS = {
 };
 
 const el = (id) => document.getElementById(id);
-const lienzo = el("lienzo"), ctx = Lienzo.preparar(lienzo, ANCHO, ALTO);
+const lienzo = el("lienzo"), ctx = Vida.lienzo(lienzo, ANCHO, ALTO);
+const particulas = Vida.particulas(200), temblor = Vida.temblor(), D = GolfDibujos;
+const COLORES_RGB = ["51,240,255", "255,61,139", "45,252,155", "255,176,32"];
 const hoyoEl = el("hoyo"), golpesEl = el("golpes"), parEl = el("par"), recordEl = el("record"), mensajeEl = el("mensaje");
 const cartelEl = el("cartel"), cartelTextoEl = el("cartel-texto"), camposEl = el("campos"), tarjetaEl = el("tarjeta"), tablaEl = el("tabla");
 
@@ -35,7 +37,8 @@ let jugadores = 1, actual = 0; // actual: jugador al que le toca
 let golpes = 0;
 let tarjeta = [[]];      // tarjeta[jugador][hoyo] = golpes
 let bola, salida, apunte = null, teclas = null;
-let ondas = [], chispas = [], rastro = [], rotulo = null, espera = null;
+let giro = D.sinGiro(), golpeados = [];  // giro de la bola al rodar; rebotadores recién tocados
+let ondas = [], rastro = [], rotulo = null, espera = null;
 let tiempo = 0;          // reloj del dibujo
 let tiempoHoyo = 0;      // reloj de molinos y bloques (empieza igual para todos)
 let deuda = 0, ultimaPared = 0, fondo = null;
@@ -82,6 +85,7 @@ function elegirCampo(i) {
   actual = 0;
   prepararHoyo();
   estado = "inicio";
+  cartelEl.classList.remove("terminada");
   cartelTextoEl.textContent = "Minigolf";
   decir("Elige campo y jugadores");
   pintarCampos();
@@ -96,6 +100,7 @@ function empezarPartida(n) {
   numHoyo = 0;
   actual = 0;
   cartelEl.classList.add("oculto");
+  cartelEl.classList.remove("terminada");
   prepararHoyo();
   lienzo.focus({ preventScroll: true });
 }
@@ -109,7 +114,8 @@ function prepararHoyo() {
   tiempoHoyo = 0;
   apunte = teclas = rotulo = null;
   ondas = [];
-  chispas = [];
+  particulas.vaciar();
+  golpeados = [];
   rastro = [];
   estado = "apuntar";
   prepararFondo();
@@ -173,6 +179,8 @@ function tirar(angulo, potencia) {
   estado = "rodando";
   Efectos.vibrar(10 + Math.round(potencia * 20));
   Efectos.sonido("golpe", potencia);
+  // Saltan unas briznas del suelo hacia atrás
+  for (let i = 0; i < 4 + potencia * 10; i++) particulas.lanzar({ tipo: "trozo", x: bola.x, y: bola.y, vx: -Math.cos(angulo) * Math.random() * 3 * potencia + (Math.random() - 0.5) * 2, vy: -Math.sin(angulo) * Math.random() * 3 * potencia - Math.random() * 1.6, tam: 2 + Math.random() * 2, vida: 24, color: numCampo ? "190,140,255" : "110,220,120", gravedad: 0.12 });
   pintarMarcador();
 }
 
@@ -210,13 +218,21 @@ lienzo.addEventListener("keydown", function (e) {
 
 function alChocar(que, v) {
   if (que === "wall") {
-    if (tiempo - ultimaPared > 3) Efectos.sonido("rebote");
+    if (tiempo - ultimaPared > 3) {
+      Efectos.sonido("rebote");
+      particulas.explotar(bola.x, bola.y, Math.min(9, 2 + Math.round(v)), numCampo ? "215,180,255" : "215,235,240", 1.5 + v * 0.3);
+      if (v > 7) temblor.dar(3);
+    }
     ultimaPared = tiempo;
   } else if (que === "bumper") {
     Efectos.sonido("salto");
+    golpeados.push({ q: v, t: 1 });
+    particulas.explotar(bola.x, bola.y, 10, "255,210,90", 4.5);
+    temblor.dar(3);
     ondas.push({ x: v[0], y: v[1], r: v[2], t: 0, color: "#ffc83d" });
   } else {
     Efectos.sonido("estrella");
+    particulas.explotar(v[0], v[1], 16, "120,230,255", 4);
     ondas.push({ x: v[0], y: v[1], r: 8, t: 0, color: "#33f0ff" });
     rastro = [];
   }
@@ -227,9 +243,15 @@ function avanzar() {
   if (estado !== "rodando") return;
   rastro.push({ x: bola.x, y: bola.y });
   if (rastro.length > 34) rastro.shift();
+  const antes = { x: bola.x, y: bola.y };
   const que = Golf.step(bola, hoyo(), tiempoHoyo, alChocar);
+  giro = D.rodar(giro, bola.x - antes.x, bola.y - antes.y);
+  // En la arena va soltando granos
+  if (Math.hypot(bola.vx, bola.vy) > 0.8 && Math.random() < 0.45 && (hoyo().sand || []).some((r) => bola.x > r[0] && bola.x < r[0] + r[2] && bola.y > r[1] && bola.y < r[1] + r[3]))
+    particulas.lanzar({ tipo: "trozo", x: bola.x, y: bola.y, vx: (Math.random() - 0.5) * 2.4, vy: -Math.random() * 1.8, tam: 1.6 + Math.random() * 1.8, vida: 22, color: numCampo ? "210,180,245" : "240,205,135", gravedad: 0.12 });
   if (que === "water") {
     Efectos.sonido("agua");
+    for (let i = 0; i < 20; i++) particulas.lanzar({ tipo: i % 3 ? "luz" : "trozo", x: bola.x, y: bola.y, vx: (Math.random() - 0.5) * 4, vy: -1 - Math.random() * 4, tam: 3 + Math.random() * 4, vida: 34, color: "150,225,255", gravedad: 0.22 });
     ondas.push({ x: bola.x, y: bola.y, r: 4, t: 0, color: "#6cc4ff" }, { x: bola.x, y: bola.y, r: 4, t: -8, color: "#6cc4ff" });
     golpes++;
     decir("💦 ¡Al agua! +1 golpe");
@@ -256,10 +278,8 @@ function meterEnHoyo() {
   Efectos.sonido(golpes === 1 ? "record" : golpes <= par ? "ganar" : "pareja");
   if (golpes === 1) localStorage.setItem(CLAVE_HOYOS_EN_UNO, leerNumero(CLAVE_HOYOS_EN_UNO) + 1);
   for (let i = 0; i < 3; i++) ondas.push({ x: h.cup[0], y: h.cup[1], r: 6, t: -i * 9, color: "#ffffff" });
-  for (let i = 0; i < (golpes <= par ? 26 : 10); i++) {
-    const a = Math.random() * 6.3, v = 1 + Math.random() * 3;
-    chispas.push({ x: h.cup[0], y: h.cup[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, color: [campo().color, "#ffc83d", "#ffffff"][i % 3] });
-  }
+  ["255,200,61", numCampo ? "255,110,180" : "70,255,170", "255,255,255"].forEach((c) => particulas.explotar(h.cup[0], h.cup[1], golpes <= par ? 12 : 4, c, 5));
+  if (golpes < par) Efectos.confeti(golpes === 1 ? 150 : 60);
   const ganadas = golpes < par ? 3 : golpes === par ? 2 : 1;
   if (jugadores === 1 && ganadas > estrellas[numCampo][numHoyo]) {
     estrellas[numCampo][numHoyo] = ganadas;
@@ -308,6 +328,7 @@ function finPartida() {
   pintarMarcador();
   pintarCampos();
   cartelTextoEl.textContent = texto;
+  cartelEl.classList.add("terminada"); // sale «Jugar otra vez»
   cartelEl.classList.remove("oculto");
   espera = setTimeout(function () { if (estado === "fin") abrirTarjeta(); }, 1500);
 }
@@ -339,7 +360,12 @@ el("cerrar-tarjeta").addEventListener("click", function () { tarjetaEl.close(); 
 el("reiniciar").addEventListener("click", function () {
   clearTimeout(espera);
   elegirCampo(numCampo);
-  cartelEl.classList.remove("oculto");
+  cartelEl.classList.remove("oculto", "terminada");
+});
+el("otra").addEventListener("click", function (e) {
+  e.stopPropagation();
+  clearTimeout(espera);
+  empezarPartida(jugadores);
 });
 document.querySelectorAll("[data-jugadores]").forEach(function (b) {
   b.addEventListener("click", function (e) {
@@ -353,51 +379,7 @@ document.querySelectorAll("[data-jugadores]").forEach(function (b) {
 function circulo(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); }
 
 // Lo que no se mueve se dibuja una sola vez por hoyo (va más fluido)
-function prepararFondo() {
-  const h = hoyo(), k = campo(), ancho = ANCHO - BORDE * 2, alto = ALTO - BORDE * 2;
-  fondo = document.createElement("canvas");
-  const c = Lienzo.preparar(fondo, ANCHO, ALTO);
-  c.fillStyle = k.cesped;
-  c.fillRect(BORDE, BORDE, ancho, alto);
-  c.fillStyle = k.raya;
-  for (let y = BORDE; y < ALTO - BORDE; y += 40) c.fillRect(BORDE, y, ancho, 20);
-  c.strokeStyle = c.shadowColor = k.color;
-  c.lineWidth = 3;
-  c.shadowBlur = 20;
-  c.strokeRect(BORDE - 1.5, BORDE - 1.5, ancho + 3, alto + 3);
-  c.shadowBlur = 0;
-  c.fillStyle = "rgba(163,92,255,0.2)";
-  (h.slopes || []).forEach((r) => c.fillRect(r[0], r[1], r[2], r[3]));
-  (h.sand || []).forEach(function (r) {
-    c.fillStyle = "#6b5120";
-    c.beginPath();
-    c.roundRect(r[0], r[1], r[2], r[3], 12);
-    c.fill();
-    c.fillStyle = "rgba(255,214,120,0.5)";
-    for (let i = 0; i < r[2] * r[3] / 80; i++) c.fillRect(r[0] + 6 + ((i * 37) % (r[2] - 12)), r[1] + 6 + ((i * 53) % (r[3] - 12)), 1.6, 1.6);
-  });
-  (h.water || []).forEach(function (r) {
-    c.fillStyle = "#0a3f86";
-    c.fillRect(...r);
-    c.strokeStyle = "#4db4ff";
-    c.lineWidth = 2;
-    c.strokeRect(...r);
-  });
-  c.fillStyle = "#020806";
-  circulo(c, h.cup[0], h.cup[1], RADIO_HOYO);
-  c.fill();
-  c.strokeStyle = "rgba(255,255,255,0.7)";
-  c.lineWidth = 2;
-  c.stroke();
-  (h.walls || []).forEach(function (r) {
-    c.fillStyle = k.muroDentro;
-    c.shadowColor = c.strokeStyle = k.muro;
-    c.shadowBlur = 16;
-    c.fillRect(...r);
-    c.strokeRect(r[0] + 1, r[1] + 1, r[2] - 2, r[3] - 2);
-    c.shadowBlur = 0;
-  });
-}
+function prepararFondo() { fondo = D.fondo(hoyo(), numCampo).c; }
 
 function dibujarObstaculos(h) {
   // Rampas: flechas que se mueven hacia donde empujan
@@ -407,8 +389,6 @@ function dibujarObstaculos(h) {
     ctx.beginPath();
     ctx.rect(r[0], r[1], r[2], r[3]);
     ctx.clip();
-    ctx.strokeStyle = "rgba(190,140,255,0.75)";
-    ctx.lineWidth = 2.2;
     ctx.beginPath();
     for (let x = r[0] - 13; x < r[0] + r[2] + 26; x += 26) for (let y = r[1] - 13; y < r[1] + r[3] + 26; y += 26) {
       const px = x + Math.cos(a) * avance, py = y + Math.sin(a) * avance;
@@ -416,73 +396,16 @@ function dibujarObstaculos(h) {
       ctx.lineTo(px, py);
       ctx.lineTo(px - Math.cos(a + 0.7) * 7, py - Math.sin(a + 0.7) * 7);
     }
-    ctx.stroke();
+    ctx.lineJoin = ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(20,4,60,.55)"; ctx.lineWidth = 5; ctx.stroke();
+    ctx.strokeStyle = "rgba(235,215,255,.9)"; ctx.lineWidth = 2.4; ctx.stroke();
     ctx.restore();
   });
-  // Agua con ondas
-  (h.water || []).forEach(function (r) {
-    ctx.strokeStyle = "rgba(120,200,255,0.55)";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    for (let y = r[1] + 12; y < r[1] + r[3] - 4; y += 16) for (let x = r[0] + 3; x <= r[0] + r[2] - 3; x += 7) {
-      const yy = y + Math.sin(x / 14 + tiempo / 20 + y) * 2.5;
-      if (x === r[0] + 3) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
-    }
-    ctx.stroke();
-  });
+  (h.water || []).forEach((r) => D.agua(ctx, r, tiempo, numCampo === 1));
   // Portales: se entra por uno y se sale por el otro
-  (h.portals || []).forEach((p) => [[p[0], p[1], "#33f0ff"], [p[2], p[3], "#ffb020"]].forEach(function (q) {
-    ctx.fillStyle = "rgba(0,0,0,0.55)";
-    circulo(ctx, q[0], q[1], 14);
-    ctx.fill();
-    ctx.strokeStyle = q[2];
-    ctx.lineWidth = 2.5;
-    for (let i = 0; i < 3; i++) {
-      const s = tiempo * 0.06 + i * 1.4;
-      ctx.globalAlpha = 1 - i * 0.28;
-      ctx.beginPath();
-      ctx.arc(q[0], q[1], 14 - i * 4, s, s + 4.6);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }));
-  // Rebotadores
-  (h.bumpers || []).forEach(function (q) {
-    ctx.fillStyle = "#4a3408";
-    circulo(ctx, q[0], q[1], q[2]);
-    ctx.fill();
-    ctx.strokeStyle = "#ffc83d";
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    ctx.fillStyle = "#ffc83d";
-    circulo(ctx, q[0], q[1], q[2] * 0.42 + Math.sin(tiempo / 12) * 1.2);
-    ctx.fill();
-  });
-  // Bloques que se mueven
-  (h.movers || []).forEach(function (m) {
-    const p = Golf.mover(m, tiempoHoyo);
-    ctx.fillStyle = "#3a2a0c";
-    ctx.fillRect(p.x, m.y, m.w, m.h);
-    ctx.strokeStyle = "#ffb020";
-    ctx.lineWidth = 2.5;
-    ctx.strokeRect(p.x + 1, m.y + 1, m.w - 2, m.h - 2);
-  });
-  // Molinos
-  (h.mills || []).forEach(function (m) {
-    const aspas = Golf.blades(m, tiempoHoyo);
-    ctx.lineCap = "round";
-    [["rgba(255,61,139,0.28)", 14], ["#ff3d8b", 8], ["#ffc1d9", 2]].forEach(function (c) {
-      ctx.strokeStyle = c[0];
-      ctx.lineWidth = c[1];
-      ctx.beginPath();
-      aspas.forEach(function (a) { ctx.moveTo(a[0], a[1]); ctx.lineTo(a[2], a[3]); });
-      ctx.stroke();
-    });
-    ctx.lineCap = "butt";
-    ctx.fillStyle = "#fff";
-    circulo(ctx, m.x, m.y, 5);
-    ctx.fill();
-  });
+  (h.portals || []).forEach(function (p) { D.portal(ctx, p[0], p[1], "51,240,255", tiempo); D.portal(ctx, p[2], p[3], "255,176,32", tiempo); });
+  (h.bumpers || []).forEach(function (q) { const g = golpeados.find((x) => x.q === q); D.rebotador(ctx, q, g ? g.t : 0, tiempo); });
+  (h.movers || []).forEach(function (m) { const p = Golf.mover(m, tiempoHoyo); D.bloque(ctx, p.x, m.y, m.w, m.h, p.v); });
 }
 
 // Puntos que siguen el camino de la bola (con el primer rebote) y aro de fuerza
@@ -530,9 +453,10 @@ function dibujarPunteria(h) {
   ctx.fillRect(ANCHO / 2 - 80, BORDE + 10, 160 * f.potencia, 10);
 }
 
-function dibujar() {
+function dibujar(dt) {
   const h = hoyo();
-  ctx.clearRect(0, 0, ANCHO, ALTO);
+  ctx.save();
+  temblor.aplicar(ctx, dt);
   ctx.drawImage(fondo, 0, 0, ANCHO, ALTO);
   dibujarObstaculos(h);
   if (estado === "apuntar") dibujarPunteria(h);
@@ -551,17 +475,9 @@ function dibujar() {
   ctx.globalAlpha = 1;
   ctx.lineCap = "butt";
 
-  // Bola
-  if (bola.escala > 0.05) {
-    ctx.fillStyle = COLORES[actual];
-    ctx.globalAlpha = 0.3;
-    circulo(ctx, bola.x, bola.y, RADIO * 1.9 * bola.escala);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "#fff";
-    circulo(ctx, bola.x, bola.y, RADIO * bola.escala);
-    ctx.fill();
-  }
+  // Bola, y los molinos por encima
+  if (bola.escala > 0.05) D.bola(ctx, bola.x, bola.y, bola.escala, COLORES_RGB[actual], giro);
+  (h.mills || []).forEach((m) => D.molino(ctx, m, Golf.blades(m, tiempoHoyo), numCampo === 1));
 
   // Aviso de que puedes tirar
   if (estado === "apuntar" && !apunte && !teclas) {
@@ -588,21 +504,11 @@ function dibujar() {
     }
   }
 
-  // Banderita
+  // La banderita se aparta cuando la bola llega
   if (estado !== "dentro") {
-    const x = h.cup[0], y = h.cup[1];
-    ctx.strokeStyle = "#eef0ff";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x, y - 36);
-    ctx.stroke();
-    ctx.fillStyle = "#ff3d8b";
-    ctx.beginPath();
-    ctx.moveTo(x, y - 36);
-    ctx.lineTo(x + 22, y - 29 + Math.sin(tiempo / 10) * 3);
-    ctx.lineTo(x, y - 22);
-    ctx.fill();
+    ctx.globalAlpha = Math.max(0.3, Math.min(1, (Math.hypot(bola.x - h.cup[0], bola.y - (h.cup[1] - 18)) - 14) / 30));
+    D.bandera(ctx, h.cup[0], h.cup[1], tiempo);
+    ctx.globalAlpha = 1;
   }
 
   ondas.forEach(function (o) {
@@ -613,13 +519,8 @@ function dibujar() {
     circulo(ctx, o.x, o.y, o.r + o.t * 0.7);
     ctx.stroke();
   });
-  chispas.forEach(function (o) {
-    ctx.globalAlpha = 1 - o.t / 50;
-    ctx.fillStyle = o.color;
-    circulo(ctx, o.x, o.y, 2.4);
-    ctx.fill();
-  });
   ctx.globalAlpha = 1;
+  particulas.dibujar(ctx);
 
   // Resultado del hoyo, en grande
   if (rotulo) {
@@ -647,6 +548,7 @@ function dibujar() {
     }
     ctx.restore();
   }
+  ctx.restore();
 }
 
 /* ---------- Bucle: la física va a pasos fijos; el dibujo, a lo que dé la pantalla ---------- */
@@ -670,7 +572,9 @@ Lienzo.bucle(function (dt) {
   }
   ondas.forEach(function (o) { o.t += dt; });
   ondas = ondas.filter((o) => o.t < 40);
-  chispas.forEach(function (o) { o.t += dt; o.x += o.vx * dt; o.y += o.vy * dt; o.vx *= 0.96; o.vy *= 0.96; });
-  chispas = chispas.filter((o) => o.t < 50);
-  dibujar();
+  golpeados.forEach(function (o) { o.t -= 0.07 * dt; });
+  golpeados = golpeados.filter((o) => o.t > 0);
+  particulas.actualizar(dt);
+  if (estado === "rodando") Vida.medir(dt);
+  dibujar(dt);
 });

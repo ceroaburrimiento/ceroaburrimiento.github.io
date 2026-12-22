@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Snake","alternateName":"Snake en ligne gratuit (jeu du serpent)","description":"Joue à Snake gratuitement dans ton navigateur, au clavier ou au doigt sur mobile. Mange, grandis et accélère.","url":"https://ceroaburrimiento.github.io/fr/juegos/snake/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -49,13 +50,15 @@
     </div>
 
     <!-- El tablero se dibuja en este "lienzo" (canvas) -->
-    <div class="zona-juego">
-      <canvas id="lienzo" width="480" height="480" aria-label="Plateau de Snake"></canvas>
-      <div id="aviso" class="aviso">
-        <p id="aviso-texto">Touche pour commencer</p>
+    <div class="zona-lienzo">
+      <canvas id="lienzo" class="lienzo-juego" aria-label="Plateau de Snake"></canvas>
+      <div id="cartel" class="cartel">
+        <p id="cartel-texto">Touche pour commencer</p>
         <small>Ordinateur : flèches ou WASD · Mobile : glisse ton doigt</small>
       </div>
     </div>
+
+    <p class="ayuda-controles">Pomme d'or : +3 points · Mûre : raccourcit ta queue</p>
 
     <!-- Botones de dirección para el móvil -->
     <div class="cruceta" aria-label="Commandes">
@@ -70,7 +73,7 @@
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
-      <p>Guide le serpent pour qu'il mange des pommes. Chaque pomme rapporte un point, le rallonge et l'accélère un peu. Tu perds si tu touches un mur ou ta propre queue.</p>
+      <p>Guide le serpent pour qu'il mange des pommes. Chaque pomme rapporte un point, l'allonge et l'accélère un peu. La pomme d'or vaut 3 points et la mûre raccourcit ta queue. Tu perds si tu touches le mur ou ta propre queue.</p>
       <p>Se joue avec les flèches ou WASD, en glissant le doigt ou avec la croix à l'écran. Si tu vas te cogner, la case brille en rouge pour te prévenir.</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
@@ -79,6 +82,9 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

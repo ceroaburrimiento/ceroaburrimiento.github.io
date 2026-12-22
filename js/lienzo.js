@@ -50,7 +50,7 @@ const Lienzo = (function () {
   function bucle(fn) {
     let ultimo = performance.now();
     function fotograma(ahora) {
-      const dt = Math.min(3, (ahora - ultimo) / 16.667); // si el móvil va lento, no da saltos enormes
+      const dt = Math.max(0, Math.min(3, (ahora - ultimo) / 16.667)); // si el móvil va lento, no da saltos enormes
       ultimo = ahora;
       fn(dt, ahora);
       requestAnimationFrame(fotograma);

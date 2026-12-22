@@ -28,7 +28,7 @@ Idioma.agregar({
   "Corredor": "Corredor",
   "Salta y agáchate por una ciudad de neón cada vez más rápida.": "Pule e abaixe numa cidade neon cada vez mais rápida.",
   "Rompebloques": "Quebra-blocos",
-  "Ábrete paso a través de un muro de bolitas de neón.": "Abra caminho por um muro de bolinhas neon.",
+  "Ábrete paso a través de un muro de ladrillos de neón.": "Abra caminho por um muro de tijolos neon.",
   "Mini fútbol": "Mini futebol",
   "Uno contra uno: contra la máquina o contra un amigo.": "Um contra um: contra a máquina ou contra um amigo.",
   "Mayor o menor": "Maior ou menor",

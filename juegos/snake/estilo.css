@@ -10,78 +10,20 @@
   transition: border-color 0.8s;
 }
 
-.zona-juego {
-  position: relative;
-  width: min(92vw, 440px);
-  margin: 0 auto;
-}
+body { --color-juego: var(--verde); }
 
-#lienzo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  border-radius: 16px;
-  background: #0b0b1d;
-  border: 2px solid var(--ambiente);
-  box-shadow: 0 0 calc(14px + var(--tension) * 40px) -2px var(--ambiente);
-  transition: border-color 0.8s, box-shadow 0.8s;
-  /* Que deslizar el dedo no mueva la página */
-  touch-action: none;
-}
-
-/* Cartel encima del tablero (empezar / pausa / fin) */
-.aviso {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 20px;
-  text-align: center;
-  background: rgba(8, 8, 22, 0.78);
-  border-radius: 16px;
-  cursor: pointer;
-  touch-action: none;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-}
-
-.aviso p {
-  margin: 0;
-  font-family: var(--fuente-juego);
-  font-size: clamp(1.3rem, 6vw, 1.8rem);
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  white-space: pre-line;
-  color: var(--verde);
-  text-shadow: 0 0 10px var(--verde), 0 0 26px var(--verde);
-  animation: pulso-texto 1.8s ease-in-out infinite;
-}
-
-@keyframes pulso-texto {
-  50% { opacity: 0.7; }
-}
-
-.aviso small {
-  color: var(--texto-suave);
-  font-weight: 700;
-}
-
-.aviso.oculto {
-  display: none;
-}
+.zona-lienzo { --ancho-lienzo: min(470px, 62vh); }
+.lienzo-juego { aspect-ratio: 1 / 1; }
+.ayuda-controles { margin: 10px auto 0; }
 
 /* Cruceta: 3x3 con las flechas en cruz */
 .cruceta {
   display: grid;
-  grid-template-columns: repeat(3, 64px);
-  grid-template-rows: repeat(3, 64px);
-  gap: 8px;
+  grid-template-columns: repeat(3, 58px);
+  grid-template-rows: repeat(3, 58px);
+  gap: 6px;
   justify-content: center;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 
 .flecha {

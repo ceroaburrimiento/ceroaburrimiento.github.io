@@ -1,5 +1,9 @@
 /* Estilos solo de Minigolf */
-.zona-lienzo { --ancho-lienzo: 400px; }
+/* Que el campo entre entero en la pantalla */
+.zona-lienzo { --ancho-lienzo: clamp(270px, calc((100dvh - 236px) * 0.643), 400px); }
+.otra-golf { display: none; }
+.terminada .otra-golf { display: inline-flex; }
+.terminada .elegir-jugadores small:last-child { display: none; }
 .marcador { max-width: 460px; }
 
 .elegir-jugadores { display: flex; flex-direction: column; align-items: center; gap: 10px; }

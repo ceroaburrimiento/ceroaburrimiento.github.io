@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Orbitron:wght@700;900&display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Snake", "alternateName": "Snake online gratis", "description": "Juega a Snake gratis en el navegador, con teclado o con el dedo en el móvil. Come, crece y acelera.", "url": "https://ceroaburrimiento.github.io/juegos/snake/", "image": "https://ceroaburrimiento.github.io/img/portada.jpg?v=2", "genre": "Arcade", "inLanguage": ["es", "en", "pt", "fr"], "isAccessibleForFree": true, "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
@@ -50,13 +51,15 @@
     </div>
 
     <!-- El tablero se dibuja en este "lienzo" (canvas) -->
-    <div class="zona-juego">
-      <canvas id="lienzo" width="480" height="480" aria-label="Tablero de Snake"></canvas>
-      <div id="aviso" class="aviso">
-        <p id="aviso-texto">Pulsa para empezar</p>
+    <div class="zona-lienzo">
+      <canvas id="lienzo" class="lienzo-juego" aria-label="Tablero de Snake"></canvas>
+      <div id="cartel" class="cartel">
+        <p id="cartel-texto">Pulsa para empezar</p>
         <small>Ordenador: flechas o WASD · Móvil: desliza el dedo</small>
       </div>
     </div>
+
+    <p class="ayuda-controles">Manzana de oro: +3 puntos · Mora: te acorta la cola</p>
 
     <!-- Botones de dirección para el móvil -->
     <div class="cruceta" aria-label="Controles">
@@ -71,7 +74,7 @@
 
     <section class="como-se-juega">
       <h2>Cómo se juega</h2>
-      <p>Guía a la serpiente para que coma manzanas. Cada manzana suma un punto, la hace más larga y un poco más rápida. Pierdes si chocas con la pared o con tu propia cola.</p>
+      <p>Guía a la serpiente para que coma manzanas. Cada manzana suma un punto, la hace más larga y un poco más rápida. La manzana de oro vale 3 y la mora te acorta la cola. Pierdes si chocas con la pared o con tu propia cola.</p>
       <p>Se juega con las flechas o WASD, deslizando el dedo o con la cruceta de la pantalla. Si vas a chocar, la casilla brilla en rojo para avisarte.</p>
       <p class="extra">Gratis, sin anuncios ni registro. Funciona en el móvil y en el ordenador, y tu récord se guarda solo.</p>
       <a class="mas-juegos" href="../../index.html">Más juegos gratis ▸</a>
@@ -80,6 +83,9 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

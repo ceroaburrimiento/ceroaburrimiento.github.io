@@ -2,7 +2,6 @@ Idioma.agregar({
   "Rompebloques": "Quebra-blocos",
   "Vidas": "Vidas",
   "Tablero de Rompebloques": "Tabuleiro do Quebra-blocos",
-  "Ábrete paso por el muro de bolitas. Mueve la pala con el dedo, el ratón o las flechas.": "Abra caminho pelo muro de bolinhas. Mova a raquete com o dedo, o mouse ou as setas.",
   "Poderes:": "Poderes:",
   "pala grande ·": "raquete grande ·",
   "multibola ·": "multibola ·",
@@ -25,6 +24,30 @@ Idioma.agregar({
   "Muro:": "Muro:",
   "Toca o pulsa espacio para lanzar": "Toque ou aperte espaço para lançar",
   "Rompebloques online gratis": "Quebra-blocos online grátis",
-  "Mueve la pala para que la bola no se caiga y rompe el muro de bolitas de neón. Las cian se rompen de un golpe, las ámbar de dos y las rosas de tres.": "Mova a raquete para a bola não cair e quebre o muro de bolinhas neon. As ciano quebram com um golpe, as âmbar com dois e as rosa com três.",
-  "Hay 8 niveles y 3 vidas. A veces caen poderes: pala grande, multibola o bola de fuego que atraviesa el muro.": "São 8 níveis e 3 vidas. Às vezes caem poderes: raquete grande, multibola ou bola de fogo que atravessa o muro.",
 });
+
+// Rompebloques revivido (dic 2026): paisajes, láser, bola explosiva y pantalla final
+Idioma.agregar({
+  "Ábrete paso por el muro y descubre el paisaje que esconde. Mueve la pala con el dedo, el ratón o las flechas.": "Abra caminho pelo muro e descubra a paisagem escondida atrás dele. Mova a barra com o dedo, o mouse ou as setas.",
+  "Mueve la pala para que la bola no se caiga y rompe el muro para descubrir el paisaje que esconde. El cristal se rompe de un golpe, el metal de dos y el rubí de tres.": "Mova a barra para a bola não cair e quebre o muro para descobrir a paisagem escondida. O vidro quebra com um golpe, o metal com dois e o rubi com três.",
+  "Hay 8 niveles y 3 vidas. A veces caen poderes: pala grande, multibola, bola de fuego que atraviesa el muro, láser o bola explosiva.": "São 8 níveis e 3 vidas. Às vezes caem poderes: barra grande, multibola, bola de fogo que atravessa o muro, laser ou bola explosiva.",
+  "bola de fuego ·": "bola de fogo ·",
+  "láser ·": "laser ·",
+  "Empezar en el nivel:": "Começar no nível:",
+  "¡Láser!": "Laser!",
+  "¡Bola explosiva!": "Bola explosiva!",
+  "Mejor racha": "Melhor sequência",
+  "Rotos": "Quebrados",
+  "Ciudad": "Cidade",
+  "Pirámides": "Pirâmides",
+  "Volcán": "Vulcão",
+  "Tesoro": "Tesouro",
+  "Castillo": "Castelo"
+}, [
+  [/^¡Arrasas! (\d+)$/, "Arrasando! $1"],
+  [/^¡Casi! Quedaba un (\d+)% del muro$/, "Quase! Faltavam $1% do muro"],
+  [/^¡Casi! Te han faltado (\d+) puntos$/, "Quase! Faltaram $1 pontos"],
+  [/^Siguiente: (.+)$/, "Próximo: $1"],
+  [/^Nivel (\d+): (.+)$/, "Nível $1: $2"],
+  [/^Nivel (\d+)$/, "Nível $1"],
+]);

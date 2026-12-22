@@ -2,7 +2,6 @@ Idioma.agregar({
   "Rompebloques": "Brick Breaker",
   "Vidas": "Lives",
   "Tablero de Rompebloques": "Brick Breaker board",
-  "Ábrete paso por el muro de bolitas. Mueve la pala con el dedo, el ratón o las flechas.": "Smash through the wall of bricks. Move the paddle with your finger, the mouse or the arrows.",
   "Poderes:": "Power-ups:",
   "pala grande ·": "big paddle ·",
   "multibola ·": "multiball ·",
@@ -29,6 +28,33 @@ Idioma.agregar({
 // Texto para Google (título y «Cómo se juega»)
 Idioma.agregar({
   "Rompebloques online gratis": "Free online Brick Breaker",
-  "Mueve la pala para que la bola no se caiga y rompe el muro de bolitas de neón. Las cian se rompen de un golpe, las ámbar de dos y las rosas de tres.": "Move the paddle so the ball doesn't fall and break the wall of neon balls. Cyan ones break in one hit, amber in two and pink in three.",
-  "Hay 8 niveles y 3 vidas. A veces caen poderes: pala grande, multibola o bola de fuego que atraviesa el muro.": "There are 8 levels and 3 lives. Sometimes power-ups drop: a bigger paddle, multiball or a fireball that goes straight through the wall."
 });
+
+// Rompebloques revivido (dic 2026): paisajes, láser, bola explosiva y pantalla final
+Idioma.agregar({
+  "Ábrete paso por el muro y descubre el paisaje que esconde. Mueve la pala con el dedo, el ratón o las flechas.": "Smash through the wall and reveal the landscape hiding behind it. Move the paddle with your finger, the mouse or the arrows.",
+  "Mueve la pala para que la bola no se caiga y rompe el muro para descubrir el paisaje que esconde. El cristal se rompe de un golpe, el metal de dos y el rubí de tres.": "Move the paddle so the ball doesn't fall, and break the wall to reveal the landscape behind it. Glass breaks in one hit, metal in two and ruby in three.",
+  "Hay 8 niveles y 3 vidas. A veces caen poderes: pala grande, multibola, bola de fuego que atraviesa el muro, láser o bola explosiva.": "There are 8 levels and 3 lives. Sometimes power-ups drop: a bigger paddle, multiball, a fireball that goes straight through the wall, lasers or an exploding ball.",
+  "bola de fuego ·": "fireball ·",
+  "láser ·": "laser ·",
+  "bola explosiva": "exploding ball",
+  "Empezar en el nivel:": "Start at level:",
+  "¡Láser!": "Laser!",
+  "¡Bola explosiva!": "Exploding ball!",
+  "Mejor racha": "Best streak",
+  "Rotos": "Broken",
+  "Ciudad": "City",
+  "Mar": "Sea",
+  "Pirámides": "Pyramids",
+  "Volcán": "Volcano",
+  "Planetas": "Planets",
+  "Tesoro": "Treasure",
+  "Castillo": "Castle"
+}, [
+  [/^¡Arrasas! (\d+)$/, "Crushing it! $1"],
+  [/^¡Casi! Quedaba un (\d+)% del muro$/, "So close! Just $1% of the wall left"],
+  [/^¡Casi! Te han faltado (\d+) puntos$/, "So close! Just $1 points short"],
+  [/^Siguiente: (.+)$/, "Next: $1"],
+  [/^Nivel (\d+): (.+)$/, "Level $1: $2"],
+  [/^Nivel (\d+)$/, "Level $1"],
+]);

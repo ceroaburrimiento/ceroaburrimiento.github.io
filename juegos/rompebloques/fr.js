@@ -2,7 +2,6 @@ Idioma.agregar({
   "Rompebloques": "Casse-briques",
   "Vidas": "Vies",
   "Tablero de Rompebloques": "Plateau du Casse-briques",
-  "Ábrete paso por el muro de bolitas. Mueve la pala con el dedo, el ratón o las flechas.": "Fraie-toi un chemin à travers le mur. Déplace la raquette au doigt, à la souris ou avec les flèches.",
   "Poderes:": "Bonus :",
   "pala grande ·": "grande raquette ·",
   "multibola ·": "multi-balle ·",
@@ -25,6 +24,33 @@ Idioma.agregar({
   "Muro:": "Mur :",
   "Toca o pulsa espacio para lanzar": "Touche ou appuie sur espace pour lancer",
   "Rompebloques online gratis": "Casse-briques en ligne gratuit",
-  "Mueve la pala para que la bola no se caiga y rompe el muro de bolitas de neón. Las cian se rompen de un golpe, las ámbar de dos y las rosas de tres.": "Déplace la raquette pour que la balle ne tombe pas et casse le mur de briques néon. Les cyan cassent en un coup, les ambre en deux et les roses en trois.",
-  "Hay 8 niveles y 3 vidas. A veces caen poderes: pala grande, multibola o bola de fuego que atraviesa el muro.": "Il y a 8 niveaux et 3 vies. Parfois des bonus tombent : grande raquette, multi-balle ou boule de feu qui traverse le mur.",
 });
+
+// Rompebloques revivido (dic 2026): paisajes, láser, bola explosiva y pantalla final
+Idioma.agregar({
+  "Ábrete paso por el muro y descubre el paisaje que esconde. Mueve la pala con el dedo, el ratón o las flechas.": "Ouvre-toi un passage dans le mur et découvre le paysage caché derrière. Déplace la raquette avec le doigt, la souris ou les flèches.",
+  "Mueve la pala para que la bola no se caiga y rompe el muro para descubrir el paisaje que esconde. El cristal se rompe de un golpe, el metal de dos y el rubí de tres.": "Déplace la raquette pour que la balle ne tombe pas et casse le mur pour découvrir le paysage caché. Le verre casse en un coup, le métal en deux et le rubis en trois.",
+  "Hay 8 niveles y 3 vidas. A veces caen poderes: pala grande, multibola, bola de fuego que atraviesa el muro, láser o bola explosiva.": "Il y a 8 niveaux et 3 vies. Parfois des bonus tombent : grande raquette, multiballe, balle de feu qui traverse le mur, laser ou balle explosive.",
+  "bola de fuego ·": "balle de feu ·",
+  "láser ·": "laser ·",
+  "bola explosiva": "balle explosive",
+  "Empezar en el nivel:": "Commencer au niveau :",
+  "¡Láser!": "Laser !",
+  "¡Bola explosiva!": "Balle explosive !",
+  "Mejor racha": "Meilleure série",
+  "Rotos": "Cassées",
+  "Ciudad": "Ville",
+  "Mar": "Mer",
+  "Pirámides": "Pyramides",
+  "Volcán": "Volcan",
+  "Planetas": "Planètes",
+  "Tesoro": "Trésor",
+  "Castillo": "Château"
+}, [
+  [/^¡Arrasas! (\d+)$/, "Tu écrases tout ! $1"],
+  [/^¡Casi! Quedaba un (\d+)% del muro$/, "Presque ! Il restait $1 % du mur"],
+  [/^¡Casi! Te han faltado (\d+) puntos$/, "Presque ! Il te manquait $1 points"],
+  [/^Siguiente: (.+)$/, "Suivant : $1"],
+  [/^Nivel (\d+): (.+)$/, "Niveau $1 : $2"],
+  [/^Nivel (\d+)$/, "Niveau $1"],
+]);

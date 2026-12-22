@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Casse-briques","alternateName":"Casse-briques en ligne gratuit","description":"Casse-briques néon : fraie-toi un chemin à travers un mur de briques, avec 8 niveaux et des bonus. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/rompebloques/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -53,18 +54,23 @@
       <canvas id="lienzo" class="lienzo-juego" aria-label="Plateau du Casse-briques"></canvas>
       <div id="cartel" class="cartel">
         <p id="cartel-texto">Touche pour commencer</p>
-        <small id="cartel-ayuda">Fraie-toi un chemin à travers le mur. Déplace la raquette au doigt, à la souris ou avec les flèches.</small>
+        <small id="cartel-ayuda">Ouvre-toi un passage dans le mur et découvre le paysage caché derrière. Déplace la raquette avec le doigt, la souris ou les flèches.</small>
       </div>
     </div>
 
-    <p class="ayuda-controles">Bonus : <b class="p-g">G</b> grande raquette · <b class="p-m">M</b> multi-balle · <b class="p-f">F</b> boule de feu</p>
+    <p class="ayuda-controles">Bonus : <b class="p-g">G</b> grande raquette · <b class="p-m">M</b> multi-balle · <b class="p-f">F</b> balle de feu · <b class="p-l">L</b> laser · <b class="p-b">B</b> balle explosive</p>
+    <div class="controles" hidden="">
+      <label class="nivel">Commencer au niveau :
+        <select id="empieza"></select>
+      </label>
+    </div>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
-      <p>Déplace la raquette pour que la balle ne tombe pas et casse le mur de briques néon. Les cyan cassent en un coup, les ambre en deux et les roses en trois.</p>
-      <p>Il y a 8 niveaux et 3 vies. Parfois des bonus tombent : grande raquette, multi-balle ou boule de feu qui traverse le mur.</p>
+      <p>Déplace la raquette pour que la balle ne tombe pas et casse le mur pour découvrir le paysage caché. Le verre casse en un coup, le métal en deux et le rubis en trois.</p>
+      <p>Il y a 8 niveaux et 3 vies. Parfois des bonus tombent : grande raquette, multiballe, balle de feu qui traverse le mur, laser ou balle explosive.</p>
       <p class="extra">Gratuit, sans pub ni inscription. Fonctionne sur mobile et ordinateur, et ton record est enregistré automatiquement.</p>
       <a class="mas-juegos" href="/fr/index.html">Plus de jeux gratuits ▸</a>
     </section>
@@ -73,6 +79,8 @@
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
   <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>
