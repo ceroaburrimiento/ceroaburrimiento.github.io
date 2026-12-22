@@ -43,3 +43,15 @@
     height: 44px;
   }
 }
+
+/* El botón de pausa va abajo, en la caja de metal, para no tapar las piezas que vienen */
+.zona-lienzo .vida-pausa {
+  top: auto;
+  bottom: 4.5%;
+  right: 16.6%;
+  transform: translateX(50%);
+}
+.zona-lienzo .vida-pausa:active { transform: translateX(50%) scale(0.92); }
+
+/* Letras de los botones un poco más grandes: se leían mal en el móvil */
+.botones-encaja .boton-tactil[data-accion="guardar"] { font-size: 0.72rem; }

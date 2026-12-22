@@ -23,3 +23,15 @@ Idioma.agregar({
   "Gira y mueve las piezas que caen para completar filas. Cada fila completa desaparece y suma puntos; cuantas más a la vez, mejor.": "Rotate and move the falling pieces to complete rows. Each full row disappears and scores points; the more at once, the better.",
   "Puedes ver las siguientes piezas y guardar una para más tarde. Cada 10 filas, sube de nivel y cae más rápido.": "You can see the next pieces and hold one for later. Every 10 rows the level goes up and pieces fall faster."
 });
+
+// Revivido (dic 2026): cristal, paisajes y rachas
+Idioma.agregar({
+  "Borra con varias piezas seguidas y ganas racha. «Guardar» aparta una pieza para luego.": "Clear lines with several pieces in a row to build a streak. «Hold» saves a piece for later.",
+  "¡Récord superado!": "Record beaten!",
+  "puntos": "points",
+}, [
+  [/^¡Casi! Te han faltado (\d+) puntos$/, "So close! Just $1 points short"],
+  [/^Te faltaba 1 línea para el nivel (\d+)$/, "1 line short of level $1"],
+  [/^Te faltaban (\d+) líneas para el nivel (\d+)$/, "$1 lines short of level $2"],
+  [/^Racha ×(\d+)$/, "Streak ×$1"],
+]);

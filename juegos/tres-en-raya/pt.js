@@ -37,3 +37,20 @@ Idioma.agregar({
   "Pon tres fichas en línea (en fila, en columna o en diagonal) antes que la máquina. Si se llena el tablero sin tres en raya, es empate.": "Coloque três peças em linha (na horizontal, na vertical ou na diagonal) antes da máquina. Se o tabuleiro encher sem ninguém fazer linha, é empate (deu velha).",
   "Hay tres niveles. En Imposible la máquina no falla nunca: el reto es aguantar sin perder y encadenar empates.": "Há três níveis. No Impossível a máquina nunca erra: o desafio é aguentar sem perder e encadear empates.",
 });
+
+// Revivido (dic 2026): robot, estrellas y resultado
+Idioma.agregar({
+  "A ver cuánto aguantas.": "Vamos ver quanto você aguenta.",
+  "Ganadas": "Vitórias",
+  "Empates seguidos": "Empates seguidos",
+  "Gana 1, 3 y 5 seguidas": "Ganhe 1, 3 e 5 seguidas",
+  "¡Has ganado una estrella! ⭐": "Você ganhou uma estrela! ⭐",
+  "¡Tres estrellas! Este nivel es tuyo ⭐⭐⭐": "Três estrelas! Este nível é seu ⭐⭐⭐",
+  "Gana 1 más para otra estrella": "Ganhe mais 1 para outra estrela",
+  "Ahora prueba el Imposible": "Agora tente o Impossível",
+  "¿Te atreves con un nivel más?": "Encara mais um nível?",
+  "En Fácil, Medio y Difícil, gana 1, 3 y 5 partidas seguidas para llevarte sus tres estrellas. En Imposible la máquina no falla nunca: el reto es aguantar sin perder y encadenar empates.": "No Fácil, Médio e Difícil, ganhe 1, 3 e 5 partidas seguidas para levar as três estrelas. No Impossível a máquina nunca erra: o desafio é aguentar sem perder e encadear empates.",
+}, [
+  [/^Gana (\d+) seguidas para otra estrella$/, "Ganhe $1 seguidas para outra estrela"],
+  [/^Adiós a tu racha de (\d+)$/, "Adeus à sua sequência de $1"],
+]);

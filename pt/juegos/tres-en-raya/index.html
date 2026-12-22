@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Jogo da velha","alternateName":"Jogo da velha online grátis","description":"Jogue jogo da velha contra a máquina, grátis no navegador. Quatro níveis, do fácil ao impossível.","url":"https://ceroaburrimiento.github.io/pt/juegos/tres-en-raya/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -48,14 +49,26 @@
       <div class="dato maquina">Máquina <b class="fo">O</b><strong id="puntos-maquina">0</strong></div>
     </div>
 
-    <p id="mensaje" class="mensaje">Sua vez: coloque seu X</p>
-    <p id="pique" class="pique"></p>
+    <!-- El robot (lo dibuja dibujos.js) y lo que dice -->
+    <div class="rival">
+      <div id="robot" class="robot" data-cara="normal"></div>
+      <div class="bocadillo">
+        <p id="mensaje" aria-live="polite">Sua vez: coloque seu X</p>
+        <p id="pique" class="pique"></p>
+      </div>
+    </div>
 
     <!-- Las 9 casillas las crea juego.js -->
-    <div id="tablero" class="tablero"></div>
+    <div class="mesa">
+      <div id="tablero" class="tablero"></div>
+      <svg id="raya" class="raya" viewBox="0 0 300 300" aria-hidden="true"></svg>
+    </div>
 
-    <!-- Solo se ve en modo Imposible -->
-    <p id="racha" class="racha panel" hidden=""></p>
+    <!-- Durante la partida, tus estrellas o medallas; al acabar, el resultado -->
+    <div class="bajo-mesa">
+      <p id="racha" class="racha panel" hidden=""></p>
+      <div id="resultado" class="resultado" hidden=""></div>
+    </div>
 
     <div class="controles">
       <label class="nivel">
@@ -73,7 +86,7 @@
     <section class="como-se-juega">
       <h2>Como jogar</h2>
       <p>Coloque três peças em linha (na horizontal, na vertical ou na diagonal) antes da máquina. Se o tabuleiro encher sem ninguém fazer linha, é empate (deu velha).</p>
-      <p>Há três níveis. No Impossível a máquina nunca erra: o desafio é aguentar sem perder e encadear empates.</p>
+      <p>No Fácil, Médio e Difícil, ganhe 1, 3 e 5 partidas seguidas para levar as três estrelas. No Impossível a máquina nunca erra: o desafio é aguentar sem perder e encadear empates.</p>
       <p class="extra">Grátis, sem anúncios e sem cadastro. Funciona no celular e no computador, e o seu recorde é salvo automaticamente.</p>
       <a class="mas-juegos" href="/pt/index.html">Mais jogos grátis ▸</a>
     </section>
@@ -81,6 +94,8 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>

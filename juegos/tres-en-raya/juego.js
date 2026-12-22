@@ -9,6 +9,9 @@
    - Imposible: empieza ella, juega perfecto, te pone trampas
                 y se ríe de ti. No se le puede ganar: el reto
                 es aguantar empates seguidos (con récord y medallas).
+   En los demás niveles cuentan las victorias seguidas: 1, 3 y 5
+   dan una, dos y tres estrellas. El empate no rompe la racha.
+   La madera, las fichas y el robot están en dibujos.js.
    ========================================================= */
 
 const TU = "X";
@@ -66,20 +69,15 @@ const AMBIENTES = {
   imposible: { color: "var(--morado)", tension: 0.7 },
 };
 
-// Fichas dibujadas (pathLength="1" permite animar el trazo)
-const DIBUJO_X =
-  '<svg viewBox="0 0 100 100" aria-hidden="true">' +
-  '<path class="trazo" pathLength="1" d="M27 27 L73 73"/>' +
-  '<path class="trazo segundo" pathLength="1" d="M73 27 L27 73"/></svg>';
-const DIBUJO_O =
-  '<svg viewBox="0 0 100 100" aria-hidden="true">' +
-  '<circle class="trazo" pathLength="1" cx="50" cy="50" r="25" transform="rotate(-90 50 50)"/></svg>';
+const ESTRELLAS = [1, 3, 5]; // victorias seguidas para cada estrella (Fácil, Medio y Difícil)
 
 // Elementos de la página
 const tableroEl = document.getElementById("tablero");
 const mensajeEl = document.getElementById("mensaje");
 const piqueEl = document.getElementById("pique");
 const rachaEl = document.getElementById("racha");
+const rayaEl = document.getElementById("raya");
+const resultadoEl = document.getElementById("resultado");
 const nivelEl = document.getElementById("nivel");
 const botonReiniciar = document.getElementById("reiniciar");
 const puntosEl = {
@@ -99,6 +97,13 @@ const puntos = { tu: 0, empate: 0, maquina: 0 };
 // en el navegador con localStorage, así no se pierde al cerrar)
 let racha = 0;
 let record = Number(localStorage.getItem(CLAVE_RECORD)) || 0;
+
+// Los otros niveles: victorias seguidas y la mejor racha de cada uno (guardada)
+const victorias = { facil: 0, medio: 0, dificil: 0 };
+function claveVictorias(nivel) { return "tres-en-raya-victorias-" + nivel; }
+function mejorRacha(nivel) { return Number(localStorage.getItem(claveVictorias(nivel))) || 0; }
+function estrellasDe(n) { return ESTRELLAS.filter(function (v) { return n >= v; }).length; }
+let acabadoEn = 0;
 
 // Crear las 9 casillas (botones) una sola vez
 const casillas = [];
@@ -130,14 +135,15 @@ function jugadaHumana(i) {
   if (comprobarFinal()) return;
 
   actualizarAmbiente();
-  if (esImposible()) piqueEl.textContent = "🤖 " + alAzar(PIQUES.tuJugada);
+  if (esImposible()) piqueEl.textContent = alAzar(PIQUES.tuJugada);
+  Robot.cara("piensa");
   turnoMaquina = true;
   mensajeEl.textContent = "La máquina está pensando…";
   // Pequeña pausa para que parezca que la máquina "piensa"
   const id = partidaId;
   setTimeout(function () {
     if (id === partidaId) jugadaMaquina(); // por si empezaste otra partida
-  }, 800);
+  }, 620);
 }
 
 function jugadaMaquina() {
@@ -146,6 +152,9 @@ function jugadaMaquina() {
   if (!comprobarFinal()) {
     mensajeEl.textContent = "Te toca: pon tu " + TU;
     const teAmenaza = actualizarAmbiente();
+    // Se ríe si está a punto de ganar y se asusta si lo estás tú
+    const tuPuedes = buscarAmenazas(tablero).some(function (a) { return a.de === TU; });
+    Robot.cara(tuPuedes ? "susto" : teAmenaza ? "rie" : "normal");
     const nivel = nivelEl.value;
     if (teAmenaza && (nivel === "dificil" || nivel === "imposible")) {
       Efectos.sonido("latido");
@@ -191,10 +200,12 @@ function actualizarAmbiente() {
 
 function poner(i, ficha) {
   tablero[i] = ficha;
-  casillas[i].innerHTML = ficha === TU ? DIBUJO_X : DIBUJO_O;
+  casillas[i].innerHTML = '<span class="ficha"></span>';
   casillas[i].classList.add(ficha === TU ? "x" : "o");
   casillas[i].setAttribute("aria-label", "Casilla " + (i + 1) + ": " + ficha);
   Efectos.sonido(ficha === TU ? "tuyo" : "maquina");
+  Efectos.sonido("pieza");
+  if (ficha === TU) Efectos.vibrar(12);
   casillas[i].disabled = true;
 }
 
@@ -223,9 +234,11 @@ function comprobarFinal() {
   let final = null;
 
   if (resultado) {
-    resultado.linea.forEach(function (i) {
+    resultado.linea.forEach(function (i, orden) {
       casillas[i].classList.add("ganadora");
+      casillas[i].style.setProperty("--orden", orden);
     });
+    dibujarRaya(resultado);
     final = resultado.ganador === TU ? "tu" : "maquina";
   } else if (casillasLibres(tablero).length === 0) {
     final = "empate";
@@ -247,12 +260,65 @@ function comprobarFinal() {
   } else {
     Efectos.sonido("empate");
   }
-  if (esImposible()) finalImposible(final);
+  Robot.cara(final === "tu" ? "triste" : final === "maquina" ? "rie" : "susto");
+  const nota = esImposible() ? finalImposible(final) : finalNormal(final);
+  const id = partidaId;
+  setTimeout(function () { if (id === partidaId) mostrarResultado(nota); }, Vida.reducido ? 200 : 900);
+  acabadoEn = performance.now();
 
   terminado = true;
   casillas.forEach(function (c) { c.disabled = true; });
   actualizarAmbiente();
   return true;
+}
+
+// La raya de luz que une las tres fichas
+function dibujarRaya(resultado) {
+  function centro(i) { return { x: 50 + (i % 3) * 100, y: 50 + Math.floor(i / 3) * 100 }; }
+  const a = centro(resultado.linea[0]);
+  const b = centro(resultado.linea[2]);
+  const largo = Math.hypot(b.x - a.x, b.y - a.y);
+  const ex = ((b.x - a.x) / largo) * 34;
+  const ey = ((b.y - a.y) / largo) * 34;
+  rayaEl.innerHTML = '<path pathLength="1" d="M' + (a.x - ex) + " " + (a.y - ey) + "L" + (b.x + ex) + " " + (b.y + ey) + '"/>';
+  rayaEl.setAttribute("class", "raya " + (resultado.ganador === TU ? "x" : "o"));
+}
+
+// Debajo del tablero: cómo vas y el botón para seguir
+function mostrarResultado(nota) {
+  const nivel = nivelEl.value;
+  const imposible = esImposible();
+  rachaEl.hidden = true;
+  Vida.final(resultadoEl, {
+    datos: [["Ganadas", puntos.tu], [imposible ? "Empates seguidos" : "Racha", imposible ? racha : victorias[nivel]], ["Mejor racha", imposible ? record : mejorRacha(nivel)]],
+    nota: nota, alPulsar: nuevaPartida,
+  });
+  resultadoEl.hidden = false;
+}
+
+// Fácil, Medio y Difícil: victorias seguidas y estrellas
+function finalNormal(final) {
+  const nivel = nivelEl.value;
+  const perdida = victorias[nivel];
+  if (final === "maquina") {
+    victorias[nivel] = 0;
+    return perdida > 1 ? "Adiós a tu racha de " + perdida : "";
+  }
+  if (final === "tu") {
+    victorias[nivel]++;
+    const antes = mejorRacha(nivel);
+    if (victorias[nivel] > antes) {
+      localStorage.setItem(claveVictorias(nivel), victorias[nivel]);
+      if (estrellasDe(victorias[nivel]) > estrellasDe(antes)) {
+        Efectos.sonido("estrella");
+        return estrellasDe(victorias[nivel]) === 3 ? "¡Tres estrellas! Este nivel es tuyo ⭐⭐⭐" : "¡Has ganado una estrella! ⭐";
+      }
+    }
+  }
+  const meta = ESTRELLAS.find(function (v) { return v > victorias[nivel] && v > mejorRacha(nivel); });
+  if (!meta) return nivel === "dificil" ? "Ahora prueba el Imposible" : "¿Te atreves con un nivel más?";
+  const faltan = meta - victorias[nivel];
+  return faltan === 1 ? "Gana 1 más para otra estrella" : "Gana " + faltan + " seguidas para otra estrella";
 }
 
 function sumarPunto(quien) {
@@ -266,14 +332,14 @@ function finalImposible(final) {
   if (final === "maquina") {
     const perdida = racha;
     racha = 0;
-    piqueEl.textContent = "🤖 " + alAzar(PIQUES.ganaMaquina);
+    piqueEl.textContent = alAzar(PIQUES.ganaMaquina);
     if (perdida > 0) {
       piqueEl.textContent += " Adiós a tu racha de " + perdida + ".";
     }
   } else {
     // En Imposible solo puedes empatar: cada empate suma a la racha
     racha++;
-    piqueEl.textContent = "🤖 " + alAzar(PIQUES.empate);
+    piqueEl.textContent = alAzar(PIQUES.empate);
 
     const medalla = MEDALLAS.find(function (m) { return m.empates === racha; });
     if (medalla) {
@@ -288,10 +354,19 @@ function finalImposible(final) {
     }
   }
   pintarRacha();
+  const siguiente = MEDALLAS.find(function (m) { return m.empates > racha; });
+  return siguiente ? "Aguanta " + (siguiente.empates - racha) + " más para " + siguiente.nombre : "Eres una leyenda. Nadie llega tan lejos.";
 }
 
 function pintarRacha() {
-  rachaEl.hidden = !esImposible();
+  rachaEl.hidden = false;
+  if (!esImposible()) {
+    const nivel = nivelEl.value;
+    const n = estrellasDe(mejorRacha(nivel));
+    rachaEl.innerHTML = '<span class="estrellas" aria-label="' + n + '/3">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < n ? "si" : "") + '">★</i>'; }).join("") + "</span>" +
+      "<small>Gana 1, 3 y 5 seguidas</small>";
+    return;
+  }
   const siguiente = MEDALLAS.find(function (m) { return m.empates > racha; });
   const ganadas = MEDALLAS.filter(function (m) { return m.empates <= record; })
     .map(function (m) { return m.nombre.split(" ")[0]; }).join(" ");
@@ -426,6 +501,10 @@ function nuevaPartida() {
   tablero = Array(9).fill(null);
   terminado = false;
   turnoMaquina = false;
+  rayaEl.innerHTML = "";
+  resultadoEl.hidden = true;
+  Vida.quitarFinal(resultadoEl);
+  Robot.cara("normal");
   casillas.forEach(function (c) {
     c.innerHTML = "";
     c.className = "casilla";
@@ -441,13 +520,15 @@ function nuevaPartida() {
     // En Imposible empieza la máquina, en una esquina (la apertura más traicionera)
     turnoMaquina = true;
     mensajeEl.textContent = "La máquina empieza…";
-    piqueEl.textContent = "🤖 A ver cuánto aguantas.";
+    piqueEl.textContent = "A ver cuánto aguantas.";
+    Robot.cara("piensa");
     setTimeout(function () {
       if (id !== partidaId) return;
       poner(alAzar([0, 2, 6, 8]), MAQUINA);
       turnoMaquina = false;
+      Robot.cara("normal");
       mensajeEl.textContent = "Te toca: pon tu " + TU;
-    }, 1000);
+    }, 800);
   } else {
     mensajeEl.textContent = "Te toca: pon tu " + TU;
   }
@@ -455,11 +536,20 @@ function nuevaPartida() {
 
 // Si abandonas una partida empezada, pierdes la racha (¡nada de trampas!)
 function abandonarYEmpezar() {
-  if (!terminado && tablero.includes(TU)) racha = 0;
+  if (!terminado && tablero.includes(TU)) {
+    if (document.body.dataset.nivel === "imposible") racha = 0;
+    else victorias[document.body.dataset.nivel] = 0;
+  }
   nuevaPartida();
 }
 
 botonReiniciar.addEventListener("click", abandonarYEmpezar);
+// Teclado: 1 a 9 son las casillas, en el orden en que se leen. Intro, otra partida
+document.addEventListener("keydown", function (e) {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || document.activeElement === nivelEl) return;
+  if (/^[1-9]$/.test(e.key)) jugadaHumana(Number(e.key) - 1);
+  else if (e.key === "Enter" && terminado && performance.now() - acabadoEn > 500 && !(e.target.closest && e.target.closest("button:not(:disabled), a"))) nuevaPartida();
+});
 // Al cambiar de nivel empieza una partida nueva
 nivelEl.addEventListener("change", abandonarYEmpezar);
 

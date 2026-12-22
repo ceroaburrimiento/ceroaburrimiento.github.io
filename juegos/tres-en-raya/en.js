@@ -41,3 +41,20 @@ Idioma.agregar({
   "Pon tres fichas en línea (en fila, en columna o en diagonal) antes que la máquina. Si se llena el tablero sin tres en raya, es empate.": "Get three in a row (across, down or diagonally) before the computer does. If the board fills up with no line, it's a draw.",
   "Hay tres niveles. En Imposible la máquina no falla nunca: el reto es aguantar sin perder y encadenar empates.": "There are three levels. On Impossible the computer never makes a mistake: the challenge is to hold on and chain draws."
 });
+
+// Revivido (dic 2026): robot, estrellas y resultado
+Idioma.agregar({
+  "A ver cuánto aguantas.": "Let's see how long you last.",
+  "Ganadas": "Wins",
+  "Empates seguidos": "Draws in a row",
+  "Gana 1, 3 y 5 seguidas": "Win 1, 3 and 5 in a row",
+  "¡Has ganado una estrella! ⭐": "You won a star! ⭐",
+  "¡Tres estrellas! Este nivel es tuyo ⭐⭐⭐": "Three stars! This level is yours ⭐⭐⭐",
+  "Gana 1 más para otra estrella": "Win 1 more for another star",
+  "Ahora prueba el Imposible": "Now try Impossible",
+  "¿Te atreves con un nivel más?": "Dare to go up a level?",
+  "En Fácil, Medio y Difícil, gana 1, 3 y 5 partidas seguidas para llevarte sus tres estrellas. En Imposible la máquina no falla nunca: el reto es aguantar sin perder y encadenar empates.": "On Easy, Medium and Hard, win 1, 3 and 5 games in a row to earn all three stars. On Impossible the computer never makes a mistake: the challenge is to hold on and chain draws.",
+}, [
+  [/^Gana (\d+) seguidas para otra estrella$/, "Win $1 in a row for another star"],
+  [/^Adiós a tu racha de (\d+)$/, "Goodbye to your streak of $1"],
+]);

@@ -32,3 +32,17 @@ Idioma.agregar({
   "Espera a que la pantalla se ponga verde y toca lo más rápido que puedas. Si tocas antes, no vale. Tras cinco intentos verás tu media en milisegundos.": "Espere a tela ficar verde e toque o mais rápido que puder. Se tocar antes, não vale. Depois de cinco tentativas você vê sua média em milissegundos.",
   "En Difícil aparecen colores falsos para engañarte: solo vale el verde. ¿Eres tortuga o rayo?": "No Difícil aparecem cores falsas para te enganar: só vale o verde. Você é tartaruga ou raio?",
 });
+
+// Revivido (dic 2026): carrera contra tu récord
+Idioma.agregar({
+  "El coche azul es tu mejor toque: ¡gánale!": "O carro azul é o seu toque mais rápido: vença!",
+  "Tu récord": "Seu recorde",
+  "Rival": "Rival",
+  "¡Eso ha sido adivinar!": "Isso foi adivinhar!",
+  "Más rápido": "Mais rápido",
+  "Más lento": "Mais lento",
+  "¡No hay nadie más rápido que tú!": "Ninguém é mais rápido que você!",
+}, [
+  [/^Tu récord te gana por (\d+) ms$/, "Seu recorde ganha por $1 ms"],
+  [/^A (\d+) ms de: (.+) (\S+)$/, "A $1 ms de: $2 $3"],
+]);

@@ -6,6 +6,8 @@
    - 5 intentos por ronda → tu media y una etiqueta (🐢 … ⚡).
    - Difícil: durante la espera hay colores falsos (amarillo, azul)
      para engañarte. Solo vale el VERDE.
+   - Corres contra tu mejor toque: el coche azul sale en ese tiempo.
+   La pista, el semáforo y los coches están en dibujos.js.
    ========================================================= */
 
 const INTENTOS_POR_RONDA = 5;
@@ -31,6 +33,11 @@ const recordMediaEl = document.getElementById("record-media");
 const recordMejorEl = document.getElementById("record-mejor");
 const intentosEl = document.getElementById("intentos");
 const nivelEl = document.getElementById("nivel");
+const rivalEl = document.getElementById("rival");
+
+const MINIMO = 80; // por debajo de esto no es reflejo, es adivinar: no cuenta
+const RIVAL_PRIMERO = 400; // ms del rival mientras no tengas un toque guardado
+function msRival() { return Number(localStorage.getItem("reflejos-mejor")) || RIVAL_PRIMERO; }
 
 // Estado
 // "inicio", "espera", "ya", "pronto", "resultado", "final"
@@ -51,6 +58,7 @@ function pintarRecords() {
   const mejor = localStorage.getItem("reflejos-mejor");
   recordMediaEl.textContent = media ? media + " ms" : "—";
   recordMejorEl.textContent = mejor ? mejor + " ms" : "—";
+  rivalEl.textContent = mejor ? "Tu récord · " + mejor + " ms" : "Rival · " + RIVAL_PRIMERO + " ms";
 }
 
 function pintarIntentos() {
@@ -59,11 +67,17 @@ function pintarIntentos() {
   for (let i = 0; i < INTENTOS_POR_RONDA; i++) {
     const li = document.createElement("li");
     if (i < tiempos.length) {
-      li.textContent = tiempos[i];
+      // Barra: cuanto más corta, más rápido
+      const barra = document.createElement("i");
+      barra.style.setProperty("--alto", Math.max(8, Math.min(100, (tiempos[i] - 100) / 4)) + "%");
+      barra.className = tiempos[i] < 250 ? "rapido" : tiempos[i] < 360 ? "medio" : "lento";
+      const numero = document.createElement("span");
+      numero.textContent = tiempos[i];
+      li.append(barra, numero);
       li.className = "hecho" + (tiempos[i] === mejor && tiempos.length > 1 ? " mejor" : "");
     } else if (i === tiempos.length && (estado === "espera" || estado === "ya")) {
       li.className = "actual";
-      li.textContent = "…";
+      li.innerHTML = "<span>…</span>";
     }
     intentosEl.appendChild(li);
   }
@@ -71,6 +85,7 @@ function pintarIntentos() {
 }
 
 function ponerZona(clase, titulo, detalle) {
+  if (zonaEl.classList.contains("vida-final")) Vida.quitarFinal(zonaEl);
   zonaEl.className = "zona" + (clase ? " " + clase : "");
   tituloEl.innerHTML = titulo;
   detalleEl.innerHTML = detalle || "";
@@ -88,6 +103,7 @@ function limpiarTemporizadores() {
 function empezarEspera() {
   limpiarTemporizadores();
   estado = "espera";
+  Pista.espera();
   ponerZona("esperando", "Espera…", "Toca cuando se ponga <b>verde</b>");
   pintarIntentos();
 
@@ -119,9 +135,12 @@ function trampa() {
   if (estado !== "espera") return;
   const clase = Math.random() < 0.5 ? "trampa-amarilla" : "trampa-azul";
   ponerZona(clase, "¿YA?", "");
+  Pista.luces(clase === "trampa-azul" ? "azul" : "amarilla");
   Efectos.sonido("peligro");
   temporizadores.push(setTimeout(function () {
-    if (estado === "espera") ponerZona("esperando", "Espera…", "Solo vale el <b>verde</b>");
+    if (estado !== "espera") return;
+    ponerZona("esperando", "Espera…", "Solo vale el <b>verde</b>");
+    Pista.luces(null);
   }, 380));
 }
 
@@ -130,6 +149,7 @@ function ponerVerde() {
   clearInterval(latido);
   estado = "ya";
   ponerZona("ya", "¡YA!", "");
+  Pista.ya(msRival());
   Efectos.sonido("ya");
   Efectos.ambiente("var(--verde)", 0.15);
   // Medimos desde el momento en que el verde llega a la pantalla
@@ -151,15 +171,17 @@ function tocar(momento) {
   } else if (estado === "ya") {
     // Si tocas tan rápido que el verde aún no se ha pintado, cuenta desde ya
     const ms = Math.max(1, Math.round(momento - (momentoVerde || momento)));
-    registrar(ms);
+    if (ms < MINIMO) demasiadoPronto(true);
+    else registrar(ms);
   }
 }
 
-function demasiadoPronto() {
+function demasiadoPronto(adivinado) {
   limpiarTemporizadores();
   bloqueadoHasta = performance.now() + 400;
   estado = "pronto";
-  ponerZona("pronto", "¡Demasiado pronto!", "Este intento no cuenta.<br>Toca para repetirlo.");
+  Pista.pronto();
+  ponerZona("pronto", "¡Demasiado pronto!", (adivinado ? "¡Eso ha sido adivinar!" : "Este intento no cuenta.") + "<br>Toca para repetirlo.");
   Efectos.sonido("fallo");
   Efectos.sacudir();
   Efectos.vibrar(60);
@@ -172,6 +194,7 @@ function registrar(ms) {
   tiempos.push(ms);
   bloqueadoHasta = performance.now() + (tiempos.length === INTENTOS_POR_RONDA ? 900 : 350);
   Efectos.vibrar(15);
+  Pista.salir();
 
   // ¿Mejor toque de siempre?
   const mejorAntes = Number(localStorage.getItem("reflejos-mejor")) || Infinity;
@@ -180,6 +203,9 @@ function registrar(ms) {
     localStorage.setItem("reflejos-mejor", ms);
     nota = "<br>🔥 ¡Tu toque más rápido!";
     Efectos.sonido("estrella");
+  } else if (ms > mejorAntes) {
+    nota = "<br>Tu récord te gana por " + (ms - mejorAntes) + " ms";
+    Efectos.sonido("pareja");
   } else {
     Efectos.sonido("pareja");
   }
@@ -211,11 +237,14 @@ function finalDeRonda() {
     Efectos.sonido("ganar");
   }
 
-  ponerZona(
-    "final",
-    '<span class="etiqueta">' + etiqueta.emoji + "</span><br>" + etiqueta.nombre,
-    "Tu media: <b>" + media + " ms</b>" + extra + "<br>Toca para otra ronda"
-  );
+  // Lo que falta para el siguiente animal
+  const puesto = ETIQUETAS.indexOf(etiqueta);
+  const mejor = ETIQUETAS[puesto - 1];
+  ponerZona("final", '<span class="etiqueta">' + etiqueta.emoji + "</span><br>" + etiqueta.nombre, "Tu media: <b>" + media + " ms</b>" + extra);
+  Vida.final(zonaEl, {
+    datos: [["Más rápido", Math.min.apply(null, tiempos) + " ms"], ["Más lento", Math.max.apply(null, tiempos) + " ms"], ["Mejor media", localStorage.getItem(claveMedia()) + " ms"]],
+    nota: mejor ? "A " + (media - mejor.hasta + 1) + " ms de: " + mejor.nombre + " " + mejor.emoji : "¡No hay nadie más rápido que tú!",
+  });
   Efectos.ambiente("var(--morado)", 0.1);
   pintarRecords();
   pintarIntentos();
@@ -243,6 +272,7 @@ nivelEl.addEventListener("change", function () {
   limpiarTemporizadores();
   tiempos = [];
   estado = "inicio";
+  Pista.quieta();
   ponerZona("", "Toca para empezar", nivelEl.value === "dificil"
     ? "Cuidado: habrá colores falsos.<br>Solo vale el <b>verde</b>."
     : "Cuando la pantalla se ponga <b>verde</b>, toca lo más rápido que puedas.");
@@ -256,6 +286,7 @@ document.addEventListener("visibilitychange", function () {
   if (document.hidden && (estado === "espera" || estado === "ya")) {
     limpiarTemporizadores();
     estado = "pronto";
+    Pista.quieta();
     ponerZona("pronto", "En pausa", "Toca para repetir el intento");
   }
 });

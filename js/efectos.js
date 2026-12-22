@@ -508,6 +508,7 @@ window.addEventListener("keydown", function (e) {
   function empezar() {
     colocarTitulo();
     if (document.fonts) document.fonts.ready.then(colocarTitulo);
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", colocarTitulo); // la letra puede llegar tarde
     window.addEventListener("resize", colocarTitulo);
 
     // El número del marcador da un salto cuando cambia (si cambia sin parar, no)

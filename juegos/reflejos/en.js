@@ -38,3 +38,17 @@ Idioma.agregar({
   "Espera a que la pantalla se ponga verde y toca lo más rápido que puedas. Si tocas antes, no vale. Tras cinco intentos verás tu media en milisegundos.": "Wait for the screen to turn green and tap as fast as you can. Tapping early doesn't count. After five tries you'll see your average in milliseconds.",
   "En Difícil aparecen colores falsos para engañarte: solo vale el verde. ¿Eres tortuga o rayo?": "On Hard, fake colours appear to trick you: only green counts. Are you a tortoise or lightning?"
 });
+
+// Revivido (dic 2026): carrera contra tu récord
+Idioma.agregar({
+  "El coche azul es tu mejor toque: ¡gánale!": "The blue car is your fastest tap: beat it!",
+  "Tu récord": "Your best",
+  "Rival": "Rival",
+  "¡Eso ha sido adivinar!": "That was a guess!",
+  "Más rápido": "Fastest",
+  "Más lento": "Slowest",
+  "¡No hay nadie más rápido que tú!": "Nobody is faster than you!",
+}, [
+  [/^Tu récord te gana por (\d+) ms$/, "Your best beats you by $1 ms"],
+  [/^A (\d+) ms de: (.+) (\S+)$/, "$1 ms away from: $2 $3"],
+]);

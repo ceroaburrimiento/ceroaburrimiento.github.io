@@ -1,28 +1,41 @@
 /* Estilos solo de Reflejos */
 
 .marcador {
-  max-width: 420px;
-  margin-bottom: 16px;
+  max-width: 440px;
+  margin-bottom: 14px;
+}
+.marcador strong { white-space: nowrap; font-size: clamp(1rem, 5.4vw, 1.6rem); }
+.zona .vida-datos strong { white-space: nowrap; font-size: clamp(0.95rem, 4.6vw, 1.25rem); }
+@media (max-height: 620px) {
+  .marcador { margin-bottom: 8px; }
+  .zona.final { gap: 5px; }
+  .zona .chapa { font-size: 0.6rem; padding: 1px 6px; }
+  .zona.final .etiqueta { display: none; }
+  .zona.final .zona-titulo br { display: none; }
+  .zona.final .zona-titulo { font-size: 1.5rem; }
+  .zona.final .vida-otra { min-height: 40px; padding: 6px 22px; }
 }
 
 /* ---------- La zona que se toca ---------- */
 
 .zona {
   --color-zona: var(--cian);
-  width: min(92vw, 440px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: min(92vw, 440px, max(230px, calc((100svh - 300px) * 0.8)));
   aspect-ratio: 4 / 5;
-  max-height: 58vh;
   margin: 0 auto;
   border-radius: 24px;
   border: 2px solid var(--color-zona);
-  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--color-zona) 22%, #0b0b1d), #0b0b1d 75%);
-  box-shadow: 0 0 30px -6px var(--color-zona), inset 0 0 40px -10px var(--color-zona);
+  background: #0b0b1d;
+  box-shadow: 0 0 34px -4px var(--color-zona);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 24px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 25% 20px 16px; /* deja libre el semáforo */
   text-align: center;
   cursor: pointer;
   touch-action: manipulation;
@@ -31,6 +44,32 @@
   transition: border-color 0.12s, box-shadow 0.12s;
   outline: none;
 }
+.zona:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.pista {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Nombre de cada coche, a sus pies */
+.chapa {
+  position: absolute;
+  bottom: 1.6%;
+  transform: translateX(-50%);
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(8, 6, 24, 0.82);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.chapa.tuya { left: 24.5%; color: #ff9cc4; }
+.chapa.rival { left: 75.5%; color: #9fe9ff; }
 
 .zona-titulo {
   margin: 0;
@@ -38,16 +77,20 @@
   font-size: clamp(1.8rem, 9vw, 3rem);
   font-weight: 900;
   line-height: 1.1;
-  color: var(--color-zona);
-  text-shadow: 0 0 12px var(--color-zona), 0 0 32px var(--color-zona);
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 14px var(--color-zona), 0 0 34px var(--color-zona);
 }
 
 .zona-detalle {
   margin: 0;
-  color: var(--texto-suave);
+  color: #fff;
   font-weight: 700;
   max-width: 300px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: rgba(8, 6, 24, 0.66);
 }
+.zona-detalle:empty { display: none; }
 
 .zona-detalle b {
   color: var(--verde);
@@ -69,7 +112,7 @@
 .zona.ya {
   --color-zona: var(--verde);
   transition: none;
-  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--verde) 45%, #0b0b1d), #0b3a24 85%);
+  box-shadow: 0 0 60px 4px var(--verde);
 }
 
 .zona.ya .zona-titulo {
@@ -98,7 +141,20 @@
 
 .zona.final {
   --color-zona: var(--morado);
+  --color-juego: var(--ambar);
+  justify-content: center;
+  padding: 14px;
 }
+.zona.final::before { /* velo para que se lea el resultado */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(8, 6, 24, 0.84);
+}
+.zona.final .zona-detalle { background: none; padding: 0; }
+.zona.final .chapa { display: none; }
+.zona.final .vida-otra { pointer-events: none; } /* el toque lo recoge toda la zona */
 
 .etiqueta {
   font-size: 3rem;
@@ -118,31 +174,44 @@
 }
 
 .intentos li {
-  background: var(--panel);
-  border: 1px solid var(--borde);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 58px;
+  padding: 0 2px 5px;
   border-radius: 12px;
-  padding: 8px 2px;
-  text-align: center;
+  background: linear-gradient(180deg, #0c0b1f, #1b1a38);
+  border: 1px solid var(--borde);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.6);
   font-family: var(--fuente-juego);
   font-weight: 800;
-  font-size: 0.95rem;
-  color: var(--texto-suave);
-  min-height: 2.6em;
+  font-size: 0.98rem;
+  color: #fff;
 }
 
-.intentos li.hecho {
-  color: var(--texto);
-  border-color: var(--verde);
-  box-shadow: inset 0 0 10px -4px var(--verde);
-}
+.intentos span { position: relative; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
 
-.intentos li.actual {
-  border-color: var(--rojo);
-  box-shadow: inset 0 0 10px -4px var(--rojo);
+/* Barra de cada toque: verde y corta si eres rápido, roja y alta si no */
+.intentos i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--alto);
+  background: linear-gradient(180deg, #ff8a5c, #a3223c);
+  border-top: 2px solid rgba(255, 255, 255, 0.65);
+  transform-origin: 50% 100%;
+  animation: crecer 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
+.intentos i.rapido { background: linear-gradient(180deg, #4dffb0, #0f7f4e); }
+.intentos i.medio { background: linear-gradient(180deg, #ffd766, #a8660f); }
+@keyframes crecer { from { transform: scaleY(0); } }
 
-.intentos li.mejor {
-  color: var(--ambar);
-  border-color: var(--ambar);
-  text-shadow: 0 0 6px var(--ambar);
+.intentos li.actual { border-color: var(--rojo); }
+.intentos li.mejor { border-color: var(--ambar); box-shadow: 0 0 12px -2px var(--ambar); }
+
+@media (prefers-reduced-motion: reduce) {
+  .intentos i, .zona.esperando { animation: none; }
 }

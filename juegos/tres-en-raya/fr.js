@@ -37,3 +37,20 @@ Idioma.agregar({
   "Pon tres fichas en línea (en fila, en columna o en diagonal) antes que la máquina. Si se llena el tablero sin tres en raya, es empate.": "Aligne trois symboles (en ligne, en colonne ou en diagonale) avant l'ordinateur. Si la grille se remplit sans alignement, c'est match nul.",
   "Hay tres niveles. En Imposible la máquina no falla nunca: el reto es aguantar sin perder y encadenar empates.": "Il y a trois niveaux. En Impossible, l'ordinateur ne se trompe jamais : le défi est de tenir sans perdre et d'enchaîner les matchs nuls.",
 });
+
+// Revivido (dic 2026): robot, estrellas y resultado
+Idioma.agregar({
+  "A ver cuánto aguantas.": "Voyons combien de temps tu tiens.",
+  "Ganadas": "Victoires",
+  "Empates seguidos": "Nuls d'affilée",
+  "Gana 1, 3 y 5 seguidas": "Gagne 1, 3 et 5 fois d'affilée",
+  "¡Has ganado una estrella! ⭐": "Tu as gagné une étoile ! ⭐",
+  "¡Tres estrellas! Este nivel es tuyo ⭐⭐⭐": "Trois étoiles ! Ce niveau est à toi ⭐⭐⭐",
+  "Gana 1 más para otra estrella": "Gagne encore 1 fois pour une autre étoile",
+  "Ahora prueba el Imposible": "Essaie maintenant l'Impossible",
+  "¿Te atreves con un nivel más?": "Tu oses le niveau suivant ?",
+  "En Fácil, Medio y Difícil, gana 1, 3 y 5 partidas seguidas para llevarte sus tres estrellas. En Imposible la máquina no falla nunca: el reto es aguantar sin perder y encadenar empates.": "En Facile, Moyen et Difficile, gagne 1, 3 et 5 parties d'affilée pour obtenir les trois étoiles. En Impossible, l'ordinateur ne se trompe jamais : le défi est de tenir sans perdre et d'enchaîner les nuls.",
+}, [
+  [/^Gana (\d+) seguidas para otra estrella$/, "Gagne $1 fois d'affilée pour une autre étoile"],
+  [/^Adiós a tu racha de (\d+)$/, "Adieu ta série de $1"],
+]);

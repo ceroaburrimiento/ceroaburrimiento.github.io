@@ -19,3 +19,15 @@ Idioma.agregar({
   [/^¡Doble! \+(\d+)$/, "Double ! +$1"],
   [/^¡Triple! \+(\d+)$/, "Triple ! +$1"],
 ]);
+
+// Revivido (dic 2026): cristal, paisajes y rachas
+Idioma.agregar({
+  "Borra con varias piezas seguidas y ganas racha. «Guardar» aparta una pieza para luego.": "Efface des lignes avec plusieurs pièces d'affilée pour faire une série. «Garder» met une pièce de côté.",
+  "¡Récord superado!": "Record battu !",
+  "puntos": "points",
+}, [
+  [/^¡Casi! Te han faltado (\d+) puntos$/, "Presque ! Il t'a manqué $1 points"],
+  [/^Te faltaba 1 línea para el nivel (\d+)$/, "Il te manquait 1 ligne pour le niveau $1"],
+  [/^Te faltaban (\d+) líneas para el nivel (\d+)$/, "Il te manquait $1 lignes pour le niveau $2"],
+  [/^Racha ×(\d+)$/, "Série ×$1"],
+]);

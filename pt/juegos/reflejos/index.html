@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Reflexos","alternateName":"Teste de reflexos e tempo de reação","description":"Meça seu tempo de reação: toque assim que a tela ficar verde. Você é tartaruga ou raio? Grátis, no celular e no computador.","url":"https://ceroaburrimiento.github.io/pt/juegos/reflejos/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Arcade","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
 </head>
@@ -50,6 +51,9 @@
 
     <!-- Toda la zona es el botón: se toca aquí -->
     <div id="zona" class="zona" role="button" tabindex="0" aria-live="polite">
+      <canvas id="pista" class="pista" aria-hidden="true"></canvas>
+      <span class="chapa tuya" aria-hidden="true">Você</span>
+      <span id="rival" class="chapa rival" aria-hidden="true"></span>
       <p id="titulo" class="zona-titulo">Toque para começar</p>
       <p id="detalle" class="zona-detalle">Quando a tela ficar <b>verde</b>, toque o mais rápido que puder.<br>Se tocar antes, não vale.</p>
     </div>
@@ -66,7 +70,7 @@
         </select>
       </label>
     </div>
-    <p class="ayuda-controles">Computador: a barra de espaço também vale.</p>
+    <p class="ayuda-controles">O carro azul é o seu toque mais rápido: vença!<br>Computador: a barra de espaço também vale.</p>
 
     <section id="ranking" class="ranking-online" aria-live="polite"></section>
 
@@ -81,6 +85,9 @@
 
   <script src="../../js/efectos.js"></script>
   <script src="../../js/logros.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/ranking.js"></script>
   <script src="../../js/lista-juegos.js"></script>

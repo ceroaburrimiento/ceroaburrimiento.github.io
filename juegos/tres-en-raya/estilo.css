@@ -1,7 +1,9 @@
 /* Estilos solo del tres en raya */
 
 /* Ritmo de la luz según el nivel (lo marca juego.js en <body data-nivel="…">) */
-body { --ritmo: 4s; }
+/* --cabe: lo que puede medir el tablero sin salirse de la pantalla */
+body { --ritmo: 4s; --cabe: calc(100svh - 325px); }
+@media (min-width: 700px) { body { --cabe: calc(100svh - 440px); } }
 body[data-nivel="medio"] { --ritmo: 2.8s; }
 body[data-nivel="dificil"] { --ritmo: 1.8s; }
 
@@ -12,27 +14,95 @@ body[data-nivel="dificil"] { --ritmo: 1.8s; }
 .fx { color: var(--rosa); text-shadow: 0 0 6px var(--rosa); }
 .fo { color: var(--cian); text-shadow: 0 0 6px var(--cian); }
 
-.pique {
-  text-align: center;
-  color: var(--texto-suave);
-  font-style: italic;
-  min-height: 1.5em;
-  margin: -4px 0 14px;
+/* ---------- El robot y su bocadillo ---------- */
+
+.rival {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(92vw, 420px, var(--cabe));
+  min-width: 270px;
+  margin: 10px auto 12px;
 }
 
+.robot { flex: none; width: 82px; --led: var(--ambiente); }
+.robot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.r-luz { fill: var(--led); filter: drop-shadow(0 0 5px var(--led)); }
+.r-led { filter: drop-shadow(0 0 4px var(--led)); }
+.r-led rect, .r-led circle { fill: var(--led); }
+.r-led path, .r-boca { fill: none; stroke: var(--led); stroke-width: 5; stroke-linecap: round; }
+.r-led > *:not(.r-ojos), .r-ojos > * { display: none; }
+.robot[data-cara="normal"] .r-normal,
+.robot[data-cara="piensa"] .r-normal,
+.robot[data-cara="rie"] .r-rie,
+.robot[data-cara="triste"] .r-triste,
+.robot[data-cara="susto"] .r-susto { display: inline; }
+.r-cejas { display: none; stroke: #ff4d5e; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 3px #ff4d5e); }
+body[data-nivel="imposible"] .r-cejas { display: inline; }
+.r-cabeza { transform-box: fill-box; transform-origin: 50% 100%; animation: robot-respira 3.4s ease-in-out infinite; }
+.r-ojos { transform-box: fill-box; transform-origin: 50% 50%; animation: robot-parpadea 4.6s infinite; }
+.robot[data-cara="piensa"] .r-ojos { animation: robot-mira 0.7s ease-in-out infinite alternate; }
+.robot[data-cara="piensa"] .r-luz { animation: robot-luz 0.35s linear infinite alternate; }
+.robot[data-cara="rie"] .r-cabeza { animation: robot-rie 0.28s ease-in-out infinite alternate; }
+.robot[data-cara="triste"] .r-cabeza { animation: none; transform: rotate(-7deg) translateY(3px); }
+.robot[data-cara="susto"] .r-cabeza { animation: robot-tiembla 0.12s linear 6 alternate; }
+@keyframes robot-respira { 50% { transform: translateY(-2px); } }
+@keyframes robot-parpadea { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes robot-mira { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+@keyframes robot-luz { to { opacity: 0.25; } }
+@keyframes robot-rie { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-3px); } }
+@keyframes robot-tiembla { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+
+.bocadillo {
+  position: relative;
+  flex: 1;
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #2b2a52, #1c1b3a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.bocadillo::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  margin-top: -8px;
+  border: 8px solid transparent;
+  border-right-color: #24234a;
+  border-left: 0;
+}
+
+.bocadillo p { margin: 0; }
+#mensaje { font-family: var(--fuente-juego); font-weight: 800; font-size: 1.08rem; color: #fff; line-height: 1.2; }
+.pique { color: #ccd0f0; font-size: 0.88rem; line-height: 1.25; }
+.pique:empty { display: none; }
+
 /* ---------- Tablero ---------- */
+
+.mesa {
+  position: relative;
+  width: min(92vw, 420px, var(--cabe));
+  min-width: 215px;
+  margin: 0 auto;
+}
+
 
 .tablero {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   gap: 10px;
-  width: min(92vw, 420px);
+  width: 100%;
   aspect-ratio: 1 / 1;
-  margin: 0 auto;
-  padding: 10px;
+  padding: 12px;
   border-radius: 24px;
-  background: rgba(10, 10, 24, 0.7);
+  background: var(--madera) center / cover #4d2b17;
   border: 2px solid var(--ambiente);
   /* La luz "respira": más rápido cuanto más difícil */
   animation: respirar var(--ritmo) ease-in-out infinite;
@@ -47,7 +117,6 @@ body[data-nivel="dificil"] { --ritmo: 1.8s; }
 /* Imposible: el tablero late como un corazón (dos golpes y pausa) */
 body[data-nivel="imposible"] .tablero {
   animation: latido 1.3s ease-in-out infinite;
-  background: rgba(30, 8, 30, 0.8);
 }
 
 @keyframes latido {
@@ -67,92 +136,137 @@ body[data-nivel="imposible"] .barra-juego h1 {
   94%, 98% { opacity: 0.35; }
 }
 
-/* ---------- Casillas ---------- */
+/* ---------- Casillas: huecos tallados en la madera ---------- */
 
 .casilla {
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 0;
+  min-height: 0;
+  border: 0;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hueco) center / cover #a9713f;
+  box-shadow: inset 0 5px 10px rgba(30, 10, 0, 0.75), inset 0 -2px 3px rgba(255, 225, 180, 0.35), 0 1px 0 rgba(255, 215, 165, 0.35);
   cursor: pointer;
   padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s, transform 0.1s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.casilla:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.09);
+.casilla:nth-child(even) { background-position: 20% 80%; filter: brightness(0.93); }
+
+.casilla::before { /* luz al pasar por encima y avisos */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: background 0.15s;
 }
 
-.casilla:active:not(:disabled) {
-  transform: scale(0.95);
-}
+.casilla:hover:not(:disabled)::before { background: rgba(255, 240, 200, 0.2); }
+.casilla:active:not(:disabled)::before { background: rgba(255, 61, 139, 0.35); }
+.casilla:disabled { cursor: default; }
+.casilla:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-.casilla:disabled {
-  cursor: default;
+/* La ficha cae sobre la madera y bota un poco */
+.ficha {
+  position: absolute;
+  inset: -3%;
+  background: center / contain no-repeat;
+  animation: caer 0.38s cubic-bezier(0.3, 0.9, 0.4, 1.25) backwards;
 }
+.casilla.x .ficha { background-image: var(--ficha-x); }
+.casilla.o .ficha { background-image: var(--ficha-o); }
 
-/* Fichas dibujadas: se "pintan" con una animación de trazo */
-.casilla svg {
-  width: 78%;
-  height: 78%;
-  overflow: visible;
-  fill: none;
-  stroke-width: 11;
-  stroke-linecap: round;
-}
-
-.casilla.x svg {
-  stroke: var(--rosa);
-  filter: drop-shadow(0 0 5px var(--rosa)) drop-shadow(0 0 12px var(--rosa));
-}
-
-.casilla.o svg {
-  stroke: var(--cian);
-  filter: drop-shadow(0 0 5px var(--cian)) drop-shadow(0 0 12px var(--cian));
-}
-
-.trazo {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: dibujar 0.28s ease-out forwards;
-}
-
-.trazo.segundo {
-  animation-delay: 0.14s;
-}
-
-@keyframes dibujar {
-  to { stroke-dashoffset: 0; }
+@keyframes caer {
+  from { transform: translateY(-34%) scale(1.75) rotate(-28deg); opacity: 0; }
+  55% { transform: scale(0.93) rotate(2deg); opacity: 1; }
 }
 
 /* Ayudas en Fácil y Medio: casilla donde alguien puede ganar */
-.casilla.peligro {
-  background: rgba(51, 240, 255, 0.10);
-  box-shadow: inset 0 0 18px rgba(51, 240, 255, 0.35);
+.casilla.peligro::before {
+  background: rgba(20, 190, 240, 0.3);
+  box-shadow: inset 0 0 16px 3px #33f0ff;
   animation: aviso 1.2s ease-in-out infinite;
 }
 
-.casilla.oportunidad {
-  background: rgba(255, 61, 139, 0.10);
-  box-shadow: inset 0 0 18px rgba(255, 61, 139, 0.35);
+.casilla.oportunidad::before {
+  background: rgba(255, 61, 139, 0.26);
+  box-shadow: inset 0 0 16px 3px #ff3d8b;
 }
 
 @keyframes aviso {
-  50% { box-shadow: inset 0 0 6px rgba(51, 240, 255, 0.15); }
+  50% { opacity: 0.35; }
 }
 
-/* Línea ganadora */
-.casilla.ganadora {
-  background: rgba(255, 255, 255, 0.14);
-  animation: destello 0.5s ease-in-out 3;
+/* Las tres que ganan saltan una tras otra, unidas por una raya de luz */
+.casilla.ganadora { z-index: 1; }
+.casilla.ganadora .ficha { animation: saltar 0.7s ease-in-out calc(0.15s + var(--orden) * 0.12s) 2; }
+
+@keyframes saltar {
+  40% { transform: translateY(-16%) scale(1.16) rotate(6deg); }
 }
 
-@keyframes destello {
-  50% { transform: scale(1.07); background: rgba(255, 255, 255, 0.25); }
+.raya {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
 }
+
+.raya path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 5px var(--luz-raya)) drop-shadow(0 0 13px var(--luz-raya));
+  animation: rayar 0.4s ease-out 0.25s forwards;
+}
+.raya.x { --luz-raya: var(--rosa); }
+.raya.o { --luz-raya: var(--cian); }
+
+@keyframes rayar {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha, .casilla.ganadora .ficha, .robot .r-cabeza, .robot .r-ojos, .robot .r-luz { animation: none !important; }
+  .raya path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ---------- Debajo del tablero ---------- */
+
+.bajo-mesa { min-height: 78px; margin-top: 14px; }
+
+.resultado:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-align: center;
+  --color-juego: var(--ambiente);
+  animation: aparece 0.3s ease-out;
+}
+
+@keyframes aparece {
+  from { transform: translateY(12px); opacity: 0; }
+}
+
+.estrellas i {
+  font-style: normal;
+  font-size: 1.7rem;
+  line-height: 1;
+  margin: 0 3px;
+  color: #3b3a62;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.estrellas i.si { color: #ffd23f; text-shadow: 0 0 12px rgba(255, 190, 40, 0.8), 0 2px 0 #a8690c; }
+.estrellas + small { display: block; margin-top: 2px; }
 
 /* ---------- Racha del modo Imposible ---------- */
 
@@ -160,7 +274,7 @@ body[data-nivel="imposible"] .barra-juego h1 {
   text-align: center;
   padding: 10px 14px;
   max-width: 420px;
-  margin: 18px auto 0;
+  margin: 0 auto;
 }
 
 .racha strong {

@@ -32,6 +32,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&amp;family=Orbitron:wght@700;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/comun.css">
+  <link rel="stylesheet" href="../../css/vida.css">
   <link rel="stylesheet" href="estilo.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pendu","alternateName":"Jeu du pendu en ligne gratuit","description":"Le jeu du pendu classique en néon : devine des mots d'animaux, de nourriture, de pays, de sports et d'objets. Gratuit, sur mobile et ordinateur.","url":"https://ceroaburrimiento.github.io/fr/juegos/ahorcado/","image":"https://ceroaburrimiento.github.io/img/portada.jpg?v=2","genre":"Puzle","inLanguage":["es","en","pt","fr"],"isAccessibleForFree":true,"gamePlatform":["Navegador web","Móvil","Ordenador"],"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
@@ -48,24 +49,10 @@
       <div class="dato">Record<strong id="record">0</strong></div>
     </div>
 
+    <!-- La escena (muñeco, horca y cielo) la dibuja dibujos.js -->
     <div class="escena">
-      <!-- El dibujo del ahorcado: cada parte aparece con un fallo -->
-      <svg id="dibujo" class="dibujo" viewBox="0 0 200 220" aria-hidden="true">
-        <g class="horca">
-          <path d="M20 205h120" pathLength="1"></path>
-          <path d="M50 205V18" pathLength="1"></path>
-          <path d="M50 18h90" pathLength="1"></path>
-          <path d="M50 52l34-34" pathLength="1"></path>
-          <path d="M140 18v26" pathLength="1"></path>
-        </g>
-        <circle class="parte" cx="140" cy="62" r="18" pathLength="1"></circle>
-        <path class="parte" d="M140 80v58" pathLength="1"></path>
-        <path class="parte" d="M140 94l-26 24" pathLength="1"></path>
-        <path class="parte" d="M140 94l26 24" pathLength="1"></path>
-        <path class="parte" d="M140 138l-22 36" pathLength="1"></path>
-        <path class="parte" d="M140 138l22 36" pathLength="1"></path>
-      </svg>
-      <div class="pista">
+      <canvas id="dibujo" class="dibujo" aria-hidden="true"></canvas>
+      <div class="cartelito">
         <span class="etiqueta">Catégorie</span>
         <strong id="categoria">—</strong>
       </div>
@@ -74,7 +61,10 @@
     <p id="palabra" class="palabra" aria-live="polite"></p>
     <p id="mensaje" class="mensaje">Devine le mot !</p>
 
-    <div id="teclado" class="teclado" aria-label="Clavier"></div>
+    <div id="zona-teclas" class="zona-teclas">
+      <div id="teclado" class="teclado" aria-label="Clavier"></div>
+      <div id="resultado" class="resultado" aria-live="polite"></div>
+    </div>
 
     <div class="controles">
       <label class="nivel">
@@ -88,9 +78,10 @@
           <option value="objetos">Objets</option>
         </select>
       </label>
+      <button id="pista" class="boton secundario">💡 Indice</button>
       <button id="siguiente" class="boton">Autre mot</button>
     </div>
-    <p class="ayuda-controles">Tu peux utiliser le clavier de l'ordinateur. Les accents ne comptent pas : le E vaut aussi pour É, È et Ê, et le C pour Ç.</p>
+    <p class="ayuda-controles">Tu peux utiliser le clavier de l'ordinateur. Les accents ne comptent pas : le E vaut aussi pour É, È et Ê, et le C pour Ç.<br>L'indice montre une lettre, mais te coûte une erreur.</p>
 
     <section class="como-se-juega">
       <h2>Comment jouer</h2>
@@ -107,6 +98,9 @@
   <script src="palabras-en.js"></script>
   <script src="palabras-pt.js"></script>
   <script src="palabras-fr.js"></script>
+  <script src="../../js/lienzo.js"></script>
+  <script src="../../js/vida.js"></script>
+  <script src="dibujos.js"></script>
   <script src="juego.js"></script>
   <script src="../../js/lista-juegos.js"></script>
   <script src="../../js/reto.js"></script>
