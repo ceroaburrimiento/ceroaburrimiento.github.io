@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+  <meta charset="UTF-8"><base href="/juegos/karts/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'unsafe-hashes' 'sha256-1jAmyYXcRq6zFldLe/GCgIDJBiOONdXjTLgEFMDnDSM=' 'sha256-l0bFk8L3V0t3S9N9h8DA4bV/cSy9vlC6hV9HPr09RPU=' 'sha256-SUsW8NKvpoMv0qDlJbkAh3UFXyHYOlxJecGBtW6ObBY=' 'sha256-7ws0WzE2ikahSvmIOE11HAcEpTy/VpOLTC+FFp9dV9E=' 'sha256-Mhao+MU/jPNGkxwn37byF2uzi1GZUXZa+kinYLsuLTc=' 'sha256-Ow0m+t2G9uju8lDjgWBcQ5hnPhPeh56L8sccAaKdf9U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.fontshare.com; img-src 'self' data: blob: https://ceroaburrimiento.goatcounter.com; connect-src 'self' https://ceroaburrimiento.goatcounter.com https://docs.google.com https://*.googleusercontent.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="../../js/idioma.js"></script>
+  <script src="../../js/pt-comun.js"></script>
+  <script src="../../js/fr-comun.js"></script>
+  <script src="en.js"></script>
+  <script src="pt.js"></script>
+  <script src="fr.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chispa Karts · corrida de karts em 3D grátis · Cero Aburrimiento</title>
+  <meta name="description" content="Chispa Karts: corrida de karts em 3D grátis, sem baixar nada. 8 pilotos, 4 carros, 4 pistas, itens e copas. No celular e no computador, sem anúncios.">
+  <link rel="canonical" href="https://ceroaburrimiento.github.io/pt/juegos/karts/">
+  <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/karts/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/karts/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/karts/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/karts/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/karts/"><!-- /idiomas -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cero Aburrimiento">
+  <meta property="og:title" content="Chispa Karts · corrida de karts em 3D grátis · Cero Aburrimiento">
+  <meta property="og:description" content="Chispa Karts: corrida de karts em 3D grátis, sem baixar nada. 8 pilotos, 4 carros, 4 pistas, itens e copas. No celular e no computador, sem anúncios.">
+  <meta property="og:url" content="https://ceroaburrimiento.github.io/pt/juegos/karts/">
+  <meta property="og:image" content="https://ceroaburrimiento.github.io/juegos/karts/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#120a30">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../img/icono-180.png">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Orbitron:wght@900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Orbitron:wght@900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="juego.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Chispa Karts","alternateName":"Corrida de karts em 3D grátis","description":"Chispa Karts: corrida de karts em 3D grátis, sem baixar nada. 8 pilotos, 4 carros, 4 pistas, itens e copas. No celular e no computador, sem anúncios.","url":"https://ceroaburrimiento.github.io/pt/juegos/karts/","image":"https://ceroaburrimiento.github.io/juegos/karts/img/compartir.jpg","inLanguage":"pt","genre":"Carreras","gamePlatform":["Navegador web","Móvil","Ordenador"],"applicationCategory":"Game","operatingSystem":"Cualquiera","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/pt/"}}</script>
+</head>
+<body><canvas id="c" aria-label="Corrida de karts"></canvas>
+<div id="hud" hidden="">
+  <div class="arriba-izq"><div class="chapa"><small>VOLTA</small><b id="vuelta">1/3</b></div><div class="relojes"><div class="reloj" id="reloj">0:00.00</div><div class="marca" id="marca"></div></div></div>
+  <canvas id="mapa" width="280" height="280" aria-hidden="true"></canvas>
+  <div class="puesto"><b id="puesto">8.º</b><span id="de">/8</span></div>
+  <div class="veloc"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M24 96A51 51 0 1 1 96 96" pathLength="100"></path><path id="aguja" d="M24 96A51 51 0 1 1 96 96" pathLength="100"></path></svg><b id="kmh">0</b><small>km/h</small></div>
+  <div class="objeto"><button id="hueco" aria-label="Usar o item"><img id="objFoto" alt="" style="visibility:hidden" src="img/o-cohete.webp"></button><div id="objTxt"></div></div>
+  <div class="carga" id="carga"><span id="cargaTxt">DERRAPAGEM</span><i><u id="cargaBarra"></u></i></div>
+  <div id="peligro"><img src="img/o-bola.webp" alt=""><b>CUIDADO ATRÁS!</b></div>
+  <button id="bPausa" class="redondo" aria-label="Pausa">❚❚</button>
+</div>
+<div id="aviso" aria-live="polite"></div><div id="cuenta" aria-live="assertive"></div>
+<div id="presenta" hidden=""><small>CIRCUITO</small><b id="cartelCirc"></b><i id="saltaTxt"></i></div>
+<div id="tactil" hidden=""><div id="palanca"><i></i></div><div id="bDer"><span>DERRAPAGEM</span></div></div>
+<div id="negro"></div>
+
+<section id="portada" class="pantalla lado" hidden="">
+  <h1><img src="img/logo.webp" alt="Chispa Karts" width="900" height="375"></h1>
+  <div class="modos"><button data-modo="copa" class="modo grande"><b>Copa</b><small>4 corridas e um campeão</small></button><button data-modo="rapida" class="modo"><b>Corrida rápida</b><small>Escolha a pista e corra</small></button><button data-modo="crono" class="modo"><b>Contra o relógio</b><small>Você contra seu fantasma</small></button><button data-modo="reto" class="modo dia"><b>Desafio de hoje</b><small id="retoTxt"></small></button></div>
+  <div class="fila chica"><button id="bAyuda">Itens e controles</button><button id="bSon">Som: sim</button><button id="bCal">Gráficos: alto</button><a class="volver" href="/pt/index.html">◂ Mais jogos</a></div>
+</section>
+
+<section id="elige" class="pantalla panel" hidden=""><div class="caja">
+  <header><button class="atras" aria-label="Voltar">◂</button><h2>Piloto e carro</h2></header>
+  <div class="pilotos" id="pilotos" role="radiogroup" aria-label="Piloto"></div>
+  <div class="coches" id="coches" role="radiogroup" aria-label="Carro"></div>
+  <div class="ficha"><div class="nombre"><b id="eNom"></b><span id="eCoche"></span></div><div class="barras" id="barras"></div><p id="eTxt"></p></div>
+  <button class="principal" id="bElige">Continuar</button></div></section>
+
+<section id="circuitos" class="pantalla centro" hidden=""><div class="caja ancha"><header><button class="atras" aria-label="Voltar">◂</button><h2 id="circTit">Escolha a pista</h2><button id="bEspejo" class="espejo" aria-pressed="false">Espelho: não</button></header>
+  <div class="tarjetas" id="tarjetas"></div><div class="fila" id="niveles1" role="radiogroup" aria-label="Dificuldade"></div><button class="principal" id="bCircuito">Vamos correr!</button></div></section>
+
+<section id="copas" class="pantalla centro" hidden=""><div class="caja ancha"><header><button class="atras" aria-label="Voltar">◂</button><h2>Escolha a copa</h2></header>
+  <div class="tarjetas dos" id="listaCopas"></div><div class="fila" id="niveles2" role="radiogroup" aria-label="Dificuldade"></div><button class="principal" id="bCopa">Começar a copa</button></div></section>
+
+<section id="reto" class="pantalla centro" hidden=""><div class="caja"><header><button class="atras" aria-label="Voltar">◂</button><h2>Desafio de hoje</h2></header>
+  <div class="hoy"><img id="hoyMapa" alt="" class="foto"><div><b id="hoyCirc"></b><p id="hoyTxt"></p></div><img id="hoyPil" alt="" class="cara"></div>
+  <p>Hoje todo mundo corre com o mesmo piloto e o mesmo carro. Amanhã sai outro.</p><p id="hoyMejor" class="oro"></p><button class="principal" id="bReto">Vamos correr!</button></div></section>
+
+<section id="ayuda" class="pantalla centro" hidden=""><div class="caja ancha"><header><button class="atras" aria-label="Voltar">◂</button><h2>Itens e controles</h2></header>
+  <div class="objetos" id="listaObj"></div><ul class="mandos" id="mandos"></ul></div></section>
+
+<section id="pausa" class="pantalla centro oscura" hidden=""><h2>Pausa</h2><button class="principal" id="bSeguir">Continuar</button><div class="fila"><button id="bRepetir">Começar de novo</button><button id="bSonido">Som: sim</button><button id="bSalir">Sair</button></div></section>
+
+<section id="fin" class="pantalla abajo" hidden=""><h2 id="finTit"></h2><p id="finSub"></p><ol id="finLista"></ol><div id="ranking" class="ranking-online" hidden=""></div><div class="fila" id="finBot"><button class="principal" id="bSigue">Outra corrida</button><button id="bCambia">Mudar</button><button id="bMenu">Menu</button></div></section>
+
+<section id="podio" class="pantalla abajo" hidden=""><h2 id="podTit"></h2><p id="podSub"></p><ol id="podLista"></ol><button class="principal" id="bPodio">Continuar</button></section>
+
+<section id="premio" class="pantalla centro oscura" hidden=""><div class="regalo"><p id="preTit"></p><img id="preFoto" alt=""><h2 id="preNom"></h2><p id="preTxt"></p><button class="principal" id="bPremio">Legal!</button></div></section>
+
+<section id="espera" class="pantalla centro negra"><img src="img/logo.webp" alt="Chispa Karts" width="900" height="375"><p id="espTxt">Aquecendo os motores…</p><div class="rueda" aria-hidden="true"></div></section>
+<script src="motor.js"></script><script src="karts.js"></script><script src="mundo.js"></script><script src="objetos.js"></script><script src="piezas.js"></script><script src="conduccion.js"></script><script src="ruidos.js"></script><script src="datos.js"></script><script src="../../js/ranking.js"></script><script src="juego.js"></script><script src="menus.js"></script>
+<script src="../../js/lista-juegos.js"></script><script src="../../js/logros.js"></script><script src="../../js/reto-dia.js"></script>
+<!-- Contador de visitas (GoatCounter): sin cookies -->
+<script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+
+</body></html>

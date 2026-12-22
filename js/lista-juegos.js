@@ -33,6 +33,20 @@ function leerVistos(clave, total) {
 
 const JUEGOS = [
   {
+    nombre: "Chispa Karts",
+    descripcion: "Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.",
+    categoria: "arcade",
+    color: "var(--rosa)",
+    enlace: "juegos/karts/index.html",
+    disponible: true,
+    nuevo: true,
+    icono: '<svg viewBox="0 0 64 64"><path d="M8 40h10l6-14h14l5 9 13 3v7H8z"/><circle cx="18" cy="46" r="7"/><circle cx="47" cy="46" r="7"/><path d="M31 6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8zM4 32h9M3 25h8"/></svg>',
+    record: function () {
+      const r = leerRecord("karts-victorias");
+      return r ? r + (r === 1 ? " victoria" : " victorias") : null;
+    },
+  },
+  {
     nombre: "Chispa contra el Aburrimiento",
     descripcion: "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.",
     categoria: "arcade",

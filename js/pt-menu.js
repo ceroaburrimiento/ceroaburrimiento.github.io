@@ -83,7 +83,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Mande o site para um amigo",
   "Pásale la web a un amigo": "Mande o site para um amigo",
   "✅ Enlace copiado": "✅ Link copiado",
-  "43 minijuegos gratis online sin descargar": "43 minijogos grátis online sem baixar nada",
+  "44 minijuegos gratis online sin descargar": "44 minijogos grátis online sem baixar nada",
   "Todos los juegos": "Todos os jogos",
   "Todos los juegos:": "Todos os jogos:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Minijogos grátis sem anúncios: snake, xadrez, dominó, sudoku e muito mais 🎮",
@@ -176,3 +176,4 @@ Idioma.agregar({
 
 Idioma.agregar({ "Juegos de Navidad": "Jogos de Natal" });
 Idioma.agregar({ "Empieza por uno que ya conoces": "Comece por um que você já conhece", "Chispa": "Faísca" });
+Idioma.agregar({"Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.": "Corridas em 3D com derrapagens e itens: 8 pilotos, 4 pistas e copas.", "Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos": "Corridas em 3D com derrapagens e itens", "¡A correr! ▸": "Vamos correr! ▸"});

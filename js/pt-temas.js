@@ -110,3 +110,4 @@ Idioma.agregar({
  "Para Nochevieja: en ¿Cuánto es un minuto? hay que parar justo a los 60 segundos sin mirar el reloj. Perfecto para esperar a las doce.": "Para o Ano-Novo: em Quanto dura um minuto? você tem que parar exatamente aos 60 segundos sem olhar o relógio. Perfeito para esperar a meia-noite."
 });
 Idioma.agregar({ "Chispa contra el Aburrimiento": "Faísca contra o Tédio", "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Desafios malucos de 5 segundos. Acorde o Tédio e devolva a cor." });
+Idioma.agregar({"Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.": "Corridas em 3D com derrapagens e itens: 8 pilotos, 4 pistas e copas."});

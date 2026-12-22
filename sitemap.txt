@@ -17,6 +17,7 @@ https://ceroaburrimiento.github.io/juegos/edad-mental/
 https://ceroaburrimiento.github.io/juegos/encaja/
 https://ceroaburrimiento.github.io/juegos/esquiva/
 https://ceroaburrimiento.github.io/juegos/hundir-la-flota/
+https://ceroaburrimiento.github.io/juegos/karts/
 https://ceroaburrimiento.github.io/juegos/mas-alto-mas-bajo/
 https://ceroaburrimiento.github.io/juegos/mayor-menor/
 https://ceroaburrimiento.github.io/juegos/memoria/
@@ -72,6 +73,7 @@ https://ceroaburrimiento.github.io/en/juegos/edad-mental/
 https://ceroaburrimiento.github.io/en/juegos/encaja/
 https://ceroaburrimiento.github.io/en/juegos/esquiva/
 https://ceroaburrimiento.github.io/en/juegos/hundir-la-flota/
+https://ceroaburrimiento.github.io/en/juegos/karts/
 https://ceroaburrimiento.github.io/en/juegos/mas-alto-mas-bajo/
 https://ceroaburrimiento.github.io/en/juegos/mayor-menor/
 https://ceroaburrimiento.github.io/en/juegos/memoria/
@@ -127,6 +129,7 @@ https://ceroaburrimiento.github.io/pt/juegos/edad-mental/
 https://ceroaburrimiento.github.io/pt/juegos/encaja/
 https://ceroaburrimiento.github.io/pt/juegos/esquiva/
 https://ceroaburrimiento.github.io/pt/juegos/hundir-la-flota/
+https://ceroaburrimiento.github.io/pt/juegos/karts/
 https://ceroaburrimiento.github.io/pt/juegos/mas-alto-mas-bajo/
 https://ceroaburrimiento.github.io/pt/juegos/mayor-menor/
 https://ceroaburrimiento.github.io/pt/juegos/memoria/
@@ -182,6 +185,7 @@ https://ceroaburrimiento.github.io/fr/juegos/edad-mental/
 https://ceroaburrimiento.github.io/fr/juegos/encaja/
 https://ceroaburrimiento.github.io/fr/juegos/esquiva/
 https://ceroaburrimiento.github.io/fr/juegos/hundir-la-flota/
+https://ceroaburrimiento.github.io/fr/juegos/karts/
 https://ceroaburrimiento.github.io/fr/juegos/mas-alto-mas-bajo/
 https://ceroaburrimiento.github.io/fr/juegos/mayor-menor/
 https://ceroaburrimiento.github.io/fr/juegos/memoria/

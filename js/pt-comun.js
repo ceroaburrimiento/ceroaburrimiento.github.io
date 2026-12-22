@@ -79,6 +79,7 @@ Idioma.agregar({
   "Constante": "Constante", "Juega 3 días distintos": "Jogue em 3 dias diferentes",
   "Fiel": "Fiel", "Juega 7 días distintos": "Jogue em 7 dias diferentes",
   "Serpiente larga": "Cobra comprida", "Haz 100 puntos en Snake": "Faça 100 pontos no Snake",
+  "Bandera a cuadros": "Bandeira quadriculada", "Gana una copa en Chispa Karts": "Vença uma copa no Chispa Karts", "Pie a fondo": "Pé na tábua", "Gana 10 carreras en Chispa Karts": "Vença 10 corridas no Chispa Karts",
   "Amigos para siempre": "Amigos para sempre", "Salva los 3 pueblos en Chispa": "Salve as 3 vilas em Faísca", "Una cita diaria": "Encontro diário", "Completa 7 retos de hoy en Chispa": "Complete 7 desafios de hoje em Faísca",
   "Piloto": "Piloto", "Haz 500 puntos en Esquiva": "Faça 500 pontos no Desvie",
   "Rayo": "Raio", "Media de menos de 300 ms en Reflejos (Normal)": "Média abaixo de 300 ms no Reflexos (Normal)",

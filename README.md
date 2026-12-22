@@ -1,6 +1,6 @@
 # Cero Aburrimiento
 
-Minijuegos gratis para matar el aburrimiento (43 juegos, en español e inglés).
+Minijuegos gratis para matar el aburrimiento (44 juegos, en español e inglés).
 Hecho solo con HTML, CSS y JavaScript. Funciona en móvil y ordenador.
 
 ## Cómo añadir un juego nuevo

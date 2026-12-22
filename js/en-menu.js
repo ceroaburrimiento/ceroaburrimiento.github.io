@@ -114,7 +114,7 @@ Idioma.agregar({
 Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Share with a friend",
   "✅ Enlace copiado": "✅ Link copied",
-  "43 minijuegos gratis online sin descargar": "43 free online mini games, no download",
+  "44 minijuegos gratis online sin descargar": "44 free online mini games, no download",
   "Todos los juegos": "All games",
   "Todos los juegos:": "All games:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Free mini games, no ads: snake, chess, dominoes, sudoku and lots more 🎮",
@@ -180,3 +180,4 @@ Idioma.agregar({
 
 Idioma.agregar({ "Juegos de Navidad": "Christmas games" });
 Idioma.agregar({ "Empieza por uno que ya conoces": "Start with one you already know", "Chispa": "Spark" });
+Idioma.agregar({"Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.": "3D racing with drifts and items: 8 drivers, 4 tracks and cups.", "Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos": "3D racing with drifts and items", "¡A correr! ▸": "Let's race! ▸"});
