@@ -11,13 +11,13 @@
   <script src="fr.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chispa Karts · course de karts en 3D gratuite · Cero Aburrimiento</title>
-  <meta name="description" content="Chispa Karts : course de karts en 3D gratuite, sans téléchargement. 8 pilotes, 4 voitures, 4 circuits, objets et coupes. Sur mobile et ordinateur, sans pub.">
+  <meta name="description" content="Chispa Karts : course de karts en 3D gratuite, sans téléchargement. 10 pilotes, 6 voitures, 4 circuits, objets et coupes. Sur mobile et ordinateur, sans pub.">
   <link rel="canonical" href="https://ceroaburrimiento.github.io/fr/juegos/karts/">
   <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/karts/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/karts/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/karts/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/karts/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/karts/"><!-- /idiomas -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cero Aburrimiento">
   <meta property="og:title" content="Chispa Karts · course de karts en 3D gratuite · Cero Aburrimiento">
-  <meta property="og:description" content="Chispa Karts : course de karts en 3D gratuite, sans téléchargement. 8 pilotes, 4 voitures, 4 circuits, objets et coupes. Sur mobile et ordinateur, sans pub.">
+  <meta property="og:description" content="Chispa Karts : course de karts en 3D gratuite, sans téléchargement. 10 pilotes, 6 voitures, 4 circuits, objets et coupes. Sur mobile et ordinateur, sans pub.">
   <meta property="og:url" content="https://ceroaburrimiento.github.io/fr/juegos/karts/">
   <meta property="og:image" content="https://ceroaburrimiento.github.io/juegos/karts/img/compartir.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Orbitron:wght@900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Orbitron:wght@900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="juego.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Chispa Karts","alternateName":"Course de karts en 3D gratuite","description":"Chispa Karts : course de karts en 3D gratuite, sans téléchargement. 8 pilotes, 4 voitures, 4 circuits, objets et coupes. Sur mobile et ordinateur, sans pub.","url":"https://ceroaburrimiento.github.io/fr/juegos/karts/","image":"https://ceroaburrimiento.github.io/juegos/karts/img/compartir.jpg","inLanguage":"fr","genre":"Carreras","gamePlatform":["Navegador web","Móvil","Ordenador"],"applicationCategory":"Game","operatingSystem":"Cualquiera","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Chispa Karts","alternateName":"Course de karts en 3D gratuite","description":"Chispa Karts : course de karts en 3D gratuite, sans téléchargement. 10 pilotes, 6 voitures, 4 circuits, objets et coupes. Sur mobile et ordinateur, sans pub.","url":"https://ceroaburrimiento.github.io/fr/juegos/karts/","image":"https://ceroaburrimiento.github.io/juegos/karts/img/compartir.jpg","inLanguage":"fr","genre":"Carreras","gamePlatform":["Navegador web","Móvil","Ordenador"],"applicationCategory":"Game","operatingSystem":"Cualquiera","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Cero Aburrimiento","url":"https://ceroaburrimiento.github.io/fr/"}}</script>
 </head>
 <body><canvas id="c" aria-label="Course de karts"></canvas>
 <div id="hud" hidden="">
@@ -51,6 +51,7 @@
 <section id="portada" class="pantalla lado" hidden="">
   <h1><img src="img/logo.webp" alt="Chispa Karts" width="900" height="375"></h1>
   <div class="modos"><button data-modo="copa" class="modo grande"><b>Coupe</b><small>4 courses, un champion</small></button><button data-modo="rapida" class="modo"><b>Course rapide</b><small>Choisis un circuit et fonce</small></button><button data-modo="crono" class="modo"><b>Contre-la-montre</b><small>Toi contre ton fantôme</small></button><button data-modo="reto" class="modo dia"><b>Défi du jour</b><small id="retoTxt"></small></button></div>
+  <a class="roblox" id="bRoblox" href="https://www.roblox.com/games/70982558388952/Chispa-Karts" target="_blank" rel="noopener"><b>Aussi sur Roblox</b><small>Cours en ligne avec tes amis</small></a>
   <div class="fila chica"><button id="bAyuda">Objets et commandes</button><button id="bSon">Son : oui</button><button id="bCal">Graphismes : élevés</button><a class="volver" href="/fr/index.html">◂ Plus de jeux</a></div>
 </section>
 
@@ -58,6 +59,7 @@
   <header><button class="atras" aria-label="Retour">◂</button><h2>Pilote et voiture</h2></header>
   <div class="pilotos" id="pilotos" role="radiogroup" aria-label="Pilote"></div>
   <div class="coches" id="coches" role="radiogroup" aria-label="Voiture"></div>
+  <div class="colores" id="colores" role="radiogroup" aria-label="Couleur de la voiture"></div>
   <div class="ficha"><div class="nombre"><b id="eNom"></b><span id="eCoche"></span></div><div class="barras" id="barras"></div><p id="eTxt"></p></div>
   <button class="principal" id="bElige">Continuer</button></div></section>
 

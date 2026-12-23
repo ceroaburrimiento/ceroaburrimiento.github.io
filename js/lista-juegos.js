@@ -34,7 +34,7 @@ function leerVistos(clave, total) {
 const JUEGOS = [
   {
     nombre: "Chispa Karts",
-    descripcion: "Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.",
+    descripcion: "Carreras en 3D con derrapes y objetos: 10 pilotos, 4 circuitos y copas.",
     categoria: "arcade",
     color: "var(--rosa)",
     enlace: "juegos/karts/index.html",

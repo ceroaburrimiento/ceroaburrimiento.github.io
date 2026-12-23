@@ -12,13 +12,13 @@
   <script src="fr.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chispa Karts · carreras de karts en 3D gratis · Cero Aburrimiento</title>
-  <meta name="description" content="Chispa Karts: carreras de karts en 3D gratis, sin descargar. 8 pilotos, 4 coches, 4 circuitos, objetos y copas. En móvil y ordenador, sin anuncios.">
+  <meta name="description" content="Chispa Karts: carreras de karts en 3D gratis, sin descargar. 10 pilotos, 6 coches, 4 circuitos, objetos y copas. En móvil y ordenador, sin anuncios.">
   <link rel="canonical" href="https://ceroaburrimiento.github.io/juegos/karts/">
   <!-- idiomas --><link rel="alternate" hreflang="es" href="https://ceroaburrimiento.github.io/juegos/karts/"><link rel="alternate" hreflang="en" href="https://ceroaburrimiento.github.io/en/juegos/karts/"><link rel="alternate" hreflang="pt" href="https://ceroaburrimiento.github.io/pt/juegos/karts/"><link rel="alternate" hreflang="fr" href="https://ceroaburrimiento.github.io/fr/juegos/karts/"><link rel="alternate" hreflang="x-default" href="https://ceroaburrimiento.github.io/juegos/karts/"><!-- /idiomas -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cero Aburrimiento">
   <meta property="og:title" content="Chispa Karts · carreras de karts en 3D gratis · Cero Aburrimiento">
-  <meta property="og:description" content="Chispa Karts: carreras de karts en 3D gratis, sin descargar. 8 pilotos, 4 coches, 4 circuitos, objetos y copas. En móvil y ordenador, sin anuncios.">
+  <meta property="og:description" content="Chispa Karts: carreras de karts en 3D gratis, sin descargar. 10 pilotos, 6 coches, 4 circuitos, objetos y copas. En móvil y ordenador, sin anuncios.">
   <meta property="og:url" content="https://ceroaburrimiento.github.io/juegos/karts/">
   <meta property="og:image" content="https://ceroaburrimiento.github.io/juegos/karts/img/compartir.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Orbitron:wght@900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Orbitron:wght@900&display=swap"></noscript>
   <link rel="stylesheet" href="juego.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Chispa Karts", "alternateName": "Carreras de karts en 3D", "description": "Chispa Karts: carreras de karts en 3D gratis, sin descargar. 8 pilotos, 4 coches, 4 circuitos, objetos y copas. En móvil y ordenador, sin anuncios.", "url": "https://ceroaburrimiento.github.io/juegos/karts/", "image": "https://ceroaburrimiento.github.io/juegos/karts/img/compartir.jpg", "inLanguage": "es", "genre": "Carreras", "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "applicationCategory": "Game", "operatingSystem": "Cualquiera", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Chispa Karts", "alternateName": "Carreras de karts en 3D", "description": "Chispa Karts: carreras de karts en 3D gratis, sin descargar. 10 pilotos, 6 coches, 4 circuitos, objetos y copas. En móvil y ordenador, sin anuncios.", "url": "https://ceroaburrimiento.github.io/juegos/karts/", "image": "https://ceroaburrimiento.github.io/juegos/karts/img/compartir.jpg", "inLanguage": "es", "genre": "Carreras", "gamePlatform": ["Navegador web", "Móvil", "Ordenador"], "applicationCategory": "Game", "operatingSystem": "Cualquiera", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Cero Aburrimiento", "url": "https://ceroaburrimiento.github.io/"}}</script>
 </head>
 <body><canvas id="c" aria-label="Carrera de karts"></canvas>
 <div id="hud" hidden>
@@ -52,6 +52,7 @@
 <section id="portada" class="pantalla lado" hidden>
   <h1><img src="img/logo.webp" alt="Chispa Karts" width="900" height="375"></h1>
   <div class="modos"><button data-modo="copa" class="modo grande"><b>Copa</b><small>4 carreras y un campeón</small></button><button data-modo="rapida" class="modo"><b>Carrera rápida</b><small>Elige circuito y a correr</small></button><button data-modo="crono" class="modo"><b>Contrarreloj</b><small>Tú contra tu fantasma</small></button><button data-modo="reto" class="modo dia"><b>Reto de hoy</b><small id="retoTxt"></small></button></div>
+  <a class="roblox" id="bRoblox" href="https://www.roblox.com/games/70982558388952/Chispa-Karts" target="_blank" rel="noopener"><b>También en Roblox</b><small>Corre online con tus amigos</small></a>
   <div class="fila chica"><button id="bAyuda">Objetos y mandos</button><button id="bSon">Sonido: sí</button><button id="bCal">Dibujo: alto</button><a class="volver" href="../../index.html">◂ Más juegos</a></div>
 </section>
 
@@ -59,6 +60,7 @@
   <header><button class="atras" aria-label="Atrás">◂</button><h2>Piloto y coche</h2></header>
   <div class="pilotos" id="pilotos" role="radiogroup" aria-label="Piloto"></div>
   <div class="coches" id="coches" role="radiogroup" aria-label="Coche"></div>
+  <div class="colores" id="colores" role="radiogroup" aria-label="Color del coche"></div>
   <div class="ficha"><div class="nombre"><b id="eNom"></b><span id="eCoche"></span></div><div class="barras" id="barras"></div><p id="eTxt"></p></div>
   <button class="principal" id="bElige">Seguir</button></div></section>
 

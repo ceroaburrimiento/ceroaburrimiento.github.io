@@ -180,5 +180,5 @@ Idioma.agregar({
 
 Idioma.agregar({ "Juegos de Navidad": "Christmas games" });
 Idioma.agregar({ "Empieza por uno que ya conoces": "Start with one you already know", "Chispa": "Spark" });
-Idioma.agregar({"Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.": "3D racing with drifts and items: 8 drivers, 4 tracks and cups.", "Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos": "3D racing with drifts and items", "¡A correr! ▸": "Let's race! ▸"});
+Idioma.agregar({"Carreras en 3D con derrapes y objetos: 10 pilotos, 4 circuitos y copas.": "3D racing with drifts and items: 10 drivers, 4 tracks and cups.", "Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos": "3D racing with drifts and items", "¡A correr! ▸": "Let's race! ▸"});
 Idioma.agregar({"Pausa la bola": "Pause the Ball", "Toca justo cuando la bola pase por el hoyo. Cada vez más rápido.": "Tap right when the ball is over the hole. Faster and faster."});

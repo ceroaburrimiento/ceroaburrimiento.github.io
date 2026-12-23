@@ -4,18 +4,22 @@ const ESC = 1.28, pa = new Particulas(), rz = azar(77), R = (a = 1) => rz(-a, a)
 const temb = (t, k) => Math.sin(t * 37 * k) * .5 + Math.sin(t * 61 * k + 1.3) * .3 + Math.sin(t * 17 * k + 4) * .4;
 /* ---------- Un kart ---------- */
 // Mallas compartidas: Mco[variante de coche], Mru (rueda), Mpi[piloto], Mob[objeto]
-const Mco = [], Mpi = [], Mob = {}; let Mru = null, Mcaja = null;
+const Mco = [], Mpi = [], Mob = {}; let Mru = null, Mcaja = null, Mcorona = null, Mpica = null;
 function kart(w, k, cosas, karts) {
   const e = w.P.en(k.s, k.x, (k.y || 0)), yaw = (k.yaw || 0), f = sum3(por3(e.f, Math.cos(yaw)), e.r, Math.sin(yaw)); ponKart(k, e.p, uni(f), e.u, cosas, karts);
 }
 function ponKart(k, p0, f, u, cosas, karts) {
-  const p = PILOTOS[k.i], v = COCHES[k.coche || 0].v, rr = RUEDA[v], r = uni(cruz(f, u)), bote = (k.quieto ? .006 : .014) * Math.sin(k.s * 1.9 + k.i * 2 + (k.quieto ? T0 * 55 : 0)), n = cosas.length;
+  const v = COCHES[k.coche || 0].v, rr = RUEDA[v], r = uni(cruz(f, u)), bote = (k.quieto ? .006 : .014) * Math.sin(k.s * 1.9 + k.i * 2 + (k.quieto ? T0 * 55 : 0)), n = cosas.length;
   let B = M.ejes(por3(r, -1), u, f, p0); B = M.de(B, M.rx(k.cab || 0), M.rz(k.lado || 0), M.escala(ESC)); const C = M.de(B, M.mueve(0, bote + (rr - 1) * .30, 0), M.rz((k.lado || 0) * .3 + (k.k || 0)), M.rx((k.mor || 0)));
-  const t = hex(p.col), t2 = hex(p.neon), alto = v === 3 ? .05 : v === 1 ? -.05 : 0; cosas.push({ m: Mco[v], w: C, tinta: t, tinta2: t2, frena: k.frena || 0 }, { m: Mpi[k.i], w: M.de(C, M.mueve(0, .5 + alto, -.1), M.rz(-(k.giro || 0) * .35 + (k.lado || 0)), M.ry(-(k.mirar || 0)), M.mueve(0, -.5, .1)), tinta: t, tinta2: t2 });
+  const [t, t2] = colorDe(k).map(hex), alto = v === 3 ? .05 : v === 1 ? -.05 : 0; cosas.push({ m: Mco[v], w: C, tinta: t, tinta2: t2, frena: k.frena || 0 }, { m: Mpi[k.i], w: M.de(C, M.mueve(0, .5 + alto, -.1), M.rz(-(k.giro || 0) * .35 + (k.lado || 0)), M.ry(-(k.mirar || 0)), M.mueve(0, -.5, .1)), tinta: t, tinta2: t2 });
   for (const a of [-1, 1]) for (const z of [.80, -.74]) cosas.push({ m: Mru, w: M.de(B, M.mueve(a * VIA[v], .345 * rr, z), M.ry(z > 0 ? -(k.giro || 0) : 0), M.rx(k.s / .345 / rr / ESC % TAU), M.escala(rr)), tinta: t, tinta2: t2 });
   if (k.fant) for (let q = n; q < cosas.length; q++) { cosas[q].fant = 1; cosas[q].sinSombra = true; }
   k.B = B; k.p = p0; k.f = f; k.r = r; k.u = u; if (!k.fant) karts.push({ p: p0, f, c: t2 });
 }
+// Reina deja coronas detrás (la cuenta sale del reloj: no hay nada que guardar)
+function llevaCoronas(o, t, cosas) { for (let i = 0; i < 6; i++) { const q = t * 1.05 + i / 6, n = Math.floor(q), u = q - n, a = Math.sin(n * 12.9 + i * 78.2) * 43758.5, z = a - Math.floor(a), e = .27 * Math.sin(u * Math.PI); if (e > .04) cosas.push({ m: Mcorona, w: M.de(o.B, M.mueve((i % 2 ? 1 : -1) * (.25 + z * .75), .35 + z * .3 + u * .5, -1.35 - u * 1.7), M.ry(z * 6 + u * 7), M.escala(e)), sinSombra: true }); } }
+// La entrada del As mientras se cuenta atrás: su pica dorada gira encima del kart
+function llevaPica(o, t, cosas) { const e = Math.min(1, t / .35, (2.9 - t) / .5); if (e > .03) cosas.push({ m: Mpica, w: M.de(o.B, M.mueve(0, 2.5 + Math.sin(t * 3) * .08, -.1), M.ry(t * 4), M.escala(1.25 * e)) }); }
 // El objeto que lleva cada uno, flotando detrás
 function llevaObjeto(o, id, t, cosas) { cosas.push({ m: Mob[id], w: M.de(o.B, M.mueve(0, 1.02 + Math.sin(t * 4 + o.i) * .05, -1.72), M.ry(Math.sin(t * 1.7 + o.i) * .7 + Math.PI), M.escala(.62)) }); }
 // Lo que hay por la pista: cajas, bolas, minas, fichas y obstáculos
@@ -43,6 +47,10 @@ const FX = {
   escudo(k, dt, t) { const c = sum3(k.p, k.u, .95); pa.echar({ k: 4, p: c, c: [.25, 1.5, 2.2], s: 1.95 + Math.sin(t * 9) * .06, vida: .034, v: por3(k.f, k.v) }); pa.echar({ p: c, c: [.03, .16, .26], s: 2.5, vida: .034, v: por3(k.f, k.v) }); if (rz() < 26 * dt) { const a = rz(0, TAU), b = rz(-.4, 1.2); pa.echar({ k: 1, p: sum3(c, [Math.cos(a) * 1.8 * Math.cos(b), Math.sin(b) * 1.8, Math.sin(a) * 1.8 * Math.cos(b)]), v: sum3(por3(k.f, k.v), [0, 2, 0]), c: [1, 4, 6], s: .03, g: -2, vida: .3 }); } },
   estela(p, v, c, dt) { if (rz() < 90 * dt) pa.echar({ p, v: por3(v, .2), c, s: rz(.18, .34), cr: -.6, vida: rz(.12, .25) }); },
   mareo(k, dt, t) { if (rz() < 30 * dt) { const a = t * 9 + (rz() < .5 ? 0 : Math.PI); pa.echar({ p: sum3(sum3(k.p, k.u, 2.35), [Math.cos(a) * .7, 0, Math.sin(a) * .7]), c: [4, 3, .5], s: .13, vida: .22, v: por3(k.f, k.v) }); } },
+  // Lo que solo sueltan los difíciles: rayos (Trueno), brillos (Corona) y la luz de la entrada del As
+  rayos(k, dt) { if (rz() < 26 * dt) for (const s of [-1, 1]) { let p = [s * rz(.45, .85), rz(.35, 1.3), -.6]; for (let i = 0; i < 4; i++) { const q = [p[0] + s * rz(-.1, .24), Math.max(.1, p[1] + R(.3)), p[2] - rz(.25, .5)], a = M.punto(k.B, p), b = M.punto(k.B, q), d = res3(b, a); pa.echar({ k: 1, p: por3(sum3(a, b), .5), d: uni(d), lar: largo(d) * .55, c: por3(hex(colorDe(k)[1]), 9), s: .035, vida: .07, fijo: 1, v: por3(k.f, k.v) }); p = q; } } },
+  brillos(k, dt) { if (rz() < 12 * dt) pa.echar({ p: M.punto(k.B, [R(.8), rz(.4, 1.3), rz(-1, 1.2)]), c: [4, 3, 1], s: rz(.06, .12), cr: -.6, vida: rz(.2, .45), v: sum3(por3(k.f, k.v), k.u, .8) }); },
+  entrada(k, dt) { for (let i = 0; i < 2; i++) { const a = rz(0, TAU), r = rz(1.1, 1.7); pa.echar({ k: 1, p: sum3(k.p, [Math.cos(a) * r, rz(0, 1), Math.sin(a) * r]), v: [0, rz(5, 10), 0], c: i ? [5, 3.4, .6] : [2, .8, 6], s: .035, g: -2, vida: rz(.3, .7) }); } if (rz() < 3 * dt) pa.echar({ k: 4, p: sum3(k.p, k.u, .3), c: [5, 3.4, .6], s: .6, cr: 5, vida: .6 }); },
   coge(p, v) { for (let i = 0; i < 60; i++) pa.echar({ k: 1, p: sum3(p, [R(.5), R(.5), R(.5)]), v: sum3(por3(uni([R(), R(), R()]), rz(3, 11)), v), c: por3(LUZN[i % 5], 7), s: .035, g: 6, vida: rz(.3, .7), roce: 1 }); pa.echar({ k: 4, p, c: [1, 4, 5], s: .5, cr: 5, vida: .35, v }); },
   confeti(p, n, a = 6, v = [0, 0, 0]) { for (let i = 0; i < n; i++) pa.echar({ k: 3, p: sum3(p, [R(a), R(a * .3), R(a)]), v: sum3([R(2.5), rz(-1, 2.5), R(2.5)], v), c: por3(hex(NEONES[i % 6]), 1.5), s: rz(.055, .11), g: 2.2, roce: .9, gi: rz(5, 12), a: rz(0, 6), vida: rz(2, 4) }); },
 };

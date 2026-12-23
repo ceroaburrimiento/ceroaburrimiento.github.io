@@ -176,5 +176,5 @@ Idioma.agregar({
 
 Idioma.agregar({ "Juegos de Navidad": "Jogos de Natal" });
 Idioma.agregar({ "Empieza por uno que ya conoces": "Comece por um que você já conhece", "Chispa": "Faísca" });
-Idioma.agregar({"Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.": "Corridas em 3D com derrapagens e itens: 8 pilotos, 4 pistas e copas.", "Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos": "Corridas em 3D com derrapagens e itens", "¡A correr! ▸": "Vamos correr! ▸"});
+Idioma.agregar({"Carreras en 3D con derrapes y objetos: 10 pilotos, 4 circuitos y copas.": "Corridas em 3D com derrapagens e itens: 10 pilotos, 4 pistas e copas.", "Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos": "Corridas em 3D com derrapagens e itens", "¡A correr! ▸": "Vamos correr! ▸"});
 Idioma.agregar({"Pausa la bola": "Pause a bola", "Toca justo cuando la bola pase por el hoyo. Cada vez más rápido.": "Toque bem na hora em que a bola passar pelo buraco. Cada vez mais rápido."});
