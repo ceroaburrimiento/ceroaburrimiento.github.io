@@ -1322,6 +1322,10 @@ html.comodo .flash, html.comodo .mota, html.comodo .burbuja, html.comodo .ficha-
 .ranking-online li { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; }
 .ranking-online li:nth-child(odd) { background: rgba(255, 255, 255, 0.04); }
 .ranking-online li.yo { background: rgba(51, 240, 255, 0.16); box-shadow: inset 0 0 0 1px var(--cian); }
+.ranking-online li.casa { opacity: 0.82; border: 1px dashed rgba(185, 179, 220, 0.35); background: none; }
+.ranking-online li.casa .nom { font-style: italic; }
+.ranking-online li.casa b { color: #b9b3dc; }
+.ranking-ganado { margin: 8px 0 0; text-align: center; font-weight: 800; color: var(--verde); }
 .ranking-online .pos { width: 1.8em; text-align: center; font-weight: 800; }
 .ranking-online .nom { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ranking-online li b { font-family: var(--fuente-juego); color: #ffb020; }

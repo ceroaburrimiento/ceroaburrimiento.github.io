@@ -71,6 +71,25 @@ const Ranking = (function () {
     if (/^karts-/.test(j)) { const c = 60000 - p; return Math.floor(c / 6000) + ":" + (c % 6000 / 100).toFixed(2).padStart(5, "0"); }
     return FORMATO[j] ? FORMATO[j](p) : p;
   };
+  // RIVALES DE LA CASA: tres personajes de la web para que la tabla no salga vacía.
+  // Van marcados con 🤖 y no gastan puesto: el nº 1 es siempre de una persona. No se
+  // envían a la hoja ni salen en la portada, y se van solos cuando hay gente (5 personas).
+  const CASA = { // puntos del difícil, el medio y el fácil
+    "cuanto-cuesta": [800, 600, 350], "adivina-bandera": [300, 160, 60], "mas-alto-mas-bajo": [15, 8, 3], "circulo-perfecto": [960, 900, 800], "un-minuto": [920, 700, 200],
+    snake: [100, 50, 20], esquiva: [900, 500, 200], reflejos: [770, 710, 620], corredor: [1500, 700, 250], carriles: [400, 200, 80], rompebloques: [4000, 1800, 600],
+    encaja: [6000, 2500, 700], minigolf: [174, 167, 158], "minigolf-cosmico": [172, 164, 155], "mayor-menor": [12, 7, 3], chispa: [4000, 1800, 700], pausa: [2500, 1100, 400],
+  };
+  const TC = {
+    es: { n: ["Chispa", "El Aburrimiento", "Un bostezo"], nota: "🤖 Rivales de la casa: no son personas.", libre: "¡El nº 1 está libre!", gana: "¡Has ganado a $1! 🎉" },
+    en: { n: ["Spark", "Boredom", "A yawn"], nota: "🤖 House rivals: not real people.", libre: "The top spot is open!", gana: "You beat $1! 🎉" },
+    pt: { n: ["Faísca", "O Tédio", "Um bocejo"], nota: "🤖 Rivais da casa: não são pessoas.", libre: "O 1º lugar está livre!", gana: "Você venceu $1! 🎉" },
+    fr: { n: ["Étincelle", "L'Ennui", "Un bâillement"], nota: "🤖 Rivaux maison : pas de vraies personnes.", libre: "La 1re place est libre !", gana: "Tu as battu $1 ! 🎉" },
+  }[L] || null;
+  const TIEMPOS = { ciudad: [93, 97, 103], minigolf: [102, 107, 114], mesa: [87, 91, 96], espacio: [103, 110, 118] }; // karts: los de las medallas de contrarreloj (oro, plata, bronce)
+  function rivales(juego) {
+    const m = /^karts-([a-z]+)/.exec(juego), p = CASA[juego] || (/^chispa-dia-/.test(juego) ? [1800, 1200, 600] : m && TIEMPOS[m[1]] ? TIEMPOS[m[1]].map(function (t) { return 60000 - Math.round(t * 100); }) : null);
+    return p && TC ? p.map(function (x, i) { return { n: TC.n[i], p: x, casa: true }; }) : [];
+  }
   // Palabras que no se aceptan en un apodo (sin tildes; también con números: p0ll4)
   const PROHIBIDAS = ["puta", "puto", "mierda", "polla", "pene", "cono", "coño", "cabron", "maric", "follar", "folla", "joder", "zorra", "nazi", "hitler", "fuck", "shit", "bitch", "cunt", "nigg", "fag", "dick", "cock", "pussy", "porn", "sex", "rape", "viola", "caralho", "porra", "merda", "buceta", "merde", "pute", "connard", "salope", "encul", "bite", "retrasad", "subnormal", "mongol", "gilipoll", "idiota", "imbecil", "kkk", "isis", "pedo"];
   function limpio(nombre) {
@@ -123,9 +142,14 @@ const Ranking = (function () {
       datos = datos.filter(function (d) { return d.n.toLowerCase() !== mio.n.toLowerCase(); }).concat([mio]).sort(function (a, b) { return b.p - a.p; });
     }
     const top = datos.slice(0, 10);
-    const ol = top.length
-      ? "<ol>" + top.map(function (d, i) {
-          const yo = mio && d.n.toLowerCase() === mio.n.toLowerCase();
+    // Con 5 personas ya no hacen falta; con menos, solo los que falten hasta 5
+    const casa = lista ? rivales(juego).slice(0, Math.max(0, 5 - datos.length)) : [];
+    const tabla = top.concat(casa).sort(function (a, b) { return b.p - a.p; });
+    let puesto = -1;
+    const ol = tabla.length
+      ? "<ol>" + tabla.map(function (d) {
+          if (d.casa) return '<li class="casa"><span class="pos">🤖</span><span class="nom" translate="no"></span><b>' + ver(juego, d.p) + "</b></li>";
+          const i = ++puesto, yo = mio && d.n.toLowerCase() === mio.n.toLowerCase();
           return '<li class="' + (yo ? "yo" : "") + '"><span class="pos">' + (i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1) + '</span><span class="nom" translate="no"></span><b>' + ver(juego, d.p) + "</b></li>";
         }).join("") + "</ol>"
       : '<p class="vacio">' + (lista ? (semanal ? S.vacio : tx.vacio) : lista === false ? tx.error : tx.cargando) + "</p>";
@@ -134,6 +158,8 @@ const Ranking = (function () {
       return '<button type="button" data-vista="' + v[0] + '" aria-pressed="' + (vista === v[0]) + '">' + v[1] + "</button>";
     }).join("") + "</div>";
     let pie = "";
+    const ganado = casa.find(function (c) { return puntosPendientes >= c.p; }); // el más difícil al que has ganado en esta partida
+    const avisoCasa = casa.length ? (ganado && puntosPendientes ? '<p class="ranking-ganado"></p>' : !top.length ? '<p class="ranking-batir">' + TC.libre + "</p>" : "") + '<p class="ranking-quedan">' + TC.nota + "</p>" : "";
     if (semanal && lista) {
       const voyPrimero = mio && top.length && top[0].n.toLowerCase() === mio.n.toLowerCase();
       if (top.length) pie += '<p class="ranking-batir">' + (voyPrimero ? S.primero : S.batir + " <b>" + ver(juego, top[0].p) + "</b>") + "</p>";
@@ -142,7 +168,8 @@ const Ranking = (function () {
       pie += '<p class="ranking-quedan">' + (q > 1 ? S.quedan.replace("$1", q) : S.manana) + "</p>";
     }
     if (diario && lista) pie = (top.length ? '<p class="ranking-batir">' + (mio && top[0].n.toLowerCase() === mio.n.toLowerCase() ? S.primeroHoy : S.batirHoy + " <b>" + ver(juego, top[0].p) + "</b>") + "</p>" : "") + '<p class="ranking-quedan">' + S.otroHoy + "</p>";
-    caja.innerHTML = "<h2>" + tx.titulo + (etiqueta ? " · " + etiqueta : "") + "</h2>" + pestanas + ol + pie + (extra || "");
+    caja.innerHTML = "<h2>" + tx.titulo + (etiqueta ? " · " + etiqueta : "") + "</h2>" + pestanas + ol + avisoCasa + pie + (extra || "");
+    if (caja.querySelector(".ranking-ganado")) caja.querySelector(".ranking-ganado").textContent = TC.gana.replace("$1", ganado.n).replace(" a El ", " al ");
     const pasada = caja.querySelector(".ranking-pasada b");
     if (pasada) pasada.textContent = campeonPasado.n;
     caja.querySelectorAll("[data-vista]").forEach(function (b) {
@@ -153,7 +180,7 @@ const Ranking = (function () {
       });
     });
     // Los apodos se ponen como texto (nunca como HTML)
-    caja.querySelectorAll("li .nom").forEach(function (el, i) { el.textContent = top[i].n + (mio && top[i].n.toLowerCase() === mio.n.toLowerCase() ? " (" + tx.tu + ")" : ""); });
+    caja.querySelectorAll("li .nom").forEach(function (el, i) { el.textContent = tabla[i].n + (!tabla[i].casa && mio && tabla[i].n.toLowerCase() === mio.n.toLowerCase() ? " (" + tx.tu + ")" : ""); });
     const f = caja.querySelector("form");
     if (f) {
       f.apodo.value = escrito || localStorage.getItem("ranking-apodo") || "";
