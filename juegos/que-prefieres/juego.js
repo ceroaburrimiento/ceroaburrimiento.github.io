@@ -39,6 +39,36 @@ const DILEMAS = [
   ["pelicula-libro", ["Vivir dentro de una película", "Live inside a movie", "Viver dentro de um filme", "Vivre dans un film"], ["Vivir dentro de un videojuego", "Live inside a video game", "Viver dentro de um videogame", "Vivre dans un jeu vidéo"], "🎬", "🕹️"],
   ["susurrar-gritar", ["Solo poder susurrar", "Only be able to whisper", "Só poder sussurrar", "Ne pouvoir que chuchoter"], ["Solo poder gritar", "Only be able to shout", "Só poder gritar", "Ne pouvoir que crier"], "🤫", "📢"],
   ["nunca-dormir-nunca-comer", ["No tener que dormir", "Never need to sleep", "Não precisar dormir", "Ne plus avoir à dormir"], ["No tener que comer", "Never need to eat", "Não precisar comer", "Ne plus avoir à manger"], "😴", "🍽️"],
+  ["invierno-verano", ["Un invierno eterno", "Endless winter", "Um inverno eterno", "Un hiver éternel"], ["Un verano eterno", "Endless summer", "Um verão eterno", "Un été éternel"], "⛄", "🌞"],
+  ["pausa-rebobinar", ["Un botón de pausa en tu vida", "A pause button for your life", "Um botão de pausa na sua vida", "Un bouton pause pour ta vie"], ["Un botón de rebobinar", "A rewind button", "Um botão de voltar atrás", "Un bouton pour rembobiner"], "⏯️", "⏪"],
+  ["dragon-unicornio", ["Tener un dragón", "Have a dragon", "Ter um dragão", "Avoir un dragon"], ["Tener un unicornio", "Have a unicorn", "Ter um unicórnio", "Avoir une licorne"], "🐉", "🦄"],
+  ["cocinar-fregar", ["Cocinar todos los días", "Cook every day", "Cozinhar todos os dias", "Cuisiner tous les jours"], ["Fregar todos los días", "Wash up every day", "Lavar a louça todos os dias", "Faire la vaisselle tous les jours"], "👨‍🍳", "🧽"],
+  ["cantar-bailar", ["Cantar cada vez que hablas", "Sing every time you speak", "Cantar toda vez que falar", "Chanter chaque fois que tu parles"], ["Bailar cada vez que andas", "Dance every time you walk", "Dançar toda vez que andar", "Danser chaque fois que tu marches"], "🎤", "💃"],
+  ["isla-castillo", ["Una isla para ti solo", "An island all to yourself", "Uma ilha só para você", "Une île rien que pour toi"], ["Un castillo con tus amigos", "A castle with your friends", "Um castelo com seus amigos", "Un château avec tes amis"], "🏝️", "🏰"],
+  ["gigante-diminuto", ["Medir 3 metros", "Be 3 metres tall", "Ter 3 metros de altura", "Mesurer 3 mètres"], ["Medir 30 centímetros", "Be 30 centimetres tall", "Ter 30 centímetros de altura", "Mesurer 30 centimètres"], "🦒", "🐜"],
+  ["examen-exposicion", ["Un examen sorpresa", "A surprise exam", "Uma prova surpresa", "Un contrôle surprise"], ["Una exposición sorpresa", "A surprise presentation", "Uma apresentação surpresa", "Un exposé surprise"], "📝", "🗣️"],
+  ["bateria-wifi", ["La batería siempre al 5 %", "Battery always at 5%", "A bateria sempre em 5%", "Batterie toujours à 5 %"], ["El wifi siempre lento", "Wi-Fi always slow", "O wi-fi sempre lento", "Wi-Fi toujours lent"], "🪫", "🐌"],
+  ["zombis-aliens", ["Un apocalipsis zombi", "A zombie apocalypse", "Um apocalipse zumbi", "Une apocalypse zombie"], ["Una invasión alienígena", "An alien invasion", "Uma invasão alienígena", "Une invasion extraterrestre"], "🧟", "👽"],
+  ["piratas-vaqueros", ["Vivir como pirata", "Live as a pirate", "Viver como pirata", "Vivre en pirate"], ["Vivir como vaquero", "Live as a cowboy", "Viver como caubói", "Vivre en cow-boy"], "🏴‍☠️", "🤠"],
+  ["lunes-viernes", ["Que siempre sea lunes, pero cobrando el doble", "Always Monday, but double pay", "Sempre segunda-feira, mas ganhando o dobro", "Toujours lundi, mais payé double"], ["Que siempre sea viernes, cobrando lo mismo", "Always Friday, same pay", "Sempre sexta-feira, ganhando o mesmo", "Toujours vendredi, même salaire"], "📆", "🥳"],
+  ["picante-insipido", ["Que todo pique muchísimo", "Everything is super spicy", "Que tudo seja muito apimentado", "Que tout soit très épicé"], ["Que nada sepa a nada", "Nothing tastes of anything", "Que nada tenha gosto", "Que rien n'ait de goût"], "🌶️", "🍞"],
+  ["perder-llaves-movil", ["Perder las llaves cada semana", "Lose your keys every week", "Perder as chaves toda semana", "Perdre tes clés chaque semaine"], ["Romper el móvil cada año", "Break your phone every year", "Quebrar o celular todo ano", "Casser ton téléphone chaque année"], "🗝️", "📱"],
+  ["inventor-explorador", ["Inventar algo que use todo el mundo", "Invent something everyone uses", "Inventar algo que todos usem", "Inventer un objet utilisé par tous"], ["Descubrir un lugar que nadie conoce", "Discover a place nobody knows", "Descobrir um lugar que ninguém conhece", "Découvrir un lieu inconnu"], "💡", "🧭"],
+  ["semaforos-colas", ["Todos los semáforos en verde", "Every traffic light green", "Todos os semáforos abertos", "Tous les feux au vert"], ["No hacer cola nunca más", "Never queue again", "Nunca mais pegar fila", "Ne plus jamais faire la queue"], "🚦", "🎫"],
+  ["mensajes-llamadas", ["Solo mensajes de voz de 5 minutos", "Only 5-minute voice messages", "Só áudios de 5 minutos", "Que des vocaux de 5 minutes"], ["Solo llamadas por sorpresa", "Only surprise calls", "Só ligações de surpresa", "Que des appels surprises"], "🎙️", "📞"],
+  ["cumple-navidad", ["Tu cumpleaños cada mes", "Your birthday every month", "Seu aniversário todo mês", "Ton anniversaire chaque mois"], ["Navidad cada mes", "Christmas every month", "Natal todo mês", "Noël chaque mois"], "🎂", "🎄"],
+  ["pies-mojados-etiqueta", ["Calcetines siempre mojados", "Always wet socks", "Meias sempre molhadas", "Toujours les chaussettes mouillées"], ["Una etiqueta que siempre pica", "A label that always itches", "Uma etiqueta que sempre coça", "Une étiquette qui gratte toujours"], "🧦", "🏷️"],
+  ["actor-director", ["Ser el actor de la película", "Be the actor in the film", "Ser o ator do filme", "Être l'acteur du film"], ["Ser quien dirige la película", "Be the film's director", "Dirigir o filme", "Réaliser le film"], "🎭", "🎥"],
+  ["nadar-pez-ave", ["Nadar como un pez", "Swim like a fish", "Nadar como um peixe", "Nager comme un poisson"], ["Correr como un guepardo", "Run like a cheetah", "Correr como um guepardo", "Courir comme un guépard"], "🐠", "🐆"],
+  ["chistes-malos", ["Reírte de todo", "Laugh at everything", "Rir de tudo", "Rire de tout"], ["Que nada te haga gracia", "Find nothing funny", "Não achar graça em nada", "Ne rien trouver drôle"], "😂", "😐"],
+  ["primera-ultima-fila", ["Primera fila siempre", "Always the front row", "Sempre na primeira fila", "Toujours au premier rang"], ["Última fila siempre", "Always the back row", "Sempre na última fila", "Toujours au dernier rang"], "🙋", "😎"],
+  ["comida-abuela-restaurante", ["La comida de tu abuela", "Your grandma's cooking", "A comida da sua avó", "La cuisine de ta grand-mère"], ["El mejor restaurante del mundo", "The best restaurant in the world", "O melhor restaurante do mundo", "Le meilleur restaurant du monde"], "🍲", "⭐"],
+  ["nieve-lluvia", ["Que nieve un mes seguido", "A month of snow", "Um mês inteiro de neve", "Un mois de neige"], ["Que llueva un mes seguido", "A month of rain", "Um mês inteiro de chuva", "Un mois de pluie"], "🌨️", "🌧️"],
+  ["mudanza-luna-submarino", ["Vivir en la Luna", "Live on the Moon", "Morar na Lua", "Vivre sur la Lune"], ["Vivir en una ciudad submarina", "Live in an underwater city", "Morar numa cidade submarina", "Vivre dans une cité sous-marine"], "🌕", "🫧"],
+  ["adivinar-finales", ["Que te cuenten todos los finales", "Have every ending spoiled", "Que te contem todos os finais", "Qu'on te raconte toutes les fins"], ["No poder terminar ninguna serie", "Never finish any series", "Nunca conseguir terminar uma série", "Ne jamais finir une série"], "🙊", "🔚"],
+  ["superheroe-villano", ["Ser el héroe", "Be the hero", "Ser o herói", "Être le héros"], ["Ser el villano con mejor traje", "Be the villain with the better outfit", "Ser o vilão com a melhor roupa", "Être le méchant avec le plus beau costume"], "🦸", "🦹"],
+  ["siesta-desayuno", ["Una siesta cada día", "A nap every day", "Uma soneca todo dia", "Une sieste chaque jour"], ["Desayuno en la cama cada día", "Breakfast in bed every day", "Café da manhã na cama todo dia", "Petit-déjeuner au lit chaque jour"], "💤", "🥞"],
+  ["un-millon-hoy", ["Un millón hoy", "A million today", "Um milhão hoje", "Un million aujourd'hui"], ["Mil euros a la semana para siempre", "A thousand euros a week forever", "Mil euros por semana para sempre", "Mille euros par semaine à vie"], "💶", "♾️"],
 ];
 const RONDAS = 10, JUEGO = "prefieres";
 const TX = {
@@ -53,7 +83,13 @@ const mezclar = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[
 const fmt = (n) => n.toLocaleString({ es: "es", en: "en-GB", pt: "pt-BR", fr: "fr" }[VERSION]);
 
 function empezar() {
-  lista = mezclar(DILEMAS).slice(0, RONDAS); paso = 0; distintos = 0; contados = 0;
+  // Primero los dilemas que aún no te han salido
+  let vistos; try { vistos = JSON.parse(localStorage.getItem("prefieres-vistos")) || []; } catch (e) { vistos = []; }
+  let nuevos = DILEMAS.filter((d) => !vistos.includes(d[0]));
+  if (nuevos.length < RONDAS) { vistos = []; nuevos = mezclar(nuevos).concat(mezclar(DILEMAS.filter((d) => !nuevos.includes(d)))); } else nuevos = mezclar(nuevos);
+  lista = nuevos.slice(0, RONDAS); paso = 0;
+  localStorage.setItem("prefieres-vistos", JSON.stringify(vistos.concat(lista.map((d) => d[0]))));
+   distintos = 0; contados = 0;
   $("resultado").hidden = true; $("dilema").hidden = false;
   pintar();
 }

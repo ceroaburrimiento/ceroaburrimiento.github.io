@@ -39,6 +39,26 @@ const TEMAS = [
       ["🇨🇺", ["Cuba", "Cuba", "Cuba", "Cuba"], 11e6], ["🇳🇿", ["Nueva Zelanda", "New Zealand", "Nova Zelândia", "Nouvelle-Zélande"], 5.2e6],
       ["🇯🇲", ["Jamaica", "Jamaica", "Jamaica", "Jamaïque"], 2.8e6], ["🇱🇺", ["Luxemburgo", "Luxembourg", "Luxemburgo", "Luxembourg"], 670000],
       ["🇲🇹", ["Malta", "Malta", "Malta", "Malte"], 540000], ["🇻🇦", ["El Vaticano", "Vatican City", "O Vaticano", "Le Vatican"], 800],
+      ["🇪🇹", ["Etiopía", "Ethiopia", "Etiópia", "Éthiopie"], 132000000],
+      ["🇮🇷", ["Irán", "Iran", "Irã", "Iran"], 91000000],
+      ["🇹🇭", ["Tailandia", "Thailand", "Tailândia", "Thaïlande"], 72000000],
+      ["🇰🇪", ["Kenia", "Kenya", "Quênia", "Kenya"], 56000000],
+      ["🇩🇿", ["Argelia", "Algeria", "Argélia", "Algérie"], 47000000],
+      ["🇸🇦", ["Arabia Saudí", "Saudi Arabia", "Arábia Saudita", "Arabie saoudite"], 34000000],
+      ["🇷🇴", ["Rumanía", "Romania", "Romênia", "Roumanie"], 19000000],
+      ["🇪🇨", ["Ecuador", "Ecuador", "Equador", "Équateur"], 18000000],
+      ["🇬🇹", ["Guatemala", "Guatemala", "Guatemala", "Guatemala"], 18400000],
+      ["🇧🇴", ["Bolivia", "Bolivia", "Bolívia", "Bolivie"], 12400000],
+      ["🇧🇪", ["Bélgica", "Belgium", "Bélgica", "Belgique"], 11800000],
+      ["🇩🇴", ["República Dominicana", "Dominican Republic", "República Dominicana", "République dominicaine"], 11400000],
+      ["🇭🇳", ["Honduras", "Honduras", "Honduras", "Honduras"], 10800000],
+      ["🇦🇹", ["Austria", "Austria", "Áustria", "Autriche"], 9200000],
+      ["🇵🇾", ["Paraguay", "Paraguay", "Paraguai", "Paraguay"], 6900000],
+      ["🇩🇰", ["Dinamarca", "Denmark", "Dinamarca", "Danemark"], 6000000],
+      ["🇫🇮", ["Finlandia", "Finland", "Finlândia", "Finlande"], 5600000],
+      ["🇨🇷", ["Costa Rica", "Costa Rica", "Costa Rica", "Costa Rica"], 5100000],
+      ["🇵🇦", ["Panamá", "Panama", "Panamá", "Panama"], 4500000],
+      ["🇭🇷", ["Croacia", "Croatia", "Croácia", "Croatie"], 3900000],
     ],
   },
   {
@@ -64,6 +84,19 @@ const TEMAS = [
       ["⛰️", ["Montserrat", "Montserrat", "Montserrat", "Montserrat"], 1236], ["🌊", ["La ola más grande surfeada", "The biggest wave ever surfed", "A maior onda já surfada", "La plus grande vague surfée"], 26],
       ["🦖", ["Un T-Rex (de alto)", "A T. rex (height)", "Um T-Rex (de altura)", "Un T-Rex (hauteur)"], 4], ["🚌", ["Un autobús de dos pisos", "A double-decker bus", "Um ônibus de dois andares", "Un bus à impériale"], 4.4],
       ["🏀", ["Una canasta de baloncesto", "A basketball hoop", "Uma cesta de basquete", "Un panier de basket"], 3.05], ["🥅", ["Una portería de fútbol", "A football goal", "Um gol de futebol", "Un but de foot"], 2.44],
+      ["🗻", ["El monte Fuji", "Mount Fuji", "O monte Fuji", "Le mont Fuji"], 3776],
+      ["🏔️", ["El Cervino", "The Matterhorn", "O Matterhorn", "Le Cervin"], 4478],
+      ["⛰️", ["El Mulhacén", "Mulhacén", "O Mulhacén", "Le Mulhacén"], 3479],
+      ["🏔️", ["El Denali (Alaska)", "Denali (Alaska)", "O Denali (Alasca)", "Le Denali (Alaska)"], 6190],
+      ["🌋", ["El Vesubio", "Mount Vesuvius", "O Vesúvio", "Le Vésuve"], 1281],
+      ["🏙️", ["La Torre de Shanghái", "Shanghai Tower", "A Torre de Xangai", "La tour de Shanghai"], 632],
+      ["🎡", ["El London Eye", "The London Eye", "A London Eye", "Le London Eye"], 135],
+      ["🌉", ["Las torres del Golden Gate", "The Golden Gate Bridge towers", "As torres da Golden Gate", "Les tours du Golden Gate"], 227],
+      ["🕌", ["El Taj Mahal", "The Taj Mahal", "O Taj Mahal", "Le Taj Mahal"], 73],
+      ["🏟️", ["El Coliseo de Roma", "The Colosseum in Rome", "O Coliseu de Roma", "Le Colisée de Rome"], 48],
+      ["🔔", ["La Giralda de Sevilla", "The Giralda in Seville", "A Giralda de Sevilha", "La Giralda de Séville"], 104],
+      ["💧", ["Las cataratas del Niágara", "Niagara Falls", "As Cataratas do Niágara", "Les chutes du Niagara"], 51],
+      ["🚪", ["Una puerta de casa", "A house door", "Uma porta de casa", "Une porte de maison"], 2],
     ],
   },
   {
@@ -86,6 +119,18 @@ const TEMAS = [
       ["🐕", ["Un galgo", "A greyhound", "Um galgo", "Un lévrier"], 72], ["🐻", ["Un oso pardo", "A brown bear", "Um urso-pardo", "Un ours brun"], 56],
       ["🐝", ["Una abeja", "A bee", "Uma abelha", "Une abeille"], 25], ["🦈", ["Un tiburón blanco", "A great white shark", "Um tubarão-branco", "Un grand requin blanc"], 40],
       ["🐎", ["Un caballo de carreras", "A racehorse", "Um cavalo de corrida", "Un cheval de course"], 88], ["🚴", ["Un ciclista al esprint", "A cyclist sprinting", "Um ciclista no sprint", "Un cycliste au sprint"], 70],
+      ["🛰️", ["La Estación Espacial Internacional", "The International Space Station", "A Estação Espacial Internacional", "La Station spatiale internationale"], 27600],
+      ["🌍", ["La Tierra girando alrededor del Sol", "Earth orbiting the Sun", "A Terra girando ao redor do Sol", "La Terre autour du Soleil"], 107000],
+      ["🛫", ["El Concorde", "Concorde", "O Concorde", "Le Concorde"], 2180],
+      ["🚅", ["El récord de un tren (levitación magnética)", "The train speed record (maglev)", "O recorde de um trem (levitação magnética)", "Le record d'un train (à sustentation magnétique)"], 603],
+      ["🎾", ["El saque de tenis más rápido", "The fastest tennis serve", "O saque de tênis mais rápido", "Le service de tennis le plus rapide"], 263],
+      ["🛗", ["Uno de los ascensores más rápidos del mundo", "One of the world's fastest lifts", "Um dos elevadores mais rápidos do mundo", "L'un des ascenseurs les plus rapides du monde"], 73],
+      ["🚶", ["Una persona caminando", "A person walking", "Uma pessoa caminhando", "Une personne qui marche"], 5],
+      ["🛴", ["Un patinete eléctrico (límite en España)", "An electric scooter (limit in Spain)", "Um patinete elétrico (limite na Espanha)", "Une trottinette électrique (limite en Espagne)"], 25],
+      ["🦓", ["Una cebra", "A zebra", "Uma zebra", "Un zèbre"], 64],
+      ["🐺", ["Un lobo", "A wolf", "Um lobo", "Un loup"], 60],
+      ["🪶", ["Un avestruz", "An ostrich", "Um avestruz", "Une autruche"], 70],
+      ["🐬", ["Un delfín", "A dolphin", "Um golfinho", "Un dauphin"], 37],
     ],
   },
   {
@@ -104,6 +149,20 @@ const TEMAS = [
       ["🐼", ["Un panda gigante", "A giant panda", "Um panda-gigante", "Un panda géant"], 110], ["🐕", ["Un labrador", "A labrador", "Um labrador", "Un labrador"], 30],
       ["⚽", ["Un balón de fútbol", "A football", "Uma bola de futebol", "Un ballon de foot"], 0.43], ["📱", ["Un móvil", "A smartphone", "Um celular", "Un smartphone"], 0.2],
       ["🐊", ["Un cocodrilo del Nilo", "A Nile crocodile", "Um crocodilo-do-nilo", "Un crocodile du Nil"], 400], ["🏍️", ["Una moto grande", "A big motorbike", "Uma moto grande", "Une grosse moto"], 250],
+      ["🚢", ["El Titanic", "The Titanic", "O Titanic", "Le Titanic"], 52000000],
+      ["🗼", ["La Torre Eiffel", "The Eiffel Tower", "A Torre Eiffel", "La tour Eiffel"], 10100000],
+      ["✈️", ["El avión de pasajeros más grande (vacío)", "The largest passenger plane (empty)", "O maior avião de passageiros (vazio)", "Le plus gros avion de ligne (à vide)"], 277000],
+      ["🦬", ["Un bisonte americano", "An American bison", "Um bisão-americano", "Un bison d'Amérique"], 900],
+      ["🐪", ["Un dromedario", "A dromedary camel", "Um dromedário", "Un dromadaire"], 500],
+      ["🪶", ["Un avestruz", "An ostrich", "Um avestruz", "Une autruche"], 120],
+      ["🦘", ["Un canguro rojo macho", "A male red kangaroo", "Um canguru-vermelho macho", "Un kangourou roux mâle"], 85],
+      ["🐺", ["Un lobo", "A wolf", "Um lobo", "Un loup"], 40],
+      ["🦅", ["Un águila real", "A golden eagle", "Uma águia-real", "Un aigle royal"], 5],
+      ["🎳", ["Una bola de bolos grande", "A heavy bowling ball", "Uma bola de boliche pesada", "Une grosse boule de bowling"], 7],
+      ["🏀", ["Un balón de baloncesto", "A basketball", "Uma bola de basquete", "Un ballon de basket"], 0.62],
+      ["🥚", ["Un huevo de gallina", "A hen's egg", "Um ovo de galinha", "Un œuf de poule"], 0.06],
+      ["🪙", ["Una moneda de 1 euro", "A 1-euro coin", "Uma moeda de 1 euro", "Une pièce de 1 euro"], 0.0075],
+      ["🏌️", ["Una pelota de golf", "A golf ball", "Uma bola de golfe", "Une balle de golf"], 0.046],
     ],
   },
   {
@@ -124,6 +183,125 @@ const TEMAS = [
       ["🕯️", ["La llama de una vela", "A candle flame", "A chama de uma vela", "La flamme d'une bougie"], 1000], ["🏖️", ["Un día de verano en Sevilla", "A summer day in Seville", "Um dia de verão em Sevilha", "Un jour d'été à Séville"], 40],
     ],
   },
+  {
+    pregunta: ["superficie", "surface area", "superfície", "superficie"],
+    formato: (v) => (v >= 1e6 ? num(v / 1e6, 2) + [" millones de", " million", " milhões de", " millions de"][IDX] : num(v, v < 1 ? 2 : 0)) + " km²",
+    cosas: [
+      ["🇷🇺", ["Rusia", "Russia", "Rússia", "Russie"], 17100000],
+      ["🇨🇦", ["Canadá", "Canada", "Canadá", "Canada"], 9980000],
+      ["🇧🇷", ["Brasil", "Brazil", "Brasil", "Brésil"], 8510000],
+      ["🇦🇺", ["Australia", "Australia", "Austrália", "Australie"], 7690000],
+      ["🇮🇳", ["India", "India", "Índia", "Inde"], 3290000],
+      ["🇦🇷", ["Argentina", "Argentina", "Argentina", "Argentine"], 2780000],
+      ["🇩🇿", ["Argelia", "Algeria", "Argélia", "Algérie"], 2380000],
+      ["🇬🇱", ["Groenlandia", "Greenland", "Groenlândia", "Groenland"], 2170000],
+      ["🇲🇽", ["México", "Mexico", "México", "Mexique"], 1960000],
+      ["🇵🇪", ["Perú", "Peru", "Peru", "Pérou"], 1285000],
+      ["🇨🇴", ["Colombia", "Colombia", "Colômbia", "Colombie"], 1140000],
+      ["🇪🇬", ["Egipto", "Egypt", "Egito", "Égypte"], 1000000],
+      ["🇨🇱", ["Chile", "Chile", "Chile", "Chili"], 756000],
+      ["🇪🇸", ["España", "Spain", "Espanha", "Espagne"], 506000],
+      ["🇯🇵", ["Japón", "Japan", "Japão", "Japon"], 378000],
+      ["🇩🇪", ["Alemania", "Germany", "Alemanha", "Allemagne"], 357000],
+      ["🇮🇹", ["Italia", "Italy", "Itália", "Italie"], 302000],
+      ["🇬🇧", ["Reino Unido", "United Kingdom", "Reino Unido", "Royaume-Uni"], 244000],
+      ["🇺🇾", ["Uruguay", "Uruguay", "Uruguai", "Uruguay"], 176000],
+      ["🇬🇷", ["Grecia", "Greece", "Grécia", "Grèce"], 132000],
+      ["🇨🇺", ["Cuba", "Cuba", "Cuba", "Cuba"], 110000],
+      ["🇮🇸", ["Islandia", "Iceland", "Islândia", "Islande"], 103000],
+      ["🇵🇹", ["Portugal", "Portugal", "Portugal", "Portugal"], 92000],
+      ["🇨🇭", ["Suiza", "Switzerland", "Suíça", "Suisse"], 41300],
+      ["🇯🇲", ["Jamaica", "Jamaica", "Jamaica", "Jamaïque"], 11000],
+      ["🇦🇩", ["Andorra", "Andorra", "Andorra", "Andorre"], 468],
+      ["🇲🇹", ["Malta", "Malta", "Malta", "Malte"], 316],
+      ["🇲🇨", ["Mónaco", "Monaco", "Mônaco", "Monaco"], 2],
+      ["🇻🇦", ["El Vaticano", "Vatican City", "O Vaticano", "Le Vatican"], 0.44],
+    ],
+  },
+  {
+    pregunta: ["longitud", "length", "comprimento", "longueur"],
+    formato: (v) => v < 1 ? num(v * 1000) + " m" : num(v, v < 100 ? 1 : 0) + " km",
+    cosas: [
+      ["🌍", ["La vuelta a la Tierra por el ecuador", "Around the Earth at the equator", "A volta à Terra pelo equador", "Le tour de la Terre à l'équateur"], 40075],
+      ["🧱", ["La Gran Muralla China (con todos sus tramos)", "The Great Wall of China (all sections)", "A Grande Muralha da China (todos os trechos)", "La Grande Muraille de Chine (tous les tronçons)"], 21196],
+      ["🚂", ["El tren Transiberiano", "The Trans-Siberian Railway", "A ferrovia Transiberiana", "Le Transsibérien"], 9289],
+      ["🏔️", ["La cordillera de los Andes", "The Andes mountains", "A Cordilheira dos Andes", "La cordillère des Andes"], 7000],
+      ["🐊", ["El río Nilo", "The Nile", "O rio Nilo", "Le Nil"], 6650],
+      ["🛣️", ["La Ruta 66", "Route 66", "A Rota 66", "La Route 66"], 3940],
+      ["🏞️", ["El río Danubio", "The Danube", "O rio Danúbio", "Le Danube"], 2850],
+      ["🐠", ["La Gran Barrera de Coral", "The Great Barrier Reef", "A Grande Barreira de Corais", "La Grande Barrière de corail"], 2300],
+      ["🏰", ["El río Rin", "The Rhine", "O rio Reno", "Le Rhin"], 1230],
+      ["🌊", ["El río Ebro", "The river Ebro", "O rio Ebro", "L'Èbre"], 930],
+      ["🥾", ["El Camino de Santiago francés", "The French Way of St James", "O Caminho Francês de Santiago", "Le Camino francés de Compostelle"], 780],
+      ["🎡", ["El río Támesis", "The river Thames", "O rio Tâmisa", "La Tamise"], 346],
+      ["🚢", ["El canal de Suez", "The Suez Canal", "O canal de Suez", "Le canal de Suez"], 193],
+      ["🌉", ["El puente más largo del mundo", "The longest bridge in the world", "A ponte mais longa do mundo", "Le plus long pont du monde"], 165],
+      ["🛳️", ["El canal de Panamá", "The Panama Canal", "O canal do Panamá", "Le canal de Panama"], 82],
+      ["🚇", ["El túnel de San Gotardo", "The Gotthard rail tunnel", "O túnel de São Gotardo", "Le tunnel du Saint-Gothard"], 57],
+      ["🏃", ["Una maratón", "A marathon", "Uma maratona", "Un marathon"], 42.195],
+      ["⛵", ["El estrecho de Gibraltar (lo más angosto)", "The Strait of Gibraltar (narrowest point)", "O estreito de Gibraltar (parte mais estreita)", "Le détroit de Gibraltar (au plus étroit)"], 14],
+      ["🌁", ["El puente Golden Gate", "The Golden Gate Bridge", "A ponte Golden Gate", "Le pont du Golden Gate"], 2.7],
+      ["🛰️", ["La Estación Espacial Internacional", "The International Space Station", "A Estação Espacial Internacional", "La Station spatiale internationale"], 0.109],
+      ["🚤", ["El Titanic", "The Titanic", "O Titanic", "Le Titanic"], 0.269],
+      ["🏊", ["Una piscina olímpica", "An Olympic pool", "Uma piscina olímpica", "Une piscine olympique"], 0.05],
+      ["🐋", ["Una ballena azul", "A blue whale", "Uma baleia-azul", "Une baleine bleue"], 0.028],
+      ["🚌", ["Un autobús urbano", "A city bus", "Um ônibus urbano", "Un bus de ville"], 0.012],
+    ],
+  },
+  {
+    pregunta: ["calorías por 100 gramos", "calories per 100 grams", "calorias por 100 gramas", "calories pour 100 grammes"],
+    formato: (v) => num(v) + " kcal",
+    cosas: [
+      ["🫒", ["El aceite de oliva", "Olive oil", "O azeite de oliva", "L'huile d'olive"], 884],
+      ["🧈", ["La mantequilla", "Butter", "A manteiga", "Le beurre"], 717],
+      ["🌰", ["Las almendras", "Almonds", "As amêndoas", "Les amandes"], 580],
+      ["🍫", ["El chocolate con leche", "Milk chocolate", "O chocolate ao leite", "Le chocolat au lait"], 535],
+      ["🥐", ["Un cruasán", "A croissant", "Um croissant", "Un croissant"], 406],
+      ["🍬", ["El azúcar", "Sugar", "O açúcar", "Le sucre"], 387],
+      ["🍯", ["La miel", "Honey", "O mel", "Le miel"], 304],
+      ["🥖", ["El pan blanco", "White bread", "O pão branco", "Le pain blanc"], 265],
+      ["🍗", ["La pechuga de pollo a la plancha", "Grilled chicken breast", "O peito de frango grelhado", "Le blanc de poulet grillé"], 165],
+      ["🥑", ["El aguacate", "Avocado", "O abacate", "L'avocat"], 160],
+      ["🍚", ["El arroz cocido", "Cooked rice", "O arroz cozido", "Le riz cuit"], 130],
+      ["🍌", ["El plátano", "Banana", "A banana", "La banane"], 89],
+      ["🥛", ["La leche entera", "Whole milk", "O leite integral", "Le lait entier"], 61],
+      ["🍎", ["La manzana", "Apple", "A maçã", "La pomme"], 52],
+      ["🥤", ["Un refresco de cola", "Cola", "Um refrigerante de cola", "Un cola"], 42],
+      ["🥕", ["La zanahoria", "Carrot", "A cenoura", "La carotte"], 41],
+      ["🍓", ["La fresa", "Strawberry", "O morango", "La fraise"], 32],
+      ["🍅", ["El tomate", "Tomato", "O tomate", "La tomate"], 18],
+      ["🥒", ["El pepino", "Cucumber", "O pepino", "Le concombre"], 15],
+      ["🥓", ["El beicon frito", "Fried bacon", "O bacon frito", "Le bacon grillé"], 540],
+      ["🐟", ["El salmón", "Salmon", "O salmão", "Le saumon"], 208],
+      ["🥔", ["La patata cocida", "Boiled potato", "A batata cozida", "La pomme de terre bouillie"], 87],
+    ],
+  },
+  {
+    pregunta: ["diámetro", "diameter", "diâmetro", "diamètre"],
+    formato: (v) => v < 0.001 ? num(v * 1e5, 1) + " cm" : v < 1 ? num(v * 1000) + " m" : num(v, v < 10 ? 1 : 0) + " km",
+    cosas: [
+      ["☀️", ["El Sol", "The Sun", "O Sol", "Le Soleil"], 1391000],
+      ["🪐", ["Júpiter", "Jupiter", "Júpiter", "Jupiter"], 139800],
+      ["🪐", ["Saturno (sin anillos)", "Saturn (without rings)", "Saturno (sem os anéis)", "Saturne (sans les anneaux)"], 116500],
+      ["🔵", ["Urano", "Uranus", "Urano", "Uranus"], 50700],
+      ["🌍", ["La Tierra", "Earth", "A Terra", "La Terre"], 12742],
+      ["🔴", ["Marte", "Mars", "Marte", "Mars"], 6779],
+      ["☿️", ["Mercurio", "Mercury", "Mercúrio", "Mercure"], 4879],
+      ["🌕", ["La Luna", "The Moon", "A Lua", "La Lune"], 3474],
+      ["❄️", ["Plutón", "Pluto", "Plutão", "Pluton"], 2377],
+      ["🌑", ["Ceres, el mayor asteroide", "Ceres, the largest asteroid", "Ceres, o maior asteroide", "Cérès, le plus gros astéroïde"], 940],
+      ["💥", ["El cráter del asteroide de los dinosaurios", "The dinosaur asteroid's crater", "A cratera do asteroide dos dinossauros", "Le cratère de l'astéroïde des dinosaures"], 180],
+      ["☄️", ["El asteroide que mató a los dinosaurios", "The asteroid that killed the dinosaurs", "O asteroide que matou os dinossauros", "L'astéroïde qui a tué les dinosaures"], 10],
+      ["🕳️", ["El cráter Barringer (Arizona)", "Barringer Crater (Arizona)", "A cratera de Barringer (Arizona)", "Le Meteor Crater (Arizona)"], 1.2],
+      ["🎡", ["La noria London Eye", "The London Eye wheel", "A roda-gigante London Eye", "La grande roue London Eye"], 0.12],
+      ["🏀", ["El aro de una canasta", "A basketball hoop", "O aro da cesta de basquete", "Un cercle de panier de basket"], 0.00045],
+      ["⚽", ["Un balón de fútbol", "A football", "Uma bola de futebol", "Un ballon de foot"], 0.00022],
+      ["🎾", ["Una pelota de tenis", "A tennis ball", "Uma bola de tênis", "Une balle de tennis"], 6.7e-05],
+      ["🏌️", ["Una pelota de golf", "A golf ball", "Uma bola de golfe", "Une balle de golf"], 4.27e-05],
+      ["🪙", ["Una moneda de 1 euro", "A 1-euro coin", "Uma moeda de 1 euro", "Une pièce de 1 euro"], 2.325e-05],
+      ["🏓", ["Una pelota de ping-pong", "A table tennis ball", "Uma bola de pingue-pongue", "Une balle de ping-pong"], 4e-05],
+    ],
+  },
 ];
 const CLAVE_RECORD = "mas-alto-record";
 const POR_TEMA = 4;
@@ -137,7 +315,13 @@ const T = {
 const $ = (id) => document.getElementById(id);
 const rachaEl = $("racha"), recordEl = $("record"), temaEl = $("tema"), mensajeEl = $("mensaje");
 const aEl = $("carta-a"), bEl = $("carta-b"), botonMas = $("mas"), botonMenos = $("menos"), finEl = $("fin"), botonesEl = $("botones");
-let tema, a, b, racha, enTema, ocupado, usados;
+let tema, a, b, racha, enTema, ocupado, usados, bolsa = [];
+// Lo que ya ha salido hoy deja paso a lo que no; cuando un tema se acaba, vuelve a empezar
+const vistas = new Set();
+function apuntar(c) {
+  usados.add(c); vistas.add(c);
+  if (tema.cosas.every((x) => vistas.has(x))) tema.cosas.forEach((x) => x !== c && vistas.delete(x));
+}
 let record = Number(localStorage.getItem(CLAVE_RECORD)) || 0;
 recordEl.textContent = record;
 botonMas.textContent = T.mas; botonMenos.textContent = T.menos;
@@ -153,23 +337,26 @@ function distintos(x, y) { return veces(x, y) >= 1.15; }
 const NIVELES = [[2.5, Infinity], [1.5, 8], [1.2, 3], [1.15, 1.7]];
 function nivel() { return racha < 3 ? 0 : racha < 7 ? 1 : racha < 12 ? 2 : 3; }
 function nuevoTema() {
-  let otro; do otro = azar(TEMAS); while (TEMAS.length > 1 && otro === tema);
-  tema = otro; enTema = 0; usados = new Set();
-  a = azar(tema.cosas); usados.add(a);
+  // Todos los temas salen una vez antes de repetir
+  if (!bolsa.length) bolsa = TEMAS.filter((t) => t !== tema);
+  tema = bolsa.splice(Math.floor(Math.random() * bolsa.length), 1)[0]; enTema = 0; usados = new Set();
+  const nuevas = tema.cosas.filter((c) => !vistas.has(c));
+  a = azar(nuevas.length ? nuevas : tema.cosas); apuntar(a);
   b = siguiente();
 }
 function siguiente() {
+  const nuevas = tema.cosas.filter((c) => !vistas.has(c) && c !== a && distintos(c, a));
   const libres = tema.cosas.filter((c) => !usados.has(c) && c !== a && distintos(c, a));
   const todos = tema.cosas.filter((c) => c !== a && distintos(c, a));
   // Busca del nivel que toca; si no hay, prueba el más cercano
   for (let n = nivel(); n >= 0; n--) {
     const [min, max] = NIVELES[n];
-    for (const lista of [libres, todos]) {
+    for (const lista of [nuevas, libres, todos]) {
       const ok = lista.filter((c) => { const v = veces(c, a); return v >= min && v <= max; });
-      if (ok.length) { const c = azar(ok); usados.add(c); return c; }
+      if (ok.length) { const c = azar(ok); apuntar(c); return c; }
     }
   }
-  const c = azar(todos); usados.add(c); return c;
+  const c = azar(todos); apuntar(c); return c;
 }
 function pintarCarta(el, c, conDato) {
   el.innerHTML = '<div class="emoji-carta">' + c[0] + '</div><div class="nombre-carta">' + c[1][IDX] + "</div>" +
