@@ -3,7 +3,7 @@
    Siempre intenta descargar lo último; si no hay conexión,
    usa la copia guardada. Así nunca se queda una versión vieja.
    ========================================================= */
-const CACHE = "cero-aburrimiento-v17";
+const CACHE = "cero-aburrimiento-v18";
 
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {

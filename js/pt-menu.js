@@ -83,7 +83,7 @@ Idioma.agregar({
   "📤 Pásale la web a un amigo": "📤 Mande o site para um amigo",
   "Pásale la web a un amigo": "Mande o site para um amigo",
   "✅ Enlace copiado": "✅ Link copiado",
-  "44 minijuegos gratis online sin descargar": "44 minijogos grátis online sem baixar nada",
+  "45 minijuegos gratis online sin descargar": "45 minijogos grátis online sem baixar nada",
   "Todos los juegos": "Todos os jogos",
   "Todos los juegos:": "Todos os jogos:",
   "Minijuegos gratis sin anuncios: snake, ajedrez, parchís, dominó, sudoku y muchos más 🎮": "Minijogos grátis sem anúncios: snake, xadrez, dominó, sudoku e muito mais 🎮",
@@ -177,3 +177,4 @@ Idioma.agregar({
 Idioma.agregar({ "Juegos de Navidad": "Jogos de Natal" });
 Idioma.agregar({ "Empieza por uno que ya conoces": "Comece por um que você já conhece", "Chispa": "Faísca" });
 Idioma.agregar({"Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.": "Corridas em 3D com derrapagens e itens: 8 pilotos, 4 pistas e copas.", "Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos": "Corridas em 3D com derrapagens e itens", "¡A correr! ▸": "Vamos correr! ▸"});
+Idioma.agregar({"Pausa la bola": "Pause a bola", "Toca justo cuando la bola pase por el hoyo. Cada vez más rápido.": "Toque bem na hora em que a bola passar pelo buraco. Cada vez mais rápido."});

@@ -111,3 +111,4 @@ Idioma.agregar({
 });
 Idioma.agregar({ "Chispa contra el Aburrimiento": "Spark vs Boredom", "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Wild 5-second challenges. Wake Boredom up and bring back the colour." });
 Idioma.agregar({"Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.": "3D racing with drifts and items: 8 drivers, 4 tracks and cups."});
+Idioma.agregar({"Pausa la bola": "Pause the Ball", "Toca justo cuando la bola pase por el hoyo. Cada vez más rápido.": "Tap right when the ball is over the hole. Faster and faster."});

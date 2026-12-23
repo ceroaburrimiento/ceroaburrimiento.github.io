@@ -17,7 +17,7 @@ const Ranking = (function () {
   const CAMPOS = { juego: "entry.474783488", nombre: "entry.1830180211", puntos: "entry.378339186" };
   const HOJA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZmbK9o9nBcwXrvQnkTWgOlTSgUE4FbmX_jvEPf835lVO8QOFOH66I6LmQfHMT1OtwOg9mEuHtqjY0/pub?output=csv";
   const MAXIMO = { "cuanto-cuesta": 1000, "adivina-bandera": 610, "mas-alto-mas-bajo": 200, "circulo-perfecto": 999, "un-minuto": 1000,
-    snake: 397, esquiva: 50000, reflejos: 890, corredor: 50000, carriles: 50000, rompebloques: 500000, encaja: 1000000, minigolf: 191, "minigolf-cosmico": 191, "mayor-menor": 60, chispa: 200000 }; // más que esto es trampa
+    snake: 397, esquiva: 50000, reflejos: 890, corredor: 50000, carriles: 50000, rompebloques: 500000, encaja: 1000000, minigolf: 191, "minigolf-cosmico": 191, "mayor-menor": 60, chispa: 200000, pausa: 30000 }; // más que esto es trampa
   // Rankings de un solo día (el reto de hoy de Chispa): «chispa-dia-20810»
   const deUnDia = function (j) { return /^(chispa|karts)-dia-\d+$/.test(j || ""); };
   // Karts guarda tiempos «al revés» (60000 menos las centésimas): menos tiempo, más puntos. Más rápido que esto es trampa
@@ -66,7 +66,7 @@ const Ranking = (function () {
   FORMATO.carriles = function (p) { return num(p / 100, 2) + " km"; };
   FORMATO.corredor = function (p) { return num(p) + " m"; };
   // En los juegos de reintentar rápido no se mueve la pantalla: sale un botón arriba
-  const RAPIDOS = ["snake", "esquiva", "reflejos", "corredor", "carriles", "rompebloques", "encaja", "minigolf", "minigolf-cosmico", "mayor-menor", "chispa"];
+  const RAPIDOS = ["snake", "esquiva", "reflejos", "corredor", "carriles", "rompebloques", "encaja", "minigolf", "minigolf-cosmico", "mayor-menor", "chispa", "pausa"];
   const ver = function (j, p) {
     if (/^karts-/.test(j)) { const c = 60000 - p; return Math.floor(c / 6000) + ":" + (c % 6000 / 100).toFixed(2).padStart(5, "0"); }
     return FORMATO[j] ? FORMATO[j](p) : p;
@@ -316,7 +316,7 @@ const Ranking = (function () {
   function campeones() {
     const zona = document.getElementById("campeones");
     if (!zona || !T || typeof JUEGOS === "undefined") return;
-    const orden = ["karts-ciudad", "chispa", "snake", "reflejos", "circulo-perfecto", "adivina-bandera", "minigolf", "un-minuto", "esquiva", "encaja", "rompebloques", "corredor", "carriles", "cuanto-cuesta", "mas-alto-mas-bajo", "mayor-menor"];
+    const orden = ["karts-ciudad", "chispa", "pausa", "snake", "reflejos", "circulo-perfecto", "adivina-bandera", "minigolf", "un-minuto", "esquiva", "encaja", "rompebloques", "corredor", "carriles", "cuanto-cuesta", "mas-alto-mas-bajo", "mayor-menor"];
     function poner(datos) {
       const filasDe = orden.map(function (id) {
         const j = JUEGOS.find(function (x) { return x.enlace.indexOf("juegos/" + id.replace(/^karts-.*/, "karts") + "/") === 0; });

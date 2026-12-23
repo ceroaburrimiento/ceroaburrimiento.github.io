@@ -111,3 +111,4 @@ Idioma.agregar({
 });
 Idioma.agregar({ "Chispa contra el Aburrimiento": "Faísca contra o Tédio", "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Desafios malucos de 5 segundos. Acorde o Tédio e devolva a cor." });
 Idioma.agregar({"Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.": "Corridas em 3D com derrapagens e itens: 8 pilotos, 4 pistas e copas."});
+Idioma.agregar({"Pausa la bola": "Pause a bola", "Toca justo cuando la bola pase por el hoyo. Cada vez más rápido.": "Toque bem na hora em que a bola passar pelo buraco. Cada vez mais rápido."});

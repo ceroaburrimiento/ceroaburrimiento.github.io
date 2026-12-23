@@ -1,0 +1,13 @@
+/* Estilos solo de Pausa la bola */
+body { --color-juego: var(--cian); }
+.zona-lienzo { --ancho-lienzo: min(440px, calc((100svh - 150px) * 0.667)); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (max-width: 700px) { .zona-lienzo { width: min(94vw, calc((100svh - 118px) * 0.667)); } }
+.lienzo-juego { cursor: pointer; border-radius: 22px; border: 0; }
+html .cartel { border-radius: 22px; }
+html .cartel.portada { background: linear-gradient(180deg, transparent 60%, rgba(10, 5, 34, 0.86) 84%); justify-content: flex-end; padding-bottom: 34px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html .cartel.portada::before { display: none; }
+.cartel.portada p { color: #fff; text-shadow: 0 2px 0 #14093a, 0 0 16px var(--cian); }
+html .cartel.portada small { color: #fff; font-size: 0.95rem; }
+.cartel p, .cartel small, .ayuda-controles { text-wrap: balance; }
+/* Móvil tumbado: el tablero ocupa todo el alto */
+@media (max-height: 500px) { .zona-lienzo { width: min(94vw, calc((100svh - 16px) * 0.667)); } }

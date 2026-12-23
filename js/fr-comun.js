@@ -79,6 +79,7 @@ Idioma.agregar({
   "Constante": "Régulier", "Juega 3 días distintos": "Joue 3 jours différents",
   "Fiel": "Fidèle", "Juega 7 días distintos": "Joue 7 jours différents",
   "Serpiente larga": "Long serpent", "Haz 100 puntos en Snake": "Fais 100 points à Snake",
+  "Pulso firme": "Main sûre", "Llega al nivel 10 en Pausa la bola": "Atteins le niveau 10 dans Pause la balle", "Pulso de cirujano": "Main de chirurgien", "Llega al nivel 20 en Pausa la bola": "Atteins le niveau 20 dans Pause la balle",
   "Bandera a cuadros": "Drapeau à damier", "Gana una copa en Chispa Karts": "Gagne une coupe dans Chispa Karts", "Pie a fondo": "Pied au plancher", "Gana 10 carreras en Chispa Karts": "Gagne 10 courses dans Chispa Karts",
   "Amigos para siempre": "Amis pour toujours", "Salva los 3 pueblos en Chispa": "Sauve les 3 villages dans Étincelle", "Una cita diaria": "Rendez-vous quotidien", "Completa 7 retos de hoy en Chispa": "Termine 7 défis du jour dans Étincelle",
   "Piloto": "Pilote", "Haz 500 puntos en Esquiva": "Fais 500 points à Esquive",

@@ -681,4 +681,18 @@ const JUEGOS = [
     icono: '<svg viewBox="0 0 64 64"><path d="M32 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 23l16-2z"/></svg>',
     record: function () { return leerVistos("famoso-vistos", 19); },
   },
+  {
+    nombre: "Pausa la bola",
+    descripcion: "Toca justo cuando la bola pase por el hoyo. Cada vez más rápido.",
+    categoria: "arcade",
+    color: "var(--cian)",
+    enlace: "juegos/pausa/index.html",
+    disponible: true,
+    nuevo: true,
+    icono: '<svg viewBox="0 0 64 64"><circle cx="42" cy="32" r="16"/><path d="M38 26v12M46 26v12"/><circle cx="8" cy="32" r="5"/><path d="M17 32h6" stroke-dasharray="3 4" opacity=".5"/></svg>',
+    record: function () {
+      const r = leerRecord("pausa-record");
+      return r ? r + " puntos (nivel " + (leerRecord("pausa-nivel") || 1) + ")" : null;
+    },
+  },
 ];

@@ -26,6 +26,7 @@ https://ceroaburrimiento.github.io/juegos/minigolf/
 https://ceroaburrimiento.github.io/juegos/palabra/
 https://ceroaburrimiento.github.io/juegos/paletas/
 https://ceroaburrimiento.github.io/juegos/parchis/
+https://ceroaburrimiento.github.io/juegos/pausa/
 https://ceroaburrimiento.github.io/juegos/personaje-de-terror/
 https://ceroaburrimiento.github.io/juegos/piedra-papel-tijera/
 https://ceroaburrimiento.github.io/juegos/poker/
@@ -82,6 +83,7 @@ https://ceroaburrimiento.github.io/en/juegos/minigolf/
 https://ceroaburrimiento.github.io/en/juegos/palabra/
 https://ceroaburrimiento.github.io/en/juegos/paletas/
 https://ceroaburrimiento.github.io/en/juegos/parchis/
+https://ceroaburrimiento.github.io/en/juegos/pausa/
 https://ceroaburrimiento.github.io/en/juegos/personaje-de-terror/
 https://ceroaburrimiento.github.io/en/juegos/piedra-papel-tijera/
 https://ceroaburrimiento.github.io/en/juegos/poker/
@@ -138,6 +140,7 @@ https://ceroaburrimiento.github.io/pt/juegos/minigolf/
 https://ceroaburrimiento.github.io/pt/juegos/palabra/
 https://ceroaburrimiento.github.io/pt/juegos/paletas/
 https://ceroaburrimiento.github.io/pt/juegos/parchis/
+https://ceroaburrimiento.github.io/pt/juegos/pausa/
 https://ceroaburrimiento.github.io/pt/juegos/personaje-de-terror/
 https://ceroaburrimiento.github.io/pt/juegos/piedra-papel-tijera/
 https://ceroaburrimiento.github.io/pt/juegos/poker/
@@ -194,6 +197,7 @@ https://ceroaburrimiento.github.io/fr/juegos/minigolf/
 https://ceroaburrimiento.github.io/fr/juegos/palabra/
 https://ceroaburrimiento.github.io/fr/juegos/paletas/
 https://ceroaburrimiento.github.io/fr/juegos/parchis/
+https://ceroaburrimiento.github.io/fr/juegos/pausa/
 https://ceroaburrimiento.github.io/fr/juegos/personaje-de-terror/
 https://ceroaburrimiento.github.io/fr/juegos/piedra-papel-tijera/
 https://ceroaburrimiento.github.io/fr/juegos/poker/

@@ -111,3 +111,4 @@ Idioma.agregar({
 });
 Idioma.agregar({ "Chispa contra el Aburrimiento": "Étincelle contre l'Ennui", "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Des défis fous de 5 secondes. Réveille l'Ennui et rends les couleurs." });
 Idioma.agregar({"Chispa Karts": "Chispa Karts", "Carreras en 3D con derrapes y objetos: 8 pilotos, 4 circuitos y copas.": "Des courses en 3D avec dérapages et objets : 8 pilotes, 4 circuits et des coupes."});
+Idioma.agregar({"Pausa la bola": "Pause la balle", "Toca justo cuando la bola pase por el hoyo. Cada vez más rápido.": "Touche pile quand la balle passe sur le trou. De plus en plus vite."});

@@ -62,6 +62,8 @@ const Logros = (function () {
     { id: "chispa7", icono: "☀️", nombre: "Una cita diaria", como: "Completa 7 retos de hoy en Chispa", meta: 7, valor: function () { return leer("chispa-retos"); } },
     { id: "karts1", icono: "🏁", nombre: "Bandera a cuadros", como: "Gana una copa en Chispa Karts", ok: function () { return leer("karts-copas") > 0; } },
     { id: "karts2", icono: "🏎️", nombre: "Pie a fondo", como: "Gana 10 carreras en Chispa Karts", meta: 10, valor: function () { return leer("karts-victorias"); } },
+    { id: "pausa1", icono: "⏸️", nombre: "Pulso firme", como: "Llega al nivel 10 en Pausa la bola", meta: 10, valor: function () { return leer("pausa-nivel"); } },
+    { id: "pausa2", icono: "🩺", nombre: "Pulso de cirujano", como: "Llega al nivel 20 en Pausa la bola", meta: 20, valor: function () { return leer("pausa-nivel"); } },
     { id: "reto1", icono: "🎯", nombre: "Retador", como: "Cumple 3 retos del día seguidos", meta: 3, valor: function () { return leer("reto-mejor-racha"); } },
     { id: "reto7", icono: "🔥", nombre: "Imparable", como: "Cumple 7 retos del día seguidos", meta: 7, valor: function () { return leer("reto-mejor-racha"); } },
   ];
@@ -165,6 +167,7 @@ Idioma.agregar({
   "Serpiente larga": "Long snake", "Haz 100 puntos en Snake": "Score 100 in Snake",
   "Amigos para siempre": "Friends forever", "Salva los 3 pueblos en Chispa": "Save all 3 towns in Spark",
   "Bandera a cuadros": "Chequered flag", "Gana una copa en Chispa Karts": "Win a cup in Chispa Karts", "Pie a fondo": "Pedal to the metal", "Gana 10 carreras en Chispa Karts": "Win 10 races in Chispa Karts",
+  "Pulso firme": "Steady hand", "Llega al nivel 10 en Pausa la bola": "Reach level 10 in Pause the Ball", "Pulso de cirujano": "Surgeon's hand", "Llega al nivel 20 en Pausa la bola": "Reach level 20 in Pause the Ball",
   "Una cita diaria": "A daily date", "Completa 7 retos de hoy en Chispa": "Complete 7 of today's challenges in Spark",
   "Piloto": "Pilot", "Haz 500 puntos en Esquiva": "Score 500 in Dodge",
   "Rayo": "Lightning", "Media de menos de 300 ms en Reflejos (Normal)": "Average under 300 ms in Reflexes (Normal)",
