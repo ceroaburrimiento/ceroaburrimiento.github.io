@@ -66,7 +66,7 @@ function ciudad(E = 1) {
   // Aros del salto
   for (const [s, y, c] of [[hA + 5, 3.0, "#ffc52e"], [hB - 5, 2.2, "#24e0ff"]]) m.pinta(c, 4.6, .5).en(M.de(P.marco(s), M.mueve(0, y, 0))).toro(6.4, .13, 64, 8);
   // Turbos
-  P.turbos = [[s0 + 92, -3], [tA + 42, 2.6], [hA - 26, 0], [hA - 26, -4.2], [hA - 26, 4.2], [hB + 62, 2]]; for (const [s, x] of P.turbos) { m.pinta([1, 1, 1], 0, .7, 7).en(M.id()); const a = P.en(s - 3, x - 1.7, .03).p, b = P.en(s - 3, x + 1.7, .03).p, c = P.en(s + 3, x + 1.7, .03).p, d = P.en(s + 3, x - 1.7, .03).p; m.cuad(a, b, c, d, [0, 0, 1, 0, 1, 1, 0, 1], [0, 1, 0]); }
+  ponTurbos(m, P, [[s0 + 92, -3], [tA + 42, 2.6], [hA - 26, 0], [hA - 26, -4.2], [hA - 26, 4.2], [hB + 62, 2]]);
   // Gradas y público en la salida
   for (const lado of [-1, 1]) for (let f = 0; f < 5; f++) { const G = M.mueve(lado * (12.2 + f * 1.5), .4 + f * 1.05, -20); m.pinta("#141528", 0, .6).en(G).caja(1.5, 1.05 + f * 0, 92); m.pinta(f % 2 ? "#ff2d8e" : "#24e0ff", 1.8, .5).en(M.mul(G, M.mueve(-lado * .76, .50, 0))).caja(.04, .06, 92); for (let z = -45; z < 45; z += 1.05) { if (r() < .12) continue; const col = hex(["#ffcf3a", "#ff4f8d", "#3ad2ff", "#7dff6a", "#b57bff", "#ff8a3a", "#f2f2ff"][Math.floor(r(0, 7))]), T = M.mul(G, M.mueve(r(-.2, .2), .95, z + r(-.2, .2))); const fa = r(); m.pinta(por3(col, .8), 1, fa, 15).en(T).rbox(.56, .86, .44, .18, null, 3); m.pinta(["#ffd9b0", "#9a5f3c", "#ffca3a", "#5fd06a", "#f4f4ff"][Math.floor(r(0, 5))], 1, fa, 15).en(M.mul(T, M.mueve(0, .62, 0))).bola(.27, 1, 1, 1, 12); } }
   // Arco de salida
@@ -89,7 +89,7 @@ function ciudad(E = 1) {
 }
 
 /* ---------- Piezas que usan varios circuitos ---------- */
-function ponTurbos(m, P, l) { P.turbos = l; for (const [s, x] of l) { m.pinta([1, 1, 1], 0, .7, 7).en(M.id()); m.cuad(P.en(s - 3, x - 1.7, .04).p, P.en(s - 3, x + 1.7, .04).p, P.en(s + 3, x + 1.7, .04).p, P.en(s + 3, x - 1.7, .04).p, [0, 0, 1, 0, 1, 1, 0, 1], [0, 1, 0]); } }
+function ponTurbos(m, P, l) { P.turbos = l; for (const [s, x] of l) { m.pinta([1, 1, 1], 0, .7, 7).en(M.id()); m.cuad(P.en(s - 3.8, x - 1.7, .04).p, P.en(s - 3.8, x + 1.7, .04).p, P.en(s + 3.8, x + 1.7, .04).p, P.en(s + 3.8, x - 1.7, .04).p, [0, 0, 1, 0, 1, 1, 0, 1], [0, 1, 0]); } }
 const trozos = (P) => { const h = (P.huecos || []).slice().sort((a, b) => a[0] - b[0]); return h.length ? h.map(([, b], i) => [b, i + 1 < h.length ? h[i + 1][0] : P.L + h[0][0]]) : [[0, P.L]]; }; // la pista sin los huecos de los saltos
 const enHueco = (P, s, mar = 0) => { const q = ((s % P.L) + P.L) % P.L; return (P.huecos || []).some(([a, b]) => q > a - mar && q < b + mar); };
 function arcoSalida(m, P, s0, o) { const G = P.marco(s0 + 1); for (const s of [-1, 1]) o.poste(M.mul(G, M.mueve(s * 9.7, 0, 0)), s); m.pinta(o.viga, 0, .7).en(M.mul(G, M.mueve(0, 8.7, 0))).rbox(21, 2.7, 1.0, .4); cartel(m, M.de(G, M.mueve(0, 8.7, -.55), M.ry(Math.PI)), 8.4, 2.3, uvH(4), o.luz || 1.8); cartel(m, M.de(G, M.mueve(0, 8.7, .55)), 8.4, 2.3, uvH(0), o.luz || 1.8); for (const s of [-1, 1]) cartel(m, M.de(G, M.mueve(s * 7.2, 8.7, -.55), M.ry(Math.PI)), 4.4, 2.1, uvH(o.lados[s > 0 ? 1 : 0]), o.luz || 1.6); }

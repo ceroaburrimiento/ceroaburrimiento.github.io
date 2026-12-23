@@ -171,7 +171,8 @@ void main(){
     E=vec3(1.,.55,.25)*l1*2.2+vec3(1.,.08,.12)*l2*2.; E+=mix(vec3(.5,.06,.35),vec3(.04,.35,.5),h2(k))*(.10+.12*fbm(vP.xz*.05)); bri=.7;
   } else if(tipo==5){ vec4 x=texture(uAtlas,vU); x.rgb=pow(x.rgb,vec3(2.2)); C=x.rgb*vC; E=x.rgb*vC*vM.x*(uDia==0||uDia==3?1.:.25); if(x.a<.4) discard; }
   else if(tipo==7){ // flechas de turbo
-    float f=fract(vU.y*2.2-abs(vU.x-.5)*1.3-uT*2.6); float b=smoothstep(.0,.08,f)*smoothstep(.5,.42,f); C=vec3(.01,.02,.03); E=mix(vec3(.02,.30,.42),vec3(.35,2.6,3.2),b); float m=max(abs(vU.x-.5),abs(vU.y-.5)); E+=vec3(1.4,.2,1.)*smoothstep(.46,.49,m); }
+    // la punta mira hacia delante y las flechas corren hacia delante
+    float x=abs(vU.x-.5),f=fract(vU.y*2.+x*2.1-uT*2.2); float b=smoothstep(.06,.26,f)*smoothstep(.76,.71,f)*smoothstep(.44,.41,x); C=vec3(.02,.012,.01); refl*=.25; bri=.3; E=mix(vec3(.05,.012,.02),mix(vec3(2.2,.30,.0),vec3(3.2,1.45,.03),smoothstep(.15,.6,f)),b); E+=vec3(2.6,.8,.05)*smoothstep(.45,.475,x); }
   else if(tipo==10){ float p=.55+.45*pow(.5+.5*sin(vU.x*.35-uT*9.),6.)*2.; E=C*vM.x*p; }
   else if(tipo==8){ // pista de césped
     float x=abs(vU.x); float f=step(.5,fract(vU.y/12.)); C=mix(vec3(.055,.24,.045),vec3(.085,.33,.06),f)*(.8+.4*ruido(vP.xz*7.)*ruido(vP.xz*23.)*2.); C=mix(C,vec3(.85),smoothstep(.13,.09,abs(x-6.7))*.85); bri=.12; if(vM.x>.5){vec2 q=floor(vU/1.02);C=mix(vec3(.02),vec3(.85),mod(q.x+q.y,2.));} E=vec3(0.); }
