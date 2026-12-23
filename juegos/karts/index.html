@@ -52,7 +52,7 @@
 <section id="portada" class="pantalla lado" hidden>
   <h1><img src="img/logo.webp" alt="Chispa Karts" width="900" height="375"></h1>
   <div class="modos"><button data-modo="copa" class="modo grande"><b>Copa</b><small>4 carreras y un campeón</small></button><button data-modo="rapida" class="modo"><b>Carrera rápida</b><small>Elige circuito y a correr</small></button><button data-modo="crono" class="modo"><b>Contrarreloj</b><small>Tú contra tu fantasma</small></button><button data-modo="reto" class="modo dia"><b>Reto de hoy</b><small id="retoTxt"></small></button></div>
-  <a class="roblox" id="bRoblox" href="https://www.roblox.com/games/70982558388952/Chispa-Karts" target="_blank" rel="noopener"><b>También en Roblox</b><small>Corre online con tus amigos</small></a>
+  <div class="extras"><button class="tienda" id="bTienda"><b>Tienda y premios</b><small id="tiendaTxt"></small></button><a class="roblox" id="bRoblox" href="https://www.roblox.com/games/70982558388952/Chispa-Karts" target="_blank" rel="noopener"><b>También en Roblox</b><small>Corre online con tus amigos</small></a></div>
   <div class="fila chica"><button id="bAyuda">Objetos y mandos</button><button id="bSon">Sonido: sí</button><button id="bCal">Dibujo: alto</button><a class="volver" href="../../index.html">◂ Más juegos</a></div>
 </section>
 
@@ -63,6 +63,12 @@
   <div class="colores" id="colores" role="radiogroup" aria-label="Color del coche"></div>
   <div class="ficha"><div class="nombre"><b id="eNom"></b><span id="eCoche"></span></div><div class="barras" id="barras"></div><p id="eTxt"></p></div>
   <button class="principal" id="bElige">Seguir</button></div></section>
+
+<section id="tienda" class="pantalla panel" hidden><div class="caja">
+  <header><button class="atras" aria-label="Atrás">◂</button><h2 class="oculta">Tienda y premios</h2><div class="hojas" role="tablist"><button id="hAdornos" role="tab" aria-controls="adornos">Adornos</button><button id="hPremios" role="tab" aria-controls="premios">Premios</button></div><div class="bolsa" id="bolsa" role="status"></div></header>
+  <div id="adornos" role="tabpanel" aria-labelledby="hAdornos"></div>
+  <div id="premios" role="tabpanel" aria-labelledby="hPremios"><h3>Premio de cada día</h3><div class="siete" id="siete"></div><div class="listas"><div><h3>Misiones de hoy</h3><ul id="misDia"></ul></div><div><h3>Misiones de la semana</h3><ul id="misSem"></ul></div></div></div>
+  <button class="principal" id="bCompra"></button></div></section>
 
 <section id="circuitos" class="pantalla centro" hidden><div class="caja ancha"><header><button class="atras" aria-label="Atrás">◂</button><h2 id="circTit">Elige circuito</h2><button id="bEspejo" class="espejo" aria-pressed="false">Espejo: no</button></header>
   <div class="tarjetas" id="tarjetas"></div><div class="fila" id="niveles1" role="radiogroup" aria-label="Dificultad"></div><button class="principal" id="bCircuito">¡A correr!</button></div></section>
@@ -79,14 +85,14 @@
 
 <section id="pausa" class="pantalla centro oscura" hidden><h2>Pausa</h2><button class="principal" id="bSeguir">Seguir</button><div class="fila"><button id="bRepetir">Empezar otra vez</button><button id="bSonido">Sonido: sí</button><button id="bSalir">Salir</button></div></section>
 
-<section id="fin" class="pantalla abajo" hidden><h2 id="finTit"></h2><p id="finSub"></p><ol id="finLista"></ol><div id="ranking" class="ranking-online" hidden></div><div class="fila" id="finBot"><button class="principal" id="bSigue">Otra carrera</button><button id="bCambia">Cambiar</button><button id="bMenu">Menú</button></div></section>
+<section id="fin" class="pantalla abajo" hidden><h2 id="finTit"></h2><p id="finSub"></p><ul id="finMon" aria-label="Monedas"></ul><ol id="finLista"></ol><div id="ranking" class="ranking-online" hidden></div><div class="fila" id="finBot"><button class="principal" id="bSigue">Otra carrera</button><button id="bCambia">Cambiar</button><button id="bMenu">Menú</button></div></section>
 
 <section id="podio" class="pantalla abajo" hidden><h2 id="podTit"></h2><p id="podSub"></p><ol id="podLista"></ol><button class="principal" id="bPodio">Seguir</button></section>
 
 <section id="premio" class="pantalla centro oscura" hidden><div class="regalo"><p id="preTit"></p><img id="preFoto" alt=""><h2 id="preNom"></h2><p id="preTxt"></p><button class="principal" id="bPremio">¡Genial!</button></div></section>
 
 <section id="espera" class="pantalla centro negra"><img src="img/logo.webp" alt="Chispa Karts" width="900" height="375"><p id="espTxt">Preparando los motores…</p><div class="rueda" aria-hidden="true"></div></section>
-<script src="motor.js"></script><script src="karts.js"></script><script src="mundo.js"></script><script src="objetos.js"></script><script src="piezas.js"></script><script src="conduccion.js"></script><script src="ruidos.js"></script><script src="datos.js"></script><script src="../../js/ranking.js"></script><script src="juego.js"></script><script src="menus.js"></script>
+<script src="motor.js"></script><script src="karts.js"></script><script src="mundo.js"></script><script src="objetos.js"></script><script src="piezas.js"></script><script src="conduccion.js"></script><script src="ruidos.js"></script><script src="tienda.js"></script><script src="datos.js"></script><script src="../../js/ranking.js"></script><script src="juego.js"></script><script src="menus.js"></script>
 <script src="../../js/lista-juegos.js"></script><script src="../../js/logros.js"></script><script src="../../js/reto-dia.js"></script>
 <!-- Contador de visitas (GoatCounter): sin cookies -->
 <script data-goatcounter="https://ceroaburrimiento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
