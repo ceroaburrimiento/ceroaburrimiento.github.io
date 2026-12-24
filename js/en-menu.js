@@ -3,6 +3,7 @@ Idioma.agregar({
   "Chispa contra el Aburrimiento": "Spark vs Boredom",
   "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Wild 5-second challenges. Wake Boredom up and bring back the colour.",
   "Cero Aburrimiento": "Cero Aburrimiento",
+  "Gratis, sin anuncios y sin descargar": "Free, no ads, no downloads",
   "Minijuegos para matar el aburrimiento": "Mini games to kill boredom",
   "Hecho con HTML, CSS y JavaScript · Sin anuncios, sin registro": "Made with HTML, CSS and JavaScript · No ads, no sign-up",
   "Todos": "All",

@@ -1,6 +1,9 @@
 /* Textos en inglés (ver js/idioma.js) */
 (function () {
 Idioma.agregar({
+  "El 3D se ha parado": "The 3D has stopped",
+  "Si estabas en una carrera o en una copa, se pierde. Tus récords y monedas están guardados.": "If you were in a race or a cup, it's lost. Your records and coins are saved.",
+  "Toca para recargar": "Tap to reload",
   "Tienda y premios": "Shop and rewards",
   "¡Tu premio de hoy te espera!": "Today's reward is waiting!",
   "monedas": "coins",

@@ -836,6 +836,7 @@ a.tarjeta:focus-visible .tarjeta-icono svg { transform: scale(1.14) rotate(-4deg
 
 /* ---------- Lo de encima: compacto y con fondo, para que se lea ---------- */
 .lema { width: fit-content; margin: 12px auto 0; padding: 3px 14px; border-radius: 999px; background: rgba(8, 5, 22, 0.72); }
+.lema-gratis { margin-top: 2px; color: var(--verde); font-size: 0.95rem; }
 .reto-dia, .campeones-tira a, .sigue-chip { background-color: #100e26; }
 .sigue-jugando { flex-wrap: nowrap; justify-content: flex-start; width: fit-content; max-width: 100%; margin: 16px auto 0; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .sigue-jugando::-webkit-scrollbar { display: none; }

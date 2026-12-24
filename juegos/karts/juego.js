@@ -13,6 +13,15 @@ const medida = () => { const w = innerWidth, h = innerHeight, d = Math.min(devic
 const espera = (ms = 20) => new Promise((r) => setTimeout(r, ms)); let mo = null, mPodio = null; const ru = new Ruidos();
 // Los carteles se dibujan con las letras de la web: se espera a que lleguen (como mucho 3 segundos)
 async function letras() { const t = performance.now(), pide = async (f) => { try { return (await document.fonts.load(f, "ABC")).length > 0; } catch (e) { return false; } }; while (performance.now() - t < 3000) { const r = await Promise.race([Promise.all([pide("900 40px Orbitron"), pide("900 40px 'Exo 2'")]), espera(3000)]); if (r && r[0] && r[1]) return; await espera(60); } }
+// Si el aparato pierde el 3D (le falta memoria, por ejemplo), la pantalla se queda negra: se para todo y se ofrece recargar
+J.sin3d = false; $("bRecarga").onclick = () => location.reload();
+$("c").addEventListener("webglcontextlost", () => {
+  if (J.sin3d) return; J.sin3d = J.parado = true; suelta(); ru.motor(0, 0, 0, false); ru.sonar(0);
+  const avisa = () => { J.estado = "roto"; verHud(false); $("presenta").hidden = true; $("sin3d").hidden = false; $("bRecarga").focus({ preventScroll: true }); };
+  if (J.estado === "carrera" && J.ca.yo.fin) { J.estado = "fin"; verHud(false); J.alAcabar(J.ca, J.op); } // ya había llegado a la meta: el resultado cuenta
+  if (J.estado !== "fin") return avisa();
+  $("finBot").addEventListener("click", (e) => { e.stopPropagation(); avisa(); }, true); // en los resultados se puede subir el tiempo antes de recargar
+});
 J.arrancarMotor = async () => {
   mo = J.mo = new Motor($("c"), ...medida(), { ...CAL[J.cal], guarda: false }); sinGrafica = miraGrafica(); if (sinGrafica && !Q.has("cal")) J.calidad(0, false); await letras(); await espera();
   mo.textura(mo.atlas, atlas(), true); await espera(); for (let v = 0; v < COCHES.length; v++) { Mco.push(mo.subir(mallaCoche(v))); await espera(5); } Mru = mo.subir(mallaRueda()); for (const p of PILOTOS) { Mpi.push(mo.subir(mallaPiloto(p.tipo, p.traje))); await espera(5); } for (const o of OBJETOS) Mob[o.id] = mo.subir(mallaObjeto(o.id)); Mcaja = mo.subir(mallaCaja()); Mcorona = mo.subir(mallaCorona()); Mpica = mo.subir(mallaPica());
@@ -142,6 +151,6 @@ function bucle(t) { requestAnimationFrame(bucle); if (document.hidden || J.parad
     if (prueba) { if (m < prueba.m * .8) memoria.set("karts-calidad", J.cal); else { J.calidad(prueba.de, false); topado = true; } prueba = null; lentos = 0; } // si bajar no ayuda, el límite es del aparato: se recupera la calidad
     else if (m > .0215 && J.cal > 0 && !topado) { if (++lentos >= 2) { prueba = { de: J.cal, m }; J.calidad(Math.max(0, J.cal - 2), false); lentos = 0; } } else lentos = 0;
     vistos = 0; sumaT = 0; } } }
-let trz; addEventListener("resize", () => { clearTimeout(trz); trz = setTimeout(() => { if (mo) mo.tallas(...medida()); menuVisto = ""; }, 120); });
+let trz; addEventListener("resize", () => { clearTimeout(trz); trz = setTimeout(() => { if (mo && !J.sin3d) mo.tallas(...medida()); menuVisto = ""; }, 120); });
 J.fondoParado = () => menuLento >= 4 && menuVisto !== ""; J.enMarcha = () => requestAnimationFrame((t) => { ult = t; bucle(t); });
 J.avanzar = (s) => { for (let i = 0; i < s * 60; i++) cuadro(PASO); }; J.cuadro = cuadro; J.te = te; J.usa = () => { usaT = true; }; // para las pruebas

@@ -1,3 +1,29 @@
+/* SIN ALMACENAMIENTO: si el navegador bloquea las cookies o los datos del sitio, leer localStorage
+   da error y no abría ningún juego. Se pone uno de mentira que dura hasta cerrar la página
+   (no se guardan récords, pero se juega). Va lo primero: todas las páginas cargan este archivo. */
+(function () {
+  function falso() {
+    const proto = Object.create(null, {
+      getItem: { value: function (k) { return Object.prototype.hasOwnProperty.call(this, k) ? this[k] : null; } },
+      setItem: { value: function (k, v) { Object.defineProperty(this, k, { value: String(v), enumerable: true, configurable: true, writable: true }); } },
+      removeItem: { value: function (k) { delete this[k]; } },
+      clear: { value: function () { Object.keys(this).forEach(function (k) { delete this[k]; }, this); } },
+      key: { value: function (i) { const k = Object.keys(this)[i]; return k === undefined ? null : k; } },
+      length: { get: function () { return Object.keys(this).length; } },
+    });
+    return Object.create(proto);
+  }
+  ["localStorage", "sessionStorage"].forEach(function (n) {
+    let va = false;
+    try { va = !!window[n]; if (va) window[n].getItem("prueba"); } catch (e) { va = false; }
+    if (!va) try { Object.defineProperty(window, n, { value: falso(), configurable: true }); } catch (e) {}
+  });
+  // Si está lleno, guardar tampoco debe parar el juego
+  try {
+    const guardar = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) { try { guardar.call(this, k, v); } catch (e) {} };
+  } catch (e) {}
+})();
 /* modo-comodo */
 try { if (localStorage.getItem("modo-comodo") === "1") document.documentElement.classList.add("comodo"); } catch (e) {}
 /* =========================================================
@@ -36,7 +62,10 @@ const Idioma = (function () {
   const guardado = localStorage.getItem("idioma");
   const nav = (navigator.language || "es").toLowerCase();
   const delNavegador = nav.indexOf("es") === 0 ? "es" : nav.indexOf("pt") === 0 ? "pt" : nav.indexOf("fr") === 0 ? "fr" : "en";
-  const idioma = IDIOMAS.indexOf(guardado) >= 0 ? guardado : delNavegador;
+  // En la web de verdad, cada dirección sale siempre en su idioma (así Google ve el español en español):
+  // si el navegador está en otro, no se traduce solo, se ofrece (ver ofrecerIdioma). Lo que se eligió antes manda.
+  const elegido = IDIOMAS.indexOf(guardado) >= 0;
+  const idioma = elegido ? guardado : conRutas ? "es" : delNavegador;
   const ingles = idioma === "en";
   const traducir = idioma !== "es";
 
@@ -308,8 +337,42 @@ const Idioma = (function () {
     }, true);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", crearBoton);
-  else crearBoton();
+  /* ---------- «Play in English»: para quien llega a la página en español con el navegador en otro idioma ---------- */
+  function ofrecerIdioma() {
+    if (!conRutas || elegido || delNavegador === "es" || /^(ca|gl|eu|ast)\b/.test(nav) || !document.querySelector("link[hreflang]")) return;
+    const a = document.createElement("a");
+    a.className = "ofrece-idioma";
+    a.lang = delNavegador;
+    a.setAttribute("translate", "no");
+    a.href = "/" + delNavegador + rutaBase + location.search + location.hash;
+    a.textContent = { en: "Play in English", pt: "Jogar em português", fr: "Jouer en français" }[delNavegador] + " ▸";
+    a.style.cssText = "display:block;width:max-content;max-width:92vw;box-sizing:border-box;margin:10px auto 0;padding:11px 18px;border-radius:999px;border:2px solid #33f0ff;background:#100e26;color:#fff;font-weight:800;font-size:15px;line-height:1.3;text-decoration:none;text-align:center";
+    const menu = document.querySelector(".barra-menu");
+    if (menu) { menu.after(a); return; }
+    // Chispa Karts no tiene barra: corto y en la esquina de su portada, sin tapar el logo
+    const portada = document.querySelector("#portada.pantalla");
+    if (portada) {
+      a.textContent = { en: "English", pt: "Português", fr: "Français" }[delNavegador] + " ▸";
+      a.style.position = "absolute"; a.style.margin = "0"; a.style.padding = "9px 14px"; a.style.fontSize = "14px";
+      a.style.top = "calc(6px + env(safe-area-inset-top))"; a.style.right = "calc(8px + env(safe-area-inset-right))";
+      portada.appendChild(a);
+      return;
+    }
+    // En los juegos flota arriba un momento y se quita al empezar a jugar
+    const barra = document.querySelector(".barra-juego");
+    a.style.position = "fixed"; a.style.zIndex = "90"; a.style.left = "50%"; a.style.transform = "translateX(-50%)"; a.style.margin = "0";
+    a.style.top = barra ? Math.round(barra.getBoundingClientRect().bottom + scrollY + 6) + "px" : "calc(10px + env(safe-area-inset-top))";
+    document.body.appendChild(a);
+    const quitar = function (e) { if (e && e.target && a.contains(e.target)) return; a.remove(); document.removeEventListener("pointerdown", quitar, true); document.removeEventListener("keydown", tecla, true); };
+    const tecla = function (e) { if (e.key !== "Tab" && !a.contains(e.target)) quitar(); };
+    document.addEventListener("pointerdown", quitar, true);
+    document.addEventListener("keydown", tecla, true);
+    setTimeout(quitar, 15000);
+  }
+
+  function alEmpezar() { crearBoton(); ofrecerIdioma(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", alEmpezar);
+  else alEmpezar();
 
   return {
     idioma: idioma, codigo: idioma, idiomaRuta: idiomaRuta, ingles: ingles, traducir: traducir, t: t, agregar: agregar, faltan: faltan,

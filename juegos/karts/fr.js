@@ -1,6 +1,9 @@
 /* Textos en francés (ver js/idioma.js) */
 (function () {
 Idioma.agregar({
+  "El 3D se ha parado": "La 3D s'est arrêtée",
+  "Si estabas en una carrera o en una copa, se pierde. Tus récords y monedas están guardados.": "Si tu étais dans une course ou une coupe, elle est perdue. Tes records et tes pièces sont enregistrés.",
+  "Toca para recargar": "Recharger",
   "Tienda y premios": "Boutique et cadeaux",
   "¡Tu premio de hoy te espera!": "Ton cadeau du jour t'attend !",
   "monedas": "pièces",

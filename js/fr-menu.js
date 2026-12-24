@@ -3,6 +3,7 @@ Idioma.agregar({
   "Chispa contra el Aburrimiento": "Étincelle contre l'Ennui",
   "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Des défis fous de 5 secondes. Réveille l'Ennui et rends les couleurs.",
   "Cero Aburrimiento": "Cero Aburrimiento",
+  "Gratis, sin anuncios y sin descargar": "Gratuit, sans pub et sans téléchargement",
   "Minijuegos para matar el aburrimiento": "Des mini-jeux contre l'ennui",
   "Hecho con HTML, CSS y JavaScript · Sin anuncios, sin registro": "Fait avec HTML, CSS et JavaScript · Sans pub, sans inscription",
   "Todos": "Tous",

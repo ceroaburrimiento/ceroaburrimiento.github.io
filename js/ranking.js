@@ -90,12 +90,21 @@ const Ranking = (function () {
     const m = /^karts-([a-z]+)/.exec(juego), p = CASA[juego] || (/^chispa-dia-/.test(juego) ? [1800, 1200, 600] : m && TIEMPOS[m[1]] ? TIEMPOS[m[1]].map(function (t) { return 60000 - Math.round(t * 100); }) : null);
     return p && TC ? p.map(function (x, i) { return { n: TC.n[i], p: x, casa: true }; }) : [];
   }
-  // Palabras que no se aceptan en un apodo (sin tildes; también con números: p0ll4)
-  const PROHIBIDAS = ["puta", "puto", "mierda", "polla", "pene", "cono", "coño", "cabron", "maric", "follar", "folla", "joder", "zorra", "nazi", "hitler", "fuck", "shit", "bitch", "cunt", "nigg", "fag", "dick", "cock", "pussy", "porn", "sex", "rape", "viola", "caralho", "porra", "merda", "buceta", "merde", "pute", "connard", "salope", "encul", "bite", "retrasad", "subnormal", "mongol", "gilipoll", "idiota", "imbecil", "kkk", "isis", "pedo"];
+  // Palabras que no se aceptan en un apodo (sin tildes; también con números: p0ll4).
+  // DENTRO: no valen ni pegadas a otras. ENTERAS: cortas, solo si van sueltas (Penélope, Conor o Dickens sí valen).
+  const DENTRO = ["puta", "puto", "mierda", "polla", "cabron", "maricon", "follar", "joder", "zorra", "hitler", "fuck", "bitch", "nigga", "nigger", "faggot", "dickhead", "pussy", "porno", "bullshit", "shithead", "motherf", "caralho", "buceta", "connard", "salope", "encule", "retrasad", "subnormal", "gilipoll", "idiota", "imbecil", "kkk", "pedofil", "violador", "violacion"];
+  const ENTERAS = ["pene", "cono", "marica", "folla", "nazi", "neonazi", "shit", "shitty", "cunt", "fag", "dick", "cock", "porn", "sex", "sexo", "sexy", "rape", "rapist", "violar", "porra", "merda", "merde", "pute", "bite", "mongol", "mongolo", "mongolico", "mongolica", "pedo"];
+  // Palabras normales que llevan un taco dentro
+  const NORMALES = /^((com|dis|im|am)put[ao]|(re|di|de)puta(?=(do|dos|da|das|cion|ciones)$))/;
+  const sinAdornos = function (s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+  const letras = function (s) { return sinAdornos(s).replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4|@/g, "a").replace(/5|\$/g, "s").replace(/7/g, "t").replace(/[^a-z]/g, ""); };
   function limpio(nombre) {
-    const s = nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4|@/g, "a").replace(/5|\$/g, "s").replace(/7/g, "t").replace(/[^a-z]/g, "");
-    return !PROHIBIDAS.some(function (p) { return s.indexOf(p.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) >= 0; });
+    const partes = nombre.split(/[ _.\-]+/).filter(Boolean);
+    // Cada palabra: tal cual, sin los números de los lados (sexo69), separada por mayúsculas (SoySexy) y todo junto (s e x o)
+    const sueltas = [nombre].concat(partes, partes.map(function (p) { return p.replace(/^\d+|\d+$/g, ""); }), nombre.replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2").split(/[ _.\-\d]+/)).map(letras);
+    if (sueltas.some(function (p) { return ENTERAS.indexOf(p) >= 0 || (p !== "porras" && ENTERAS.indexOf(p.replace(/s$/, "")) >= 0); })) return false;
+    const junto = partes.map(function (p) { return letras(p).replace(NORMALES, "-"); }).join("");
+    return !DENTRO.some(function (p) { return junto.indexOf(p) >= 0; });
   }
   function valido(nombre) { return /^[\p{L}\p{N}][\p{L}\p{N} _.\-]{1,13}$/u.test(nombre) && limpio(nombre); }
 

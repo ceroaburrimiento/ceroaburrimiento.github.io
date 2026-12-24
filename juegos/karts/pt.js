@@ -1,6 +1,9 @@
 /* Textos en portugués (ver js/idioma.js) */
 (function () {
 Idioma.agregar({
+  "El 3D se ha parado": "O 3D parou",
+  "Si estabas en una carrera o en una copa, se pierde. Tus récords y monedas están guardados.": "Se você estava em uma corrida ou copa, ela se perde. Seus recordes e moedas estão salvos.",
+  "Toca para recargar": "Toque para recarregar",
   "Tienda y premios": "Loja e prêmios",
   "¡Tu premio de hoy te espera!": "Seu prêmio de hoje espera por você!",
   "monedas": "moedas",

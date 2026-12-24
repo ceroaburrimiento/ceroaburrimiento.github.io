@@ -3,6 +3,7 @@ Idioma.agregar({
   "Chispa contra el Aburrimiento": "Faísca contra o Tédio",
   "Pruebas locas de 5 segundos. Despierta al Aburrimiento y devuelve el color.": "Desafios malucos de 5 segundos. Acorde o Tédio e devolva a cor.",
   "Cero Aburrimiento": "Cero Aburrimiento",
+  "Gratis, sin anuncios y sin descargar": "Grátis, sem anúncios e sem baixar nada",
   "Minijuegos para matar el aburrimiento": "Minijogos para matar o tédio",
   "Hecho con HTML, CSS y JavaScript · Sin anuncios, sin registro": "Feito com HTML, CSS e JavaScript · Sem anúncios, sem cadastro",
   "Todos": "Todos",
